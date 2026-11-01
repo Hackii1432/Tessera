@@ -97,7 +97,10 @@ export async function connectPlayer(repo, port, username, observe = () => {}, co
             else if (id.value === configIn.FINISH_CONFIGURATION) {
               if (controls.shouldFinishConfiguration?.() === false) { observe({type: 'configuration_held', username}); continue; }
               send(configOut.FINISH_CONFIGURATION); state = 'play'; console.log('CLIENT_PLAY', username);
-              controls.onPlay?.({disconnect: () => socket.end(), command: command => {
+              controls.onPlay?.({disconnect: () => socket.end(), debugSubscriptions: ids => {
+                if (gameOut.DEBUG_SUBSCRIPTION_REQUEST === undefined) throw Error('Debug subscription packet is unavailable');
+                send(gameOut.DEBUG_SUBSCRIPTION_REQUEST, Buffer.concat([vi(ids.length), ...ids.map(vi)]));
+              }, command: command => {
                 if (gameOut.CHAT_COMMAND === undefined) throw Error('Unsigned command packet is unavailable');
                 send(gameOut.CHAT_COMMAND, str(command));
               }}); resolve(username);
@@ -111,6 +114,9 @@ export async function connectPlayer(repo, port, username, observe = () => {}, co
               observe({type: 'kicked', username, state}); throw Error('Configuration disconnected');
             }
           } else if (state === 'play') {
+            if (controls.observeDebug && [gameIn.DEBUG_BLOCK_VALUE, gameIn.DEBUG_CHUNK_VALUE, gameIn.DEBUG_ENTITY_VALUE, gameIn.DEBUG_EVENT, gameIn.DEBUG_SAMPLE].includes(id.value)) {
+              observe({type: 'debug', username, kind: Object.keys(gameIn).find(key => gameIn[key] === id.value), bytes: data.length});
+            }
             if (id.value === gameIn.KEEP_ALIVE) {
               if (controls.observeKeepAlive) observe({type: 'keepalive', username, state});
               if (controls.shouldAnswerKeepAlive?.(state) !== false) send(gameOut.KEEP_ALIVE, data);

@@ -1,0 +1,171 @@
+DEBUG_FIXTURE C:\Users\hunte\IdeaProjects\Tessera\build\native-debug-1793563854355 PORT 61291 SHA256 e5957f86a0238f1d74d2f6edb35b2239c79b60451d10b6bb0fc9849697ae84be
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+[21:11:02 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.3+9-LTS-195; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[21:11:02 INFO]: [bootstrap] Loading Tessera 26.3-24-ver/26.3.x@7f52925 (2026-11-01T20:03:37Z) for Minecraft 26.3
+[21:11:02 INFO]: [PluginInitializerManager] Initializing plugins...
+[21:11:02 INFO]: [PluginInitializerManager] Initialized 1 plugin
+[21:11:02 INFO]: [PluginInitializerManager] Bukkit plugins (1):
+ - TesseraRuntimeWorldSmoke (1.0.0)
+[31;1m[21:11:04 ERROR]: [oshi.driver.windows.registry.HkeyPerformanceDataUtil] Unable to locate English counter names in registry Perflib 009. Counters may need to be rebuilt: 
+com.sun.jna.platform.win32.Win32Exception: Falscher Parameter.
+	at com.sun.jna.platform.win32.Advapi32Util.registryGetStringArray(Advapi32Util.java:921) ~[jna-platform-5.17.0.jar:5.17.0 (b0)]
+	at com.sun.jna.platform.win32.Advapi32Util.registryGetStringArray(Advapi32Util.java:898) ~[jna-platform-5.17.0.jar:5.17.0 (b0)]
+	at oshi.driver.windows.registry.HkeyPerformanceDataUtil.mapCounterIndicesFromRegistry(HkeyPerformanceDataUtil.java:274) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.driver.windows.registry.HkeyPerformanceDataUtil.<clinit>(HkeyPerformanceDataUtil.java:51) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.driver.windows.registry.ProcessPerformanceData.buildProcessMapFromRegistry(ProcessPerformanceData.java:45) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.software.os.windows.WindowsOperatingSystem.queryProcessMapFromRegistry(WindowsOperatingSystem.java:328) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.util.Memoizer$1.get(Memoizer.java:65) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.software.os.windows.WindowsOperatingSystem.processMapToList(WindowsOperatingSystem.java:298) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.software.os.windows.WindowsOperatingSystem.getProcess(WindowsOperatingSystem.java:292) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.software.os.OperatingSystem.getCurrentProcess(OperatingSystem.java:246) ~[oshi-core-6.9.0.jar:6.9.0]
+	at net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:115) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.SystemReport.putSoftware(SystemReport.java:115) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:120) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.SystemReport.<init>(SystemReport.java:68) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.CrashReport.<init>(CrashReport.java:32) ~[folia-26.3.jar:26.3-024-7f52925]
+	at net.minecraft.CrashReport.preload(CrashReport.java:240) ~[folia-26.3.jar:26.3-024-7f52925]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[m[33;1m[21:11:04 WARN]: [oshi.util.platform.windows.PerfCounterQuery] Unable to locate English counter names in registry Perflib 009. Assuming English counters. Error 0x80070057. See https://support.microsoft.com/en-us/help/300956/how-to-manually-rebuild-performance-counter-library-values
+[m[33;1m[21:11:04 WARN]: [oshi.util.platform.windows.PerfCounterWildcardQuery] Failed to locate performance object for Process in the registry. Performance counters may be corrupt. Pdh call failed with error code 0xC0000BB8
+[m[21:11:04 INFO]: [oshi.util.platform.windows.PerfCounterWildcardQuery] Disabling further attempts to query Process.
+[21:11:09 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[21:11:10 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[21:11:10 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 824,0ms
+[21:11:11 INFO]: Found new data pack paper, loading it automatically
+[21:11:12 INFO]: No existing world data, creating new world
+[21:11:14 INFO]: Loaded 1866 advancements
+[21:11:14 INFO]: Starting minecraft server version 26.3
+[21:11:14 INFO]: Loading properties
+[21:11:14 INFO]: This server is running Tessera version 26.3-24-ver/26.3.x@7f52925 (2026-11-01T20:03:37Z) (Implementing API version 26.3.build.024-beta)
+[21:11:14 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[21:11:14 INFO]: Server Ping Player Sample Count: 12
+[21:11:14 INFO]: Using 4 threads for Netty based IO
+[21:11:15 INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 4 target thread(s)
+[21:11:15 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[21:11:15 INFO]: Default game type: SURVIVAL
+[21:11:15 INFO]: Generating keypair
+>   [21:11:15 INFO]: Starting Minecraft server on 127.0.0.1:61291
+>   [21:11:15 INFO]: Paper: Using Java compression from Velocity.
+>   [21:11:15 INFO]: Paper: Using Java cipher from Velocity.
+>   [21:11:15 INFO]: [TesseraRuntimeWorldSmoke] Loading server plugin TesseraRuntimeWorldSmoke v1.0.0
+>   [33;1m[21:11:15 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m>   [33;1m[21:11:15 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m>   [33;1m[21:11:15 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m>   [33;1m[21:11:15 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m>   [21:11:15 INFO]: Preparing level "world"
+>   [21:11:16 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+>   [21:11:16 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+>   [21:11:17 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+>   [21:11:18 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+>   [21:11:18 INFO]: Preparing spawn area: 100%
+>   [21:11:18 INFO]: Prepared spawn area in 1973 ms
+>   [21:11:18 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+>   [21:11:18 INFO]: Preparing spawn area: 100%
+>   [21:11:18 INFO]: Prepared spawn area in 1308 ms
+>   [21:11:18 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+>   [21:11:18 INFO]: Preparing spawn area: 100%
+>   [21:11:18 INFO]: Prepared spawn area in 352 ms
+>   [21:11:18 INFO]: Done preparing level "world" (2.297s)
+>   [21:11:18 INFO]: [TesseraRuntimeWorldSmoke] Enabling TesseraRuntimeWorldSmoke v1.0.0
+>   [21:11:18 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_SUBSCRIPTION_IDS [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+>   [21:11:18 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_READY_CLIENTS
+>   [21:11:18 INFO]: [spark] No external spark plugin is loaded; enabling the region-safe bundled profiler.
+>   [21:11:18 INFO]: [spark] Starting background profiler...
+>   [21:11:18 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+>   [21:11:18 INFO]: [spark] Enabled region-safe bundled spark. Tick workers can serve different regions; use /tps for per-region MSPT.
+>   [21:11:18 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+>   [21:11:18 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+>   [21:11:18 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+>   [21:11:18 INFO]: Done (17.511s)! For help, type "help"
+>   [21:11:18 INFO]: UUID of player DebugAlpha is 35287363-077b-3d24-98e8-92ec3bd3f440
+>   [21:11:18 INFO]: UUID of player DebugGuest is 1aff1ef6-059e-33c9-970a-37d092e1234a
+>   [21:11:18 INFO]: UUID of player DebugBeta is 386c11cc-03fe-32d1-bc36-13e0c168f822
+> CLIENT_PLAY DebugGuest
+CLIENT_PLAY DebugBeta
+CLIENT_PLAY DebugAlpha
+  [21:11:21 INFO]: System Chat: [93mDebugGuest joined the game[0m
+>   [21:11:21 INFO]: DebugGuest[/127.0.0.1:58590] logged in with entity id 1 at ([minecraft:overworld]-5.5, -60.0, 3.5)
+>   [21:11:21 INFO]: System Chat: [93mDebugBeta joined the game[0m
+>   [21:11:21 INFO]: DebugBeta[/127.0.0.1:58589] logged in with entity id 2 at ([minecraft:overworld]-6.5, -60.0, -9.5)
+>   [33;1m[21:11:21 WARN]: DebugGuest moved too quickly! -5.5,-60.0,3.5
+[m>   [33;1m[21:11:21 WARN]: DebugBeta moved too quickly! -6.5,-60.0,-9.5
+[m>   [21:11:21 INFO]: System Chat: [93mDebugAlpha joined the game[0m
+>   [21:11:21 INFO]: DebugAlpha[/127.0.0.1:58588] logged in with entity id 3 at ([minecraft:overworld]3.5, -60.0, -6.5)
+>   [21:11:24 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE parallel
+>   [21:11:26 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE freeze
+>   [21:11:28 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE steady
+>   [21:11:30 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE merging
+>   [21:11:31 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE merged
+>   [21:11:34 INFO]: System Chat: DebugBeta has made the advancement [92m[We Need to Go Deeper][0m
+>   [21:11:34 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE dimension
+>   [21:11:35 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE returned
+>   [21:11:36 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PHASE disconnect
+>   [21:11:36 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_DISCONNECT_BETA
+> CLIENT_CLOSED DebugBeta
+  [21:11:36 INFO]: DebugBeta lost connection: Disconnected
+>   [21:11:36 INFO]: System Chat: [93mDebugBeta left the game[0m
+>   [21:11:37 INFO]: [TesseraRuntimeWorldSmoke] DEBUG_PASS 41 checks, native getter polls=211
+>   [21:11:37 INFO]: [RegionShutdownThread] Awaiting scheduler termination for 60s...
+>   [21:11:37 INFO]: [RegionShutdownThread] Scheduler halted
+>   [21:11:37 INFO]: Stopping server
+>   [21:11:37 INFO]: [TesseraRuntimeWorldSmoke] Disabling TesseraRuntimeWorldSmoke v1.0.0
+> CLIENT_CLOSED DebugGuest
+  [21:11:37 INFO]: [RegionShutdownThread] Halting chunk systems...
+>   [21:11:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+>   [21:11:37 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> CLIENT_CLOSED DebugAlpha
+  [21:11:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+>   [21:11:37 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+>   [21:11:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+>   [21:11:37 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+>   [21:11:37 INFO]: [RegionShutdownThread] Halted chunk systems
+>   [21:11:37 INFO]: [RegionShutdownThread] Finishing pending teleports...
+>   [21:11:37 INFO]: [RegionShutdownThread] Finished pending teleports
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving all worlds
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:overworld'
+>   [21:11:37 INFO]: [RegionShutdownThread] Closing player inventories...
+>   [21:11:37 INFO]: [RegionShutdownThread] Closed player inventories
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving chunks...
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving chunks around region around chunk [0, 0] in world 'world'
+>   [21:11:37 INFO]: [ChunkHolderManager] Saved 1089 block chunks, 199 entity chunks, 1 poi chunks in world 'minecraft:overworld' in 0,21s
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving chunks around region around chunk [128, 0] in world 'world'
+>   [21:11:37 INFO]: [ChunkHolderManager] Saved 729 block chunks, 161 entity chunks, 1 poi chunks in world 'minecraft:overworld' in 0,19s
+>   [21:11:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+>   [21:11:37 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+>   [21:11:37 INFO]: [RegionShutdownThread] Saved chunks
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving level data...
+>   [21:11:37 INFO]: [RegionShutdownThread] Saved level data
+>   [21:11:37 INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:overworld'
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:the_nether'
+>   [21:11:37 INFO]: [RegionShutdownThread] Closing player inventories...
+>   [21:11:37 INFO]: [RegionShutdownThread] Closed player inventories
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving chunks...
+>   [21:11:37 INFO]: [RegionShutdownThread] Saving chunks around region around chunk [0, 0] in world 'world_nether'
+>   [21:11:38 INFO]: [ChunkHolderManager] Saved 729 block chunks, 29 entity chunks, 1 poi chunks in world 'minecraft:the_nether' in 0,23s
+>   [21:11:38 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+>   [21:11:38 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved chunks
+>   [21:11:38 INFO]: [RegionShutdownThread] Saving level data...
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved level data
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:the_nether'
+>   [21:11:38 INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:the_end'
+>   [21:11:38 INFO]: [RegionShutdownThread] Closing player inventories...
+>   [21:11:38 INFO]: [RegionShutdownThread] Closed player inventories
+>   [21:11:38 INFO]: [RegionShutdownThread] Saving chunks...
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved chunks
+>   [21:11:38 INFO]: [RegionShutdownThread] Saving level data...
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved level data
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:the_end'
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved all worlds
+>   [21:11:38 INFO]: [RegionShutdownThread] Saving global world data...
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved global world data.
+>   [21:11:38 INFO]: [RegionShutdownThread] Saving all player data...
+>   [21:11:38 INFO]: [RegionShutdownThread] Saved all player data
+>   [21:11:38 INFO]: Waiting for all RegionFile I/O tasks to complete...
+>   [21:11:38 INFO]: All RegionFile I/O tasks to complete
+>   [21:11:38 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+>   [21:11:38 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> DEBUG_RESULT true C:\Users\hunte\IdeaProjects\Tessera\build\native-debug-1793563854355\result.json

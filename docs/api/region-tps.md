@@ -3,7 +3,7 @@ title: "Regionale TPS abfragen"
 description: "TPS-Abfragen, Messfenster und Grenzen öffentlicher Regionsdiagnostik."
 navTitle: "Regionale TPS"
 order: 110
-updated: 2026-10-07
+updated: 2026-11-01
 minecraftVersion: "26.3"
 badge: "Referenz"
 ---
@@ -86,3 +86,29 @@ Die angezeigte Regionsanzahl zu begrenzen ändert weder Summe noch Kapazität.
 Freeze und Sprint behalten die vorhandenen Messwerte und ihre bisherigen
 Statushinweise. Die Anzeige verwendet nur den bestehenden Befehls-Snapshot,
 ohne zusätzliche Tasks, Tickmessungen oder fremde Entity-/Chunk-Zugriffe.
+
+## Native Client-Debugdaten
+
+Build 024 trennt die interne Minecraft-Debugübertragung von öffentlichen
+Plugin-APIs. Berechtigte Clients können weiterhin native Debug-Abonnements
+anfordern; deren bestehende OP-Prüfung bleibt erhalten. Daraus entsteht keine
+öffentliche API zur Steuerung von Debug-Abonnements oder zum Zugriff auf fremde
+Regionen. Plugins müssen hierfür keine eigene Messschleife starten.
+
+Die Client-Tickzeitgrafik erhält Messdaten des tatsächlichen Regions-Schedulers
+für den jeweiligen Spielerbesitzer. Sie ist keine Summe aller Regionen und
+kein Ersatz für die globale Kapazitätsanzeige von `/tps`. Weltbezogene
+Debugwerte werden ausschließlich auf dem Besitzer ihrer geladenen Quellen
+ausgewertet. Debug-Abonnements laden keine zusätzlichen Chunks.
+
+Regionswechsel, Split und Merge bauen lokale Quell- und Empfängercaches neu auf.
+Abgemeldete, entfernte oder fremde Quellen werden nicht auf einem alten Besitzer
+weiter ausgewertet. Verbindungspflege und Debug-Anfragen bleiben bei Tick-Freeze
+aktiv; das hebt den Gameplay-Freeze nicht auf. CraftBukkit-/NMS-Debugklassen sind
+weiterhin interne Implementierungsdetails, keine stabilen Plugin-Schnittstellen.
+
+Native Quellwerte werden vor asynchroner Paketverarbeitung auf dem Besitzer
+serialisiert und als unabhängige Debugdaten übernommen. Das verhindert, dass
+Netty später eine noch veränderte KI-Liste oder Wegpunktliste liest. Diese
+Zusatzarbeit ist an aktive native Debug-Abonnements gebunden; normale Plugins
+erhalten dadurch weder neue Threadrechte noch eine neue Mess-API.

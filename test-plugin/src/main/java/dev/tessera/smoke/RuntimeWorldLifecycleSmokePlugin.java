@@ -106,6 +106,10 @@ public final class RuntimeWorldLifecycleSmokePlugin extends JavaPlugin {
             new NativeAllianceOwnershipSmoke(this).start();
             return;
         }
+        if (this.mode.equals("debug-ownership")) {
+            new NativeDebugOwnershipSmoke(this).start();
+            return;
+        }
         if (this.mode.equals("disconnect-lifecycle")) {
             new NativeDisconnectSmoke(this).start();
             return;

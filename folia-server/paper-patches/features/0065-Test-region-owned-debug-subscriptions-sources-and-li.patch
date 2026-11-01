@@ -1,0 +1,521 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Sun, 1 Nov 2026 20:21:54 +0100
+Subject: [PATCH] Test region-owned debug subscriptions sources and lifecycle
+
+
+diff --git a/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java b/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..0901095e14f5e990d20b13cc8c4082226b0de7b7
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java
+@@ -0,0 +1,509 @@
++package io.papermc.paper.porting;
++
++import ca.spottedleaf.moonrise.common.list.ReferenceList;
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import io.papermc.paper.threadedregions.RegionizedServer;
++import io.papermc.paper.threadedregions.RegionizedWorldData;
++import io.papermc.paper.threadedregions.TickRegionScheduler;
++import java.lang.reflect.Field;
++import java.util.ArrayList;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.UUID;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicReference;
++import net.minecraft.core.BlockPos;
++import net.minecraft.network.protocol.Packet;
++import net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket;
++import net.minecraft.server.MinecraftServer;
++import net.minecraft.server.level.ChunkMap;
++import net.minecraft.server.level.ChunkTrackingView;
++import net.minecraft.server.level.ServerChunkCache;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.server.network.ServerGamePacketListenerImpl;
++import net.minecraft.server.players.PlayerList;
++import net.minecraft.util.debug.DebugSubscription;
++import net.minecraft.util.debug.DebugSubscriptions;
++import net.minecraft.util.debug.LevelDebugSynchronizers;
++import net.minecraft.util.debug.ServerDebugSubscribers;
++import net.minecraft.util.debug.TrackingDebugSynchronizer;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.level.ChunkPos;
++import net.minecraft.world.level.chunk.LevelChunk;
++import org.bukkit.support.environment.Normal;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.mockito.ArgumentCaptor;
++import org.mockito.MockedStatic;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++@Normal
++class RegionSafeDebugTest {
++    private final ServerLevel level = mock(ServerLevel.class);
++    private final RegionizedWorldData owner = mock(RegionizedWorldData.class);
++    private final Set<Entity> owned = new HashSet<>();
++    private final List<ServerPlayer> players = new ArrayList<>();
++    private final AtomicReference<RegionizedWorldData> current = new AtomicReference<>();
++    private final ChunkMap chunks = mock(ChunkMap.class);
++    private MockedStatic<TickThread> threads;
++    private MockedStatic<TickRegionScheduler> scheduler;
++    private LevelDebugSynchronizers facade;
++
++    private static void field(Object target, Class<?> type, String name, Object value) throws Exception {
++        Field field = type.getDeclaredField(name);
++        field.setAccessible(true);
++        field.set(target, value);
++    }
++
++    @BeforeEach
++    void context() throws Exception {
++        this.threads = mockStatic(TickThread.class);
++        this.threads.when(() -> TickThread.isTickThreadFor(any(Entity.class))).thenAnswer(call -> this.owned.contains(call.getArgument(0)));
++        this.threads.when(() -> TickThread.isTickThreadFor(eq(this.level), any(BlockPos.class))).thenAnswer(call -> ((BlockPos)call.getArgument(1)).getX() < 32);
++        this.threads.when(() -> TickThread.isTickThreadFor(eq(this.level), any(ChunkPos.class))).thenAnswer(call -> ((ChunkPos)call.getArgument(1)).x() < 2);
++        this.scheduler = mockStatic(TickRegionScheduler.class);
++        this.scheduler.when(TickRegionScheduler::getCurrentRegionizedWorldData).thenAnswer(call -> this.current.get());
++        this.current.set(this.owner);
++        field(this.owner, RegionizedWorldData.class, "world", this.level);
++        field(this.owner, RegionizedWorldData.class, "debugSynchronizers", new LevelDebugSynchronizers.State(this.level, this.owner));
++        when(this.owner.getChunks()).thenReturn(new ReferenceList<>(new LevelChunk[0]));
++        when(this.owner.getLocalEntities()).thenReturn(List.of());
++        when(this.owner.getLocalPlayers()).thenReturn(this.players);
++        when(this.level.getLocalPlayers()).thenReturn(this.players);
++        when(this.level.getCurrentWorldData()).thenReturn(this.owner);
++        when(this.level.registryAccess()).thenReturn(net.minecraft.core.RegistryAccess.EMPTY);
++        ServerChunkCache cache = mock(ServerChunkCache.class);
++        field(cache, ServerChunkCache.class, "chunkMap", this.chunks);
++        when(this.level.getChunkSource()).thenReturn(cache);
++        when(this.chunks.isChunkTracked(any(), anyInt(), anyInt())).thenReturn(true);
++        this.facade = new LevelDebugSynchronizers(this.level);
++    }
++
++    @AfterEach
++    void close() { this.scheduler.close(); this.threads.close(); }
++
++    private ServerPlayer player() throws Exception {
++        ServerPlayer player = mock(ServerPlayer.class);
++        when(player.level()).thenReturn(this.level);
++        when(player.getUUID()).thenReturn(UUID.randomUUID());
++        when(player.debugSubscriptions()).thenReturn(Set.of(DebugSubscriptions.STRUCTURES));
++        when(player.getChunkTrackingView()).thenReturn(mock(ChunkTrackingView.class));
++        field(player, ServerPlayer.class, "connection", mock(ServerGamePacketListenerImpl.class));
++        this.owned.add(player);
++        this.players.add(player);
++        return player;
++    }
++
++    @Test
++    void foreignFacadeDoesNotReadEntityWorldOrRegisterGetter() {
++        Entity foreign = mock(Entity.class);
++        this.facade.registerEntity(foreign);
++        this.facade.sendEntityValue(foreign, DebugSubscriptions.ENTITY_BLOCK_INTERSECTIONS, null);
++        verifyNoInteractions(foreign);
++    }
++
++    @Test
++    void noRegionAndWrongWorldAreDormantAndCannotTick() throws Exception {
++        this.current.set(null);
++        assertFalse(this.facade.hasAnySubscriberFor(DebugSubscriptions.POIS));
++        assertThrows(IllegalStateException.class, () -> this.facade.tick(mock(ServerDebugSubscribers.class)));
++        RegionizedWorldData other = mock(RegionizedWorldData.class);
++        field(other, RegionizedWorldData.class, "world", mock(ServerLevel.class));
++        this.current.set(other);
++        assertFalse(this.facade.hasAnySubscriberFor(DebugSubscriptions.POIS));
++        assertThrows(IllegalStateException.class, () -> this.facade.tick(mock(ServerDebugSubscribers.class)));
++    }
++
++    @Test
++    void wakeUpDoesNotUseWorldChunkOrEntityEnumeration() throws Exception {
++        ServerPlayer player = player();
++        ServerDebugSubscribers subscriptions = mock(ServerDebugSubscribers.class);
++        when(subscriptions.updatePlayer(player)).thenReturn(Set.of(DebugSubscriptions.STRUCTURES));
++        LevelChunk local = mock(LevelChunk.class);
++        when(local.getPos()).thenReturn(new ChunkPos(0, 0));
++        when(local.getBlockEntities()).thenReturn(Map.of());
++        this.owner.getChunks().add(local);
++        this.facade.tick(subscriptions);
++        assertTrue(this.facade.hasAnySubscriberFor(DebugSubscriptions.STRUCTURES));
++        verify(local).registerDebugValues(eq(this.level), any());
++        verify(this.chunks, never()).forEachReadyToSendChunk(any());
++        verify(this.chunks, never()).forEachEntityTrackedBy(any(), any());
++        verify(this.level, never()).getAllEntities();
++        verify(this.level, never()).players();
++    }
++
++    @Test
++    void resetAndResubscribeDoNotRetainSubscriberSet() throws Exception {
++        ServerPlayer player = player();
++        ServerDebugSubscribers subscriptions = mock(ServerDebugSubscribers.class);
++        when(subscriptions.updatePlayer(player)).thenReturn(Set.of(DebugSubscriptions.STRUCTURES));
++        this.facade.tick(subscriptions);
++        this.owner.debugSynchronizers.reset();
++        assertFalse(this.facade.hasAnySubscriberFor(DebugSubscriptions.STRUCTURES));
++        clearInvocations(player);
++        this.facade.tick(subscriptions);
++        verify(player, atLeastOnce()).getChunkTrackingView();
++        assertTrue(this.facade.hasAnySubscriberFor(DebugSubscriptions.STRUCTURES));
++    }
++
++    @Test
++    void foreignPlayersAreRejectedBeforeSubscriptionOrWorldReads() {
++        ServerPlayer foreign = mock(ServerPlayer.class);
++        this.players.add(foreign);
++        this.facade.tick(mock(ServerDebugSubscribers.class));
++        verifyNoInteractions(foreign);
++        assertFalse(this.facade.hasAnySubscriberFor(DebugSubscriptions.STRUCTURES));
++    }
++
++    @Test
++    void mutableNeighborEventPositionIsDetachedBeforeAsyncSend() throws Exception {
++        ServerPlayer player = player();
++        Set<DebugSubscription<?>> requested = Set.of(DebugSubscriptions.NEIGHBOR_UPDATES);
++        when(player.debugSubscriptions()).thenReturn(requested);
++        ServerDebugSubscribers subscriptions = mock(ServerDebugSubscribers.class);
++        when(subscriptions.updatePlayer(player)).thenReturn(requested);
++        when(this.chunks.getPlayers(any(ChunkPos.class), eq(false))).thenReturn(List.of(player));
++        this.facade.tick(subscriptions);
++        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(1, 4, 1);
++        this.facade.broadcastEventToTracking(pos, DebugSubscriptions.NEIGHBOR_UPDATES, pos);
++        pos.set(1600, 99, 1600);
++        ArgumentCaptor<Packet<?>> packets = ArgumentCaptor.forClass(Packet.class);
++        verify(player.connection).send(packets.capture());
++        Object sent = ((net.minecraft.network.protocol.game.ClientboundDebugEventPacket)packets.getValue()).event().value();
++        assertEquals(new BlockPos(1, 4, 1), sent);
++        assertNotSame(pos, sent);
++    }
++
++    @Test
++    void firstNullClearsOldClientCacheAndUnchangedValueIsNotRepeated() throws Exception {
++        ServerPlayer player = player();
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.registerChunk(new ChunkPos(0, 0), () -> null);
++        synchronizer.tick(this.level);
++        ArgumentCaptor<Packet<?>> packets = ArgumentCaptor.forClass(Packet.class);
++        verify(player.connection).send(packets.capture());
++        assertTrue(((ClientboundDebugChunkValuePacket)packets.getValue()).update().value().isEmpty());
++        clearInvocations(player.connection);
++        synchronizer.tick(this.level);
++        verifyNoInteractions(player.connection);
++    }
++
++    @Test
++    void foreignChunkAndBlockGettersAreNeverEvaluated() throws Exception {
++        player();
++        AtomicInteger calls = new AtomicInteger();
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.registerChunk(new ChunkPos(100, 0), () -> { calls.incrementAndGet(); return List.of(); });
++        synchronizer.registerBlockEntity(new BlockPos(1600, 5, 0), () -> { calls.incrementAndGet(); return List.of(); });
++        synchronizer.tick(this.level);
++        assertEquals(0, calls.get());
++    }
++
++    @Test
++    void foreignCachedEntityGetterIsRetiredBeforeWorldReads() throws Exception {
++        player();
++        Entity foreign = mock(Entity.class);
++        when(foreign.getUUID()).thenReturn(UUID.randomUUID());
++        AtomicInteger calls = new AtomicInteger();
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.registerEntity(foreign, () -> { calls.incrementAndGet(); return List.of(); });
++        clearInvocations(foreign);
++        synchronizer.tick(this.level);
++        synchronizer.tick(this.level);
++        assertEquals(0, calls.get());
++        verifyNoInteractions(foreign);
++        verify(this.level, never()).getEntity(any(UUID.class));
++    }
++
++    @Test
++    void getterCanRetireItsSourceWithoutConcurrentModificationOrPacket() throws Exception {
++        ServerPlayer player = player();
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        ChunkPos pos = new ChunkPos(0, 0);
++        synchronizer.registerChunk(pos, () -> { synchronizer.dropChunk(pos); return List.of(); });
++        synchronizer.tick(this.level);
++        verifyNoInteractions(player.connection);
++    }
++
++    @Test
++    void getterCannotSendFromSourceItReplacedReentrantly() throws Exception {
++        ServerPlayer player = player();
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        ChunkPos pos = new ChunkPos(0, 0);
++        synchronizer.registerChunk(pos, () -> { synchronizer.registerChunk(pos, List::of); return List.of(); });
++        synchronizer.tick(this.level);
++        verifyNoInteractions(player.connection);
++        synchronizer.tick(this.level);
++        verify(player.connection).send(any(ClientboundDebugChunkValuePacket.class));
++    }
++
++    @Test
++    void replacementPlayerWithSameUuidReceivesInitialValuesAgain() throws Exception {
++        ServerPlayer old = player();
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.tick(this.level);
++        ServerPlayer replacement = player();
++        UUID id = old.getUUID();
++        when(replacement.getUUID()).thenReturn(id);
++        this.players.remove(old); this.owned.remove(old);
++        synchronizer.tick(this.level);
++        verify(replacement).getChunkTrackingView();
++        when(replacement.debugSubscriptions()).thenReturn(Set.of());
++        synchronizer.tick(this.level);
++        clearInvocations(replacement);
++        when(replacement.debugSubscriptions()).thenReturn(Set.of(DebugSubscriptions.STRUCTURES));
++        synchronizer.tick(this.level);
++        verify(replacement).getChunkTrackingView();
++    }
++
++    @Test
++    void getterRetiringEntityCannotSendOnOldOwner() throws Exception {
++        player();
++        Entity entity = mock(Entity.class);
++        when(entity.getUUID()).thenReturn(UUID.randomUUID());
++        when(entity.level()).thenReturn(this.level);
++        this.owned.add(entity);
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.registerEntity(entity, () -> { this.owned.remove(entity); return List.of(); });
++        synchronizer.tick(this.level);
++        verify(this.chunks, never()).sendToTrackingPlayersFiltered(eq(entity), any(), any());
++    }
++
++    @Test
++    void sourcePacketsDetachMutableListsAndStructureBoxesBeforeNettyReadsThem() throws Exception {
++        ServerPlayer player = player();
++        var box = new net.minecraft.world.level.levelgen.structure.BoundingBox(0, 0, 0, 5, 5, 5);
++        List<net.minecraft.util.debug.DebugStructureInfo> values = new ArrayList<>();
++        values.add(new net.minecraft.util.debug.DebugStructureInfo(box, List.of()));
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.registerChunk(new ChunkPos(0, 0), () -> values);
++        synchronizer.tick(this.level);
++        ArgumentCaptor<Packet<?>> packets = ArgumentCaptor.forClass(Packet.class);
++        verify(player.connection).send(packets.capture());
++        var frozen = (List<?>)((ClientboundDebugChunkValuePacket)packets.getValue()).update().value().orElseThrow();
++        values.clear(); box.move(40, 0, 0);
++        assertEquals(1, frozen.size());
++        assertEquals(0, ((net.minecraft.util.debug.DebugStructureInfo)frozen.getFirst()).boundingBox().minX());
++        synchronizer.tick(this.level);
++        verify(player.connection, times(2)).send(any());
++        clearInvocations(player.connection);
++        synchronizer.tick(this.level);
++        verifyNoInteractions(player.connection);
++    }
++
++    @Test
++    void pathPacketsDetachNodesAndSuppressUnchangedWireValues() throws Exception {
++        ServerPlayer player = player();
++        when(player.debugSubscriptions()).thenReturn(Set.of(DebugSubscriptions.ENTITY_PATHS));
++        Entity entity = mock(Entity.class);
++        when(entity.level()).thenReturn(this.level); when(entity.getUUID()).thenReturn(UUID.randomUUID()); this.owned.add(entity);
++        var node = new net.minecraft.world.level.pathfinder.Node(1, 2, 3);
++        var target = new net.minecraft.world.level.pathfinder.Target(4, 5, 6);
++        var path = new net.minecraft.world.level.pathfinder.Path(new ArrayList<>(List.of(node)), new BlockPos(4, 5, 6), true);
++        field(path, net.minecraft.world.level.pathfinder.Path.class, "debugData", new net.minecraft.world.level.pathfinder.Path.DebugData(new ArrayList<>(List.of(node)), new ArrayList<>(), new HashSet<>(Set.of(target))));
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.ENTITY_PATHS);
++        synchronizer.registerEntity(entity, () -> new net.minecraft.util.debug.DebugPathInfo(path.copy(), 1.0F));
++        synchronizer.tick(this.level);
++        ArgumentCaptor<Packet<? super net.minecraft.network.protocol.game.ClientGamePacketListener>> packets = ArgumentCaptor.forClass(Packet.class);
++        verify(this.chunks).sendToTrackingPlayersFiltered(eq(entity), packets.capture(), any());
++        var frozen = (net.minecraft.util.debug.DebugPathInfo)((net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket)packets.getValue()).update().value().orElseThrow();
++        clearInvocations(this.chunks);
++        synchronizer.tick(this.level);
++        verifyNoInteractions(this.chunks);
++        path.truncateNodes(0); node.f = 42;
++        assertEquals(1, frozen.path().getNodeCount());
++        assertEquals(0.0F, frozen.path().getNode(0).f);
++        synchronizer.tick(this.level);
++        verify(this.chunks).sendToTrackingPlayersFiltered(eq(entity), any(), any());
++    }
++
++    @Test
++    void malformedOptionalDebugValueCannotKillTickAndLaterValidValueRecovers() throws Exception {
++        ServerPlayer player = player();
++        List<net.minecraft.util.debug.DebugStructureInfo> values = new ArrayList<>(); values.add(null);
++        var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.STRUCTURES);
++        synchronizer.registerChunk(new ChunkPos(0, 0), () -> values);
++        assertDoesNotThrow(() -> synchronizer.tick(this.level));
++        ArgumentCaptor<Packet<?>> packets = ArgumentCaptor.forClass(Packet.class);
++        verify(player.connection).send(packets.capture());
++        assertTrue(((ClientboundDebugChunkValuePacket)packets.getValue()).update().value().isEmpty());
++        values.clear();
++        synchronizer.tick(this.level);
++        verify(player.connection, times(2)).send(any());
++    }
++
++    @Test
++    void brainMemoryUsesStableUuidNameWithoutReadingForeignLiveName() throws Exception {
++        Entity foreign = mock(Entity.class);
++        UUID uuid = UUID.randomUUID(); when(foreign.getUUID()).thenReturn(uuid);
++        var method = net.minecraft.util.debug.DebugBrainDump.class.getDeclaredMethod("getShortDescription", ServerLevel.class, Object.class);
++        method.setAccessible(true);
++        assertEquals(net.minecraft.network.protocol.game.DebugEntityNameGenerator.getEntityName(uuid), method.invoke(null, this.level, foreign));
++        verify(foreign, never()).getCustomName(); verify(foreign, never()).getPlainTextName();
++        verify(foreign, never()).isRemoved(); verify(foreign, never()).level();
++    }
++
++    @Test
++    void localBrainMemoryStillUsesVanillaCustomName() throws Exception {
++        Entity local = mock(Entity.class); this.owned.add(local);
++        when(local.level()).thenReturn(this.level); when(local.getCustomName()).thenReturn(net.minecraft.network.chat.Component.literal("Local debug name"));
++        var method = net.minecraft.util.debug.DebugBrainDump.class.getDeclaredMethod("getShortDescription", ServerLevel.class, Object.class);
++        method.setAccessible(true);
++        assertEquals("Local debug name", method.invoke(null, this.level, local));
++    }
++
++    @Test
++    void chunkRaidDebugFiltersLiveRaidsByOwnerBeforeReadingCenter() throws Exception {
++        var raids = new net.minecraft.world.entity.raid.Raids();
++        var local = mock(net.minecraft.world.entity.raid.Raid.class);
++        var foreign = mock(net.minecraft.world.entity.raid.Raid.class);
++        when(local.ownsRaid(this.level)).thenReturn(true);
++        when(local.getCenter()).thenReturn(new BlockPos(8, 64, 8));
++        raids.raidMap.put(1, local); raids.raidMap.put(2, foreign);
++        when(this.level.getRaids()).thenReturn(raids);
++        LevelChunk chunk = mock(LevelChunk.class, CALLS_REAL_METHODS);
++        doReturn(Map.of()).when(chunk).getAllStarts();
++        field(chunk, net.minecraft.world.level.chunk.ChunkAccess.class, "chunkPos", new ChunkPos(0, 0));
++        AtomicReference<net.minecraft.util.debug.DebugValueSource.ValueGetter<?>> getter = new AtomicReference<>();
++        chunk.registerDebugValues(this.level, new net.minecraft.util.debug.DebugValueSource.Registration() {
++            @Override public <T> void register(DebugSubscription<T> subscription, net.minecraft.util.debug.DebugValueSource.ValueGetter<T> value) {
++                if (subscription == DebugSubscriptions.RAIDS) getter.set(value);
++            }
++        });
++        assertEquals(List.of(new BlockPos(8, 64, 8)), getter.get().get());
++        verify(foreign).ownsRaid(this.level);
++        verify(foreign, never()).getCenter();
++    }
++
++    @Test
++    void villageNeighborhoodNeverQueriesForeignPoiSection() {
++        var synchronizer = new TrackingDebugSynchronizer.VillageSectionSynchronizer();
++        var record = mock(net.minecraft.world.entity.ai.village.poi.PoiRecord.class);
++        when(record.getPos()).thenReturn(new BlockPos(24, 64, 8));
++        synchronizer.onPoiAdded(this.level, record);
++        ArgumentCaptor<BlockPos> positions = ArgumentCaptor.forClass(BlockPos.class);
++        verify(this.level, times(18)).isVillage(positions.capture());
++        assertTrue(positions.getAllValues().stream().allMatch(pos -> pos.getX() < 32));
++    }
++
++    @Test
++    void serverSnapshotHasAnExplicitGlobalWriterGuard() {
++        ServerDebugSubscribers subscriptions = new ServerDebugSubscribers(mock(MinecraftServer.class));
++        assertThrows(IllegalStateException.class, subscriptions::tick);
++    }
++
++    @Test
++    void nativeTickSampleUsesSchedulerDurationsAndOnlyCurrentSubscribers() throws Exception {
++        ServerPlayer player = player();
++        when(player.debugSubscriptions()).thenReturn(Set.of(DebugSubscriptions.DEDICATED_SERVER_TICK_TIME));
++        field(this.owner.debugSynchronizers, LevelDebugSynchronizers.State.class, "enabledSubscriptions", Set.of(DebugSubscriptions.DEDICATED_SERVER_TICK_TIME));
++        var time = new ca.spottedleaf.common.time.TickTime(100, 1_100, 1_100, 0, 1_300, 0, 50, 0, false);
++        this.facade.sendTickTimeSample(time);
++        ArgumentCaptor<Packet<?>> packets = ArgumentCaptor.forClass(Packet.class);
++        verify(player.connection).send(packets.capture());
++        assertArrayEquals(new long[] {1_000, 200, 50, 750}, ((net.minecraft.network.protocol.game.ClientboundDebugSamplePacket)packets.getValue()).sample());
++        this.owned.remove(player);
++        clearInvocations(player, player.connection);
++        this.facade.sendTickTimeSample(time);
++        verifyNoInteractions(player, player.connection);
++    }
++
++    @Test
++    void globalPublicationNeverReadsForeignPlayerSubscriptionsOrWorld() throws Exception {
++        ServerPlayer player = player();
++        MinecraftServer server = mock(MinecraftServer.class);
++        PlayerList playerList = mock(PlayerList.class);
++        when(server.getPlayerList()).thenReturn(playerList);
++        when(playerList.getPlayers()).thenReturn(List.of(player));
++        when(playerList.getPlayer(player.getUUID())).thenReturn(player);
++        ServerDebugSubscribers subscriptions = new ServerDebugSubscribers(server);
++        subscriptions.updatePlayer(player);
++        this.threads.verify(() -> TickThread.ensureTickThread(player, "Publish debug subscriptions on the player owner"));
++        clearInvocations(player);
++        try (MockedStatic<RegionizedServer> global = mockStatic(RegionizedServer.class)) {
++            subscriptions.tick();
++        }
++        verify(player, never()).debugSubscriptions(); verify(player, never()).level(); verify(player, never()).isRemoved();
++        assertTrue(subscriptions.hasAnySubscriberFor(DebugSubscriptions.STRUCTURES));
++    }
++
++    @Test
++    void oldPlayerPublicationCannotOverwriteOrCancelReplacement() throws Exception {
++        ServerPlayer old = player(), replacement = player();
++        UUID id = old.getUUID(); when(replacement.getUUID()).thenReturn(id);
++        when(old.debugSubscriptions()).thenReturn(Set.of(DebugSubscriptions.POIS));
++        MinecraftServer server = mock(MinecraftServer.class); PlayerList playerList = mock(PlayerList.class);
++        when(server.getPlayerList()).thenReturn(playerList);
++        AtomicReference<ServerPlayer> currentPlayer = new AtomicReference<>(old);
++        when(playerList.getPlayer(id)).thenAnswer(call -> currentPlayer.get());
++        when(playerList.getPlayers()).thenAnswer(call -> List.of(currentPlayer.get()));
++        ServerDebugSubscribers subscriptions = new ServerDebugSubscribers(server);
++        subscriptions.updatePlayer(old);
++        currentPlayer.set(replacement); subscriptions.updatePlayer(replacement);
++        assertTrue(subscriptions.updatePlayer(old).isEmpty());
++        when(old.debugSubscriptions()).thenReturn(Set.of()); subscriptions.updatePlayer(old);
++        try (MockedStatic<RegionizedServer> global = mockStatic(RegionizedServer.class)) { subscriptions.tick(); }
++        assertTrue(subscriptions.hasAnySubscriberFor(DebugSubscriptions.STRUCTURES));
++        assertFalse(subscriptions.hasAnySubscriberFor(DebugSubscriptions.POIS));
++    }
++
++    @Test
++    void replacedPlayerIsPrunedEvenBeforeReplacementPublishesAnything() throws Exception {
++        ServerPlayer old = player(), replacement = player();
++        UUID id = old.getUUID(); when(replacement.getUUID()).thenReturn(id);
++        MinecraftServer server = mock(MinecraftServer.class); PlayerList playerList = mock(PlayerList.class);
++        when(server.getPlayerList()).thenReturn(playerList);
++        AtomicReference<ServerPlayer> currentPlayer = new AtomicReference<>(old);
++        when(playerList.getPlayer(id)).thenAnswer(call -> currentPlayer.get());
++        when(playerList.getPlayers()).thenAnswer(call -> List.of(currentPlayer.get()));
++        ServerDebugSubscribers subscriptions = new ServerDebugSubscribers(server);
++        subscriptions.updatePlayer(old); currentPlayer.set(replacement);
++        try (MockedStatic<RegionizedServer> global = mockStatic(RegionizedServer.class)) { subscriptions.tick(); }
++        assertTrue(subscriptions.enabledSubscriptions().isEmpty());
++    }
++
++    @Test
++    void aggregateSnapshotsRemainImmutableDuringConcurrentOwnerPublications() throws Exception {
++        MinecraftServer server = mock(MinecraftServer.class);
++        PlayerList playerList = mock(PlayerList.class);
++        when(server.getPlayerList()).thenReturn(playerList);
++        List<ServerPlayer> online = new ArrayList<>();
++        for (int i = 0; i < 4; i++) {
++            ServerPlayer player = mock(ServerPlayer.class);
++            when(player.getUUID()).thenReturn(UUID.randomUUID());
++            AtomicInteger requests = new AtomicInteger();
++            when(player.debugSubscriptions()).thenAnswer(call -> requests.getAndIncrement() % 5 == 0 ? Set.of() : Set.of(DebugSubscriptions.POIS));
++            online.add(player);
++        }
++        when(playerList.getPlayers()).thenReturn(online);
++        when(playerList.getPlayer(any(UUID.class))).thenAnswer(call -> online.stream().filter(player -> player.getUUID().equals(call.getArgument(0))).findFirst().orElse(null));
++        ServerDebugSubscribers subscriptions = new ServerDebugSubscribers(server);
++        try (MockedStatic<RegionizedServer> global = mockStatic(RegionizedServer.class)) {
++            List<CompletableFuture<Void>> writers = online.stream().map(player -> CompletableFuture.runAsync(() -> {
++                try (MockedStatic<TickThread> ownerThread = mockStatic(TickThread.class)) {
++                    for (int iteration = 0; iteration < 2_000; iteration++) subscriptions.updatePlayer(player);
++                }
++            })).toList();
++            for (int iteration = 0; iteration < 2_000; iteration++) {
++                subscriptions.tick();
++                assertTrue(subscriptions.enabledSubscriptions().stream().allMatch(DebugSubscriptions.POIS::equals));
++                assertThrows(UnsupportedOperationException.class, () -> subscriptions.enabledSubscriptions().clear());
++            }
++            CompletableFuture.allOf(writers.toArray(CompletableFuture[]::new)).join();
++            subscriptions.tick();
++            assertTrue(subscriptions.hasAnySubscriberFor(DebugSubscriptions.POIS));
++            Set<DebugSubscription<?>> old = subscriptions.enabledSubscriptions();
++            online.clear();
++            subscriptions.tick();
++            assertFalse(subscriptions.hasAnySubscriberFor(DebugSubscriptions.POIS));
++            assertEquals(Set.of(DebugSubscriptions.POIS), old);
++        }
++    }
++}

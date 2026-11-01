@@ -1,0 +1,914 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Sun, 1 Nov 2026 20:21:54 +0100
+Subject: [PATCH] Region-own native debug sources and publish immutable
+ subscribers
+
+
+diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
+index 57fa8e4946b2c7b93b86b71ee2ec447f08d32876..b31b340822fff4befcc41ebf62926e1e4f5b0513 100644
+--- a/io/papermc/paper/threadedregions/RegionizedServer.java
++++ b/io/papermc/paper/threadedregions/RegionizedServer.java
+@@ -366,6 +366,7 @@ public final class RegionizedServer {
+ 
+         // player list
+         MinecraftServer.getServer().getPlayerList().tick();
++        MinecraftServer.getServer().debugSubscribers().tick(); // Tessera - one writer, including tick freeze
+     }
+ 
+     private void tickPlayerSample() {
+diff --git a/io/papermc/paper/threadedregions/RegionizedWorldData.java b/io/papermc/paper/threadedregions/RegionizedWorldData.java
+index 767c03cc70b5c0a996348b6d8b34a8ea78b2d35d..79c6b697b2fdbb383f863bb28e34d526b93fe037 100644
+--- a/io/papermc/paper/threadedregions/RegionizedWorldData.java
++++ b/io/papermc/paper/threadedregions/RegionizedWorldData.java
+@@ -75,6 +75,9 @@ public final class RegionizedWorldData {
+     public static final RegionizedData.RegioniserCallback<RegionizedWorldData> REGION_CALLBACK = new RegionizedData.RegioniserCallback<>() {
+         @Override
+         public void merge(final RegionizedWorldData from, final RegionizedWorldData into, final long fromTickOffset) {
++            // Tessera - invalidate closures, never evaluate world data under the region lock.
++            from.debugSynchronizers.reset();
++            into.debugSynchronizers.reset();
+             // connections
+             for (final Connection conn : from.connections) {
+                 into.connections.add(conn);
+@@ -163,6 +166,10 @@ public final class RegionizedWorldData {
+         public void split(final RegionizedWorldData from, final int chunkToRegionShift,
+                           final Long2ReferenceOpenHashMap<RegionizedWorldData> regionToData,
+                           final ReferenceOpenHashSet<RegionizedWorldData> dataSet) {
++            from.debugSynchronizers.reset(); // Tessera - children rebuild from their own loaded objects
++            for (final RegionizedWorldData into : dataSet) {
++                into.debugSynchronizers.reset();
++            }
+             // connections
+             for (final Connection conn : from.connections) {
+                 final ServerPlayer player = conn.getPlayer();
+@@ -327,6 +334,8 @@ public final class RegionizedWorldData {
+ 
+     public final ServerLevel world;
+ 
++    public final net.minecraft.util.debug.LevelDebugSynchronizers.State debugSynchronizers;
++
+     private RegionizedServer.WorldLevelData tickData;
+ 
+     // connections
+@@ -457,6 +466,7 @@ public final class RegionizedWorldData {
+ 
+     public RegionizedWorldData(final ServerLevel world, final TickRegions.TickRegionData regionData) {
+         this.world = world;
++        this.debugSynchronizers = new net.minecraft.util.debug.LevelDebugSynchronizers.State(world, this);
+         this.blockLevelTicks = new LevelTicks<>(world::isPositionTickingWithEntitiesLoaded, world, true);
+         this.fluidLevelTicks = new LevelTicks<>(world::isPositionTickingWithEntitiesLoaded, world, false);
+         this.neighborUpdater = new CollectingNeighborUpdater(world, world.neighbourUpdateMax);
+diff --git a/io/papermc/paper/threadedregions/TickRegions.java b/io/papermc/paper/threadedregions/TickRegions.java
+index 135d900879acb8d0a23dffef54a9e3a2afb7e760..d3430f541d40519ae1ab15a58f817c1e4c92ce5e 100644
+--- a/io/papermc/paper/threadedregions/TickRegions.java
++++ b/io/papermc/paper/threadedregions/TickRegions.java
+@@ -490,6 +490,8 @@ public final class TickRegions implements ThreadedRegionizer.RegionCallbacks<Tic
+         protected void addTickTime(final TickTime time) {
+             super.addTickTime(time);
+ 
++            this.region.world.debugSynchronizers().sendTickTimeSample(time); // Tessera - native client chart uses only its owning region
++
+             final ca.spottedleaf.leafprofiler.RegionizedProfiler.Handle profiler = io.papermc.paper.threadedregions.TickRegionScheduler.getProfiler();
+             profiler.addTickTime(time);
+             profiler.checkStop();
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index b9e010651b6cebc528ca4d8c05fa34de41e6e0a5..3ead7fb96f1710b00a43a265a4ecebfbfafc6379 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -2004,7 +2004,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+         profiler.popPush("players");
+         //this.playerList.tick(); // Folia - region threading
+         profiler.popPush("debugSubscribers");
+-        this.debugSubscribers.tick();
++        // Tessera - the global region publishes the immutable subscriber snapshot once.
+         if (this.tickRateManager.runsNormally()) {
+             profiler.popPush("gameTests");
+             GameTestTicker.SINGLETON.tick();
+diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
+index c80769048eadbc19bcb24607c9b7df8cc2fd4872..ae23ee3c20b08a1d80687886c0705a8cb468c488 100644
+--- a/net/minecraft/server/level/ServerPlayer.java
++++ b/net/minecraft/server/level/ServerPlayer.java
+@@ -4041,6 +4041,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+ 
+     public void requestDebugSubscriptions(final Set<DebugSubscription<?>> subscriptions) {
+         this.requestedDebugSubscriptions = Set.copyOf(subscriptions);
++        this.server.debugSubscribers().updatePlayer(this); // Tessera - publish on the packet's owner, also during freeze
+     }
+ 
+     public Set<DebugSubscription<?>> debugSubscriptions() {
+diff --git a/net/minecraft/util/debug/DebugBrainDump.java b/net/minecraft/util/debug/DebugBrainDump.java
+index ff98d00c214c763bdeb3d3bb28a0c46350c7e985..849c077581f395c292038f420cc2fcd8fb813762 100644
+--- a/net/minecraft/util/debug/DebugBrainDump.java
++++ b/net/minecraft/util/debug/DebugBrainDump.java
+@@ -193,7 +193,10 @@ public record DebugBrainDump(
+         return switch (obj) {
+             case null -> "-";
+             case UUID uuid -> getShortDescription(level, level.getEntity(uuid));
+-            case Entity entity -> DebugEntityNameGenerator.getEntityName(entity);
++            // Tessera - brain memories can retain entities that moved to another owner.
++            case Entity entity -> ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(entity)
++                && !entity.isRemoved() && entity.level() == level
++                ? DebugEntityNameGenerator.getEntityName(entity) : DebugEntityNameGenerator.getEntityName(entity.getUUID());
+             case WalkTarget walkTarget -> getShortDescription(level, walkTarget.getTarget());
+             case EntityTracker entityTracker -> getShortDescription(level, entityTracker.getEntity());
+             case GlobalPos globalPos -> getShortDescription(level, globalPos.pos());
+diff --git a/net/minecraft/util/debug/LevelDebugSynchronizers.java b/net/minecraft/util/debug/LevelDebugSynchronizers.java
+index f03cc96eb8d385e948debbdd0186e881ceb7e500..96c022c9af0e774a270a1a118f0177d1a917a979 100644
+--- a/net/minecraft/util/debug/LevelDebugSynchronizers.java
++++ b/net/minecraft/util/debug/LevelDebugSynchronizers.java
+@@ -1,7 +1,11 @@
+ package net.minecraft.util.debug;
+ 
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import io.papermc.paper.threadedregions.RegionizedWorldData;
++import io.papermc.paper.threadedregions.TickRegionScheduler;
+ import java.util.ArrayList;
+ import java.util.HashMap;
++import java.util.HashSet;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+@@ -20,210 +24,266 @@ import net.minecraft.world.entity.ai.village.poi.PoiRecord;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.block.entity.BlockEntity;
+ import net.minecraft.world.level.chunk.LevelChunk;
++import org.jspecify.annotations.Nullable;
+ 
++/** Tessera: a world facade, never a world-wide mutable debug cache. */
+ public class LevelDebugSynchronizers {
+     private final ServerLevel level;
+-    private final List<TrackingDebugSynchronizer<?>> allSynchronizers = new ArrayList<>();
+-    private final Map<DebugSubscription<?>, TrackingDebugSynchronizer.SourceSynchronizer<?>> sourceSynchronizers = new HashMap<>();
+-    private final TrackingDebugSynchronizer.PoiSynchronizer poiSynchronizer = new TrackingDebugSynchronizer.PoiSynchronizer();
+-    private final TrackingDebugSynchronizer.VillageSectionSynchronizer villageSectionSynchronizer = new TrackingDebugSynchronizer.VillageSectionSynchronizer();
+-    private boolean sleeping = true;
+-    private Set<DebugSubscription<?>> enabledSubscriptions = Set.of();
+ 
+     public LevelDebugSynchronizers(final ServerLevel level) {
+         this.level = level;
+-
+-        for (DebugSubscription<?> subscription : BuiltInRegistries.DEBUG_SUBSCRIPTION) {
+-            if (subscription.valueStreamCodec() != null) {
+-                this.sourceSynchronizers.put(subscription, new TrackingDebugSynchronizer.SourceSynchronizer<>(subscription));
+-            }
+-        }
+-
+-        this.allSynchronizers.addAll(this.sourceSynchronizers.values());
+-        this.allSynchronizers.add(this.poiSynchronizer);
+-        this.allSynchronizers.add(this.villageSectionSynchronizer);
+     }
+ 
+-    public void tick(final ServerDebugSubscribers serverSubscribers) {
+-        this.enabledSubscriptions = serverSubscribers.enabledSubscriptions();
+-        boolean shouldSleep = this.enabledSubscriptions.isEmpty();
+-        if (this.sleeping != shouldSleep) {
+-            this.sleeping = shouldSleep;
+-            if (shouldSleep) {
+-                for (TrackingDebugSynchronizer<?> synchronizer : this.allSynchronizers) {
+-                    synchronizer.clear();
+-                }
+-            } else {
+-                this.wakeUp();
+-            }
+-        }
++    private @Nullable State state() {
++        final RegionizedWorldData data = TickRegionScheduler.getCurrentRegionizedWorldData();
++        return data != null && data.world == this.level ? data.debugSynchronizers : null;
++    }
+ 
+-        if (!this.sleeping) {
+-            for (TrackingDebugSynchronizer<?> synchronizer : this.allSynchronizers) {
+-                synchronizer.tick(this.level);
+-            }
+-        }
++    private @Nullable State stateAt(final BlockPos pos) {
++        return TickThread.isTickThreadFor(this.level, pos) ? this.state() : null;
+     }
+ 
+-    private void wakeUp() {
+-        ChunkMap chunkMap = this.level.getChunkSource().chunkMap;
+-        chunkMap.forEachReadyToSendChunk(this::registerChunk);
++    private @Nullable State stateFor(final Entity entity) {
++        return TickThread.isTickThreadFor(entity) && entity.level() == this.level ? this.state() : null;
++    }
+ 
+-        for (Entity entity : this.level.getAllEntities()) {
+-            if (chunkMap.isTrackedByAnyPlayer(entity)) {
+-                this.registerEntity(entity);
+-            }
+-        }
++    public void tick(final ServerDebugSubscribers serverSubscribers) {
++        final State state = this.state();
++        if (state == null) throw new IllegalStateException("Debug synchronizers must tick on their region owner");
++        state.tick(serverSubscribers);
+     }
+ 
+-    private <T> TrackingDebugSynchronizer.SourceSynchronizer<T> getSourceSynchronizer(final DebugSubscription<T> subscription) {
+-        return (TrackingDebugSynchronizer.SourceSynchronizer<T>)this.sourceSynchronizers.get(subscription);
++    public void sendTickTimeSample(final ca.spottedleaf.common.time.TickTime time) {
++        final State state = this.state();
++        if (state == null || !state.enabledSubscriptions.contains(DebugSubscriptions.DEDICATED_SERVER_TICK_TIME)) return;
++        final long tick = Math.max(0L, time.tickEnd() - time.tickStart());
++        final long tasks = Math.max(0L, time.intermediateTaskExecutionTime());
++        final long full = time.hasLastTick() ? Math.max(tick + tasks, time.tickStart() - time.previousTickStart()) : tick + tasks;
++        final Packet<?> packet = new net.minecraft.network.protocol.game.ClientboundDebugSamplePacket(
++            new long[] {full, tick, tasks, Math.max(0L, full - tick - tasks)}, net.minecraft.util.debugchart.RemoteDebugSampleType.TICK_TIME
++        );
++        for (ServerPlayer player : state.owner.getLocalPlayers()) {
++            if (state.owns(player) && player.debugSubscriptions().contains(DebugSubscriptions.DEDICATED_SERVER_TICK_TIME)) player.connection.send(packet);
++        }
+     }
+ 
+     public void registerChunk(final LevelChunk chunk) {
+-        if (!this.sleeping) {
+-            chunk.registerDebugValues(this.level, new DebugValueSource.Registration() {
+-                @Override
+-                public <T> void register(final DebugSubscription<T> subscription, final DebugValueSource.ValueGetter<T> getter) {
+-                    LevelDebugSynchronizers.this.getSourceSynchronizer(subscription).registerChunk(chunk.getPos(), getter);
+-                }
+-            });
+-            chunk.getBlockEntities().values().forEach(this::registerBlockEntity);
+-        }
++        final State state = this.stateAt(chunk.getPos().getWorldPosition());
++        if (state != null) state.registerChunk(chunk);
+     }
+ 
+     public void dropChunk(final ChunkPos chunkPos) {
+-        if (!this.sleeping) {
+-            for (TrackingDebugSynchronizer.SourceSynchronizer<?> synchronizer : this.sourceSynchronizers.values()) {
+-                synchronizer.dropChunk(chunkPos);
+-            }
++        final State state = this.stateAt(chunkPos.getWorldPosition());
++        if (state != null && !state.sleeping) {
++            for (TrackingDebugSynchronizer.SourceSynchronizer<?> synchronizer : state.sourceSynchronizers.values()) synchronizer.dropChunk(chunkPos);
+         }
+     }
+ 
+     public void registerBlockEntity(final BlockEntity blockEntity) {
+-        if (!this.sleeping) {
+-            blockEntity.registerDebugValues(this.level, new DebugValueSource.Registration() {
+-                @Override
+-                public <T> void register(final DebugSubscription<T> subscription, final DebugValueSource.ValueGetter<T> getter) {
+-                    LevelDebugSynchronizers.this.getSourceSynchronizer(subscription).registerBlockEntity(blockEntity.getBlockPos(), getter);
+-                }
+-            });
+-        }
++        final State state = this.stateAt(blockEntity.getBlockPos());
++        if (state != null) state.registerBlockEntity(blockEntity);
+     }
+ 
+     public void dropBlockEntity(final BlockPos blockPos) {
+-        if (!this.sleeping) {
+-            for (TrackingDebugSynchronizer.SourceSynchronizer<?> synchronizer : this.sourceSynchronizers.values()) {
+-                synchronizer.dropBlockEntity(this.level, blockPos);
+-            }
++        final State state = this.stateAt(blockPos);
++        if (state != null && !state.sleeping) {
++            for (TrackingDebugSynchronizer.SourceSynchronizer<?> synchronizer : state.sourceSynchronizers.values()) synchronizer.dropBlockEntity(this.level, blockPos);
+         }
+     }
+ 
+     public void registerEntity(final Entity entity) {
+-        if (!this.sleeping) {
+-            entity.registerDebugValues(this.level, new DebugValueSource.Registration() {
+-                @Override
+-                public <T> void register(final DebugSubscription<T> subscription, final DebugValueSource.ValueGetter<T> getter) {
+-                    LevelDebugSynchronizers.this.getSourceSynchronizer(subscription).registerEntity(entity.getUUID(), getter);
+-                }
+-            });
+-        }
++        final State state = this.stateFor(entity);
++        if (state != null) state.registerEntity(entity);
+     }
+ 
+     public void dropEntity(final Entity entity) {
+-        if (!this.sleeping) {
+-            for (TrackingDebugSynchronizer.SourceSynchronizer<?> synchronizer : this.sourceSynchronizers.values()) {
+-                synchronizer.dropEntity(entity);
+-            }
++        final State state = this.stateFor(entity);
++        if (state != null && !state.sleeping) {
++            for (TrackingDebugSynchronizer.SourceSynchronizer<?> synchronizer : state.sourceSynchronizers.values()) synchronizer.dropEntity(entity);
+         }
+     }
+ 
+     public void startTrackingChunk(final ServerPlayer player, final ChunkPos chunkPos) {
+-        if (!this.sleeping) {
+-            for (TrackingDebugSynchronizer<?> synchronizer : this.allSynchronizers) {
+-                synchronizer.startTrackingChunk(player, chunkPos);
+-            }
++        final State state = this.stateAt(chunkPos.getWorldPosition());
++        if (state != null && !state.sleeping && state.owns(player)) {
++            for (TrackingDebugSynchronizer<?> synchronizer : state.allSynchronizers) synchronizer.startTrackingChunk(player, chunkPos);
+         }
+     }
+ 
+     public void startTrackingEntity(final ServerPlayer player, final Entity entity) {
+-        if (!this.sleeping) {
+-            for (TrackingDebugSynchronizer<?> synchronizer : this.allSynchronizers) {
+-                synchronizer.startTrackingEntity(player, entity);
+-            }
++        final State state = this.stateFor(entity);
++        if (state != null && !state.sleeping && state.owns(player)) {
++            for (TrackingDebugSynchronizer<?> synchronizer : state.allSynchronizers) synchronizer.startTrackingEntity(player, entity);
+         }
+     }
+ 
+     public void registerPoi(final PoiRecord poi) {
+-        if (!this.sleeping) {
+-            this.poiSynchronizer.onPoiAdded(this.level, poi);
+-            this.villageSectionSynchronizer.onPoiAdded(this.level, poi);
++        final State state = this.stateAt(poi.getPos());
++        if (state != null && !state.sleeping) {
++            state.poiSynchronizer.onPoiAdded(this.level, poi);
++            state.villageSectionSynchronizer.onPoiAdded(this.level, poi);
+         }
+     }
+ 
+     public void updatePoi(final BlockPos pos) {
+-        if (!this.sleeping) {
+-            this.poiSynchronizer.onPoiTicketCountChanged(this.level, pos);
+-        }
++        final State state = this.stateAt(pos);
++        if (state != null && !state.sleeping) state.poiSynchronizer.onPoiTicketCountChanged(this.level, pos);
+     }
+ 
+     public void dropPoi(final BlockPos pos) {
+-        if (!this.sleeping) {
+-            this.poiSynchronizer.onPoiRemoved(this.level, pos);
+-            this.villageSectionSynchronizer.onPoiRemoved(this.level, pos);
++        final State state = this.stateAt(pos);
++        if (state != null && !state.sleeping) {
++            state.poiSynchronizer.onPoiRemoved(this.level, pos);
++            state.villageSectionSynchronizer.onPoiRemoved(this.level, pos);
+         }
+     }
+ 
+     public boolean hasAnySubscriberFor(final DebugSubscription<?> subscription) {
+-        return this.enabledSubscriptions.contains(subscription);
++        final State state = this.state();
++        return state != null && state.enabledSubscriptions.contains(subscription);
+     }
+ 
+     public <T> void sendBlockValue(final BlockPos blockPos, final DebugSubscription<T> subscription, final T value) {
+-        if (this.hasAnySubscriberFor(subscription)) {
+-            this.broadcastToTracking(
+-                ChunkPos.containing(blockPos), subscription, new ClientboundDebugBlockValuePacket(blockPos, subscription.packUpdate(value))
+-            );
++        if (this.stateAt(blockPos) != null && this.hasAnySubscriberFor(subscription)) {
++            this.broadcastToTracking(ChunkPos.containing(blockPos), subscription, new ClientboundDebugBlockValuePacket(blockPos.immutable(), subscription.packUpdate(value)));
+         }
+     }
+ 
+     public <T> void clearBlockValue(final BlockPos blockPos, final DebugSubscription<T> subscription) {
+-        if (this.hasAnySubscriberFor(subscription)) {
+-            this.broadcastToTracking(ChunkPos.containing(blockPos), subscription, new ClientboundDebugBlockValuePacket(blockPos, subscription.emptyUpdate()));
++        if (this.stateAt(blockPos) != null && this.hasAnySubscriberFor(subscription)) {
++            this.broadcastToTracking(ChunkPos.containing(blockPos), subscription, new ClientboundDebugBlockValuePacket(blockPos.immutable(), subscription.emptyUpdate()));
+         }
+     }
+ 
+     public <T> void sendEntityValue(final Entity entity, final DebugSubscription<T> subscription, final T value) {
+-        if (this.hasAnySubscriberFor(subscription)) {
++        if (this.stateFor(entity) != null && this.hasAnySubscriberFor(subscription)) {
+             this.broadcastToTracking(entity, subscription, new ClientboundDebugEntityValuePacket(entity.getId(), subscription.packUpdate(value)));
+         }
+     }
+ 
+     public <T> void clearEntityValue(final Entity entity, final DebugSubscription<T> subscription) {
+-        if (this.hasAnySubscriberFor(subscription)) {
++        if (this.stateFor(entity) != null && this.hasAnySubscriberFor(subscription)) {
+             this.broadcastToTracking(entity, subscription, new ClientboundDebugEntityValuePacket(entity.getId(), subscription.emptyUpdate()));
+         }
+     }
+ 
++    @SuppressWarnings("unchecked")
+     public <T> void broadcastEventToTracking(final BlockPos blockPos, final DebugSubscription<T> subscription, final T value) {
+-        if (this.hasAnySubscriberFor(subscription)) {
+-            this.broadcastToTracking(ChunkPos.containing(blockPos), subscription, new ClientboundDebugEventPacket(subscription.packEvent(value)));
++        if (this.stateAt(blockPos) != null && this.hasAnySubscriberFor(subscription)) {
++            // Neighbor updates can supply a reused MutableBlockPos; Netty must
++            // observe the position at this owner event, not a later mutation.
++            final T snapshot = value instanceof BlockPos pos ? (T)pos.immutable() : value;
++            this.broadcastToTracking(ChunkPos.containing(blockPos), subscription, new ClientboundDebugEventPacket(subscription.packEvent(snapshot)));
+         }
+     }
+ 
+-    private void broadcastToTracking(
+-        final ChunkPos trackedChunk, final DebugSubscription<?> subscription, final Packet<? super ClientGamePacketListener> packet
+-    ) {
+-        ChunkMap chunkMap = this.level.getChunkSource().chunkMap;
++    private void broadcastToTracking(final ChunkPos chunk, final DebugSubscription<?> subscription, final Packet<? super ClientGamePacketListener> packet) {
++        final State state = this.state();
++        if (state == null) return;
++        final ChunkMap chunkMap = this.level.getChunkSource().chunkMap;
++        for (ServerPlayer player : chunkMap.getPlayers(chunk, false)) {
++            if (state.owns(player) && player.debugSubscriptions().contains(subscription)) player.connection.send(packet);
++        }
++    }
++
++    private void broadcastToTracking(final Entity entity, final DebugSubscription<?> subscription, final Packet<? super ClientGamePacketListener> packet) {
++        final State state = this.state();
++        if (state != null) this.level.getChunkSource().chunkMap.sendToTrackingPlayersFiltered(entity, packet,
++            player -> state.owns(player) && player.debugSubscriptions().contains(subscription));
++    }
+ 
+-        for (ServerPlayer player : chunkMap.getPlayers(trackedChunk, false)) {
+-            if (player.debugSubscriptions().contains(subscription)) {
+-                player.connection.send(packet);
++    /** Only the owning region ticks this state. Lifecycle callbacks may only reset it. */
++    public static final class State {
++        private final ServerLevel level;
++        private final RegionizedWorldData owner;
++        private final List<TrackingDebugSynchronizer<?>> allSynchronizers = new ArrayList<>();
++        private final Map<DebugSubscription<?>, TrackingDebugSynchronizer.SourceSynchronizer<?>> sourceSynchronizers = new HashMap<>();
++        private final TrackingDebugSynchronizer.PoiSynchronizer poiSynchronizer = new TrackingDebugSynchronizer.PoiSynchronizer();
++        private final TrackingDebugSynchronizer.VillageSectionSynchronizer villageSectionSynchronizer = new TrackingDebugSynchronizer.VillageSectionSynchronizer();
++        private boolean sleeping = true;
++        private Set<DebugSubscription<?>> enabledSubscriptions = Set.of();
++
++        public State(final ServerLevel level, final RegionizedWorldData owner) {
++            this.level = level;
++            this.owner = owner;
++            for (DebugSubscription<?> subscription : BuiltInRegistries.DEBUG_SUBSCRIPTION) {
++                if (subscription.valueStreamCodec() != null) this.sourceSynchronizers.put(subscription, new TrackingDebugSynchronizer.SourceSynchronizer<>(subscription));
+             }
++            this.allSynchronizers.addAll(this.sourceSynchronizers.values());
++            this.allSynchronizers.add(this.poiSynchronizer);
++            this.allSynchronizers.add(this.villageSectionSynchronizer);
++        }
++
++        private boolean owns(final Entity entity) {
++            return TickThread.isTickThreadFor(entity) && !entity.isRemoved() && entity.level() == this.level;
++        }
++
++        public void reset() {
++            for (TrackingDebugSynchronizer<?> synchronizer : this.allSynchronizers) synchronizer.clear();
++            this.enabledSubscriptions = Set.of();
++            this.sleeping = true;
++        }
++
++        private void tick(final ServerDebugSubscribers subscribers) {
++            if (TickRegionScheduler.getCurrentRegionizedWorldData() != this.owner) throw new IllegalStateException("Stale debug region state");
++            final Set<DebugSubscription<?>> enabled = new HashSet<>();
++            for (ServerPlayer player : this.owner.getLocalPlayers()) {
++                if (this.owns(player)) enabled.addAll(subscribers.updatePlayer(player));
++            }
++            this.enabledSubscriptions = Set.copyOf(enabled);
++            final boolean shouldSleep = enabled.isEmpty();
++            if (shouldSleep != this.sleeping) {
++                if (shouldSleep) {
++                    this.reset();
++                } else {
++                    this.sleeping = false;
++                    this.wakeUp();
++                }
++            }
++            if (!this.sleeping) {
++                for (TrackingDebugSynchronizer<?> synchronizer : this.allSynchronizers) synchronizer.tick(this.level);
++            }
++        }
++
++        private void wakeUp() {
++            // Never enumerate the world's chunk holder table or entity lookup.
++            for (LevelChunk chunk : this.owner.getChunks()) this.registerChunk(chunk);
++            for (Entity entity : this.owner.getLocalEntities()) {
++                if (this.owns(entity) && this.level.getChunkSource().chunkMap.isTrackedByAnyPlayer(entity)) this.registerEntity(entity);
++            }
++        }
++
++        @SuppressWarnings("unchecked")
++        private <T> TrackingDebugSynchronizer.SourceSynchronizer<T> source(final DebugSubscription<T> subscription) {
++            return (TrackingDebugSynchronizer.SourceSynchronizer<T>) this.sourceSynchronizers.get(subscription);
+         }
+-    }
+ 
+-    private void broadcastToTracking(final Entity trackedEntity, final DebugSubscription<?> subscription, final Packet<? super ClientGamePacketListener> packet) {
+-        ChunkMap chunkMap = this.level.getChunkSource().chunkMap;
+-        chunkMap.sendToTrackingPlayersFiltered(trackedEntity, packet, player -> player.debugSubscriptions().contains(subscription));
++        private void registerChunk(final LevelChunk chunk) {
++            if (this.sleeping || !TickThread.isTickThreadFor(this.level, chunk.getPos())) return;
++            chunk.registerDebugValues(this.level, new DebugValueSource.Registration() {
++                @Override public <T> void register(final DebugSubscription<T> subscription, final DebugValueSource.ValueGetter<T> getter) {
++                    State.this.source(subscription).registerChunk(chunk.getPos(), getter);
++                }
++            });
++            for (BlockEntity blockEntity : chunk.getBlockEntities().values()) this.registerBlockEntity(blockEntity);
++        }
++
++        private void registerBlockEntity(final BlockEntity blockEntity) {
++            if (this.sleeping || !TickThread.isTickThreadFor(this.level, blockEntity.getBlockPos())) return;
++            blockEntity.registerDebugValues(this.level, new DebugValueSource.Registration() {
++                @Override public <T> void register(final DebugSubscription<T> subscription, final DebugValueSource.ValueGetter<T> getter) {
++                    State.this.source(subscription).registerBlockEntity(blockEntity.getBlockPos().immutable(), getter);
++                }
++            });
++        }
++
++        private void registerEntity(final Entity entity) {
++            if (this.sleeping || !this.owns(entity)) return;
++            entity.registerDebugValues(this.level, new DebugValueSource.Registration() {
++                @Override public <T> void register(final DebugSubscription<T> subscription, final DebugValueSource.ValueGetter<T> getter) {
++                    State.this.source(subscription).registerEntity(entity, getter);
++                }
++            });
++        }
+     }
+ }
+diff --git a/net/minecraft/util/debug/ServerDebugSubscribers.java b/net/minecraft/util/debug/ServerDebugSubscribers.java
+index ffbc6e6b88336e692c94586de8181a8c33b002f3..25aac91a6061dd06396fc463aa7bdced4b51b288 100644
+--- a/net/minecraft/util/debug/ServerDebugSubscribers.java
++++ b/net/minecraft/util/debug/ServerDebugSubscribers.java
+@@ -13,7 +13,22 @@ import net.minecraft.server.players.NameAndId;
+ 
+ public class ServerDebugSubscribers {
+     private final MinecraftServer server;
+-    private final Map<DebugSubscription<?>, List<ServerPlayer>> enabledSubscriptions = new HashMap<>();
++    // Tessera - only immutable player publications cross region boundaries. The global
++    // region builds a complete immutable view; no reader observes clear/repopulate.
++    private final java.util.concurrent.ConcurrentMap<java.util.UUID, PlayerSubscriptions> playerSubscriptions = new java.util.concurrent.ConcurrentHashMap<>();
++    private volatile Map<DebugSubscription<?>, List<ServerPlayer>> enabledSubscriptions = Map.of();
++
++    // Entity.equals/hashCode use the mutable/reused numeric entity ID. A
++    // publication's identity must distinguish old and replacement player objects.
++    private static final class PlayerSubscriptions {
++        final ServerPlayer player;
++        final Set<DebugSubscription<?>> subscriptions;
++
++        PlayerSubscriptions(final ServerPlayer player, final Set<DebugSubscription<?>> subscriptions) {
++            this.player = player;
++            this.subscriptions = subscriptions;
++        }
++    }
+ 
+     public ServerDebugSubscribers(final MinecraftServer server) {
+         this.server = server;
+@@ -23,21 +38,37 @@ public class ServerDebugSubscribers {
+         return this.enabledSubscriptions.getOrDefault(subscription, List.of());
+     }
+ 
+-    public void tick() {
+-        this.enabledSubscriptions.values().forEach(List::clear);
++    public Set<DebugSubscription<?>> updatePlayer(final ServerPlayer player) {
++        ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(player, "Publish debug subscriptions on the player owner");
++        final java.util.UUID id = player.getUUID();
++        if (this.server.getPlayerList().getPlayer(id) != player) return Set.of();
++        final Set<DebugSubscription<?>> subscriptions = Set.copyOf(player.debugSubscriptions());
++        this.playerSubscriptions.compute(id, (key, previous) -> {
++            if (this.server.getPlayerList().getPlayer(id) != player) return previous;
++            return subscriptions.isEmpty() ? null : new PlayerSubscriptions(player, subscriptions);
++        });
++        return this.server.getPlayerList().getPlayer(id) == player ? subscriptions : Set.of();
++    }
+ 
++    public void tick() {
++        io.papermc.paper.threadedregions.RegionizedServer.ensureGlobalTickThread("Publish the server debug subscriber snapshot on the global region");
++        this.playerSubscriptions.entrySet().removeIf(entry -> this.server.getPlayerList().getPlayer(entry.getKey()) != entry.getValue().player);
++        final Map<DebugSubscription<?>, List<ServerPlayer>> next = new HashMap<>();
+         for (ServerPlayer player : this.server.getPlayerList().getPlayers()) {
+-            for (DebugSubscription<?> subscription : player.debugSubscriptions()) {
+-                this.enabledSubscriptions.computeIfAbsent(subscription, s -> new ArrayList<>()).add(player);
++            final java.util.UUID id = player.getUUID();
++            final PlayerSubscriptions publication = this.playerSubscriptions.get(id);
++            if (publication == null || publication.player != player || this.server.getPlayerList().getPlayer(id) != player) continue;
++            for (DebugSubscription<?> subscription : publication.subscriptions) {
++                next.computeIfAbsent(subscription, ignored -> new ArrayList<>()).add(player);
+             }
+         }
+-
+-        this.enabledSubscriptions.values().removeIf(List::isEmpty);
++        next.replaceAll((subscription, players) -> List.copyOf(players));
++        this.enabledSubscriptions = Map.copyOf(next);
+     }
+ 
+     public void broadcastToAll(final DebugSubscription<?> subscription, final Packet<?> packet) {
+         for (ServerPlayer player : this.getSubscribersFor(subscription)) {
+-            player.connection.send(packet);
++            if (this.server.getPlayerList().getPlayer(player.getUUID()) == player) player.connection.send(packet);
+         }
+     }
+ 
+diff --git a/net/minecraft/util/debug/TrackingDebugSynchronizer.java b/net/minecraft/util/debug/TrackingDebugSynchronizer.java
+index 9a6c044ec6a01da6fa6e6fa19096aa1403e28a0e..19fa96c5dd397c718de625f80911edbedc9e8794 100644
+--- a/net/minecraft/util/debug/TrackingDebugSynchronizer.java
++++ b/net/minecraft/util/debug/TrackingDebugSynchronizer.java
+@@ -1,7 +1,8 @@
+ package net.minecraft.util.debug;
+ 
+-import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
++import ca.spottedleaf.moonrise.common.util.TickThread;
+ import java.util.HashMap;
++import java.util.HashSet;
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Set;
+@@ -27,46 +28,52 @@ import org.jspecify.annotations.Nullable;
+ 
+ public abstract class TrackingDebugSynchronizer<T> {
+     protected final DebugSubscription<T> subscription;
+-    private final Set<UUID> subscribedPlayers = new ObjectOpenHashSet<>();
++    private final Map<UUID, ServerPlayer> subscribedPlayers = new HashMap<>();
+ 
+     public TrackingDebugSynchronizer(final DebugSubscription<T> subscription) {
+         this.subscription = subscription;
+     }
+ 
+     public final void tick(final ServerLevel level) {
+-        for (ServerPlayer player : level.players()) {
+-            boolean wasSubscribed = this.subscribedPlayers.contains(player.getUUID());
++        final Set<UUID> localPlayers = new HashSet<>();
++        for (ServerPlayer player : level.getLocalPlayers()) { // Tessera - never inspect foreign players
++            if (!owns(level, player)) continue;
++            localPlayers.add(player.getUUID());
++            boolean wasSubscribed = this.subscribedPlayers.get(player.getUUID()) == player;
+             boolean isSubscribed = player.debugSubscriptions().contains(this.subscription);
+-            if (isSubscribed != wasSubscribed) {
+-                if (isSubscribed) {
+-                    this.addSubscriber(player);
+-                } else {
+-                    this.subscribedPlayers.remove(player.getUUID());
+-                }
+-            }
++            if (isSubscribed && !wasSubscribed) this.addSubscriber(player);
++            else if (!isSubscribed) this.subscribedPlayers.remove(player.getUUID());
+         }
+ 
+-        this.subscribedPlayers.removeIf(id -> level.getPlayerByUUID(id) == null);
++        this.subscribedPlayers.keySet().retainAll(localPlayers);
+         if (!this.subscribedPlayers.isEmpty()) {
+             this.pollAndSendUpdates(level);
+         }
+     }
+ 
+     private void addSubscriber(final ServerPlayer player) {
+-        this.subscribedPlayers.add(player.getUUID());
++        this.subscribedPlayers.put(player.getUUID(), player);
+         player.getChunkTrackingView().forEach(chunkPos -> {
+-            if (!player.connection.chunkSender.isPending(chunkPos.pack())) {
++            if (TickThread.isTickThreadFor(player.level(), chunkPos) && !player.connection.chunkSender.isPending(chunkPos.pack())) {
+                 this.startTrackingChunk(player, chunkPos);
+             }
+         });
+-        player.level().getChunkSource().chunkMap.forEachEntityTrackedBy(player, entity -> this.startTrackingEntity(player, entity));
++        // Tessera - Folia deliberately disables the world-wide tracking iterator.
++        for (Entity entity : player.level().getCurrentWorldData().getLocalEntities()) {
++            if (owns(player.level(), entity) && entity.moonrise$getTrackedEntity() != null
++                && entity.moonrise$getTrackedEntity().seenBy.contains(player.connection)) {
++                this.startTrackingEntity(player, entity);
++            }
++        }
+     }
+ 
+     protected final void sendToPlayersTrackingChunk(final ServerLevel level, final ChunkPos trackedChunk, final Packet<? super ClientGamePacketListener> packet) {
+         ChunkMap chunkMap = level.getChunkSource().chunkMap;
+ 
+-        for (UUID playerId : this.subscribedPlayers) {
+-            if (level.getPlayerByUUID(playerId) instanceof ServerPlayer player && chunkMap.isChunkTracked(player, trackedChunk.x(), trackedChunk.z())) {
++        if (!TickThread.isTickThreadFor(level, trackedChunk)) return;
++        for (ServerPlayer player : level.getLocalPlayers()) {
++            if (owns(level, player) && this.subscribedPlayers.get(player.getUUID()) == player
++                && player.debugSubscriptions().contains(this.subscription) && chunkMap.isChunkTracked(player, trackedChunk.x(), trackedChunk.z())) {
+                 player.connection.send(packet);
+             }
+         }
+@@ -74,22 +81,28 @@ public abstract class TrackingDebugSynchronizer<T> {
+ 
+     protected final void sendToPlayersTrackingEntity(final ServerLevel level, final Entity trackedEntity, final Packet<? super ClientGamePacketListener> packet) {
+         ChunkMap chunkMap = level.getChunkSource().chunkMap;
+-        chunkMap.sendToTrackingPlayersFiltered(trackedEntity, packet, player -> this.subscribedPlayers.contains(player.getUUID()));
++        if (owns(level, trackedEntity)) chunkMap.sendToTrackingPlayersFiltered(trackedEntity, packet,
++            player -> owns(level, player) && this.subscribedPlayers.get(player.getUUID()) == player && player.debugSubscriptions().contains(this.subscription));
+     }
+ 
+     public final void startTrackingChunk(final ServerPlayer player, final ChunkPos chunkPos) {
+-        if (this.subscribedPlayers.contains(player.getUUID())) {
++        if (this.subscribedPlayers.get(player.getUUID()) == player) {
+             this.sendInitialChunk(player, chunkPos);
+         }
+     }
+ 
+     public final void startTrackingEntity(final ServerPlayer player, final Entity entity) {
+-        if (this.subscribedPlayers.contains(player.getUUID())) {
++        if (this.subscribedPlayers.get(player.getUUID()) == player) {
+             this.sendInitialEntity(player, entity);
+         }
+     }
+ 
+     protected void clear() {
++        this.subscribedPlayers.clear(); // Tessera - re-subscription must send initial values again
++    }
++
++    protected static boolean owns(final ServerLevel level, final Entity entity) {
++        return TickThread.isTickThreadFor(entity) && !entity.isRemoved() && entity.level() == level;
+     }
+ 
+     protected void pollAndSendUpdates(final ServerLevel level) {
+@@ -109,6 +122,7 @@ public abstract class TrackingDebugSynchronizer<T> {
+         @Override
+         protected void sendInitialChunk(final ServerPlayer player, final ChunkPos chunkPos) {
+             ServerLevel level = player.level();
++            if (!owns(level, player) || !TickThread.isTickThreadFor(level, chunkPos)) return;
+             PoiManager poiManager = level.getPoiManager();
+             poiManager.getInChunk(t -> true, chunkPos, PoiManager.Occupancy.ANY)
+                 .forEach(
+@@ -149,6 +163,7 @@ public abstract class TrackingDebugSynchronizer<T> {
+ 
+         @Override
+         protected void clear() {
++            super.clear();
+             this.chunkSources.clear();
+             this.blockEntitySources.clear();
+             this.entitySources.clear();
+@@ -156,27 +171,37 @@ public abstract class TrackingDebugSynchronizer<T> {
+ 
+         @Override
+         protected void pollAndSendUpdates(final ServerLevel level) {
+-            for (Entry<ChunkPos, TrackingDebugSynchronizer.ValueSource<T>> entry : this.chunkSources.entrySet()) {
+-                DebugSubscription.Update<T> update = entry.getValue().pollUpdate(this.subscription);
+-                if (update != null) {
++            for (Entry<ChunkPos, TrackingDebugSynchronizer.ValueSource<T>> entry : this.chunkSources.entrySet().stream().map(Entry::copyOf).toList()) {
++                if (!TickThread.isTickThreadFor(level, entry.getKey()) || this.chunkSources.get(entry.getKey()) != entry.getValue()) continue;
++                DebugSubscription.Update<T> update = entry.getValue().pollUpdate(this.subscription, level,
++                    () -> TickThread.isTickThreadFor(level, entry.getKey()) && this.chunkSources.get(entry.getKey()) == entry.getValue());
++                if (update != null && TickThread.isTickThreadFor(level, entry.getKey()) && this.chunkSources.get(entry.getKey()) == entry.getValue()) {
+                     ChunkPos chunkPos = entry.getKey();
+                     this.sendToPlayersTrackingChunk(level, chunkPos, new ClientboundDebugChunkValuePacket(chunkPos, update));
+                 }
+             }
+ 
+-            for (Entry<BlockPos, TrackingDebugSynchronizer.ValueSource<T>> entry : this.blockEntitySources.entrySet()) {
+-                DebugSubscription.Update<T> update = entry.getValue().pollUpdate(this.subscription);
+-                if (update != null) {
++            for (Entry<BlockPos, TrackingDebugSynchronizer.ValueSource<T>> entry : this.blockEntitySources.entrySet().stream().map(Entry::copyOf).toList()) {
++                if (!TickThread.isTickThreadFor(level, entry.getKey()) || this.blockEntitySources.get(entry.getKey()) != entry.getValue()) continue;
++                DebugSubscription.Update<T> update = entry.getValue().pollUpdate(this.subscription, level,
++                    () -> TickThread.isTickThreadFor(level, entry.getKey()) && this.blockEntitySources.get(entry.getKey()) == entry.getValue());
++                if (update != null && TickThread.isTickThreadFor(level, entry.getKey()) && this.blockEntitySources.get(entry.getKey()) == entry.getValue()) {
+                     BlockPos blockPos = entry.getKey();
+                     ChunkPos chunkPos = ChunkPos.containing(blockPos);
+                     this.sendToPlayersTrackingChunk(level, chunkPos, new ClientboundDebugBlockValuePacket(blockPos, update));
+                 }
+             }
+ 
+-            for (Entry<UUID, TrackingDebugSynchronizer.ValueSource<T>> entry : this.entitySources.entrySet()) {
+-                DebugSubscription.Update<T> update = entry.getValue().pollUpdate(this.subscription);
+-                if (update != null) {
+-                    Entity entity = Objects.requireNonNull(level.getEntity(entry.getKey()));
++            for (Entry<UUID, TrackingDebugSynchronizer.ValueSource<T>> entry : this.entitySources.entrySet().stream().map(Entry::copyOf).toList()) {
++                final Entity entity = entry.getValue().entity;
++                if (entity == null || !owns(level, entity)) {
++                    this.entitySources.remove(entry.getKey(), entry.getValue());
++                    continue;
++                }
++                if (this.entitySources.get(entry.getKey()) != entry.getValue()) continue;
++                DebugSubscription.Update<T> update = entry.getValue().pollUpdate(this.subscription, level,
++                    () -> owns(level, entity) && this.entitySources.get(entry.getKey()) == entry.getValue());
++                if (update != null && owns(level, entity) && this.entitySources.get(entry.getKey()) == entry.getValue()) {
+                     this.sendToPlayersTrackingEntity(level, entity, new ClientboundDebugEntityValuePacket(entity.getId(), update));
+                 }
+             }
+@@ -190,8 +215,8 @@ public abstract class TrackingDebugSynchronizer<T> {
+             this.blockEntitySources.put(blockPos, new TrackingDebugSynchronizer.ValueSource<>(getter));
+         }
+ 
+-        public void registerEntity(final UUID entityId, final DebugValueSource.ValueGetter<T> getter) {
+-            this.entitySources.put(entityId, new TrackingDebugSynchronizer.ValueSource<>(getter));
++        public void registerEntity(final Entity entity, final DebugValueSource.ValueGetter<T> getter) {
++            this.entitySources.put(entity.getUUID(), new TrackingDebugSynchronizer.ValueSource<>(getter, entity));
+         }
+ 
+         public void dropChunk(final ChunkPos chunkPos) {
+@@ -214,13 +239,13 @@ public abstract class TrackingDebugSynchronizer<T> {
+         @Override
+         protected void sendInitialChunk(final ServerPlayer player, final ChunkPos chunkPos) {
+             TrackingDebugSynchronizer.ValueSource<T> chunkSource = this.chunkSources.get(chunkPos);
+-            if (chunkSource != null && chunkSource.lastSyncedValue != null) {
++            if (chunkSource != null && chunkSource.initialized) {
+                 player.connection.send(new ClientboundDebugChunkValuePacket(chunkPos, this.subscription.packUpdate(chunkSource.lastSyncedValue)));
+             }
+ 
+             for (Entry<BlockPos, TrackingDebugSynchronizer.ValueSource<T>> entry : this.blockEntitySources.entrySet()) {
+                 T lastValue = entry.getValue().lastSyncedValue;
+-                if (lastValue != null) {
++                if (entry.getValue().initialized) {
+                     BlockPos blockPos = entry.getKey();
+                     if (chunkPos.contains(blockPos)) {
+                         player.connection.send(new ClientboundDebugBlockValuePacket(blockPos, this.subscription.packUpdate(lastValue)));
+@@ -232,29 +257,77 @@ public abstract class TrackingDebugSynchronizer<T> {
+         @Override
+         protected void sendInitialEntity(final ServerPlayer player, final Entity entity) {
+             TrackingDebugSynchronizer.ValueSource<T> source = this.entitySources.get(entity.getUUID());
+-            if (source != null && source.lastSyncedValue != null) {
++            if (source != null && source.initialized && owns(player.level(), entity)) {
+                 player.connection.send(new ClientboundDebugEntityValuePacket(entity.getId(), this.subscription.packUpdate(source.lastSyncedValue)));
+             }
+         }
+     }
+ 
+     private static class ValueSource<T> {
++        private static final java.util.concurrent.atomic.AtomicLong LAST_WARNING = new java.util.concurrent.atomic.AtomicLong(Long.MIN_VALUE);
+         private final DebugValueSource.ValueGetter<T> getter;
++        private final @Nullable Entity entity;
++        private boolean initialized;
+         private @Nullable T lastSyncedValue;
++        private byte @Nullable [] lastEncodedValue;
+ 
+         private ValueSource(final DebugValueSource.ValueGetter<T> getter) {
++            this(getter, null);
++        }
++
++        private ValueSource(final DebugValueSource.ValueGetter<T> getter, final @Nullable Entity entity) {
+             this.getter = getter;
++            this.entity = entity;
+         }
+ 
+-        public DebugSubscription.@Nullable Update<T> pollUpdate(final DebugSubscription<T> subscription) {
+-            T newValue = this.getter.get();
+-            if (!Objects.equals(newValue, this.lastSyncedValue)) {
+-                this.lastSyncedValue = newValue;
+-                return subscription.packUpdate(newValue);
+-            } else {
+-                return null;
++        public DebugSubscription.@Nullable Update<T> pollUpdate(final DebugSubscription<T> subscription, final ServerLevel level, final java.util.function.BooleanSupplier stillOwned) {
++            try {
++                final T value = this.getter.get();
++                if (!stillOwned.getAsBoolean()) return null;
++                if (this.initialized && Objects.equals(value, this.lastSyncedValue)) return null;
++                if (value == null) return this.emptyUpdate(subscription);
++
++                // Tessera - native debug records may wrap live lists, bounding boxes or
++                // Path.copy()'s shared nodes. Freeze the exact wire representation on
++                // the owner before asynchronous Netty encoding; compare wire values so
++                // an unchanged path is not resent simply because its copy is distinct.
++                final net.minecraft.network.RegistryFriendlyByteBuf buffer = new net.minecraft.network.RegistryFriendlyByteBuf(
++                    io.netty.buffer.Unpooled.buffer(), level.registryAccess()
++                );
++                try {
++                    final net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T> codec = Objects.requireNonNull(subscription.valueStreamCodec());
++                    codec.encode(buffer, value);
++                    final byte[] encoded = new byte[buffer.readableBytes()];
++                    buffer.getBytes(buffer.readerIndex(), encoded);
++                    if (this.initialized && java.util.Arrays.equals(encoded, this.lastEncodedValue)) return null;
++                    final T frozen = codec.decode(buffer);
++                    if (!stillOwned.getAsBoolean()) return null;
++                    this.initialized = true;
++                    this.lastSyncedValue = frozen;
++                    this.lastEncodedValue = encoded;
++                    return subscription.packUpdate(frozen);
++                } finally {
++                    buffer.release();
++                }
++            } catch (final RuntimeException failure) {
++                // A malformed optional debug value must not kill the gameplay region.
++                // Do not catch VM errors; retry this source on its next owner tick.
++                final long now = System.nanoTime();
++                final long previous = LAST_WARNING.get();
++                if ((previous == Long.MIN_VALUE || now - previous >= java.util.concurrent.TimeUnit.SECONDS.toNanos(30)) && LAST_WARNING.compareAndSet(previous, now)) {
++                    com.mojang.logging.LogUtils.getLogger().warn("Failed to snapshot native debug value for {}; further debug snapshot diagnostics are limited to one per 30 seconds", subscription, failure);
++                }
++                return stillOwned.getAsBoolean() ? this.emptyUpdate(subscription) : null;
+             }
+         }
++
++        private DebugSubscription.@Nullable Update<T> emptyUpdate(final DebugSubscription<T> subscription) {
++            if (this.initialized && this.lastSyncedValue == null) return null;
++            this.initialized = true;
++            this.lastSyncedValue = null;
++            this.lastEncodedValue = null;
++            return subscription.emptyUpdate();
++        }
+     }
+ 
+     public static class VillageSectionSynchronizer extends TrackingDebugSynchronizer<Unit> {
+@@ -265,6 +338,7 @@ public abstract class TrackingDebugSynchronizer<T> {
+         @Override
+         protected void sendInitialChunk(final ServerPlayer player, final ChunkPos chunkPos) {
+             ServerLevel level = player.level();
++            if (!owns(level, player) || !TickThread.isTickThreadFor(level, chunkPos)) return;
+             PoiManager poiManager = level.getPoiManager();
+             poiManager.getInChunk(t -> true, chunkPos, PoiManager.Occupancy.ANY)
+                 .forEach(
+@@ -317,6 +391,7 @@ public abstract class TrackingDebugSynchronizer<T> {
+                 for (int offsetX = -1; offsetX <= 1; offsetX++) {
+                     for (int offsetY = -1; offsetY <= 1; offsetY++) {
+                         SectionPos sectionPos = centerSection.offset(offsetX, offsetY, offsetZ);
++                        if (!TickThread.isTickThreadFor(level, sectionPos.center())) continue; // Tessera - never inspect foreign POI sections
+                         if (level.isVillage(sectionPos.center())) {
+                             consumer.accept(sectionPos, true);
+                         } else {
+diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
+index 27dcfd9368ba614b5c1915f8ce6ba5401e4311bf..e545078d9da78b6b6e68dd3e1eaccd475c1f422e 100644
+--- a/net/minecraft/world/level/chunk/LevelChunk.java
++++ b/net/minecraft/world/level/chunk/LevelChunk.java
+@@ -999,7 +999,9 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+             });
+         }
+ 
+-        registration.register(DebugSubscriptions.RAIDS, () -> level.getRaids().getRaidCentersInChunk(this.chunkPos));
++        // Tessera - the raid directory is concurrent, but each live raid belongs to its center's region.
++        registration.register(DebugSubscriptions.RAIDS, () -> level.getRaids().raidMap.values().stream()
++            .filter(raid -> raid.ownsRaid(level)).map(net.minecraft.world.entity.raid.Raid::getCenter).filter(this.chunkPos::contains).toList());
+     }
+ 
+     @Override

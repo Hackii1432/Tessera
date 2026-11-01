@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.papermc.paper.porting.RegionSafeDebugTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-11-01T20:00:37.475Z" hostname="ENGINE0" time="22.395">
+  <properties/>
+  <testcase name="foreignChunkAndBlockGettersAreNeverEvaluated()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="2.129"/>
+  <testcase name="getterCanRetireItsSourceWithoutConcurrentModificationOrPacket()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.014"/>
+  <testcase name="foreignCachedEntityGetterIsRetiredBeforeWorldReads()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.066"/>
+  <testcase name="foreignPlayersAreRejectedBeforeSubscriptionOrWorldReads()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.081"/>
+  <testcase name="firstNullClearsOldClientCacheAndUnchangedValueIsNotRepeated()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.022"/>
+  <testcase name="getterCannotSendFromSourceItReplacedReentrantly()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.05"/>
+  <testcase name="aggregateSnapshotsRemainImmutableDuringConcurrentOwnerPublications()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="2.098"/>
+  <testcase name="chunkRaidDebugFiltersLiveRaidsByOwnerBeforeReadingCenter()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.345"/>
+  <testcase name="mutableNeighborEventPositionIsDetachedBeforeAsyncSend()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.016"/>
+  <testcase name="brainMemoryUsesStableUuidNameWithoutReadingForeignLiveName()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.016"/>
+  <testcase name="foreignFacadeDoesNotReadEntityWorldOrRegisterGetter()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.003"/>
+  <testcase name="noRegionAndWrongWorldAreDormantAndCannotTick()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.009"/>
+  <testcase name="oldPlayerPublicationCannotOverwriteOrCancelReplacement()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.012"/>
+  <testcase name="replacedPlayerIsPrunedEvenBeforeReplacementPublishesAnything()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.007"/>
+  <testcase name="serverSnapshotHasAnExplicitGlobalWriterGuard()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.003"/>
+  <testcase name="nativeTickSampleUsesSchedulerDurationsAndOnlyCurrentSubscribers()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.008"/>
+  <testcase name="wakeUpDoesNotUseWorldChunkOrEntityEnumeration()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.011"/>
+  <testcase name="getterRetiringEntityCannotSendOnOldOwner()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.006"/>
+  <testcase name="villageNeighborhoodNeverQueriesForeignPoiSection()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.077"/>
+  <testcase name="malformedOptionalDebugValueCannotKillTickAndLaterValidValueRecovers()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.008"/>
+  <testcase name="resetAndResubscribeDoNotRetainSubscriberSet()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.019"/>
+  <testcase name="pathPacketsDetachNodesAndSuppressUnchangedWireValues()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.016"/>
+  <testcase name="sourcePacketsDetachMutableListsAndStructureBoxesBeforeNettyReadsThem()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.012"/>
+  <testcase name="globalPublicationNeverReadsForeignPlayerSubscriptionsOrWorld()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.006"/>
+  <testcase name="localBrainMemoryStillUsesVanillaCustomName()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.003"/>
+  <testcase name="replacementPlayerWithSameUuidReceivesInitialValuesAgain()" classname="io.papermc.paper.porting.RegionSafeDebugTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Nov. 01, 2026 9:00:37 PM org.bukkit.support.extension.BaseExtension isTestCase
+INFORMATION: Running tests with environment: Normal
+Nov. 01, 2026 9:00:53 PM org.bukkit.Bukkit setServer
+INFORMATION: This server is running org.bukkit.support.DummyServerHelper version 26.3-DEV (2026-11-01T20:00:51Z) (Implementing API version 26.3.build.024-beta)
+]]></system-err>
+</testsuite>

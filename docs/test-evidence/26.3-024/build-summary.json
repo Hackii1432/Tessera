@@ -1,0 +1,4981 @@
+{
+  "date": "2026-11-01",
+  "version": "26.3-024-beta",
+  "minecraft": "26.3",
+  "java": 25,
+  "baseCommit": "7f52925f40d25b35750ea54f7404084979ae6a13",
+  "rootHead": "7f52925f40d25b35750ea54f7404084979ae6a13",
+  "rootCommitCreated": false,
+  "source": "base commit plus versioned working-tree patches, test helpers and documentation",
+  "generatedHeads": {
+    "minecraft": "8c84280996f408c07ecd5f999a9faa801b7647c2",
+    "server": "2d3a51677ff5a8fea538cd09a710d096f3ab8619",
+    "api": "85fb7dad2cba96e9c48096cfea2e5a211ecc791b"
+  },
+  "jar": {
+    "path": "build/libs/tessera-server-26.3.build.024-beta.jar",
+    "bytes": 56736332,
+    "sha256": "e5957f86a0238f1d74d2f6edb35b2239c79b60451d10b6bb0fc9849697ae84be"
+  },
+  "patches": [
+    {
+      "path": "folia-server/minecraft-patches/features/0072-Region-own-native-debug-sources-and-publish-immutabl.patch",
+      "sha256": "ea8873d360d87e70fe222a88b7594192fcc857b9b64717164186175dff971e46"
+    },
+    {
+      "path": "folia-server/paper-patches/features/0065-Test-region-owned-debug-subscriptions-sources-and-li.patch",
+      "sha256": "fccd56cf4c63000acec20e3ad39a8b23c6038533f058940217e23bc47431529d"
+    }
+  ],
+  "build": {
+    "passed": true,
+    "log": "buildTessera.log",
+    "modules": {
+      "folia-server": {
+        "tests": 10479,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 87,
+        "files": 193,
+        "suites": [
+          {
+            "file": "TEST-com.destroystokyo.paper.PaperSkinPartsTest.xml",
+            "name": "com.destroystokyo.paper.PaperSkinPartsTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-Gradle-Test-Run--tessera-compiled-folia-server-test.xml",
+            "name": "Gradle Test Run :tessera-compiled:folia-server:test",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.advancement.AdvancementFrameTest.xml",
+            "name": "io.papermc.paper.advancement.AdvancementFrameTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.adventure.AdventureCodecsTest.xml",
+            "name": "io.papermc.paper.adventure.AdventureCodecsTest",
+            "tests": 250,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.adventure.ComponentServicesTest.xml",
+            "name": "io.papermc.paper.adventure.ComponentServicesTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.attribute.EntityTypeAttributesTest.xml",
+            "name": "io.papermc.paper.attribute.EntityTypeAttributesTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.block.CraftBlockDataDestroySpeedTest.xml",
+            "name": "io.papermc.paper.block.CraftBlockDataDestroySpeedTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.block.InstrumentSoundTest.xml",
+            "name": "io.papermc.paper.block.InstrumentSoundTest",
+            "tests": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.command.brigadier.BukkitCommandConversionTest.xml",
+            "name": "io.papermc.paper.command.brigadier.BukkitCommandConversionTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.command.brigadier.DFUCommandArgumentUpgraderCompatTest.xml",
+            "name": "io.papermc.paper.command.brigadier.DFUCommandArgumentUpgraderCompatTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.command.subcommands.MobcapsCommandTest.xml",
+            "name": "io.papermc.paper.command.subcommands.MobcapsCommandTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.command.WhitelistProfileLookupTest.xml",
+            "name": "io.papermc.paper.command.WhitelistProfileLookupTest",
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.configuration.MemorySectionTest.xml",
+            "name": "io.papermc.paper.configuration.MemorySectionTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.configuration.PaperOctoberRegressionTest.xml",
+            "name": "io.papermc.paper.configuration.PaperOctoberRegressionTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.connection.ReadablePlayerCookieConnectionImplTest.xml",
+            "name": "io.papermc.paper.connection.ReadablePlayerCookieConnectionImplTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.contract.StepBasedCollectorRunBeforeTest.xml",
+            "name": "io.papermc.paper.contract.StepBasedCollectorRunBeforeTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.effects.EffectCategoryTest.xml",
+            "name": "io.papermc.paper.effects.EffectCategoryTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.entity.EntitySetItemSlotSilentOverrideTest.xml",
+            "name": "io.papermc.paper.entity.EntitySetItemSlotSilentOverrideTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.entity.ShearableDropsTest.xml",
+            "name": "io.papermc.paper.entity.ShearableDropsTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.entity.ShearableTest.xml",
+            "name": "io.papermc.paper.entity.ShearableTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.inventory.CraftMetaTropicalFishBucketTest.xml",
+            "name": "io.papermc.paper.inventory.CraftMetaTropicalFishBucketTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.inventory.item.ArmorSlotTypeMaterialTest.xml",
+            "name": "io.papermc.paper.inventory.item.ArmorSlotTypeMaterialTest",
+            "tests": 122,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.inventory.item.EquipmentSlotGroupTest.xml",
+            "name": "io.papermc.paper.inventory.item.EquipmentSlotGroupTest",
+            "tests": 22,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.inventory.recipe.RecipeAutofillPlacementTest.xml",
+            "name": "io.papermc.paper.inventory.recipe.RecipeAutofillPlacementTest",
+            "tests": 47,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 47
+          },
+          {
+            "file": "TEST-io.papermc.paper.inventory.recipe.ShapelessRecipeMatchTest.xml",
+            "name": "io.papermc.paper.inventory.recipe.ShapelessRecipeMatchTest",
+            "tests": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 17
+          },
+          {
+            "file": "TEST-io.papermc.paper.inventory.recipe.TestRecipeChoice.xml",
+            "name": "io.papermc.paper.inventory.recipe.TestRecipeChoice",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.item.ItemStackDataComponentEqualsTest.xml",
+            "name": "io.papermc.paper.item.ItemStackDataComponentEqualsTest",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.item.ItemStackDataComponentTest.xml",
+            "name": "io.papermc.paper.item.ItemStackDataComponentTest",
+            "tests": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.item.MetaComparisonTest.xml",
+            "name": "io.papermc.paper.item.MetaComparisonTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "file": "TEST-io.papermc.paper.log.LoggerShutdownTest.xml",
+            "name": "io.papermc.paper.log.LoggerShutdownTest",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.network.ConnectionDisconnectTest.xml",
+            "name": "io.papermc.paper.network.ConnectionDisconnectTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.permissions.MinecraftCommandPermissionsTest.xml",
+            "name": "io.papermc.paper.permissions.MinecraftCommandPermissionsTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.permissions.TickCommandOperatorTest.xml",
+            "name": "io.papermc.paper.permissions.TickCommandOperatorTest",
+            "tests": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.plugin.PluginDependencyValidationTest.xml",
+            "name": "io.papermc.paper.plugin.PluginDependencyValidationTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.plugin.PluginLoadOrderTest.xml",
+            "name": "io.papermc.paper.plugin.PluginLoadOrderTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.plugin.PluginManagerTest.xml",
+            "name": "io.papermc.paper.plugin.PluginManagerTest",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.plugin.PluginNamingTest.xml",
+            "name": "io.papermc.paper.plugin.PluginNamingTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.plugin.SyntheticEventTest.xml",
+            "name": "io.papermc.paper.plugin.SyntheticEventTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.BedEventRuleRegressionTest.xml",
+            "name": "io.papermc.paper.porting.BedEventRuleRegressionTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.BedObserverSynchronizationTest.xml",
+            "name": "io.papermc.paper.porting.BedObserverSynchronizationTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.BedSleepRegressionTest.xml",
+            "name": "io.papermc.paper.porting.BedSleepRegressionTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.BiomeResolverBackportTest.xml",
+            "name": "io.papermc.paper.porting.BiomeResolverBackportTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.BlockBreakAbortOwnershipTest.xml",
+            "name": "io.papermc.paper.porting.BlockBreakAbortOwnershipTest",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.BlockTransformerBackportTest.xml",
+            "name": "io.papermc.paper.porting.BlockTransformerBackportTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.ClockCommandBackportTest.xml",
+            "name": "io.papermc.paper.porting.ClockCommandBackportTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.CustomTerrainRegressionTest.xml",
+            "name": "io.papermc.paper.porting.CustomTerrainRegressionTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.DragonRespawnOwnershipTest.xml",
+            "name": "io.papermc.paper.porting.DragonRespawnOwnershipTest",
+            "tests": 21,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.EnderEyePortalRuleTest.xml",
+            "name": "io.papermc.paper.porting.EnderEyePortalRuleTest",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.EndPortalArrivalTest.xml",
+            "name": "io.papermc.paper.porting.EndPortalArrivalTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.EndPortalContinuationTest.xml",
+            "name": "io.papermc.paper.porting.EndPortalContinuationTest",
+            "tests": 56,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.EntityEventsSeptemberBackportTest.xml",
+            "name": "io.papermc.paper.porting.EntityEventsSeptemberBackportTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.GameRuleCommandRegressionTest.xml",
+            "name": "io.papermc.paper.porting.GameRuleCommandRegressionTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.ItemMetadataSeptemberBackportTest.xml",
+            "name": "io.papermc.paper.porting.ItemMetadataSeptemberBackportTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.MinecraftReleaseVersionTest.xml",
+            "name": "io.papermc.paper.porting.MinecraftReleaseVersionTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.MoonriseIoOwnershipTest.xml",
+            "name": "io.papermc.paper.porting.MoonriseIoOwnershipTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.MoonriseOctoberBackportTest.xml",
+            "name": "io.papermc.paper.porting.MoonriseOctoberBackportTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.MoonrisePalettePackingTest.xml",
+            "name": "io.papermc.paper.porting.MoonrisePalettePackingTest",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.MoonriseSeptemberBackportTest.xml",
+            "name": "io.papermc.paper.porting.MoonriseSeptemberBackportTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.NativeRestoreAdmissionTest.xml",
+            "name": "io.papermc.paper.porting.NativeRestoreAdmissionTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.OctoberDataMigrationTest.xml",
+            "name": "io.papermc.paper.porting.OctoberDataMigrationTest",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.OctoberTypedApiTest.xml",
+            "name": "io.papermc.paper.porting.OctoberTypedApiTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperBackportRegressionTest.xml",
+            "name": "io.papermc.paper.porting.PaperBackportRegressionTest",
+            "tests": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperMainRuntimeTest.xml",
+            "name": "io.papermc.paper.porting.PaperMainRuntimeTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperOctober22ChunkStateTest.xml",
+            "name": "io.papermc.paper.porting.PaperOctober22ChunkStateTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperOctober22GenerationTest.xml",
+            "name": "io.papermc.paper.porting.PaperOctober22GenerationTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperOctober22NbtAndRegionTest.xml",
+            "name": "io.papermc.paper.porting.PaperOctober22NbtAndRegionTest",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperOctober22OwnershipTest.xml",
+            "name": "io.papermc.paper.porting.PaperOctober22OwnershipTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PaperRc3EntityBackportTest.xml",
+            "name": "io.papermc.paper.porting.PaperRc3EntityBackportTest",
+            "tests": 29,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.PoplarTreeRegressionTest.xml",
+            "name": "io.papermc.paper.porting.PoplarTreeRegressionTest",
+            "tests": 22,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.RegionSafeAllianceTest.xml",
+            "name": "io.papermc.paper.porting.RegionSafeAllianceTest",
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.RegionSafeDebugTest.xml",
+            "name": "io.papermc.paper.porting.RegionSafeDebugTest",
+            "tests": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.RegionSafeRecipeCatalogTest.xml",
+            "name": "io.papermc.paper.porting.RegionSafeRecipeCatalogTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.SignPlacementEditorTest.xml",
+            "name": "io.papermc.paper.porting.SignPlacementEditorTest",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.SignTextBackportTest.xml",
+            "name": "io.papermc.paper.porting.SignTextBackportTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.Sinopia263MigrationTest.xml",
+            "name": "io.papermc.paper.porting.Sinopia263MigrationTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.Sinopia263StorageTest.xml",
+            "name": "io.papermc.paper.porting.Sinopia263StorageTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.SuggestionOwnershipRegressionTest.xml",
+            "name": "io.papermc.paper.porting.SuggestionOwnershipRegressionTest",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.TesseraBetaBackportTest.xml",
+            "name": "io.papermc.paper.porting.TesseraBetaBackportTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.TesseraMainOwnershipTest.xml",
+            "name": "io.papermc.paper.porting.TesseraMainOwnershipTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.TesseraOwnerCombatTest.xml",
+            "name": "io.papermc.paper.porting.TesseraOwnerCombatTest",
+            "tests": 60,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.TesseraPeacefulLoadTest.xml",
+            "name": "io.papermc.paper.porting.TesseraPeacefulLoadTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.TesseraPostEffectsTest.xml",
+            "name": "io.papermc.paper.porting.TesseraPostEffectsTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.TesseraSeptemberOwnershipTest.xml",
+            "name": "io.papermc.paper.porting.TesseraSeptemberOwnershipTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.porting.WorldgenAndBedBackportTest.xml",
+            "name": "io.papermc.paper.porting.WorldgenAndBedBackportTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.pregeneration.PregenerationAreaTest.xml",
+            "name": "io.papermc.paper.pregeneration.PregenerationAreaTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.pregeneration.PregenerationCheckpointTest.xml",
+            "name": "io.papermc.paper.pregeneration.PregenerationCheckpointTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.pregeneration.PregenerationDimensionsTest.xml",
+            "name": "io.papermc.paper.pregeneration.PregenerationDimensionsTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.pregeneration.PregenerationHistoryTest.xml",
+            "name": "io.papermc.paper.pregeneration.PregenerationHistoryTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.pregeneration.PregenerationStatusViewTest.xml",
+            "name": "io.papermc.paper.pregeneration.PregenerationStatusViewTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.registry.CustomTagsTest.xml",
+            "name": "io.papermc.paper.registry.CustomTagsTest",
+            "tests": 103,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.registry.LegacyRegistryIdentifierTest.xml",
+            "name": "io.papermc.paper.registry.LegacyRegistryIdentifierTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.registry.RegistryBuilderTest.xml",
+            "name": "io.papermc.paper.registry.RegistryBuilderTest",
+            "tests": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.registry.RegistryKeyTest.xml",
+            "name": "io.papermc.paper.registry.RegistryKeyTest",
+            "tests": 88,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.spark.RegionTickStatisticsTest.xml",
+            "name": "io.papermc.paper.spark.RegionTickStatisticsTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.spark.SparkCommandSenderTest.xml",
+            "name": "io.papermc.paper.spark.SparkCommandSenderTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.TesseraBrandingTest.xml",
+            "name": "io.papermc.paper.TesseraBrandingTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.commands.RegionCommandBatchTest.xml",
+            "name": "io.papermc.paper.threadedregions.commands.RegionCommandBatchTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.commands.RegionDataCommandTest.xml",
+            "name": "io.papermc.paper.threadedregions.commands.RegionDataCommandTest",
+            "tests": 14,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.commands.RegionHealthCommandTest.xml",
+            "name": "io.papermc.paper.threadedregions.commands.RegionHealthCommandTest",
+            "tests": 23,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.commands.RegionHealthSnapshotTest.xml",
+            "name": "io.papermc.paper.threadedregions.commands.RegionHealthSnapshotTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.RestoreTaskQueueTest.xml",
+            "name": "io.papermc.paper.threadedregions.RestoreTaskQueueTest",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.SnapshotPlayerSchedulerTest.xml",
+            "name": "io.papermc.paper.threadedregions.SnapshotPlayerSchedulerTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.SnapshotTaskGateTest.xml",
+            "name": "io.papermc.paper.threadedregions.SnapshotTaskGateTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.threadedregions.WorldRegionBarrierTest.xml",
+            "name": "io.papermc.paper.threadedregions.WorldRegionBarrierTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.util.ItemStackRepairCheckTest.xml",
+            "name": "io.papermc.paper.util.ItemStackRepairCheckTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.world.block.BlockPlayerDestroyOverrideTest.xml",
+            "name": "io.papermc.paper.world.block.BlockPlayerDestroyOverrideTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.world.flag.FeatureFlagTest.xml",
+            "name": "io.papermc.paper.world.flag.FeatureFlagTest",
+            "tests": 46,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.world.structure.StructureSeedConfigTest.xml",
+            "name": "io.papermc.paper.world.structure.StructureSeedConfigTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.world.TranslationKeyTest.xml",
+            "name": "io.papermc.paper.world.TranslationKeyTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-net.minecraft.commands.arguments.selector.EntitySelectorRegionSafetyTestSuite.xml",
+            "name": "net.minecraft.commands.arguments.selector.EntitySelectorRegionSafetyTestSuite",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-net.minecraft.server.commands.LootContextRegionTestSuite.xml",
+            "name": "net.minecraft.server.commands.LootContextRegionTestSuite",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-net.minecraft.server.dedicated.DedicatedServerConsoleSourceTestSuite.xml",
+            "name": "net.minecraft.server.dedicated.DedicatedServerConsoleSourceTestSuite",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-net.minecraft.world.entity.ai.navigation.NavigationRegionSafetyTestSuite.xml",
+            "name": "net.minecraft.world.entity.ai.navigation.NavigationRegionSafetyTestSuite",
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.BlockDataConversionTest.xml",
+            "name": "org.bukkit.BlockDataConversionTest",
+            "tests": 1286,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.BlockDataTest.xml",
+            "name": "org.bukkit.BlockDataTest",
+            "tests": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.ChatTest.xml",
+            "name": "org.bukkit.ChatTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.block.BlockStateTest.xml",
+            "name": "org.bukkit.craftbukkit.block.BlockStateTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.block.BlockTypeTest.xml",
+            "name": "org.bukkit.craftbukkit.block.BlockTypeTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.entity.EntityTypesTest.xml",
+            "name": "org.bukkit.craftbukkit.entity.EntityTypesTest",
+            "tests": 372,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.generator.ChunkDataTest.xml",
+            "name": "org.bukkit.craftbukkit.generator.ChunkDataTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.HeightMapTest.xml",
+            "name": "org.bukkit.craftbukkit.HeightMapTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.CompositeSerializationTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.CompositeSerializationTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.DeprecatedItemMetaCustomValueTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.DeprecatedItemMetaCustomValueTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.FactoryItemMaterialTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.FactoryItemMaterialTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 4
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.ItemFlagsTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.ItemFlagsTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.ItemMetaCloneTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.ItemMetaCloneTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.ItemMetaImplementationOverrideTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.ItemMetaImplementationOverrideTest",
+            "tests": 312,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.ItemMetaTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.ItemMetaTest",
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.ItemTypeTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.ItemTypeTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.MetaHandledTagsTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.MetaHandledTagsTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.NMSCraftItemStackTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.NMSCraftItemStackTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.PersistentDataContainerTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.PersistentDataContainerTest",
+            "tests": 31,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.PlayerInventoryTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.PlayerInventoryTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.inventory.YamlSerializationTest.xml",
+            "name": "org.bukkit.craftbukkit.inventory.YamlSerializationTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.EvilTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.EvilTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.LegacyTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.LegacyTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.MaterialReroutingTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.MaterialReroutingTest",
+            "tests": 2269,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.PersistentDataContainerLegacyTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.PersistentDataContainerLegacyTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.DoNotRerouteTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.DoNotRerouteTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.InjectCompatibilityTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.InjectCompatibilityTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.InjectPluginNameTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.InjectPluginNameTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.InjectPluginVersionTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.InjectPluginVersionTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.NotInBukkitTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.NotInBukkitTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RequireCompatibilityTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RequireCompatibilityTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RequirePluginVersionDataTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RequirePluginVersionDataTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RequirePluginVersionTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RequirePluginVersionTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RerouteArgumentTypeTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RerouteArgumentTypeTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RerouteBuilderTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RerouteBuilderTest",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RerouteMethodNameTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RerouteMethodNameTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RerouteReturnTypeTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RerouteReturnTypeTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RerouteStaticTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RerouteStaticTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.legacy.reroute.RerouteValidationTest.xml",
+            "name": "org.bukkit.craftbukkit.legacy.reroute.RerouteValidationTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.profile.PlayerProfileTest.xml",
+            "name": "org.bukkit.craftbukkit.profile.PlayerProfileTest",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.scoreboard.CraftScoreboardConcurrencyTest.xml",
+            "name": "org.bukkit.craftbukkit.scoreboard.CraftScoreboardConcurrencyTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.util.ApiVersionTest.xml",
+            "name": "org.bukkit.craftbukkit.util.ApiVersionTest",
+            "tests": 25,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.util.ClassTraverserTest.xml",
+            "name": "org.bukkit.craftbukkit.util.ClassTraverserTest",
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.util.CraftChatMessageTest.xml",
+            "name": "org.bukkit.craftbukkit.util.CraftChatMessageTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.CraftPlayerRestoreServiceTest.xml",
+            "name": "org.bukkit.craftbukkit.world.CraftPlayerRestoreServiceTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.CraftRuntimeWorldManagerTest.xml",
+            "name": "org.bukkit.craftbukkit.world.CraftRuntimeWorldManagerTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.PlayerRestoreCoordinatorTest.xml",
+            "name": "org.bukkit.craftbukkit.world.PlayerRestoreCoordinatorTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.PlayerRestoreFilesTest.xml",
+            "name": "org.bukkit.craftbukkit.world.PlayerRestoreFilesTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.PlayerRestoreImageTest.xml",
+            "name": "org.bukkit.craftbukkit.world.PlayerRestoreImageTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.PlayerStoreFenceTest.xml",
+            "name": "org.bukkit.craftbukkit.world.PlayerStoreFenceTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.RestoreTeleportScopeTest.xml",
+            "name": "org.bukkit.craftbukkit.world.RestoreTeleportScopeTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.SnapshotFilesTest.xml",
+            "name": "org.bukkit.craftbukkit.world.SnapshotFilesTest",
+            "tests": 23,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.SnapshotGlobalStorageTest.xml",
+            "name": "org.bukkit.craftbukkit.world.SnapshotGlobalStorageTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.craftbukkit.world.SnapshotPipelineTest.xml",
+            "name": "org.bukkit.craftbukkit.world.SnapshotPipelineTest",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.damage.DamageTypeTest.xml",
+            "name": "org.bukkit.damage.DamageTypeTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.DyeColorsTest.xml",
+            "name": "org.bukkit.DyeColorsTest",
+            "tests": 32,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.EffectTest.xml",
+            "name": "org.bukkit.EffectTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.entity.EnderDragonPhaseTest.xml",
+            "name": "org.bukkit.entity.EnderDragonPhaseTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.entity.EntityPoseTest.xml",
+            "name": "org.bukkit.entity.EntityPoseTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.entity.SpawnCategoryTest.xml",
+            "name": "org.bukkit.entity.SpawnCategoryTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.entity.TropicalFishTest.xml",
+            "name": "org.bukkit.entity.TropicalFishTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.EntityEffectTest.xml",
+            "name": "org.bukkit.EntityEffectTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.event.EntityRemoveEventTest.xml",
+            "name": "org.bukkit.event.EntityRemoveEventTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "file": "TEST-org.bukkit.ExplosionResultTest.xml",
+            "name": "org.bukkit.ExplosionResultTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.GameRuleTest.xml",
+            "name": "org.bukkit.GameRuleTest",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.InstrumentTest.xml",
+            "name": "org.bukkit.InstrumentTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.LootTablesTest.xml",
+            "name": "org.bukkit.LootTablesTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.MaterialTest.xml",
+            "name": "org.bukkit.MaterialTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.ParticleTest.xml",
+            "name": "org.bukkit.ParticleTest",
+            "tests": 384,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.PerMaterialTest.xml",
+            "name": "org.bukkit.PerMaterialTest",
+            "tests": 3631,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "file": "TEST-org.bukkit.potion.PotionTest.xml",
+            "name": "org.bukkit.potion.PotionTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.PotionEffectTypeTest.xml",
+            "name": "org.bukkit.PotionEffectTypeTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.registry.PerRegistryTest.xml",
+            "name": "org.bukkit.registry.PerRegistryTest",
+            "tests": 62,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.registry.RegistryArgumentAddedTest.xml",
+            "name": "org.bukkit.registry.RegistryArgumentAddedTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.registry.RegistryClassTest.xml",
+            "name": "org.bukkit.registry.RegistryClassTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 9
+          },
+          {
+            "file": "TEST-org.bukkit.registry.RegistryConstantsTest.xml",
+            "name": "org.bukkit.registry.RegistryConstantsTest",
+            "tests": 40,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.registry.RegistryConversionTest.xml",
+            "name": "org.bukkit.registry.RegistryConversionTest",
+            "tests": 160,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 6
+          },
+          {
+            "file": "TEST-org.bukkit.registry.RegistryLoadOrderTest.xml",
+            "name": "org.bukkit.registry.RegistryLoadOrderTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.SoundTest.xml",
+            "name": "org.bukkit.SoundTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.StatisticsAndAchievementsTest.xml",
+            "name": "org.bukkit.StatisticsAndAchievementsTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "folia-api": {
+        "tests": 529,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2,
+        "files": 42,
+        "suites": [
+          {
+            "file": "TEST-io.papermc.paper.adventure.KeyTest.xml",
+            "name": "io.papermc.paper.adventure.KeyTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.util.TickTest.xml",
+            "name": "io.papermc.paper.util.TickTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.world.PlayerRestoreApiTest.xml",
+            "name": "io.papermc.paper.world.PlayerRestoreApiTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.paper.world.RuntimeWorldApiTest.xml",
+            "name": "io.papermc.paper.world.RuntimeWorldApiTest",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.AnnotationTest.xml",
+            "name": "org.bukkit.AnnotationTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.ChatColorTest.xml",
+            "name": "org.bukkit.ChatColorTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.ChatPaginatorTest.xml",
+            "name": "org.bukkit.ChatPaginatorTest",
+            "tests": 16,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.CoalTypeTest.xml",
+            "name": "org.bukkit.CoalTypeTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.ColorTest.xml",
+            "name": "org.bukkit.ColorTest",
+            "tests": 66,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.configuration.file.YamlConfigurationTest.xml",
+            "name": "org.bukkit.configuration.file.YamlConfigurationTest",
+            "tests": 35,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.configuration.MemoryConfigurationTest.xml",
+            "name": "org.bukkit.configuration.MemoryConfigurationTest",
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.configuration.MemorySectionTest.xml",
+            "name": "org.bukkit.configuration.MemorySectionTest",
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.conversations.ConversationContextTest.xml",
+            "name": "org.bukkit.conversations.ConversationContextTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.conversations.ConversationTest.xml",
+            "name": "org.bukkit.conversations.ConversationTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.conversations.ValidatingPromptTest.xml",
+            "name": "org.bukkit.conversations.ValidatingPromptTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.CropStateTest.xml",
+            "name": "org.bukkit.CropStateTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.DeprecatedTest.xml",
+            "name": "org.bukkit.DeprecatedTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "file": "TEST-org.bukkit.DifficultyTest.xml",
+            "name": "org.bukkit.DifficultyTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.DyeColorTest.xml",
+            "name": "org.bukkit.DyeColorTest",
+            "tests": 80,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.event.PlayerChatTabCompleteEventTest.xml",
+            "name": "org.bukkit.event.PlayerChatTabCompleteEventTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.GameModeTest.xml",
+            "name": "org.bukkit.GameModeTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.GrassSpeciesTest.xml",
+            "name": "org.bukkit.GrassSpeciesTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.LastChatColorTest.xml",
+            "name": "org.bukkit.LastChatColorTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.LocationTest.xml",
+            "name": "org.bukkit.LocationTest",
+            "tests": 90,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.materials.MaterialDataTest.xml",
+            "name": "org.bukkit.materials.MaterialDataTest",
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.MaterialTest.xml",
+            "name": "org.bukkit.MaterialTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.metadata.FixedMetadataValueTest.xml",
+            "name": "org.bukkit.metadata.FixedMetadataValueTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.metadata.LazyMetadataValueTest.xml",
+            "name": "org.bukkit.metadata.LazyMetadataValueTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.metadata.MetadataConversionTest.xml",
+            "name": "org.bukkit.metadata.MetadataConversionTest",
+            "tests": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.metadata.MetadataStoreTest.xml",
+            "name": "org.bukkit.metadata.MetadataStoreTest",
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.metadata.MetadataValueAdapterTest.xml",
+            "name": "org.bukkit.metadata.MetadataValueAdapterTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.NamespacedKeyTest.xml",
+            "name": "org.bukkit.NamespacedKeyTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.NoteTest.xml",
+            "name": "org.bukkit.NoteTest",
+            "tests": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.plugin.messaging.StandardMessengerTest.xml",
+            "name": "org.bukkit.plugin.messaging.StandardMessengerTest",
+            "tests": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.scoreboard.CriteriaTest.xml",
+            "name": "org.bukkit.scoreboard.CriteriaTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.TreeSpeciesTest.xml",
+            "name": "org.bukkit.TreeSpeciesTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.util.BoundingBoxTest.xml",
+            "name": "org.bukkit.util.BoundingBoxTest",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.util.io.BukkitObjectStreamTest.xml",
+            "name": "org.bukkit.util.io.BukkitObjectStreamTest",
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 1
+          },
+          {
+            "file": "TEST-org.bukkit.util.StringUtilStartsWithTest.xml",
+            "name": "org.bukkit.util.StringUtilStartsWithTest",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.util.StringUtilTest.xml",
+            "name": "org.bukkit.util.StringUtilTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.util.VectorTest.xml",
+            "name": "org.bukkit.util.VectorTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-org.bukkit.WorldTypeTest.xml",
+            "name": "org.bukkit.WorldTypeTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "paper-checkstyle": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "files": 3,
+        "suites": [
+          {
+            "file": "TEST-io.papermc.checkstyle.checks.TestJavadocAlignParameterDescriptionCheck.xml",
+            "name": "io.papermc.checkstyle.checks.TestJavadocAlignParameterDescriptionCheck",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.checkstyle.checks.TestNullabilityAnnotationsCheck.xml",
+            "name": "io.papermc.checkstyle.checks.TestNullabilityAnnotationsCheck",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "file": "TEST-io.papermc.checkstyle.checks.TestUnnecessaryFullyQualifiedImportCheck.xml",
+            "name": "io.papermc.checkstyle.checks.TestUnnecessaryFullyQualifiedImportCheck",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      }
+    },
+    "targeted": {
+      "tests": 105,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": 3,
+      "suites": [
+        {
+          "file": "TEST-io.papermc.paper.porting.RegionSafeAllianceTest.xml",
+          "name": "io.papermc.paper.porting.RegionSafeAllianceTest",
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "TEST-io.papermc.paper.porting.RegionSafeDebugTest.xml",
+          "name": "io.papermc.paper.porting.RegionSafeDebugTest",
+          "tests": 26,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "TEST-io.papermc.paper.porting.TesseraOwnerCombatTest.xml",
+          "name": "io.papermc.paper.porting.TesseraOwnerCombatTest",
+          "tests": 60,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  },
+  "native": {
+    "native-debug": {
+      "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.3.build.024-beta.jar",
+      "sha256": "e5957f86a0238f1d74d2f6edb35b2239c79b60451d10b6bb0fc9849697ae84be",
+      "work": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\native-debug-1793563854355",
+      "port": 61291,
+      "code": 0,
+      "passed": true,
+      "timedOut": false,
+      "clientFailure": null,
+      "joins": 3,
+      "kicks": 0,
+      "ends": [
+        {
+          "type": "end",
+          "username": "DebugBeta",
+          "phase": "disconnect"
+        }
+      ],
+      "packetChecks": {
+        "alpha": true,
+        "beta": true,
+        "guestDenied": true,
+        "frozen": true,
+        "dimension": true,
+        "returned": true,
+        "chunks": true,
+        "entities": true,
+        "blocks": true,
+        "samples": true,
+        "events": true
+      },
+      "checks": "three native connected clients\nnative player transfer DebugAlpha world 8.5\nnative player transfer DebugBeta world 2056.5\nnative player transfer DebugGuest world 10.5\ntwo native independent regions\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=FishBlade; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [FishBlade], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=SoupFoot; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [SoupFoot], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\nreal native source getters polled in both regions\ngameplay sentinel ticks before freeze\nnon-OP debug subscriptions rejected\nforeign cached source getters never evaluated\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=FishBlade; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [FishBlade], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=SoupFoot; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [SoupFoot], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\ndebug sources continue during tick freeze\ngameplay sentinel remains frozen while debug traffic continues\nglobal snapshot drops cancelled subscriptions\nglobal snapshot republishes subscriptions\nOP revocation removes effective subscriptions\nnative region merge\nnative scene runs on actual player owner\nnative brain dump retains local names; expected=DebugBeta; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [DebugBeta], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\nnative region separation after merge\ndebug state is rebuilt after region lifecycle change\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=SoupFoot; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [SoupFoot], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\nnative player transfer DebugBeta world_nether 8.5\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=SoupFoot; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [SoupFoot], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\nnative player transfer DebugBeta world 2056.5\nnative scene runs on actual player owner\nnative brain dump resolves foreign memory by UUID; expected=SoupFoot; memories=[breed_target: -, cant_reach_walk_target_since: -, doors_to_close: -, golem_detected_recently: -, heard_bell_time: -, hiding_place: -, home: -, hurt_by: -, hurt_by_entity: -, interaction_target: -, item_pickup_cooldown_ticks: -, job_site: -, last_slept: -, last_woken: -, look_target: -, meeting_point: -, mobs: -, nearest_bed: -, nearest_hostile: -, nearest_players: [SoupFoot], nearest_visible_player: -, nearest_visible_targetable_player: -, nearest_visible_targetable_players: -, nearest_visible_wanted_item: -, path: -, potential_job_site: -, secondary_job_site: -, visible_mobs: -, visible_villager_babies: -, walk_target: -]\ndimension and region changes never evaluate old foreign sources\nremoved cached entities are retired without evaluating getter\nnormal client disconnect observed\ndisconnected native player removed\nno stale subscriber or login after disconnect and cancellation\nremaining clients stay connected",
+      "debugPacketCounts": [
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "startup",
+          "kind": "DEBUG_SAMPLE",
+          "count": 47,
+          "totalBytes": 1598,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "startup",
+          "kind": "DEBUG_SAMPLE",
+          "count": 45,
+          "totalBytes": 1530,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "startup",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 237,
+          "totalBytes": 2607,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "startup",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 508,
+          "totalBytes": 5589,
+          "minBytes": 10,
+          "maxBytes": 20
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "startup",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 282,
+          "totalBytes": 3102,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "startup",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 1540,
+          "totalBytes": 16926,
+          "minBytes": 10,
+          "maxBytes": 20
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "startup",
+          "kind": "DEBUG_EVENT",
+          "count": 3021,
+          "totalBytes": 27189,
+          "minBytes": 9,
+          "maxBytes": 9
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "startup",
+          "kind": "DEBUG_EVENT",
+          "count": 45,
+          "totalBytes": 405,
+          "minBytes": 9,
+          "maxBytes": 9
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "startup",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 11,
+          "totalBytes": 1220,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "startup",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 3,
+          "totalBytes": 670,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "parallel",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 4098,
+          "totalBytes": 45090,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "parallel",
+          "kind": "DEBUG_SAMPLE",
+          "count": 30,
+          "totalBytes": 1020,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "parallel",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 128,
+          "totalBytes": 1432,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "parallel",
+          "kind": "DEBUG_SAMPLE",
+          "count": 28,
+          "totalBytes": 952,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "parallel",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 41,
+          "totalBytes": 4210,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "parallel",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 243,
+          "totalBytes": 2673,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "parallel",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 18,
+          "totalBytes": 4020,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "parallel",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 264,
+          "totalBytes": 2904,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "freeze",
+          "kind": "DEBUG_EVENT",
+          "count": 1,
+          "totalBytes": 9,
+          "minBytes": 9,
+          "maxBytes": 9
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "freeze",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 348,
+          "totalBytes": 3828,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "freeze",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 1,
+          "totalBytes": 11,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "freeze",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 3,
+          "totalBytes": 672,
+          "minBytes": 3,
+          "maxBytes": 665
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "freeze",
+          "kind": "DEBUG_SAMPLE",
+          "count": 39,
+          "totalBytes": 1326,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "freeze",
+          "kind": "DEBUG_EVENT",
+          "count": 1,
+          "totalBytes": 9,
+          "minBytes": 9,
+          "maxBytes": 9
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "freeze",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 121,
+          "totalBytes": 1331,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "freeze",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 1,
+          "totalBytes": 11,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "freeze",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 3,
+          "totalBytes": 670,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "freeze",
+          "kind": "DEBUG_SAMPLE",
+          "count": 39,
+          "totalBytes": 1326,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "steady",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 2063,
+          "totalBytes": 22701,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "steady",
+          "kind": "DEBUG_SAMPLE",
+          "count": 22,
+          "totalBytes": 748,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "steady",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 1100,
+          "totalBytes": 12104,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "steady",
+          "kind": "DEBUG_SAMPLE",
+          "count": 30,
+          "totalBytes": 1020,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "steady",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 11,
+          "totalBytes": 1643,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "steady",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 31,
+          "totalBytes": 3981,
+          "minBytes": 3,
+          "maxBytes": 665
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "steady",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 162,
+          "totalBytes": 1782,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "steady",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 81,
+          "totalBytes": 891,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merging",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 1676,
+          "totalBytes": 18444,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merging",
+          "kind": "DEBUG_SAMPLE",
+          "count": 25,
+          "totalBytes": 850,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merging",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 35,
+          "totalBytes": 4281,
+          "minBytes": 3,
+          "maxBytes": 665
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merging",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 22,
+          "totalBytes": 3390,
+          "minBytes": 3,
+          "maxBytes": 665
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merging",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 162,
+          "totalBytes": 1782,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merging",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 162,
+          "totalBytes": 1782,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merging",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 3036,
+          "totalBytes": 33404,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merging",
+          "kind": "DEBUG_SAMPLE",
+          "count": 24,
+          "totalBytes": 816,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merging",
+          "kind": "DEBUG_EVENT",
+          "count": 1,
+          "totalBytes": 9,
+          "minBytes": 9,
+          "maxBytes": 9
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merged",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 3339,
+          "totalBytes": 36733,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merged",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 13457,
+          "totalBytes": 148031,
+          "minBytes": 11,
+          "maxBytes": 15
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merged",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 82,
+          "totalBytes": 902,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merged",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 50,
+          "totalBytes": 5720,
+          "minBytes": 3,
+          "maxBytes": 665
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merged",
+          "kind": "DEBUG_SAMPLE",
+          "count": 62,
+          "totalBytes": 2108,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "merged",
+          "kind": "DEBUG_SAMPLE",
+          "count": 64,
+          "totalBytes": 2176,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merged",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 24,
+          "totalBytes": 3110,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merged",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 82,
+          "totalBytes": 902,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "merged",
+          "kind": "DEBUG_EVENT",
+          "count": 1,
+          "totalBytes": 9,
+          "minBytes": 9,
+          "maxBytes": 9
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "dimension",
+          "kind": "DEBUG_SAMPLE",
+          "count": 16,
+          "totalBytes": 544,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "dimension",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 5087,
+          "totalBytes": 55957,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "dimension",
+          "kind": "DEBUG_SAMPLE",
+          "count": 18,
+          "totalBytes": 612,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "dimension",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 18,
+          "totalBytes": 1494,
+          "minBytes": 3,
+          "maxBytes": 99
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "dimension",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 10,
+          "totalBytes": 110,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "dimension",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 97,
+          "totalBytes": 1053,
+          "minBytes": 10,
+          "maxBytes": 20
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "dimension",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 5,
+          "totalBytes": 812,
+          "minBytes": 3,
+          "maxBytes": 662
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "returned",
+          "kind": "DEBUG_SAMPLE",
+          "count": 22,
+          "totalBytes": 748,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "returned",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 4954,
+          "totalBytes": 54494,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "returned",
+          "kind": "DEBUG_SAMPLE",
+          "count": 21,
+          "totalBytes": 714,
+          "minBytes": 34,
+          "maxBytes": 34
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "returned",
+          "kind": "DEBUG_CHUNK_VALUE",
+          "count": 77,
+          "totalBytes": 847,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "returned",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 447,
+          "totalBytes": 4907,
+          "minBytes": 10,
+          "maxBytes": 20
+        },
+        {
+          "type": "debug",
+          "username": "DebugBeta",
+          "phase": "returned",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 36,
+          "totalBytes": 5966,
+          "minBytes": 3,
+          "maxBytes": 663
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "returned",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 8,
+          "totalBytes": 838,
+          "minBytes": 99,
+          "maxBytes": 145
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "disconnect",
+          "kind": "DEBUG_BLOCK_VALUE",
+          "count": 1705,
+          "totalBytes": 18755,
+          "minBytes": 11,
+          "maxBytes": 11
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "disconnect",
+          "kind": "DEBUG_ENTITY_VALUE",
+          "count": 3,
+          "totalBytes": 297,
+          "minBytes": 99,
+          "maxBytes": 99
+        },
+        {
+          "type": "debug",
+          "username": "DebugAlpha",
+          "phase": "disconnect",
+          "kind": "DEBUG_SAMPLE",
+          "count": 9,
+          "totalBytes": 306,
+          "minBytes": 34,
+          "maxBytes": 34
+        }
+      ],
+      "observations": [
+        {
+          "type": "login",
+          "username": "DebugAlpha",
+          "phase": "startup"
+        },
+        {
+          "type": "login",
+          "username": "DebugBeta",
+          "phase": "startup"
+        },
+        {
+          "type": "login",
+          "username": "DebugGuest",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "config",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "config",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "config",
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugGuest",
+          "id": 1,
+          "position": [
+            -5.5,
+            -60,
+            3.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugBeta",
+          "id": 1,
+          "position": [
+            -6.5,
+            -60,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugGuest",
+          "id": 2,
+          "position": [
+            -5.5,
+            -60,
+            3.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugBeta",
+          "id": 2,
+          "position": [
+            -6.5,
+            -60,
+            -9.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "advancements",
+          "username": "DebugGuest",
+          "reset": true,
+          "phase": "startup"
+        },
+        {
+          "type": "advancements",
+          "username": "DebugBeta",
+          "reset": true,
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugAlpha",
+          "id": 1,
+          "position": [
+            3.5,
+            -60,
+            -6.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "advancements",
+          "username": "DebugAlpha",
+          "reset": true,
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugAlpha",
+          "id": 2,
+          "position": [
+            8.5,
+            5,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugBeta",
+          "id": 3,
+          "position": [
+            2056.5,
+            5,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugGuest",
+          "id": 3,
+          "position": [
+            10.5,
+            5,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "startup"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "parallel"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "parallel"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "parallel"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "parallel"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "parallel"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "parallel"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "freeze"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "freeze"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "freeze"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "freeze"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "freeze"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "freeze"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "steady"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "steady"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "steady"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "steady"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "steady"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "steady"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "merging"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "merging"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "merging"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "merged"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugBeta",
+          "id": 4,
+          "position": [
+            8.5,
+            5,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "merged"
+        },
+        {
+          "type": "advancements",
+          "username": "DebugBeta",
+          "reset": false,
+          "phase": "merged"
+        },
+        {
+          "type": "advancements",
+          "username": "DebugBeta",
+          "reset": false,
+          "phase": "dimension"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "dimension"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "dimension"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "dimension"
+        },
+        {
+          "type": "teleport",
+          "username": "DebugBeta",
+          "id": 5,
+          "position": [
+            2056.5,
+            5,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true,
+          "phase": "dimension"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugBeta",
+          "state": "play",
+          "phase": "returned"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "returned"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "returned"
+        },
+        {
+          "type": "end",
+          "username": "DebugBeta",
+          "phase": "disconnect"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugGuest",
+          "state": "play",
+          "phase": "disconnect"
+        },
+        {
+          "type": "keepalive",
+          "username": "DebugAlpha",
+          "state": "play",
+          "phase": "disconnect"
+        }
+      ]
+    },
+    "native-alliance": {
+      "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.3.build.024-beta.jar",
+      "sha256": "e5957f86a0238f1d74d2f6edb35b2239c79b60451d10b6bb0fc9849697ae84be",
+      "work": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\native-alliance-1793563899135",
+      "port": 53941,
+      "code": 0,
+      "passed": true,
+      "timedOut": false,
+      "clientFailure": null,
+      "joins": 2,
+      "kicks": 0,
+      "disconnects": 0,
+      "checks": "two connected clients\nnative transfer AllianceAlpha world 8.5\nnative transfer AllianceBeta world 10.5\nlocal Vex root owner uses vanilla binding\nnative caster region transfer\nnative transfer AllianceBeta world 2056.5\ntwo distinct native regions\nstale Warden target rejected remote region\nremote anger live handle retired remote region\nremote anger UUID retained remote region\nstale Creaking memory rejected remote region\nstale retaliation attacker rejected remote region\nremote Vex root owner unavailable remote region\nEvoker and Vex alliance evaluation survives remote region\nalliance predicate runs on both owners\nremote pet owner rules not executed remote region WOLF\nremote pet owner UUID retained remote region WOLF\npet retained remote region WOLF\nalliance predicate runs on both owners\nremote pet owner rules not executed remote region CAT\nremote pet owner UUID retained remote region CAT\npet retained remote region CAT\nalliance predicate runs on both owners\nremote pet owner rules not executed remote region PARROT\nremote pet owner UUID retained remote region PARROT\npet retained remote region PARROT\nalliance predicate runs on both owners\nremote pet owner rules not executed remote region NAUTILUS\nremote pet owner UUID retained remote region NAUTILUS\npet retained remote region NAUTILUS\nfangs live owner unavailable remote region\nfangs native magic damage with remote owner remote region\nfangs owner UUID retained remote region\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nnatural Warden darkness AllianceAlpha\nnatural ElderGuardian fatigue AllianceAlpha\nvanilla fatigue amplifier AllianceAlpha\nnatural Warden darkness AllianceBeta\nnatural ElderGuardian fatigue AllianceBeta\nvanilla fatigue amplifier AllianceBeta\nfirst region mobs survive natural aura ticks\nsecond region mobs survive natural aura ticks\nnative aura alliance callbacks observed\nnative caster dimension transfer\nnative transfer AllianceBeta world_nether 8.5\nstale Warden target rejected other dimension\nremote anger live handle retired other dimension\nremote anger UUID retained other dimension\nstale Creaking memory rejected other dimension\nstale retaliation attacker rejected other dimension\nremote Vex root owner unavailable other dimension\nEvoker and Vex alliance evaluation survives other dimension\nalliance predicate runs on both owners\nremote pet owner rules not executed other dimension WOLF\nremote pet owner UUID retained other dimension WOLF\npet retained other dimension WOLF\nalliance predicate runs on both owners\nremote pet owner rules not executed other dimension CAT\nremote pet owner UUID retained other dimension CAT\npet retained other dimension CAT\nalliance predicate runs on both owners\nremote pet owner rules not executed other dimension PARROT\nremote pet owner UUID retained other dimension PARROT\npet retained other dimension PARROT\nalliance predicate runs on both owners\nremote pet owner rules not executed other dimension NAUTILUS\nremote pet owner UUID retained other dimension NAUTILUS\npet retained other dimension NAUTILUS\nfangs live owner unavailable other dimension\nfangs native magic damage with remote owner other dimension\nfangs owner UUID retained other dimension\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nnative sword sweep damages local target beside remote-owned pets\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nnative mace knockback beside remote-owned pets\nlocal retaliation still uses vanilla selection\nlocal retaliation target retained\nnative piglin group alarm retains local target\npiglin alliance callback retirement stops group mutation\nalliance predicate runs on both owners\neffect source retirement stops old-owner application\neffect callback actually retired source\nalliance predicate runs on both owners\nElderGuardian appearance veto still suppresses fatigue\npotion target retirement vetoes mutation\nretired target effect map unchanged\nalliance predicate runs on both owners\nalliance callback retirement stops reverse evaluation\nalliance predicate runs on both owners\nCreaking source callback stops movement data continuation\npush callback retirement leaves velocity unchanged\nnative caster returns\nnative transfer AllianceBeta world 10.5\nalliance predicate runs on both owners\nVex root owner resumes after caster return\nowner alliance resumes WOLF\nowner alliance resumes CAT\nowner alliance resumes PARROT\nowner alliance resumes NAUTILUS\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nalliance predicate runs on both owners\nWarden anger resolves again after owner return\nowner UUID retained after return WOLF\nowner UUID retained after return CAT\nowner UUID retained after return PARROT\nowner UUID retained after return NAUTILUS\nclients remained connected after repeated transfers",
+      "observations": [
+        {
+          "type": "login",
+          "username": "AllianceBeta"
+        },
+        {
+          "type": "login",
+          "username": "AllianceAlpha"
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceBeta",
+          "id": 1,
+          "position": [
+            0.5,
+            -60,
+            3.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceAlpha",
+          "id": 1,
+          "position": [
+            6.5,
+            -60,
+            -4.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceBeta",
+          "id": 2,
+          "position": [
+            0.5,
+            -60,
+            3.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "AllianceBeta",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "AllianceAlpha",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceAlpha",
+          "id": 2,
+          "position": [
+            8.5,
+            4,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceBeta",
+          "id": 3,
+          "position": [
+            10.5,
+            4,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceBeta",
+          "id": 4,
+          "position": [
+            2056.5,
+            4,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceBeta",
+          "id": 5,
+          "position": [
+            8.5,
+            4,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "AllianceBeta",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "AllianceBeta",
+          "id": 6,
+          "position": [
+            10.5,
+            4,
+            8.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        }
+      ]
+    },
+    "native-restore": {
+      "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.3.build.024-beta.jar",
+      "jarSha256": "e5957f86a0238f1d74d2f6edb35b2239c79b60451d10b6bb0fc9849697ae84be",
+      "port": 63222,
+      "clients": [
+        {
+          "username": "RestoreOne",
+          "logins": 1,
+          "kicks": 0,
+          "disconnects": 0,
+          "teleports": 34,
+          "statsResets": 8,
+          "advancementResets": 12
+        },
+        {
+          "username": "RestoreTwo",
+          "logins": 1,
+          "kicks": 0,
+          "disconnects": 0,
+          "teleports": 37,
+          "statsResets": 8,
+          "advancementResets": 12
+        }
+      ],
+      "nativeComponentChecksPassed": true,
+      "publicTransactionExercised": true,
+      "publicTransactionAccepted": true,
+      "contractVersion": 1,
+      "scope": "Public prepare/apply/complete cycle 0: fresh on-disk backup, idempotence, store generation, exact player state, immutable source and successful resave\nPublic prepare/apply/complete cycle 1: fresh on-disk backup, idempotence, store generation, exact player state, immutable source and successful resave\nReal published-store rollback restored XP/PDC from the freshly captured rollback directory and allowed another snapshot\nTransfer veto after file publication failed explicitly; rollback and completion restored native state and reopened admission\nPlayers without a saved entry received fresh defaults in the explicit fallback world; rollback restored their original files/state\nNative admission drain, cancelled caller future and concurrent rollback: no early backup/publication, all work drained, fence reopened only by completion\nCompletion waited for native owned writer even after its caller cancelled; repeated completion returned the same committed decision\nActual native statistic-file flush failure aborted prepare and retained admission until explicit rollback/completion\nActual Windows file-sharing failure prevented native publication; failure retained admission, disallowed commit and recovered by real rollback\nDead connected player restored to saved health via native client respawn/reset without replacing the connection\nSleeping connected player safely detached from its current bed and restored to the saved awake state\nPrepared desert/red-sand generator and Nether generator bindings survived repeated restores; a newly generated target chunk retained its original biome/layers instead of the server's plains settings\nCancelled identities stayed cancelled; gameplay freeze was released and the final runtime snapshot succeeded without reconnect",
+      "events": [
+        {
+          "type": "login",
+          "username": "RestoreOne"
+        },
+        {
+          "type": "login",
+          "username": "RestoreTwo"
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 1,
+          "position": [
+            -3.5,
+            -60,
+            -14.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 1,
+          "position": [
+            3.5,
+            -60,
+            -7.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 2,
+          "position": [
+            4096.5,
+            90,
+            4096.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 2,
+          "position": [
+            32.5,
+            90,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 3,
+          "position": [
+            4096.5,
+            89.5875,
+            4096.6500000059605
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 3,
+          "position": [
+            32.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 4,
+          "position": [
+            4096.5,
+            90.5625,
+            4096.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 4,
+          "position": [
+            32.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 5,
+          "position": [
+            8.5,
+            90,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 6,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 6,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 5,
+          "position": [
+            4128.5,
+            90,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 6,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 6,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 7,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 7,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 8,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 8,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 6,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 9,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 6,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 9,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 10,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 10,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 11,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 11,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 7,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 12,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 7,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 12,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 13,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 13,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 14,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 14,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 7,
+          "zeros": 0
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 15,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 7,
+          "zeros": 0
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 15,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 16,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 16,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 17,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 17,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 8,
+          "zeros": 0
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 18,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 8,
+          "zeros": 0
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 18,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 19,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 19,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 20,
+          "position": [
+            0,
+            64,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 8,
+          "zeros": 8
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 20,
+          "position": [
+            0,
+            64,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 8,
+          "zeros": 8
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 21,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 8,
+          "zeros": 0
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 22,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 21,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 8,
+          "zeros": 0
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 22,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 23,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 23,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 24,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 24,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 8,
+          "zeros": 2
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 25,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 8,
+          "zeros": 2
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 25,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 26,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 26,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 27,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 27,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 7,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 28,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 7,
+          "zeros": 1
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 28,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 29,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 29,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 30,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 30,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 8,
+          "zeros": 2
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 31,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 8,
+          "zeros": 2
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 31,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 32,
+          "position": [
+            8.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 33,
+          "position": [
+            8.5,
+            90.6875,
+            31.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 34,
+          "position": [
+            8.5,
+            90.6875,
+            31.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 35,
+          "position": [
+            8.5,
+            90.5625,
+            31.5
+          ],
+          "rotation": [
+            -90,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 32,
+          "position": [
+            4128.5,
+            90.5625,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 33,
+          "position": [
+            4128.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 36,
+          "position": [
+            8.5,
+            89.5875,
+            32.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreOne",
+          "entries": 8,
+          "zeros": 2
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreOne",
+          "id": 34,
+          "position": [
+            4128.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "stats",
+          "username": "RestoreTwo",
+          "entries": 9,
+          "zeros": 3
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "RestoreTwo",
+          "id": 37,
+          "position": [
+            8.5,
+            89.5875,
+            32.650000005960464
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreTwo",
+          "reset": false
+        },
+        {
+          "type": "advancements",
+          "username": "RestoreOne",
+          "reset": false
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Protocol clients do not render a vanilla client UI.",
+    "MCC/MVE/TAB/LuckPerms full stack not rerun.",
+    "One planned normal Beta disconnect, no kick or forced reconnect.",
+    "No unrelated upstream migration."
+  ]
+}
