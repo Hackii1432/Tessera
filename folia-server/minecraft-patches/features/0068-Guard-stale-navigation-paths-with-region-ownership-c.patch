@@ -33,7 +33,7 @@ index e44814cfb6afb594456b8215bd13a92e93de2c85..4e8e3890504b470bae4c6f50f4c1ad7a
                  this.mob.getMoveControl().setWantedPosition(target.x, target.y, target.z, this.speedModifier);
              }
 diff --git a/net/minecraft/world/entity/ai/navigation/PathNavigation.java b/net/minecraft/world/entity/ai/navigation/PathNavigation.java
-index 34b71f5276a00dbbc375728246ae544953a54146..366448c39396dcc93567817f2f4a05628bc35ecd 100644
+index 4ca9178154745b65d08e777b794131f92ec81852..31ef8fa6804c0449cd067f7740460e6d98e112f3 100644
 --- a/net/minecraft/world/entity/ai/navigation/PathNavigation.java
 +++ b/net/minecraft/world/entity/ai/navigation/PathNavigation.java
 @@ -99,6 +99,13 @@ public abstract class PathNavigation {
@@ -68,7 +68,7 @@ index 34b71f5276a00dbbc375728246ae544953a54146..366448c39396dcc93567817f2f4a0562
          if (newPath == null) {
              this.path = null;
              return false;
-@@ -272,12 +290,14 @@ public abstract class PathNavigation {
+@@ -274,12 +292,14 @@ public abstract class PathNavigation {
      }
  
      public void tick() {
@@ -83,7 +83,7 @@ index 34b71f5276a00dbbc375728246ae544953a54146..366448c39396dcc93567817f2f4a0562
              if (this.canUpdatePath()) {
                  this.followThePath();
              } else if (this.path != null && !this.path.isDone()) {
-@@ -288,7 +308,7 @@ public abstract class PathNavigation {
+@@ -290,7 +310,7 @@ public abstract class PathNavigation {
                  }
              }
  
@@ -92,7 +92,7 @@ index 34b71f5276a00dbbc375728246ae544953a54146..366448c39396dcc93567817f2f4a0562
                  Vec3 target = this.path.getNextEntityPos(this.mob);
                  this.mob.getMoveControl().setWantedPosition(target.x, this.getGroundY(target), target.z, this.speedModifier);
              }
-@@ -300,6 +320,48 @@ public abstract class PathNavigation {
+@@ -302,6 +322,48 @@ public abstract class PathNavigation {
          return this.level.getBlockState(blockPos.below()).isAir() ? target.y : WalkNodeEvaluator.getFloorLevel(this.level, blockPos);
      }
  

@@ -32,6 +32,8 @@ import org.bukkit.block.data.Rotatable;
 import org.bukkit.block.data.Snowable;
 import org.bukkit.block.data.Waterlogged;
 import org.bukkit.block.data.type.AmethystCluster;
+import org.bukkit.block.data.type.Icicle;
+import org.bukkit.block.data.type.IceCrystal;
 import org.bukkit.block.data.type.Bamboo;
 import org.bukkit.block.data.type.Barrel;
 import org.bukkit.block.data.type.Bed;
@@ -592,6 +594,8 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
     SNORT_POTTERY_SHERD(-1),
     SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE(-1),
     SNOW_GOLEM_SPAWN_EGG(-1),
+    FROSTBITE_SPAWN_EGG(-1),
+    ICE_BALL(-1),
     SNOWBALL(-1),
     SNOWY_VILLAGE_MAP(-1),
     SPECTRAL_ARROW(-1),
@@ -846,6 +850,24 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
     CACTUS(-1, Ageable.class),
     CACTUS_FLOWER(-1),
     CAKE(-1, Cake.class),
+    CALCITE_PILLAR(-1, Orientable.class),
+    CALCITE_SLAB(-1, Slab.class),
+    CALCITE_STAIRS(-1, Stairs.class),
+    CALCITE_WALL(-1, Wall.class),
+    CHISELED_SOULSHALE(-1),
+    MUSIC_DISC_FLURRY(-1),
+    POLISHED_CALCITE(-1),
+    POLISHED_CALCITE_BRICK_SLAB(-1, Slab.class),
+    POLISHED_CALCITE_BRICK_STAIRS(-1, Stairs.class),
+    POLISHED_CALCITE_BRICK_WALL(-1, Wall.class),
+    POLISHED_CALCITE_BRICKS(-1),
+    POLISHED_CALCITE_SLAB(-1, Slab.class),
+    POLISHED_CALCITE_STAIRS(-1, Stairs.class),
+    POLISHED_CALCITE_WALL(-1, Wall.class),
+    SNOW_BRICK_SLAB(-1, Slab.class),
+    SNOW_BRICK_STAIRS(-1, Stairs.class),
+    SNOW_BRICK_WALL(-1, Wall.class),
+    SNOW_BRICKS(-1),
     CALCITE(-1),
     CALIBRATED_SCULK_SENSOR(-1, CalibratedSculkSensor.class),
     CAMPFIRE(-1, Campfire.class),
@@ -1418,6 +1440,14 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
     OXIDIZED_CUT_COPPER_SLAB(-1, Slab.class),
     OXIDIZED_CUT_COPPER_STAIRS(-1, Stairs.class),
     OXIDIZED_LIGHTNING_ROD(-1, LightningRod.class),
+    BRITTLE_ICE(-1, Ageable.class),
+    CHISELED_PACKED_ICE(-1),
+    PACKED_ICE_BRICK_WALL(-1, Wall.class),
+    PACKED_ICE_BRICK_SLAB(-1, Slab.class),
+    PACKED_ICE_BRICKS(-1),
+    PACKED_ICE_BRICK_STAIRS(-1, Stairs.class),
+    ICICLE(-1, Icicle.class),
+    ICE_CRYSTAL(-1, IceCrystal.class),
     PACKED_ICE(-1),
     PACKED_MUD(-1),
     PALE_HANGING_MOSS(-1, HangingMoss.class),

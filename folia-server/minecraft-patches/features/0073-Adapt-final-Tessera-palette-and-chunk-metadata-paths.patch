@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:05:34 +0100
+Subject: [PATCH] Adapt final Tessera palette and chunk metadata paths to
+ snapshot schemas
+
+
+diff --git a/io/papermc/paper/FeatureHooks.java b/io/papermc/paper/FeatureHooks.java
+index a47a610875b10de5b5db0184664531ad590828d1..35e226a650fb443fe30f4a627a45b30a8531c03b 100644
+--- a/io/papermc/paper/FeatureHooks.java
++++ b/io/papermc/paper/FeatureHooks.java
+@@ -293,8 +293,8 @@ public final class FeatureHooks {
+             return io.papermc.paper.world.chunk.ChunkGenerationState.OUTDATED;
+         }
+ 
+-        final net.minecraft.world.level.chunk.status.ChunkStatus status = data.read("Status", net.minecraft.world.level.chunk.status.ChunkStatus.CODEC).orElse(net.minecraft.world.level.chunk.status.ChunkStatus.EMPTY);
+-        final net.minecraft.world.level.levelgen.BelowZeroRetrogen retrogen = data.read("below_zero_retrogen", net.minecraft.world.level.levelgen.BelowZeroRetrogen.CODEC).orElse(null);
++        final net.minecraft.world.level.chunk.status.ChunkStatus status = data.read("status", net.minecraft.world.level.chunk.status.ChunkStatus.CODEC).orElse(net.minecraft.world.level.chunk.status.ChunkStatus.EMPTY);
++        final net.minecraft.world.level.levelgen.RetroGen retrogen = data.read("retrogen", net.minecraft.world.level.levelgen.RetroGen.CODEC).orElse(null);
+         if (retrogen == null) {
+             return status.isOrAfter(net.minecraft.world.level.chunk.status.ChunkStatus.FULL)
+                 ? io.papermc.paper.world.chunk.ChunkGenerationState.GENERATED
+diff --git a/net/minecraft/world/level/chunk/PalettedContainer.java b/net/minecraft/world/level/chunk/PalettedContainer.java
+index 6426c26ea8c43b64e16faa6b09904286220a2ae8..3ac509b52e68444cf8256ef0d06909833694adaf 100644
+--- a/net/minecraft/world/level/chunk/PalettedContainer.java
++++ b/net/minecraft/world/level/chunk/PalettedContainer.java
+@@ -152,7 +152,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+         this.presetValues = null; // Paper - Anti-Xray; generation initializers are biome palettes
+         this.strategy = strategy;
+         this.data = this.createOrReuseData(null, dataBits);
+-        this.updateData(this.data); // Paper - optimise palette reads
+     }
+ 
+     public static <T> PalettedContainer<T> fromInitializer(final Strategy<T> strategy, final PalettedContainer.Initializer<T> initializer) {
+@@ -167,7 +166,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+             }
+         }
+ 
+-        result.updateData(result.data); // Paper - publish the populated palette for fast reads, including single-value initializers
+         return result;
+     }
+ 

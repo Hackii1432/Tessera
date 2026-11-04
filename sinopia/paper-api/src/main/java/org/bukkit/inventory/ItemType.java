@@ -518,6 +518,42 @@ public interface ItemType extends Keyed, Translatable, net.kyori.adventure.trans
 
     ItemType.Typed<ItemMeta> CAKE = getItemType("cake");
 
+    ItemType.Typed<ItemMeta> CALCITE_PILLAR = getItemType("calcite_pillar");
+
+    ItemType.Typed<ItemMeta> CALCITE_SLAB = getItemType("calcite_slab");
+
+    ItemType.Typed<ItemMeta> CALCITE_STAIRS = getItemType("calcite_stairs");
+
+    ItemType.Typed<ItemMeta> CALCITE_WALL = getItemType("calcite_wall");
+
+    ItemType.Typed<ItemMeta> CHISELED_SOULSHALE = getItemType("chiseled_soulshale");
+
+    ItemType.Typed<ItemMeta> MUSIC_DISC_FLURRY = getItemType("music_disc_flurry");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE = getItemType("polished_calcite");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_BRICK_SLAB = getItemType("polished_calcite_brick_slab");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_BRICK_STAIRS = getItemType("polished_calcite_brick_stairs");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_BRICK_WALL = getItemType("polished_calcite_brick_wall");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_BRICKS = getItemType("polished_calcite_bricks");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_SLAB = getItemType("polished_calcite_slab");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_STAIRS = getItemType("polished_calcite_stairs");
+
+    ItemType.Typed<ItemMeta> POLISHED_CALCITE_WALL = getItemType("polished_calcite_wall");
+
+    ItemType.Typed<ItemMeta> SNOW_BRICK_SLAB = getItemType("snow_brick_slab");
+
+    ItemType.Typed<ItemMeta> SNOW_BRICK_STAIRS = getItemType("snow_brick_stairs");
+
+    ItemType.Typed<ItemMeta> SNOW_BRICK_WALL = getItemType("snow_brick_wall");
+
+    ItemType.Typed<ItemMeta> SNOW_BRICKS = getItemType("snow_bricks");
+
     ItemType.Typed<ItemMeta> CALCITE = getItemType("calcite");
 
     ItemType.Typed<BlockStateMeta> CALIBRATED_SCULK_SENSOR = getItemType("calibrated_sculk_sensor");
@@ -2131,6 +2167,26 @@ public interface ItemType extends Keyed, Translatable, net.kyori.adventure.trans
     ItemType.Typed<ItemMeta> OXIDIZED_CUT_COPPER_STAIRS = getItemType("oxidized_cut_copper_stairs");
 
     ItemType.Typed<ItemMeta> OXIDIZED_LIGHTNING_ROD = getItemType("oxidized_lightning_rod");
+
+    ItemType.Typed<ItemMeta> BRITTLE_ICE = getItemType("brittle_ice");
+
+    ItemType.Typed<ItemMeta> CHISELED_PACKED_ICE = getItemType("chiseled_packed_ice");
+
+    ItemType.Typed<SpawnEggMeta> FROSTBITE_SPAWN_EGG = getItemType("frostbite_spawn_egg");
+
+    ItemType.Typed<ItemMeta> ICE_BALL = getItemType("ice_ball");
+
+    ItemType.Typed<ItemMeta> ICE_CRYSTAL = getItemType("ice_crystal");
+
+    ItemType.Typed<ItemMeta> ICICLE = getItemType("icicle");
+
+    ItemType.Typed<ItemMeta> PACKED_ICE_BRICK_SLAB = getItemType("packed_ice_brick_slab");
+
+    ItemType.Typed<ItemMeta> PACKED_ICE_BRICK_STAIRS = getItemType("packed_ice_brick_stairs");
+
+    ItemType.Typed<ItemMeta> PACKED_ICE_BRICK_WALL = getItemType("packed_ice_brick_wall");
+
+    ItemType.Typed<ItemMeta> PACKED_ICE_BRICKS = getItemType("packed_ice_bricks");
 
     ItemType.Typed<ItemMeta> PACKED_ICE = getItemType("packed_ice");
 

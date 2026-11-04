@@ -139,6 +139,11 @@ nicht versehentlich übernommen. Generierter Minecraft-Quellcode wird niemals
 exportiert. Ein Capture schreibt einen lokalen Kontroll-Commit nur im
 generierten Arbeitsbereich, nicht in Tesseras Hauptrepository.
 
+Die Sauberkeitsprüfung des Minecraft-Arbeitsrepositories berücksichtigt dessen
+Git-Zeilenendenkonfiguration, damit reguläre Windows-CRLF-Checkouts erkannt
+werden. Die erzeugten Sinopia-Snapshots verwenden weiterhin ihre festgelegte
+Zeilenendenkonfiguration für reproduzierbare Revisionen.
+
 Wenn sich `sinopia/` seit der Erstellung bzw. letzten Übernahme verändert hat,
 wird die Übernahme verweigert. Die Änderungen müssen dann bewusst zusammengeführt
 werden. Ein Arbeitsbereich auf einer anderen Basis wird ebenfalls nicht

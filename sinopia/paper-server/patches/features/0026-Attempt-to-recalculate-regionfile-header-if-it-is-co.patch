@@ -800,10 +800,10 @@ index 590bd1ca60956e5c5be58481f97401e55f9e1aeb..4e0c9fa1eecfa9f21285b7911e25830b
          return new RegionStorageInfo(this.level, this.dimension, this.type + suffix);
      }
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index 1bfb83a0194bf5d802370ae53d4cbfeca0069584..3781b2707163357bae5f5482694c94a927b54d58 100644
+index f8c3a1ac82b6301d7f1e41f7ef754e77d8b7f17d..2aa7cd817a8b311974d0a33076fb3eb4664b3aab 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -119,6 +119,18 @@ public record SerializableChunkData(
+@@ -137,6 +137,18 @@ public record SerializableChunkData(
          }
      }
      // Paper end - guard against serializing mismatching coordinates
@@ -822,14 +822,14 @@ index 1bfb83a0194bf5d802370ae53d4cbfeca0069584..3781b2707163357bae5f5482694c94a9
  
      // Paper start - Do not let the server load chunks from newer versions
      private static final int CURRENT_DATA_VERSION = net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version();
-@@ -526,7 +538,7 @@ public record SerializableChunkData(
+@@ -559,7 +571,7 @@ public record SerializableChunkData(
          tag.putInt("xPos", this.chunkPos.x());
          tag.putInt("yPos", this.minSectionY);
          tag.putInt("zPos", this.chunkPos.z());
 -        tag.putLong("LastUpdate", this.lastUpdateTime);
 +        tag.putLong("LastUpdate", this.lastUpdateTime); // Paper - Diff on change
          tag.putLong("InhabitedTime", this.inhabitedTime);
-         tag.putString("Status", BuiltInRegistries.CHUNK_STATUS.getKey(this.chunkStatus).toString());
+         tag.putString("status", BuiltInRegistries.CHUNK_STATUS.getKey(this.chunkStatus).toString());
          tag.storeNullable("blending_data", BlendingData.Packed.CODEC, this.blendingData);
 diff --git a/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java b/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java
 index df4f03f3a346e0ab0074757b3a077b2407135ac3..0b0265c8d4cb70aef758c1b443d007ef8d6c282b 100644

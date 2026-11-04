@@ -2321,7 +2321,7 @@ index 0000000000000000000000000000000000000000..33cd90c30c22200a4e1ae64f40a0bf78
 +    }
 +}
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 9eed4954c5604043660f55b4a146b46f43f9d34c..5275e0c0268ce4c34c97c07c9df986ff781464d9 100644
+index a97d010facfc7370bf239afd40b3eebee92de452..757a07dedb8c5737d81f61b9e4996f3161536e21 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -236,6 +236,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -2332,7 +2332,7 @@ index 9eed4954c5604043660f55b4a146b46f43f9d34c..5275e0c0268ce4c34c97c07c9df986ff
  
      @Override
      public @Nullable LevelChunk getChunkIfLoaded(int x, int z) {
-@@ -3037,6 +3038,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -3034,6 +3035,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          return this.debugSynchronizers;
      }
  
@@ -2347,10 +2347,10 @@ index 9eed4954c5604043660f55b4a146b46f43f9d34c..5275e0c0268ce4c34c97c07c9df986ff
          return toLevel.dimension() != Level.NETHER || this.getGameRules().get(GameRules.ALLOW_ENTERING_NETHER_USING_PORTALS);
      }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 1df11298a56e63fa394741eb14f1476a76c43127..48a130fed7f9b7dace08ad17d51cbe529ae8c061 100644
+index 906c3f8e0f5ca368574f26e037ec41b9a3a183b8..1492ae6afc242e5d15d3263edf1d2cdedd912dfc 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -2169,6 +2169,17 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -2157,6 +2157,17 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          return this.palettedContainerFactory;
      }
  
@@ -2369,10 +2369,10 @@ index 1df11298a56e63fa394741eb14f1476a76c43127..48a130fed7f9b7dace08ad17d51cbe52
          NONE("none"),
          BLOCK("block"),
 diff --git a/net/minecraft/world/level/block/RedstoneWireBlock.java b/net/minecraft/world/level/block/RedstoneWireBlock.java
-index 9aac9443be8bfd0d49043989b3da222f132eb463..ede64a0afbcdc41e60c3f2f5917c89f09b888433 100644
+index 11b204ecccb9515b6f7f5b5cccdb34b7ee8bb913..d9e134ddfb5c8f7443ebcb6e82d165b658a37a3e 100644
 --- a/net/minecraft/world/level/block/RedstoneWireBlock.java
 +++ b/net/minecraft/world/level/block/RedstoneWireBlock.java
-@@ -262,7 +262,7 @@ public class RedstoneWireBlock extends Block {
+@@ -259,7 +259,7 @@ public class RedstoneWireBlock extends Block {
          return relativeState.isFaceSturdy(level, relativePos, Direction.UP) || relativeState.is(Blocks.HOPPER);
      }
  
@@ -2381,7 +2381,7 @@ index 9aac9443be8bfd0d49043989b3da222f132eb463..ede64a0afbcdc41e60c3f2f5917c89f0
      // The bulk of the new functionality is found in RedstoneWireTurbo.java
      io.papermc.paper.redstone.RedstoneWireTurbo turbo = new io.papermc.paper.redstone.RedstoneWireTurbo(this);
  
-@@ -346,7 +346,13 @@ public class RedstoneWireBlock extends Block {
+@@ -343,7 +343,13 @@ public class RedstoneWireBlock extends Block {
      @Override
      protected void onPlace(final BlockState state, final Level level, final BlockPos pos, final BlockState oldState, final boolean movedByPiston) {
          if (!oldState.is(state.getBlock()) && !level.isClientSide()) {
@@ -2396,7 +2396,7 @@ index 9aac9443be8bfd0d49043989b3da222f132eb463..ede64a0afbcdc41e60c3f2f5917c89f0
  
              for (Direction direction : Direction.Plane.VERTICAL) {
                  level.updateNeighborsAt(pos.relative(direction), this);
-@@ -363,7 +369,13 @@ public class RedstoneWireBlock extends Block {
+@@ -360,7 +366,13 @@ public class RedstoneWireBlock extends Block {
                  level.updateNeighborsAt(pos.relative(direction), this);
              }
  
@@ -2411,7 +2411,7 @@ index 9aac9443be8bfd0d49043989b3da222f132eb463..ede64a0afbcdc41e60c3f2f5917c89f0
              this.updateNeighborsOfNeighboringWires(level, pos);
          }
      }
-@@ -388,9 +400,15 @@ public class RedstoneWireBlock extends Block {
+@@ -385,9 +397,15 @@ public class RedstoneWireBlock extends Block {
          final BlockState state, final Level level, final BlockPos pos, final Block block, final @Nullable Orientation orientation, final boolean movedByPiston
      ) {
          if (!level.isClientSide()) {

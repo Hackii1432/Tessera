@@ -4,38 +4,38 @@ import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import path from 'node:path';
 import {connectPlayer} from './client.mjs';
+import {copyBootstrapCache} from './bootstrap-cache.mjs';
+import {createHash} from 'node:crypto';
+import net from 'node:net';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const java = process.argv[2];
-if (!java) throw Error('Usage: node smoke-tests/runtime-snapshot/run.mjs <absolute Java 25 executable>');
+const jar = process.argv[3] && path.resolve(process.argv[3]);
+if (!java || (!process.env.SNAPSHOT_SMOKE_DEV_JAR && !jar)) throw Error('Usage: node smoke-tests/runtime-snapshot/run.mjs <absolute Java 25 executable> <server.jar>');
 const work = path.join(repo, 'build', 'snapshot-smoke-' + Date.now());
-const port = Number(process.env.SNAPSHOT_SMOKE_PORT || 25584);
+const reservation = net.createServer();
+await new Promise((resolve, reject) => { reservation.once('error', reject); reservation.listen(Number(process.env.SNAPSHOT_SMOKE_PORT || 0), '127.0.0.1', resolve); });
+const port = reservation.address().port;
+await new Promise(resolve => reservation.close(resolve));
 const levelName = 'tessera_snapshot_root'; // Deliberately not the conventional "world" folder.
 const flat = JSON.stringify({biome: 'minecraft:plains', lakes: false, features: false, structure_overrides: [],
   layers: [{block: 'minecraft:bedrock', height: 1}, {block: 'minecraft:dirt', height: 2}, {block: 'minecraft:grass_block', height: 1}]});
 mkdirSync(path.join(work, 'plugins'), {recursive: true});
+writeFileSync(path.join(work, '.tessera-disposable-fixture'), 'Isolated runtime snapshot fixture; no production worlds.\n');
 writeFileSync(path.join(work, 'eula.txt'), 'eula=true\n');
-writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nlevel-name=${levelName}\nonline-mode=false\nenforce-secure-profile=false\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\n`);
+writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nlevel-name=${levelName}\nonline-mode=false\nwhite-list=false\nenforce-secure-profile=false\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\n`);
 for (const directory of ['datapacks', 'generated', 'resourcepacks']) {
   mkdirSync(path.join(work, levelName, directory), {recursive: true});
   writeFileSync(path.join(work, levelName, directory, 'snapshot-marker.txt'), directory);
 }
 writeFileSync(path.join(work, levelName, 'snapshot-root-marker.txt'), 'shared root');
 copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-// Reuse the locally available vanilla bootstrap cache, if present.
-for (const prior of ['selector-smoke', 'dragon-region-smoke']) {
-  const cache = path.join(repo, 'build', prior, 'cache');
-  if (existsSync(cache)) {
-    mkdirSync(path.join(work, 'cache'), {recursive: true});
-    for (const file of readdirSync(cache).filter(n => n.endsWith('.jar'))) copyFileSync(path.join(cache, file), path.join(work, 'cache', file));
-    break;
-  }
-}
-console.log('SMOKE_WORKDIR', work);
+copyBootstrapCache(repo, work);
+console.log('SMOKE_WORKDIR', work, 'JAR', jar, 'SHA256', jar ? createHash('sha256').update(readFileSync(jar)).digest('hex') : 'development classpath');
 const devJar = process.env.SNAPSHOT_SMOKE_DEV_JAR;
 const launch = devJar ? ['-cp', [devJar, ...readdirSync(process.env.SNAPSHOT_SMOKE_LIBRARIES, {recursive: true})
   .filter(n => n.endsWith('.jar')).map(n => path.join(process.env.SNAPSHOT_SMOKE_LIBRARIES, n))].join(path.delimiter), 'org.bukkit.craftbukkit.Main']
-  : ['-jar', path.join(repo, 'build/libs/tessera-server-26.2.build.017-stable.jar')];
+  : ['-jar', jar];
 const server = spawn(java, ['-Xms512M', '-Xmx2G', ...launch, '--nogui'], {
   cwd: work, windowsHide: true, env: {...process.env, TESSERA_SMOKE_MODE: 'snapshot-online'}, stdio: ['pipe', 'pipe', 'pipe']
 });

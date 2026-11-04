@@ -494,6 +494,9 @@ public final class BiomeKeys {
      */
     public static final TypedKey<Biome> WOODED_BADLANDS = create(key("wooded_badlands"));
 
+    /** The snapshot ice caves biome. */
+    public static final TypedKey<Biome> ICE_CAVES = create(key("ice_caves"));
+
     private BiomeKeys() {
     }
 

@@ -55,7 +55,7 @@ index 987bf797c7b241d74929bbed41bed3ca9d3e4158..46d654fa2286c760a00e5de130d7cdd3
  
              if (buffer.writerIndex() != buffer.capacity()) {
 diff --git a/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java b/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
-index be30d31270a9080faf4e785ca9614f55f64bf714..79d6f5b6d3bd2d80362749c276d7df49afbb129e 100644
+index 5ad2cf01a0f67c057fd5d4b164389e33e51da5e8..fae12daff63c155fbca071a142d7ca3c45e3e50d 100644
 --- a/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
 +++ b/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
 @@ -50,13 +50,23 @@ public class ClientboundLevelChunkPacketData {
@@ -80,7 +80,7 @@ index be30d31270a9080faf4e785ca9614f55f64bf714..79d6f5b6d3bd2d80362749c276d7df49
 +            chunkPacketInfo.setBuffer(this.buffer);
 +        }
 +        extractChunkData(new FriendlyByteBuf(this.getWriteBuffer()), levelChunk, chunkPacketInfo);
-         this.blockEntitiesData = Lists.newArrayList();
+         this.blockEntitiesData = new java.util.ArrayList<>();
          int totalTileEntities = 0; // Paper - Handle oversized block entities in chunks
  
 @@ -98,9 +108,17 @@ public class ClientboundLevelChunkPacketData {
@@ -186,23 +186,23 @@ index 4e84e0b8672a07132f72d5ed8f5737f87070229a..e39089f1c39b17baebeee3a06841aaa6
      @Override
      public PacketType<ClientboundLevelChunkWithLightPacket> type() {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index b20b1188c1018afe65cc80f1e9f774c00dc3c66e..7b285200cac0f114566862f18626d85e682e2776 100644
+index 9699c9157c27b94bbd74d6de2dd8a1e9dae3ed1e..ab93efbc538f0915a20a704b9284e2112474926f 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -634,7 +634,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -632,7 +632,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          savedDataStorage.set(io.papermc.paper.world.saveddata.PaperWorldPDC.TYPE, loadedWorldData.pdc() == null ? io.papermc.paper.world.saveddata.PaperWorldPDC.TYPE.constructor().get() : loadedWorldData.pdc());
          final GameRules gameRules = new GameRules(server.getWorldData().enabledFeatures(), savedDataStorage.computeIfAbsent(net.minecraft.world.level.gamerules.GameRuleMap.TYPE));
          this.gameRules = gameRules;
--        super(levelData, dimension, server.registryAccess(), levelStem.type(), false, isDebug, biomeZoomSeed, server.getMaxChainedNeighborUpdates(), loadedWorldData.bukkitName(), gen, biomeProvider, env, spigotConfig -> server.paperConfigurations.createWorldConfig(io.papermc.paper.configuration.PaperConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), spigotConfig, server.registryAccess(), gameRules))); // Paper - create paper world configs
-+        super(levelData, dimension, server.registryAccess(), levelStem.type(), false, isDebug, biomeZoomSeed, server.getMaxChainedNeighborUpdates(), loadedWorldData.bukkitName(), gen, biomeProvider, env, spigotConfig -> server.paperConfigurations.createWorldConfig(io.papermc.paper.configuration.PaperConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), spigotConfig, server.registryAccess(), gameRules)), executor); // Paper - create paper world configs // Paper - Anti-Xray - Pass executor
+-        super(levelData, dimension, server.registryAccess(), levelStem.type(), false, server.getMaxChainedNeighborUpdates(), loadedWorldData.bukkitName(), gen, biomeProvider, env, spigotConfig -> server.paperConfigurations.createWorldConfig(io.papermc.paper.configuration.PaperConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), spigotConfig, server.registryAccess(), gameRules))); // Paper - create paper world configs
++        super(levelData, dimension, server.registryAccess(), levelStem.type(), false, server.getMaxChainedNeighborUpdates(), loadedWorldData.bukkitName(), gen, biomeProvider, env, spigotConfig -> server.paperConfigurations.createWorldConfig(io.papermc.paper.configuration.PaperConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), spigotConfig, server.registryAccess(), gameRules)), executor); // Paper - create paper world configs // Paper - Anti-Xray - Pass executor
          this.weatherData = savedDataStorage.computeIfAbsent(WeatherData.TYPE);
          this.weatherData.setLevel(this);
          this.typeKey = typeKey;
 diff --git a/net/minecraft/server/level/ServerPlayerGameMode.java b/net/minecraft/server/level/ServerPlayerGameMode.java
-index 1d684a119b8d6078fa482693701e9a73f3c84ff0..531fbc713057bd1ac3ba60c93cb0c49f3d58a966 100644
+index 755968e51df8b0b53a1796812d30ba5493984f9e..cad6c0b70026c613ffe7b0a0176104ce82f66b8e 100644
 --- a/net/minecraft/server/level/ServerPlayerGameMode.java
 +++ b/net/minecraft/server/level/ServerPlayerGameMode.java
-@@ -325,6 +325,7 @@ public class ServerPlayerGameMode {
+@@ -327,6 +327,7 @@ public class ServerPlayerGameMode {
                  this.abortDestroyBlock(pos, sequence);
              }
          }
@@ -211,7 +211,7 @@ index 1d684a119b8d6078fa482693701e9a73f3c84ff0..531fbc713057bd1ac3ba60c93cb0c49f
  
      private void abortDestroyBlock(final BlockPos pos, final int sequence) {
 diff --git a/net/minecraft/server/network/PlayerChunkSender.java b/net/minecraft/server/network/PlayerChunkSender.java
-index 22b10500ef74694243a4fec40822bb54ef96cc0c..196c01fe5f200ed57e6f23e0939cac616305571a 100644
+index d12e62ce2f48aa91f37e6ded136e182f21a68d07..ecb8dd1eee1d0f8fd205a7e04ae26f3fdae843b8 100644
 --- a/net/minecraft/server/network/PlayerChunkSender.java
 +++ b/net/minecraft/server/network/PlayerChunkSender.java
 @@ -79,7 +79,10 @@ public class PlayerChunkSender {
@@ -227,10 +227,10 @@ index 22b10500ef74694243a4fec40822bb54ef96cc0c..196c01fe5f200ed57e6f23e0939cac61
          if (io.papermc.paper.event.packet.PlayerChunkLoadEvent.getHandlerList().getRegisteredListeners().length > 0) {
              new io.papermc.paper.event.packet.PlayerChunkLoadEvent(new org.bukkit.craftbukkit.CraftChunk(chunk), connection.getPlayer().getBukkitEntity()).callEvent();
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index f4e2261a0ffb1d763c1e6a7b353b181178434471..42fd84f078eb3268d820de8f211e78023eab85f9 100644
+index 1e7c9ff20e9b44b800b487648a6eb0698c3ef316..dc2c52c67766ea62f1a80712e6b3a8225b296254 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -334,7 +334,7 @@ public abstract class PlayerList {
+@@ -333,7 +333,7 @@ public abstract class PlayerList {
                  .getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
              player.connection.send(new net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(
                  new net.minecraft.world.level.chunk.EmptyLevelChunk(level, player.chunkPosition(), plains),
@@ -240,10 +240,10 @@ index f4e2261a0ffb1d763c1e6a7b353b181178434471..42fd84f078eb3268d820de8f211e7802
          }
          // Paper end - Send empty chunk
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 48a130fed7f9b7dace08ad17d51cbe529ae8c061..bd9823d842261242dda70e850980cc000ff1d0cf 100644
+index 1492ae6afc242e5d15d3263edf1d2cdedd912dfc..f76a178349f3df515c0ffccf3492850038aecfc0 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -144,6 +144,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -141,6 +141,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      private long subTickCount;
  
      // CraftBukkit start
@@ -251,7 +251,7 @@ index 48a130fed7f9b7dace08ad17d51cbe529ae8c061..bd9823d842261242dda70e850980cc00
      private final CraftWorld world;
      public org.bukkit.generator.@Nullable ChunkGenerator generator;
  
-@@ -835,7 +836,8 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -830,7 +831,8 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          org.bukkit.generator.@Nullable BiomeProvider biomeProvider, // Paper
          org.bukkit.World.Environment environment, // Paper
          java.util.function.Function<org.spigotmc.SpigotWorldConfig, // Spigot - create per world config
@@ -261,7 +261,7 @@ index 48a130fed7f9b7dace08ad17d51cbe529ae8c061..bd9823d842261242dda70e850980cc00
      ) {
          // Paper start - getblock optimisations - cache world height/sections
          final DimensionType dimType = dimensionTypeRegistration.value();
-@@ -870,6 +872,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -863,6 +865,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          this.palettedContainerFactory = PalettedContainerFactory.create(registryAccess);
          this.damageSources = new DamageSources(registryAccess);
          this.entityLookup = new ca.spottedleaf.moonrise.patches.chunk_system.level.entity.dfl.DefaultEntityLookup(this); // Paper - rewrite chunk system
@@ -269,7 +269,7 @@ index 48a130fed7f9b7dace08ad17d51cbe529ae8c061..bd9823d842261242dda70e850980cc00
      }
  
      public int getNextEntityId() {
-@@ -1085,6 +1088,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1074,6 +1077,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          }
          // CraftBukkit end - capture blockstates
          BlockState oldState = chunk.setBlockState(pos, blockState, updateFlags);
@@ -278,7 +278,7 @@ index 48a130fed7f9b7dace08ad17d51cbe529ae8c061..bd9823d842261242dda70e850980cc00
              // CraftBukkit start - remove blockstate if failed (or the same)
              if (this.captureBlockStates && captured) {
 diff --git a/net/minecraft/world/level/chunk/ChunkAccess.java b/net/minecraft/world/level/chunk/ChunkAccess.java
-index 807529f25ed0ef03beef6746f706d8a215e2b54c..d0d435f53683bae1a4c333aed18cc36c9797a188 100644
+index 01520841be53a8d5333488862a1067fa999dbfc1..7cd4dc77ba14dc9c90d681c59314031f15e9565d 100644
 --- a/net/minecraft/world/level/chunk/ChunkAccess.java
 +++ b/net/minecraft/world/level/chunk/ChunkAccess.java
 @@ -159,7 +159,7 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
@@ -304,10 +304,10 @@ index 807529f25ed0ef03beef6746f706d8a215e2b54c..d0d435f53683bae1a4c333aed18cc36c
          }
      }
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index 0e5869aaeac4063fbd3e985feda290cc43a578e6..af4106497a69f9b311970197016c6157475a7d85 100644
+index 772f3373520fa941162a8c413b2be1d1f88253b5..a1f842a64b699d57519e70201e4c816dc80e4c1b 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -150,7 +150,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -149,7 +149,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
          final LevelChunk.@Nullable PostLoadProcessor postLoad,
          final @Nullable BlendingData blendingData
      ) {
@@ -317,7 +317,7 @@ index 0e5869aaeac4063fbd3e985feda290cc43a578e6..af4106497a69f9b311970197016c6157
          this.gameEventListenerRegistrySections = new Int2ObjectOpenHashMap<>();
  
 diff --git a/net/minecraft/world/level/chunk/LevelChunkSection.java b/net/minecraft/world/level/chunk/LevelChunkSection.java
-index b2c6bcb8d82fc01bf4e8540c6d9f6bc94feb3659..dc0270de6d13b7b6fc5de463fab05e9cca842480 100644
+index 3ed336382f86ce5a16f14ac04a2ed54daf26c4c5..e7bd04f4da3aec717a1585ef040b734b7e3fd860 100644
 --- a/net/minecraft/world/level/chunk/LevelChunkSection.java
 +++ b/net/minecraft/world/level/chunk/LevelChunkSection.java
 @@ -56,8 +56,14 @@ public class LevelChunkSection implements ca.spottedleaf.moonrise.patches.block_
@@ -336,7 +336,7 @@ index b2c6bcb8d82fc01bf4e8540c6d9f6bc94feb3659..dc0270de6d13b7b6fc5de463fab05e9c
          this.biomes = containerFactory.createForBiomes();
      }
  
-@@ -279,11 +285,17 @@ public class LevelChunkSection implements ca.spottedleaf.moonrise.patches.block_
+@@ -277,11 +283,17 @@ public class LevelChunkSection implements ca.spottedleaf.moonrise.patches.block_
          this.biomes = biomes;
      }
  
@@ -357,7 +357,7 @@ index b2c6bcb8d82fc01bf4e8540c6d9f6bc94feb3659..dc0270de6d13b7b6fc5de463fab05e9c
  
      public int getSerializedSize() {
 diff --git a/net/minecraft/world/level/chunk/PalettedContainer.java b/net/minecraft/world/level/chunk/PalettedContainer.java
-index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15a714cbb9 100644
+index 67fa478a0f4d34a4728f8db534dd460ab0b53947..aac00d6e8a921df33f4016055f2f09aa329a8ca0 100644
 --- a/net/minecraft/world/level/chunk/PalettedContainer.java
 +++ b/net/minecraft/world/level/chunk/PalettedContainer.java
 @@ -26,6 +26,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
@@ -391,7 +391,7 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
          return codec(elementCodec, strategy, defaultValue, unpacker);
      }
  
-@@ -91,19 +99,57 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -91,23 +99,64 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
      }
      // Paper end - optimise palette reads
  
@@ -442,16 +442,43 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
  
 +    @Deprecated @io.papermc.paper.annotation.DoNotUse // Paper - Anti-Xray
      public PalettedContainer(final T initialValue, final Strategy<T> strategy) {
-+        // Paper start - Anti-Xray - Add preset values
-+        this(initialValue, strategy, null);
+-        this(initialValue, strategy, 0);
++        this(initialValue, strategy, 0, null);
+     }
+ 
+     public PalettedContainer(final T initialValue, final Strategy<T> strategy, final int dataBits) {
++        this(initialValue, strategy, dataBits, null);
 +    }
++
 +    public PalettedContainer(final T initialValue, final Strategy<T> strategy, final T @Nullable [] presetValues) {
-+        this.presetValues = presetValues;
-+        // Paper end - Anti-Xray
++        this(initialValue, strategy, 0, presetValues);
++    }
++
++    public PalettedContainer(final T initialValue, final Strategy<T> strategy, final int dataBits, final T @Nullable [] presetValues) {
++        this.presetValues = presetValues; // Paper - Anti-Xray
          this.strategy = strategy;
-         this.data = this.createOrReuseData(null, 0);
+         this.data = this.createOrReuseData(null, dataBits);
          this.data.palette.idFor(initialValue, this);
-@@ -123,15 +169,39 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -115,8 +164,10 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+     }
+ 
+     private PalettedContainer(final Strategy<T> strategy, final int dataBits) {
++        this.presetValues = null; // Paper - Anti-Xray; generation initializers are biome palettes
+         this.strategy = strategy;
+         this.data = this.createOrReuseData(null, dataBits);
++        this.updateData(this.data); // Paper - optimise palette reads
+     }
+ 
+     public static <T> PalettedContainer<T> fromInitializer(final Strategy<T> strategy, final PalettedContainer.Initializer<T> initializer) {
+@@ -131,6 +182,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+             }
+         }
+ 
++        result.updateData(result.data); // Paper - publish the populated palette for fast reads, including single-value initializers
+         return result;
+     }
+ 
+@@ -147,15 +199,39 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
          return new PalettedContainer.Data<>(dataConfiguration, storage, palette);
      }
  
@@ -493,7 +520,7 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
  
      public synchronized T getAndSet(final int x, final int y, final int z, final T value) { // Paper - synchronize
          this.acquire();
-@@ -201,24 +271,38 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -241,24 +317,38 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
              buffer.readFixedSizeLongArray(newData.storage.getRaw());
              this.data = newData;
              this.updateData(this.data); // Paper - optimise palette reads
@@ -534,7 +561,7 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
          List<T> paletteEntries = discData.paletteEntries();
          int entryCount = strategy.entryCount();
          Configuration storedConfiguration = strategy.getConfigurationForPaletteSize(paletteEntries.size());
-@@ -257,7 +341,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -297,7 +387,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
              }
          }
  
@@ -543,7 +570,7 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
      }
  
      @Override
-@@ -330,12 +414,12 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -374,12 +464,12 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
  
      @Override
      public PalettedContainer<T> copy() {
@@ -558,7 +585,7 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
      }
  
      @Override
-@@ -418,9 +502,16 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -467,9 +557,16 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
              return 1 + this.palette.getSerializedSize(globalMap) + this.storage.getRaw().length * 8;
          }
  
@@ -577,17 +604,19 @@ index 8c1e67f3d8172f9b75b2e671e155a91d3713f255..d7a1bfef9ecc1004eef13efc29144b15
          }
  
 diff --git a/net/minecraft/world/level/chunk/PalettedContainerFactory.java b/net/minecraft/world/level/chunk/PalettedContainerFactory.java
-index 9977331d182cbc592f00006aabce23f0f69d2393..cd20a791b101548367ed53080f78e78bc7aa5d39 100644
+index a030df4bc898fc254d984ea9ebf55ae6c3ca1ec5..228aa588e34c4a7d1eb4e3b3e5810ac99659c2fa 100644
 --- a/net/minecraft/world/level/chunk/PalettedContainerFactory.java
 +++ b/net/minecraft/world/level/chunk/PalettedContainerFactory.java
-@@ -29,19 +29,31 @@ public record PalettedContainerFactory(
+@@ -37,18 +37,29 @@ public record PalettedContainerFactory(
          return new PalettedContainerFactory(
              blockStateStrategy,
              defaultBlockState,
 -            PalettedContainer.codecRW(BlockState.CODEC, blockStateStrategy, defaultBlockState),
-+            PalettedContainer.codecRW(BlockState.CODEC, blockStateStrategy, defaultBlockState, null), // Paper - Anti-Xray
-             biomeStrategy,
++            PalettedContainer.codecRW(BlockState.CODEC, blockStateStrategy, defaultBlockState, null),
              defaultBiome,
+             noiseBiomeStrategy,
+             PalettedContainer.codecRO(biomes.holderByNameCodec(), noiseBiomeStrategy, defaultBiome),
+             biomeStrategy,
              PalettedContainer.codecRO(biomes.holderByNameCodec(), biomeStrategy, defaultBiome)
 -            , PalettedContainer.codecRW(biomes.holderByNameCodec(), biomeStrategy, defaultBiome) // Paper
 +            , PalettedContainer.codecRW(biomes.holderByNameCodec(), biomeStrategy, defaultBiome, null) // Paper // Paper - Anti-Xray
@@ -610,6 +639,15 @@ index 9977331d182cbc592f00006aabce23f0f69d2393..cd20a791b101548367ed53080f78e78b
 +        return new PalettedContainer<>(this.defaultBlockState, this.blockStatesStrategy, states);
      }
  
+     public PalettedContainer<Holder<Biome>> createForNoiseBiomes(final PalettedContainer.Initializer<Holder<Biome>> initializer) {
+@@ -56,10 +67,11 @@ public record PalettedContainerFactory(
+     }
+ 
+     public PalettedContainer<Holder<Biome>> createForNoiseBiomes() {
+-        return new PalettedContainer<>(this.defaultBiome, this.noiseBiomeStrategy);
++        return new PalettedContainer<>(this.defaultBiome, this.noiseBiomeStrategy, null); // Paper - Anti-Xray
+     }
+ 
      public PalettedContainer<Holder<Biome>> createForBiomes() {
 -        return new PalettedContainer<>(this.defaultBiome, this.biomeStrategy);
 +        return new PalettedContainer<>(this.defaultBiome, this.biomeStrategy, null);
@@ -617,7 +655,7 @@ index 9977331d182cbc592f00006aabce23f0f69d2393..cd20a791b101548367ed53080f78e78b
      }
  }
 diff --git a/net/minecraft/world/level/chunk/PalettedContainerRO.java b/net/minecraft/world/level/chunk/PalettedContainerRO.java
-index 8ce60c968bf8c9be2d6f21cc16762627cbc23219..45e95faebdb81485dc9b3823601f4506d8e85f25 100644
+index 96aaec0f23402178db1e037ff5cb09269930bb12..067b98bbfc30fd5632659dc55676e4db683672ab 100644
 --- a/net/minecraft/world/level/chunk/PalettedContainerRO.java
 +++ b/net/minecraft/world/level/chunk/PalettedContainerRO.java
 @@ -14,7 +14,11 @@ public interface PalettedContainerRO<T> {
@@ -633,7 +671,7 @@ index 8ce60c968bf8c9be2d6f21cc16762627cbc23219..45e95faebdb81485dc9b3823601f4506
      int getSerializedSize();
  
 diff --git a/net/minecraft/world/level/chunk/Strategy.java b/net/minecraft/world/level/chunk/Strategy.java
-index 5c518b6ec7da546460884c37e9af682b6ab9fc22..958be147cd940ac430576ca5b4ada70fa5d051e3 100644
+index ea4c25a97e2c2a4fd8df4a3952d0bd058e2545a1..b6382b62b35458a4634538675abf849bc0f12d27 100644
 --- a/net/minecraft/world/level/chunk/Strategy.java
 +++ b/net/minecraft/world/level/chunk/Strategy.java
 @@ -4,7 +4,7 @@ import net.minecraft.core.IdMap;
@@ -646,18 +684,18 @@ index 5c518b6ec7da546460884c37e9af682b6ab9fc22..958be147cd940ac430576ca5b4ada70f
      private static final Palette.Factory HASHMAP_PALETTE_FACTORY = HashMapPalette::create;
      private static final Configuration ZERO_BITS = new Configuration.Simple(SINGLE_VALUE_PALETTE_FACTORY, 0);
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index f099aa45853b4e21b4a6e8052fa6848da6c4ed0b..1bfb83a0194bf5d802370ae53d4cbfeca0069584 100644
+index ada9f949ac5ce7ed5804a147bdbab7ac02139b70..f8c3a1ac82b6301d7f1e41f7ef754e77d8b7f17d 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -128,6 +128,7 @@ public record SerializableChunkData(
+@@ -146,6 +146,7 @@ public record SerializableChunkData(
      public static SerializableChunkData parse(
          final LevelHeightAccessor levelHeight, final PalettedContainerFactory containerFactory, final CompoundTag chunkData
      ) {
 +        net.minecraft.server.level.ServerLevel serverLevel = (net.minecraft.server.level.ServerLevel) levelHeight; // Paper - Anti-Xray This is is seemingly only called from ChunkMap, where, we have a server level. We'll fight this later if needed.
-         if (chunkData.getString("Status").isEmpty()) {
+         if (chunkData.getString("status").isEmpty()) {
              return null;
          }
-@@ -188,9 +189,11 @@ public record SerializableChunkData(
+@@ -208,9 +209,11 @@ public record SerializableChunkData(
                  int y = sectionTag.getByteOr("Y", (byte)0);
                  LevelChunkSection section;
                  if (y >= levelHeight.getMinSectionY() && y <= levelHeight.getMaxSectionY()) {

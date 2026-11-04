@@ -5,10 +5,10 @@ Subject: [PATCH] Keep Paper main optimisations and callbacks region-owned
 
 
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index 93bf12f2abcd3ca90a4c78e34a9f65e19b2b7e53..c6d00f0652240a049ff0c13b77469112fbb56265 100644
+index 11557c439e0d705a6cd8232dc3d2034a6e9ddd27..d5c13b1852e18a34aa05967c31fe097c858726e8 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -97,7 +97,8 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -98,7 +98,8 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
  
      @Override
      public void moonrise$chunkHolderUnload(final ca.spottedleaf.moonrise.patches.chunk_system.scheduling.NewChunkHolder chunkHolder) {
@@ -19,7 +19,7 @@ index 93bf12f2abcd3ca90a4c78e34a9f65e19b2b7e53..c6d00f0652240a049ff0c13b77469112
  
      private ChunkAccess syncLoad(final int chunkX, final int chunkZ, final ChunkStatus toStatus) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 00ebe5c20950c67446c48fc61034c51655ee6ac8..ec83bd835e22a08f4a9adfbcbe3ee365afa01616 100644
+index 188c953e5c1e2dacc8ea0e6b63ecd731e5e15840..c4edc9a9e0d124b7ba3ac3cf46782c03d85d9857 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -958,19 +958,35 @@ public class ServerGamePacketListenerImpl
@@ -65,17 +65,21 @@ index 00ebe5c20950c67446c48fc61034c51655ee6ac8..ec83bd835e22a08f4a9adfbcbe3ee365
      public void handleSetCommandBlock(final ServerboundSetCommandBlockPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
 diff --git a/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java b/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
-index 2ea765e060d67592aaaa9675c68750e8e2b11b38..84f2a664b407f2007fbc68c3c02a516b527ac83f 100644
+index 6abea6f795832b9d40c8d485edf14899613a37de..6ace3b5f108cdb5b0912266ec09702ca3560d8d7 100644
 --- a/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
 +++ b/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
-@@ -380,18 +380,30 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
+@@ -390,21 +390,32 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
      }
  
      private boolean targetHasNotChanged(final Level level, final TransportItemsBetweenContainers.TransportItemTarget target) {
--        return target.blockEntity.equals(level.getBlockEntity(target.pos)) && !isContainerRemoved(target.container); // Paper - validate compound targets
-+        return tessera$ownsLoadedPosition(level, target.pos)
-+            && target.blockEntity == level.getBlockEntity(target.pos)
-+            && !isContainerRemoved(level, target.container); // Tessera - validate both halves on their owner
+-        // Paper - validate the freshly resolved container, including both halves of a chest.
+-        if (!target.blockEntity.equals(level.getBlockEntity(target.pos))) return false;
++        if (!tessera$ownsLoadedPosition(level, target.pos)
++            || target.blockEntity != level.getBlockEntity(target.pos)) return false;
++        // Tessera - resolve the current container only after admitting both positions.
+         Container container = target.getBlockEntityContainer(level);
+-        return container != null && !isContainerRemoved(container);
++        return container != null && !isContainerRemoved(level, container);
      }
  
      // Paper start - validate compound targets
@@ -103,14 +107,15 @@ index 2ea765e060d67592aaaa9675c68750e8e2b11b38..84f2a664b407f2007fbc68c3c02a516b
      private Stream<TransportItemsBetweenContainers.TransportItemTarget> getConnectedTargets(
          final TransportItemsBetweenContainers.TransportItemTarget target, final Level level
      ) {
-@@ -648,12 +660,14 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
-     public record TransportItemTarget(BlockPos pos, Container container, BlockEntity blockEntity, BlockState state) {
+@@ -661,6 +672,7 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
+     public record TransportItemTarget(BlockPos pos, BlockEntity blockEntity, BlockState state) {
          public static TransportItemsBetweenContainers.@Nullable TransportItemTarget tryCreatePossibleTarget(final BlockEntity blockEntity, final Level level) {
              BlockPos blockPos = blockEntity.getBlockPos();
 +            if (!tessera$ownsLoadedPosition(level, blockPos)) return null; // Tessera
              BlockState blockState = blockEntity.getBlockState();
-             Container container = getBlockEntityContainer(blockEntity, blockState, level, blockPos);
-             return container != null ? new TransportItemsBetweenContainers.TransportItemTarget(blockPos, container, blockEntity, blockState) : null;
+             return isPossibleTarget(blockEntity, blockState, level, blockPos)
+                 ? new TransportItemsBetweenContainers.TransportItemTarget(blockPos, blockEntity, blockState)
+@@ -668,6 +680,7 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
          }
  
          public static TransportItemsBetweenContainers.@Nullable TransportItemTarget tryCreatePossibleTarget(final BlockPos blockPos, final Level level) {
@@ -118,7 +123,7 @@ index 2ea765e060d67592aaaa9675c68750e8e2b11b38..84f2a664b407f2007fbc68c3c02a516b
              BlockEntity blockEntity = level.getBlockEntity(blockPos);
              return blockEntity == null ? null : tryCreatePossibleTarget(blockEntity, level);
          }
-@@ -662,6 +676,10 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
+@@ -680,6 +693,10 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
              final BlockEntity blockEntity, final BlockState blockState, final Level level, final BlockPos blockPos
          ) {
              if (blockState.getBlock() instanceof ChestBlock chestBlock) {
@@ -130,10 +135,10 @@ index 2ea765e060d67592aaaa9675c68750e8e2b11b38..84f2a664b407f2007fbc68c3c02a516b
              } else {
                  return blockEntity instanceof Container container ? container : null;
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index 23d8fe9c0c61980726b684098f3ee69f93200404..ecb91d353c1e07377c729fa84c251cc57ad55932 100644
+index db17ad6cc058ade2378ace5123999a8a5fea7053..ccc533c5ca91750fa458d0b1479df084587077ef 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -438,6 +438,7 @@ public record SerializableChunkData(
+@@ -469,6 +469,7 @@ public record SerializableChunkData(
  
      // Sinopia - only the chunk-system unload path may transfer detached section ownership.
      public static SerializableChunkData copyOfForUnload(final ServerLevel level, final ChunkAccess chunk) {

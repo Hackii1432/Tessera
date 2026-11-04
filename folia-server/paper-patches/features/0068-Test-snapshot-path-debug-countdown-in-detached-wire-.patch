@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:21:11 +0100
+Subject: [PATCH] Test snapshot path debug countdown in detached wire snapshots
+
+
+diff --git a/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java b/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java
+index 0901095e14f5e990d20b13cc8c4082226b0de7b7..31c5f838942353ccc0fe2f894057c468c49db5ba 100644
+--- a/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java
++++ b/src/test/java/io/papermc/paper/porting/RegionSafeDebugTest.java
+@@ -309,11 +309,12 @@ class RegionSafeDebugTest {
+         var path = new net.minecraft.world.level.pathfinder.Path(new ArrayList<>(List.of(node)), new BlockPos(4, 5, 6), true);
+         field(path, net.minecraft.world.level.pathfinder.Path.class, "debugData", new net.minecraft.world.level.pathfinder.Path.DebugData(new ArrayList<>(List.of(node)), new ArrayList<>(), new HashSet<>(Set.of(target))));
+         var synchronizer = new TrackingDebugSynchronizer.SourceSynchronizer<>(DebugSubscriptions.ENTITY_PATHS);
+-        synchronizer.registerEntity(entity, () -> new net.minecraft.util.debug.DebugPathInfo(path.copy(), 1.0F));
++        synchronizer.registerEntity(entity, () -> new net.minecraft.util.debug.DebugPathInfo(path.copy(), 1.0F, 40));
+         synchronizer.tick(this.level);
+         ArgumentCaptor<Packet<? super net.minecraft.network.protocol.game.ClientGamePacketListener>> packets = ArgumentCaptor.forClass(Packet.class);
+         verify(this.chunks).sendToTrackingPlayersFiltered(eq(entity), packets.capture(), any());
+         var frozen = (net.minecraft.util.debug.DebugPathInfo)((net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket)packets.getValue()).update().value().orElseThrow();
++        assertEquals(40, frozen.stuckCountdown());
+         clearInvocations(this.chunks);
+         synchronizer.tick(this.level);
+         verifyNoInteractions(this.chunks);

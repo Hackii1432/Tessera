@@ -95,6 +95,13 @@ public final class FluidTagKeys {
      */
     public static final TagKey<Fluid> WATER = create(key("water"));
 
+    /**
+     * {@code #minecraft:swimmable}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<Fluid> SWIMMABLE = create(key("swimmable"));
+
     private FluidTagKeys() {
     }
 

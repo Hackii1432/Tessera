@@ -53,6 +53,8 @@ public class CraftBlockProjectileSource implements BlockProjectileSource {
 
         if (Snowball.class.isAssignableFrom(projectile)) {
             item = Items.SNOWBALL;
+        } else if (org.bukkit.entity.IceBall.class.isAssignableFrom(projectile)) {
+            item = Items.ICE_BALL;
         } else if (Egg.class.isAssignableFrom(projectile)) {
             item = Items.EGG;
         } else if (ThrownExpBottle.class.isAssignableFrom(projectile)) {

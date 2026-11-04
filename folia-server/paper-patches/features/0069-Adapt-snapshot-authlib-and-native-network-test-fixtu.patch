@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:30:31 +0100
+Subject: [PATCH] Adapt snapshot authlib and native network test fixtures
+
+
+diff --git a/src/test/java/io/papermc/paper/command/WhitelistProfileLookupTest.java b/src/test/java/io/papermc/paper/command/WhitelistProfileLookupTest.java
+index cd7471e4840b282104bf9cc4815ba977b0866541..e8079ce2613636f44c091ed611e425d8d5d3ae45 100644
+--- a/src/test/java/io/papermc/paper/command/WhitelistProfileLookupTest.java
++++ b/src/test/java/io/papermc/paper/command/WhitelistProfileLookupTest.java
+@@ -215,6 +215,7 @@ class WhitelistProfileLookupTest {
+         http.start();
+         try {
+             var discovery = mock(MinecraftServicesDiscoveryService.class);
++            when(discovery.getClientVersion()).thenReturn("26.4-snapshot-5");
+             when(discovery.getUrl(Service.PROFILES, "getByName"))
+                 .thenReturn("http://127.0.0.1:" + http.getAddress().getPort() + "/profiles/{name}");
+             test.accept(new MinecraftServicesProfileRepository(Proxy.NO_PROXY, discovery));
+diff --git a/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java b/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java
+index 31bb2de86a9d15681b93c34e952d7183a102b9e6..6ddc0cf299d2e6a3c3e17315656bb186338dab54 100644
+--- a/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java
++++ b/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java
+@@ -52,7 +52,7 @@ class CustomTerrainRegressionTest {
+         when(settings.aquifers()).thenReturn(java.util.Optional.empty());
+         when(settings.defaultFluid()).thenReturn(net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
+         when(settings.noiseSettings()).thenReturn(new NoiseSettings(0, height));
+-        when(settings.materialRule()).thenReturn(Holder.direct(mock(MaterialRule.class)));
++        doReturn(Holder.direct(mock(MaterialRule.class))).when(settings).materialRule();
+         return new NoiseBasedChunkGenerator(mock(BiomeSource.class), Holder.direct(settings));
+     }
+ 
+diff --git a/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java b/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
+index ea5577d7d03082c960e417d9ad0c8142ba62ac81..0e686de2915f16afec2e9615a5464e6cd24b5090 100644
+--- a/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
++++ b/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
+@@ -76,6 +76,7 @@ class SnapshotNetworkNativeTest {
+     void compressionThresholdUpdatesRetainNativeHandlersAndRoundTripBothDirections() {
+         GlobalConfiguration configuration = new GlobalConfiguration();
+         configuration.misc = configuration.new Misc();
++        configuration.packetLimiter = configuration.new PacketLimiter();
+         try (var global = mockStatic(GlobalConfiguration.class)) {
+             global.when(GlobalConfiguration::get).thenReturn(configuration);
+             Connection connection = new Connection(PacketFlow.SERVERBOUND);

@@ -1,0 +1,174 @@
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+Calculating task graph as configuration cache cannot be reused because an input to task ':buildSrc:compileJava' has changed.
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :prepareSinopia
+Sinopia snapshot: 94a8512f796b9a123d94509b9a885915bd418271
+
+> Task :prepareSinopiaWorkspace
+
+> Configure project :sinopia-apply:paper-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :sinopia-apply:paper-server:downloadMcManifest
+> Task :sinopia-apply:paper-server:downloadMcVersionManifest
+> Task :applySinopiaPatches
+> Task :sinopia-apply:paper-server:downloadServerJar
+> Task :sinopia-apply:paper-server:extractFromBundler
+
+> Task :sinopia-apply:paper-server:setupMacheResources
+Copy initial sources...
+Setup git repo...
+
+> Task :sinopia-apply:paper-server:extractMacheResources
+> Task :sinopia-apply:paper-server:applyResourcePatches
+Applied 3 patches
+
+> Task :sinopia-apply:paper-server:downloadMcLibrariesSources
+> Task :sinopia-apply:paper-server:downloadRuntimeClasspathSources
+> Task :sinopia-apply:paper-server:macheRemapJar
+> Task :sinopia-apply:paper-server:indexLibraryFiles
+
+> Task :sinopia-apply:paper-server:importPaperLibraryFiles
+Importing 15 classes from library sources...
+
+> Task :sinopia-apply:paper-server:macheDecompileJar
+> Task :sinopia-apply:paper-server:collectPaperATsFromPatches
+> Task :sinopia-apply:paper-server:mergePaperATs
+
+> Task :sinopia-apply:paper-server:setupMacheSources
+Copy initial sources...
+Setup git repo...
+Applying mache patches...
+Applied 105 mache patches
+Applying access transformers...
+
+> Task :sinopia-apply:paper-server:extractMacheSources
+> Task :sinopia-apply:paper-server:applySourcePatches
+[WARN] Patching: net/minecraft/network/chat/Component.java
+[WARN]  Hunk 0: FAILURE: @@ -26,7 +26,19 @@
+[WARN] Patching: net/minecraft/network/chat/contents/TranslatableContents.java
+[WARN]  Hunk 0: FAILURE: @@ -177,6 +177,16 @@
+[WARN] Patching: net/minecraft/server/MinecraftServer.java
+[WARN]  Hunk 10: FAILURE: @@ -409,31 +537,146 @@
+[WARN]  Hunk 11: FAILURE: @@ -450,25 +693,7 @@
+[WARN]  Hunk 13: FAILURE: @@ -529,19 +776,22 @@
+[WARN] Patching: net/minecraft/server/commands/EffectCommands.java
+[WARN]  Hunk 0: FAILURE: @@ -184,7 +184,7 @@
+[WARN]  Hunk 2: FAILURE: @@ -221,7 +221,7 @@
+[WARN] Patching: net/minecraft/server/level/ChunkMap.java
+[WARN]  Hunk 1: FAILURE: @@ -174,13 +201,19 @@
+[WARN]  Hunk 20: FAILURE: @@ -1316,10 +1397,10 @@
+[WARN] Patching: net/minecraft/server/level/PlayerSpawnFinder.java
+[WARN]  Hunk 0: FAILURE: @@ -48,7 +48,7 @@
+[WARN] Patching: net/minecraft/server/level/ServerChunkCache.java
+[WARN]  Hunk 9: FAILURE: @@ -338,7 +435,7 @@
+[WARN] Patching: net/minecraft/server/level/ServerLevel.java
+[WARN]  Hunk 3: FAILURE: @@ -224,23 +222,200 @@
+[WARN]  Hunk 9: FAILURE: @@ -389,9 +587,9 @@
+[WARN] Patching: net/minecraft/server/level/ServerPlayerGameMode.java
+[WARN]  Hunk 2: FAILURE: @@ -111,10 +131,11 @@
+[WARN] Patching: net/minecraft/server/network/ServerGamePacketListenerImpl.java
+[WARN]  Hunk 33: FAILURE: @@ -1130,7 +1470,12 @@
+[WARN]  Hunk 37: FAILURE: @@ -1237,7 +1716,7 @@
+[WARN] Patching: net/minecraft/world/entity/Entity.java
+[WARN]  Hunk 3: FAILURE: @@ -292,6 +391,7 @@
+[WARN]  Hunk 17: FAILURE: @@ -563,6 +810,10 @@
+[WARN]  Hunk 24: FAILURE: @@ -807,6 +1124,27 @@
+[WARN]  Hunk 25: FAILURE: @@ -820,6 +1158,13 @@
+[WARN]  Hunk 27: FAILURE: @@ -1379,7 +1724,7 @@
+[WARN]  Hunk 28: FAILURE: @@ -1393,7 +1738,7 @@
+[WARN]  Hunk 45: FAILURE: @@ -2295,12 +2832,57 @@
+[WARN] Patching: net/minecraft/world/entity/ExperienceOrb.java
+[WARN]  Hunk 0: FAILURE: @@ -44,13 +44,57 @@
+[WARN]  Hunk 2: FAILURE: @@ -157,6 +201,7 @@
+[WARN] Patching: net/minecraft/world/entity/LivingEntity.java
+[WARN]  Hunk 20: FAILURE: @@ -1146,17 +1370,62 @@
+[WARN] Patching: net/minecraft/world/entity/TamableAnimal.java
+[WARN]  Hunk 1: FAILURE: @@ -135,7 +135,7 @@
+[WARN] Patching: net/minecraft/world/entity/animal/allay/Allay.java
+[WARN]  Hunk 2: FAILURE: @@ -215,7 +222,7 @@
+[WARN] Patching: net/minecraft/world/entity/animal/camel/Camel.java
+[WARN]  Hunk 0: FAILURE: @@ -421,12 +421,12 @@
+[WARN] Patching: net/minecraft/world/entity/animal/equine/AbstractHorse.java
+[WARN]  Hunk 5: FAILURE: @@ -454,12 +455,12 @@
+[WARN]  Hunk 6: FAILURE: @@ -530,7 +531,7 @@
+[WARN] Patching: net/minecraft/world/entity/animal/equine/Llama.java
+[WARN]  Hunk 1: FAILURE: @@ -189,12 +190,12 @@
+[WARN] Patching: net/minecraft/world/entity/boss/wither/WitherBoss.java
+[WARN]  Hunk 1: FAILURE: @@ -263,15 +264,40 @@
+[WARN]  Hunk 4: FAILURE: @@ -345,7 +377,7 @@
+[WARN] Patching: net/minecraft/world/entity/monster/Creeper.java
+[WARN]  Hunk 3: FAILURE: @@ -168,15 +170,15 @@
+[WARN] Patching: net/minecraft/world/entity/monster/Phantom.java
+[WARN]  Hunk 1: FAILURE: @@ -129,6 +133,13 @@
+[WARN] Patching: net/minecraft/world/entity/monster/cubemob/SulfurCube.java
+[WARN]  Hunk 6: FAILURE: @@ -607,10 +667,24 @@
+[WARN] Patching: net/minecraft/world/entity/monster/skeleton/Skeleton.java
+[WARN]  Hunk 0: FAILURE: @@ -18,7 +18,7 @@
+[WARN] Patching: net/minecraft/world/entity/monster/zombie/Zombie.java
+[WARN]  Hunk 11: FAILURE: @@ -426,6 +460,7 @@
+[WARN]  Hunk 12: FAILURE: @@ -435,13 +470,15 @@
+[WARN] Patching: net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+[WARN]  Hunk 6: FAILURE: @@ -340,20 +355,37 @@
+[WARN] Patching: net/minecraft/world/food/FoodData.java
+[WARN]  Hunk 2: FAILURE: @@ -36,29 +52,39 @@
+[WARN] Patching: net/minecraft/world/inventory/AbstractFurnaceMenu.java
+[WARN]  Hunk 1: FAILURE: @@ -63,6 +78,7 @@
+[WARN] Patching: net/minecraft/world/inventory/BrewingStandMenu.java
+[WARN]  Hunk 3: FAILURE: @@ -197,4 +202,16 @@
+[WARN] Patching: net/minecraft/world/inventory/CartographyTableMenu.java
+[WARN]  Hunk 2: FAILURE: @@ -46,6 +49,34 @@
+[WARN] Patching: net/minecraft/world/inventory/EnchantmentMenu.java
+[WARN]  Hunk 1: FAILURE: @@ -51,6 +49,22 @@
+[WARN] Patching: net/minecraft/world/inventory/GrindstoneMenu.java
+[WARN]  Hunk 2: FAILURE: @@ -45,6 +54,22 @@
+[WARN] Patching: net/minecraft/world/inventory/ItemCombinerMenu.java
+[WARN]  Hunk 2: FAILURE: @@ -49,11 +52,11 @@
+[WARN] Patching: net/minecraft/world/inventory/LoomMenu.java
+[WARN]  Hunk 1: FAILURE: @@ -61,6 +63,35 @@
+[WARN] Patching: net/minecraft/world/inventory/MerchantMenu.java
+[WARN]  Hunk 0: FAILURE: @@ -31,6 +31,18 @@
+[WARN]  Hunk 1: FAILURE: @@ -43,6 +55,7 @@
+[WARN] Patching: net/minecraft/world/inventory/StonecutterMenu.java
+[WARN]  Hunk 2: FAILURE: @@ -52,6 +60,23 @@
+[WARN] Patching: net/minecraft/world/level/Level.java
+[WARN]  Hunk 2: FAILURE: @@ -137,7 +197,25 @@
+[WARN] Patching: net/minecraft/world/level/block/IceBlock.java
+[WARN]  Hunk 1: FAILURE: @@ -69,7 +75,13 @@
+[WARN] Patching: net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
+[WARN]  Hunk 0: FAILURE: @@ -40,11 +40,13 @@
+[WARN] Patching: net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+[WARN]  Hunk 2: FAILURE: @@ -258,7 +283,8 @@
+[WARN]  Hunk 3: FAILURE: @@ -271,11 +297,21 @@
+[WARN] Patching: net/minecraft/world/level/levelgen/material/MaterialRuleContext.java
+[WARN]  Hunk 1: FAILURE: @@ -66,7 +67,9 @@
+
+> Task :sinopia-apply:paper-server:applySourcePatches FAILED
+> Task :applySinopiaPatches FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':sinopia-apply:paper-server:applySourcePatches' (registered by plugin 'io.papermc.paperweight.core').
+> java.lang.Exception: Failed to apply 58/3137 hunks
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 20m 40s
+5 actionable tasks: 3 executed, 2 up-to-date
+Configuration cache entry stored.

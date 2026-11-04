@@ -5,7 +5,7 @@ Subject: [PATCH] Route console block reads to their region
 
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd90bb14a1 100644
+index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a4d3dd4bb 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
 @@ -29,6 +29,8 @@ import net.minecraft.ChatFormatting;
@@ -17,7 +17,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
  import net.minecraft.commands.arguments.coordinates.Vec3Argument;
  import net.minecraft.commands.execution.ExecutionContext;
  import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-@@ -210,7 +212,7 @@ public class Commands {
+@@ -211,7 +213,7 @@ public class Commands {
          //CloneCommands.register(this.dispatcher, context); // Folia - region threading - TODO
          ComputeCommand.register(this.dispatcher, context);
          DamageCommand.register(this.dispatcher, context);
@@ -26,7 +26,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
          //DataPackCommand.register(this.dispatcher, context); // Folia - region threading - TODO
          //DebugCommand.register(this.dispatcher); // Folia - region threading - TODO
          DefaultGameModeCommands.register(this.dispatcher);
-@@ -366,12 +368,12 @@ public class Commands {
+@@ -367,12 +369,12 @@ public class Commands {
          this.performCommand(this.dispatcher.parse(command, sender), command);
      }
  
@@ -41,7 +41,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
  
      public static String trimOptionalPrefix(final String command) {
          return command.startsWith("/") ? command.substring(1) : command;
-@@ -386,7 +388,7 @@ public class Commands {
+@@ -387,7 +389,7 @@ public class Commands {
          this.performCommandAsync(command, commandString, throwCommandError);
      }
  
@@ -50,7 +50,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
      private CompletableFuture<Void> performCommandAsync(
          final ParseResults<CommandSourceStack> command,
          final String commandString,
-@@ -458,7 +460,7 @@ public class Commands {
+@@ -459,7 +461,7 @@ public class Commands {
          final int chunkZ = net.minecraft.util.Mth.floor(target.getPosition().z()) >> 4;
          if (level.regioniser.getRegionAtSynchronised(chunkX, chunkZ) == null) {
              sender.sendFailure(Component.literal(
@@ -59,7 +59,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
                      + level.dimension().identifier() + " [" + chunkX + ", " + chunkZ + "] is not loaded"
              ));
              return CompletableFuture.completedFuture(null);
-@@ -481,7 +483,7 @@ public class Commands {
+@@ -482,7 +484,7 @@ public class Commands {
              );
          if (!task.queue()) {
              sender.sendFailure(Component.literal(
@@ -68,7 +68,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
                      + level.dimension().identifier() + " [" + chunkX + ", " + chunkZ + "] is no longer available"
              ));
              completion.complete(null);
-@@ -494,8 +496,7 @@ public class Commands {
+@@ -495,8 +497,7 @@ public class Commands {
          final CommandSourceStack sender
      ) {
          if ((sender.source != sender.getServer()
@@ -78,7 +78,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
              return null;
          }
  
-@@ -505,9 +506,6 @@ public class Commands {
+@@ -506,9 +507,6 @@ public class Commands {
          try {
              while (true) {
                  final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context = stage.getTopContext();
@@ -88,7 +88,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
                  if (tessera$hasArgumentType(context, DimensionArgument.class)) {
                      target = target.withLevel(DimensionArgument.getDimension(context.copyFor(target), "dimension"));
                      explicitDimension = true;
-@@ -516,8 +514,20 @@ public class Commands {
+@@ -517,8 +515,20 @@ public class Commands {
                      target = target.withPosition(Vec3Argument.getVec3(context.copyFor(target), "pos"));
                  }
  
@@ -110,7 +110,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
                  }
                  stage = stage.nextStage();
              }
-@@ -525,20 +535,25 @@ public class Commands {
+@@ -526,20 +536,25 @@ public class Commands {
              // Let normal command execution report invalid dimensions/coordinates.
              return null;
          }
@@ -147,7 +147,7 @@ index 9c777c479e352293bd1258b8589ece8c3c93658c..2b5811a990cde8e07d8f1a97daf24fcd
      }
  
      private static boolean tessera$hasNode(
-@@ -556,7 +571,7 @@ public class Commands {
+@@ -557,7 +572,7 @@ public class Commands {
              node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(argument.getType())
          );
      }

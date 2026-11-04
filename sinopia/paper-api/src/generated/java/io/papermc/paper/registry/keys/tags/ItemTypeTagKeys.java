@@ -1677,6 +1677,41 @@ public final class ItemTypeTagKeys {
      */
     public static final TagKey<ItemType> ZOMBIE_HORSE_FOOD = create(key("zombie_horse_food"));
 
+    /**
+     * {@code #minecraft:frostbite_preferred_weapons}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<ItemType> FROSTBITE_PREFERRED_WEAPONS = create(key("frostbite_preferred_weapons"));
+
+    /**
+     * {@code #minecraft:jukebox_containers}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<ItemType> JUKEBOX_CONTAINERS = create(key("jukebox_containers"));
+
+    /**
+     * {@code #minecraft:knocks_back_players_even_with_zero_damage}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<ItemType> KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE = create(key("knocks_back_players_even_with_zero_damage"));
+
+    /**
+     * {@code #minecraft:sheep_wool_dyes}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<ItemType> SHEEP_WOOL_DYES = create(key("sheep_wool_dyes"));
+
+    /**
+     * {@code #minecraft:sulfur_cube_archetype/cold}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<ItemType> SULFUR_CUBE_ARCHETYPE_COLD = create(key("sulfur_cube_archetype/cold"));
+
     private ItemTypeTagKeys() {
     }
 

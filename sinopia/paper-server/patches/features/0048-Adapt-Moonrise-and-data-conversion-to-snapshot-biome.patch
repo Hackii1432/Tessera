@@ -1,0 +1,335 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 01:43:27 +0100
+Subject: [PATCH] Adapt Moonrise and data conversion to snapshot biome and
+ chunk APIs
+
+
+diff --git a/alternate/current/wire/WireNode.java b/alternate/current/wire/WireNode.java
+index 505b5e39d0b4cf2a56c1c720f0c9ab017522dc4f..7ac9fe43531bd1c89e86c4ea10fb93378d6e2ebc 100644
+--- a/alternate/current/wire/WireNode.java
++++ b/alternate/current/wire/WireNode.java
+@@ -65,7 +65,7 @@ public class WireNode extends Node {
+ 
+     @Override
+     int priority() {
+-        return Mth.clamp(virtualPower, Redstone.SIGNAL_MIN, Redstone.SIGNAL_MAX);
++        return Math.clamp(virtualPower, Redstone.SIGNAL_MIN, Redstone.SIGNAL_MAX);
+     }
+ 
+     @Override
+@@ -114,7 +114,7 @@ public class WireNode extends Node {
+             return true;
+         }
+ 
+-        currentPower = LevelHelper.doRedstoneEvent(level, pos, currentPower, Mth.clamp(virtualPower, Redstone.SIGNAL_MIN, Redstone.SIGNAL_MAX));
++        currentPower = LevelHelper.doRedstoneEvent(level, pos, currentPower, Math.clamp(virtualPower, Redstone.SIGNAL_MIN, Redstone.SIGNAL_MAX));
+         state = state.setValue(RedstoneWireBlock.POWER, currentPower);
+ 
+         return LevelHelper.setWireState(level, pos, state, added);
+diff --git a/ca/spottedleaf/dataconverter/minecraft/converters/itemstack/ConverterItemStackToDataComponents.java b/ca/spottedleaf/dataconverter/minecraft/converters/itemstack/ConverterItemStackToDataComponents.java
+index 63fabac22ce4bbf443ce73500ce59fceea0f8d50..bfa8af0500c0badf501bd81bdd908d5b06855716 100644
+--- a/ca/spottedleaf/dataconverter/minecraft/converters/itemstack/ConverterItemStackToDataComponents.java
++++ b/ca/spottedleaf/dataconverter/minecraft/converters/itemstack/ConverterItemStackToDataComponents.java
+@@ -294,7 +294,7 @@ public final class ConverterItemStackToDataComponents {
+                     continue;
+                 }
+ 
+-                final int clampedLvl = Mth.clamp(level.intValue(), 0, 0xFF);
++                final int clampedLvl = Math.clamp(level.intValue(), 0, 0xFF);
+                 if (clampedLvl <= 0) {
+                     continue;
+                 }
+diff --git a/ca/spottedleaf/dataconverter/minecraft/versions/V1955.java b/ca/spottedleaf/dataconverter/minecraft/versions/V1955.java
+index aaaa943df733ae20a9432aeb41c55c2ba119afd8..80526c3bad0588aaf0bc4982790f74aaf4655c93 100644
+--- a/ca/spottedleaf/dataconverter/minecraft/versions/V1955.java
++++ b/ca/spottedleaf/dataconverter/minecraft/versions/V1955.java
+@@ -21,7 +21,7 @@ public final class V1955 {
+     };
+ 
+     private static int getMinXpPerLevel(final int level) {
+-        return LEVEL_XP_THRESHOLDS[Mth.clamp(level - 1, 0, LEVEL_XP_THRESHOLDS.length - 1)];
++        return LEVEL_XP_THRESHOLDS[Math.clamp(level - 1, 0, LEVEL_XP_THRESHOLDS.length - 1)];
+     }
+ 
+     private static void addLevel(final MapType data, final int level) {
+@@ -50,7 +50,7 @@ public final class V1955 {
+                         recipeCount = 0;
+                     }
+ 
+-                    level = Mth.clamp(recipeCount / 2, 1, 5);
++                    level = Math.clamp(recipeCount / 2, 1, 5);
+                     if (level > 1) {
+                         addLevel(data, level);
+                     }
+diff --git a/ca/spottedleaf/dataconverter/minecraft/versions/V4658.java b/ca/spottedleaf/dataconverter/minecraft/versions/V4658.java
+index 4d4bb14a7fd2bd960d93ad4ee855e935e65a4a10..fbd83d6fbbceec7542a4c4ceb31a8a591ad5cf1f 100644
+--- a/ca/spottedleaf/dataconverter/minecraft/versions/V4658.java
++++ b/ca/spottedleaf/dataconverter/minecraft/versions/V4658.java
+@@ -52,7 +52,7 @@ public final class V4658 {
+                 data.remove(src);
+ 
+                 try {
+-                    data.setInt(dst, Mth.clamp(Integer.parseInt(value), min, max));
++                    data.setInt(dst, Math.clamp(Integer.parseInt(value), min, max));
+                 } catch (final NumberFormatException ex) {
+                     data.setString(dst, value);
+                 }
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
+index 5b7ed8e5067683143c99473a126e17baa531903c..86cf7bd1d56210b1fdf09a23121020210b571af7 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
+@@ -526,8 +526,8 @@ public final class ChunkEntitySlices {
+             final int maxSection = this.slices.maxSection;
+ 
+             // See EntitySectionStorage#forEachAccessibleNonEmptySection
+-            final int min = Mth.clamp(Mth.floor(box.minY - 4.0) >> 4, minSection, maxSection);
+-            final int max = Mth.clamp(Mth.floor(box.maxY + 0.0) >> 4, minSection, maxSection);
++            final int min = Math.clamp(Mth.floor(box.minY - 4.0) >> 4, minSection, maxSection);
++            final int max = Math.clamp(Mth.floor(box.maxY + 0.0) >> 4, minSection, maxSection);
+ 
+             final BasicEntityList<Entity>[] entitiesBySection = this.entitiesBySection;
+ 
+@@ -566,8 +566,8 @@ public final class ChunkEntitySlices {
+             final int maxSection = this.slices.maxSection;
+ 
+             // See EntitySectionStorage#forEachAccessibleNonEmptySection
+-            final int min = Mth.clamp(Mth.floor(box.minY - 4.0) >> 4, minSection, maxSection);
+-            final int max = Mth.clamp(Mth.floor(box.maxY + 0.0) >> 4, minSection, maxSection);
++            final int min = Math.clamp(Mth.floor(box.minY - 4.0) >> 4, minSection, maxSection);
++            final int max = Math.clamp(Mth.floor(box.maxY + 0.0) >> 4, minSection, maxSection);
+ 
+             final BasicEntityList<Entity>[] entitiesBySection = this.entitiesBySection;
+ 
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+index 328784ba08236553e49d62320b79f7222292412f..d16d0c8a714bb21428875f5ec08fc5a94bba90df 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+@@ -408,7 +408,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
+     protected boolean addEntity(final Entity entity, final boolean fromDisk, final boolean event) {
+         final BlockPos pos = entity.blockPosition();
+         final int sectionX = pos.getX() >> 4;
+-        final int sectionY = Mth.clamp(pos.getY() >> 4, WorldUtil.getMinSection(this.world), WorldUtil.getMaxSection(this.world));
++        final int sectionY = Math.clamp(pos.getY() >> 4, WorldUtil.getMinSection(this.world), WorldUtil.getMaxSection(this.world));
+         final int sectionZ = pos.getZ() >> 4;
+         this.checkThread(sectionX, sectionZ, "Cannot add entity off-main thread");
+ 
+@@ -527,7 +527,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
+         final int sectionZ = ((ChunkSystemEntity)entity).moonrise$getSectionZ();
+         final BlockPos newPos = entity.blockPosition();
+         final int newSectionX = newPos.getX() >> 4;
+-        final int newSectionY = Mth.clamp(newPos.getY() >> 4, WorldUtil.getMinSection(this.world), WorldUtil.getMaxSection(this.world));
++        final int newSectionY = Math.clamp(newPos.getY() >> 4, WorldUtil.getMinSection(this.world), WorldUtil.getMaxSection(this.world));
+         final int newSectionZ = newPos.getZ() >> 4;
+ 
+         if (newSectionX == sectionX && newSectionY == sectionY && newSectionZ == sectionZ) {
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java b/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
+index 45c927417d34ddd48c92116efd9b5777bfc52e35..c580c4b3e4b8aeedc01a413f15104f42513c0181 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
+@@ -37,7 +37,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
+ import net.minecraft.world.level.chunk.LevelChunk;
+ import net.minecraft.world.level.chunk.status.ChunkStatus;
+ import net.minecraft.world.level.gamerules.GameRules;
+-import net.minecraft.world.level.levelgen.BelowZeroRetrogen;
++import net.minecraft.world.level.levelgen.RetroGen;
+ import java.lang.invoke.VarHandle;
+ import java.util.ArrayDeque;
+ import java.util.concurrent.TimeUnit;
+@@ -910,11 +910,11 @@ public final class RegionizedPlayerChunkLoader {
+         }
+ 
+         private boolean isLoadedChunkGeneratable(final ChunkAccess chunkAccess) {
+-            final BelowZeroRetrogen belowZeroRetrogen;
++            final RetroGen retroGen;
+             // see PortalForcer#findPortalAround
+             return chunkAccess != null && (
+                 chunkAccess.getPersistedStatus() == ChunkStatus.FULL ||
+-                    ((belowZeroRetrogen = chunkAccess.getBelowZeroRetrogen()) != null && belowZeroRetrogen.targetStatus().isOrAfter(ChunkStatus.SPAWN))
++                    ((retroGen = chunkAccess.getRetroGen()) != null && retroGen.targetStatus().isOrAfter(ChunkStatus.SPAWN))
+             );
+         }
+ 
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkFullTask.java b/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkFullTask.java
+index f41b3247df8c3e088f253d40a333fac73cfd54e3..d2fb4509d4301ba354d0bf371879f48d0205782f 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkFullTask.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkFullTask.java
+@@ -67,7 +67,7 @@ public final class ChunkFullTask extends ChunkProgressionTask implements Runnabl
+                 chunk = new LevelChunk(this.world, protoChunk, (final LevelChunk unused) -> {
+                     PlatformHooks.get().postLoadProtoChunk(world, protoChunk);
+                 });
+-                this.chunkHolder.replaceProtoChunk(new ImposterProtoChunk(chunk, false));
++                this.chunkHolder.replaceProtoChunk(new ImposterProtoChunk(chunk));
+             }
+ 
+             ((ChunkSystemLevelChunk)chunk).moonrise$setChunkHolder(this.chunkHolder);
+diff --git a/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java b/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java
+index 85d80b3952a76b0ca7f67401a659cf35dd55b082..638f5cdd62c03edc6333e973a3875444dad8f8da 100644
+--- a/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java
++++ b/ca/spottedleaf/moonrise/patches/poi_lookup/PoiAccess.java
+@@ -112,7 +112,7 @@ public final class PoiAccess {
+         final int upperZ = Mth.floor(sourcePosition.getZ() + range) >> 4;
+ 
+         final int centerX = sourcePosition.getX() >> 4;
+-        final int centerY = Mth.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
++        final int centerY = Math.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
+         final int centerZ = sourcePosition.getZ() >> 4;
+         final long centerKey = CoordinateUtils.getChunkSectionKey(centerX, centerY, centerZ);
+ 
+@@ -355,7 +355,7 @@ public final class PoiAccess {
+         final int upperZ = Mth.floor(sourcePosition.getZ() + range) >> 4;
+ 
+         final int centerX = sourcePosition.getX() >> 4;
+-        final int centerY = Mth.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
++        final int centerY = Math.clamp(sourcePosition.getY() >> 4, lowerY, upperY);
+         final int centerZ = sourcePosition.getZ() >> 4;
+         final long centerKey = CoordinateUtils.getChunkSectionKey(centerX, centerY, centerZ);
+ 
+diff --git a/ca/spottedleaf/moonrise/patches/starlight/util/SaveUtil.java b/ca/spottedleaf/moonrise/patches/starlight/util/SaveUtil.java
+index 95154636727366adfb4fb67e7db8b09f3684f853..9df862c81280002d8ffa43899c7582b3b981c9fa 100644
+--- a/ca/spottedleaf/moonrise/patches/starlight/util/SaveUtil.java
++++ b/ca/spottedleaf/moonrise/patches/starlight/util/SaveUtil.java
+@@ -56,7 +56,7 @@ public final class SaveUtil {
+             tag.putBoolean("isLightOn", false);
+         }
+         // diff end - store our tag for whether light data is init'd
+-        ChunkStatus status = tag.read("Status", ChunkStatus.CODEC).orElse(ChunkStatus.EMPTY);
++        ChunkStatus status = tag.read("status", ChunkStatus.CODEC).orElse(ChunkStatus.EMPTY);
+ 
+         CompoundTag[] sections = new CompoundTag[maxSection - minSection + 1];
+ 
+@@ -152,7 +152,7 @@ public final class SaveUtil {
+         // start copy from the original method
+         boolean lit = tag.get("isLightOn") != null && tag.getIntOr(STARLIGHT_VERSION_TAG, -1) == STARLIGHT_LIGHT_VERSION;
+         boolean canReadSky = world.dimensionType().hasSkyLight();
+-        ChunkStatus status = tag.read("Status", ChunkStatus.CODEC).orElse(ChunkStatus.EMPTY);
++        ChunkStatus status = tag.read("status", ChunkStatus.CODEC).orElse(ChunkStatus.EMPTY);
+         if (lit && status.isOrAfter(ChunkStatus.LIGHT)) { // diff - we add the status check here
+             ListTag sections = tag.getListOrEmpty("sections");
+ 
+diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
+index 6e609a016b3118ed31ccbab6397f1d22499cd6db..88b639ca433f2861820b4891acf435e950b7039a 100644
+--- a/net/minecraft/network/Connection.java
++++ b/net/minecraft/network/Connection.java
+@@ -909,7 +909,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+                     /* Player was logged in, either game listener or configuration listener */
+                     final com.mojang.authlib.GameProfile profile = commonPacketListener.getOwner();
+                     new com.destroystokyo.paper.event.player.PlayerConnectionCloseEvent(profile.id(),
+-                        profile.name(), ((InetSocketAddress) this.address).getAddress(), false).callEvent();
++                        profile.name(), this.address, false).callEvent();
+                 } else if (packetListener instanceof net.minecraft.server.network.ServerLoginPacketListenerImpl loginListener) {
+                     /* Player is login stage */
+                     switch (loginListener.state) {
+@@ -919,7 +919,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+                         case ACCEPTED:
+                             final com.mojang.authlib.GameProfile profile = loginListener.resolvedUserProfile; /* Should be non-null at this stage */
+                             new com.destroystokyo.paper.event.player.PlayerConnectionCloseEvent(profile.id(), profile.name(),
+-                                ((InetSocketAddress) this.address).getAddress(), false).callEvent();
++                                this.address, false).callEvent();
+                     }
+                 }
+                 // Paper end - Add PlayerConnectionCloseEvent
+diff --git a/net/minecraft/server/level/DistanceManager.java b/net/minecraft/server/level/DistanceManager.java
+index 797450802db97351e790a87776f44c8cec644c80..c62552e65aa212f53b4b7f81aa788cd195340455 100644
+--- a/net/minecraft/server/level/DistanceManager.java
++++ b/net/minecraft/server/level/DistanceManager.java
+@@ -152,7 +152,7 @@ public abstract class DistanceManager implements ca.spottedleaf.moonrise.patches
+     public void updateSimulationDistance(final int newDistance) {
+         // Paper start - rewrite chunk system
+         // note: vanilla does not clamp to 0, but we do simply because we need a min of 0
+-        final int clamped = net.minecraft.util.Mth.clamp(newDistance, 0, ca.spottedleaf.moonrise.common.util.MoonriseConstants.MAX_VIEW_DISTANCE);
++        final int clamped = Math.clamp(newDistance, 0, ca.spottedleaf.moonrise.common.util.MoonriseConstants.MAX_VIEW_DISTANCE);
+ 
+         ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel)this.moonrise$getChunkMap().level).moonrise$getPlayerChunkLoader().setTickDistance(clamped);
+         // Paper end - rewrite chunk system
+diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
+index c2e31be13d78ef0705e8166e32708795ab2ee105..b514d852327da1b390350c7e40250495c8741d4e 100644
+--- a/net/minecraft/server/level/ServerLevel.java
++++ b/net/minecraft/server/level/ServerLevel.java
+@@ -2929,8 +2929,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+     }
+ 
+     @VisibleForTesting
+-    public PersistentEntitySectionManager<Entity> getEntityManager() {
+-        return this.entityManager;
++    public ca.spottedleaf.moonrise.patches.chunk_system.level.entity.EntityLookup getEntityManager() {
++        return this.moonrise$getEntityLookup(); // Paper - rewrite chunk system
+     }
+ 
+     public boolean areEntitiesLoaded(final long chunkKey) {
+diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
+index 7ea04a16c01e0973d9ac62c64487ee2ab7146eac..9bb0133051c55bef1c9917b7a5fc95c0e7e60380 100644
+--- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
+@@ -339,7 +339,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+         final org.bukkit.craftbukkit.CraftServer server = ServerLoginPacketListenerImpl.this.server.server;
+ 
+         // Paper start - Add more fields to AsyncPlayerPreLoginEvent
+-        final InetAddress rawAddress = ((InetSocketAddress) this.connection.channel.remoteAddress()).getAddress();
++        final java.net.SocketAddress rawAddress = this.connection.channel.remoteAddress();
+         com.destroystokyo.paper.profile.PlayerProfile profile = com.destroystokyo.paper.profile.CraftPlayerProfile.asBukkitCopy(gameprofile); // Paper - setPlayerProfileAPI
+         AsyncPlayerPreLoginEvent asyncEvent = new AsyncPlayerPreLoginEvent(playerName, address, rawAddress, uniqueId, this.transferred, profile, this.connection.hostname, this.paperLoginConnection); // Paper
+         server.getPluginManager().callEvent(asyncEvent);
+diff --git a/net/minecraft/world/entity/ai/village/poi/PoiManager.java b/net/minecraft/world/entity/ai/village/poi/PoiManager.java
+index a32aaca629c0bd8546c3ea4154b75d2f77aa7eaa..15df685395ab8925b9044e2691f1b2b43ba1c728 100644
+--- a/net/minecraft/world/entity/ai/village/poi/PoiManager.java
++++ b/net/minecraft/world/entity/ai/village/poi/PoiManager.java
+@@ -152,7 +152,7 @@ public class PoiManager extends SectionStorage<PoiSection, PoiSection.Packed> im
+         for (int sectionY = minY; sectionY <= maxY; ++sectionY) {
+             final PoiSection section = poiChunk.getSection(sectionY);
+             if (section != null && !((ca.spottedleaf.moonrise.patches.chunk_system.level.poi.ChunkSystemPoiSection)section).moonrise$isEmpty()) {
+-                this.onSectionLoad(SectionPos.asLong(chunkX, sectionY, chunkZ));
++                this.onSectionLoad(section, SectionPos.asLong(chunkX, sectionY, chunkZ));
+             }
+         }
+     }
+diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
+index 103a235026fd16b1cff1a6f232e0570ce94f56ad..8c869fd1527a9af9bde2fa3cc512043723807aa3 100644
+--- a/net/minecraft/world/level/Level.java
++++ b/net/minecraft/world/level/Level.java
+@@ -804,18 +804,18 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+     // Paper end - getblock optimisations - cache world height/sections
+     // Paper start - optimise random ticking
+     @Override
+-    public abstract Holder<Biome> getUncachedNoiseBiome(final int x, final int y, final int z);
++    public abstract Holder<Biome> getUncachedBiome(final int x, final int y, final int z);
+ 
+     /**
+-     * @reason Make getChunk and getUncachedNoiseBiome virtual calls instead of interface calls
++     * @reason Make getChunk and getUncachedBiome virtual calls instead of interface calls
+      *         by implementing the superclass method in this class.
+      * @author Spottedleaf
+      */
+     @Override
+-    public Holder<Biome> getNoiseBiome(final int x, final int y, final int z) {
+-        final ChunkAccess chunk = this.getChunk(x >> 2, z >> 2, ChunkStatus.BIOMES, false);
++    public Holder<Biome> getBiome(final int x, final int y, final int z) {
++        final ChunkAccess chunk = this.getChunk(x >> 4, z >> 4, ChunkStatus.BIOMES, false);
+ 
+-        return chunk != null ? chunk.getNoiseBiome(x, y, z) : this.getUncachedNoiseBiome(x, y, z);
++        return chunk != null ? chunk.getBiome(x, y, z) : this.getUncachedBiome(x, y, z);
+     }
+     // Paper end - optimise random ticking
+ 
+diff --git a/net/minecraft/world/level/pathfinder/PathFinder.java b/net/minecraft/world/level/pathfinder/PathFinder.java
+index e0a51d6d3b2d26e7ba20b88efa97273c36600e76..70bff398104a41257431a85377bd353519eabf02 100644
+--- a/net/minecraft/world/level/pathfinder/PathFinder.java
++++ b/net/minecraft/world/level/pathfinder/PathFinder.java
+@@ -55,7 +55,7 @@ public class PathFinder {
+         }
+ 
+         // Paper start - Perf: remove streams and optimize collection
+-        List<Map.Entry<Target, BlockPos>> tos = Lists.newArrayList();
++        List<Map.Entry<Target, BlockPos>> tos = new java.util.ArrayList<>();
+         for (BlockPos pos : targets) {
+             tos.add(new java.util.AbstractMap.SimpleEntry<>(this.nodeEvaluator.getTarget(pos.getX(), pos.getY(), pos.getZ()), pos));
+         }
+@@ -147,7 +147,7 @@ public class PathFinder {
+         }
+         profiler.pop();
+         if (captureDebug && best != null) {
+-            Set<Target> set = Sets.newHashSet();
++            Set<Target> set = new java.util.HashSet<>();
+             for(Map.Entry<Target, BlockPos> entry : targets) {
+                 set.add(entry.getKey());
+             }

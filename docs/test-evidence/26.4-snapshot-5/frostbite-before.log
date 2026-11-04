@@ -1,0 +1,110 @@
+Nov. 04, 2026 2:59:27 AM org.bukkit.support.extension.BaseExtension isTestCase
+INFORMATION: Running tests with environment: AllFeatures
+[02:59:41 INFO]: Found new data pack paper, loading it automatically
+[02:59:45 INFO]: Loaded 1881 advancements
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[02:59:48 INFO]: [MoonriseCommon] Paper is using 5 worker threads, 1 I/O threads
+[02:59:48 INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 2 target thread(s)
+Nov. 04, 2026 2:59:48 AM org.bukkit.Bukkit setServer
+INFORMATION: This server is running org.bukkit.support.DummyServerHelper version 26.4-snapshot-5-DEV (2026-11-04T01:59:45Z) (Implementing API version 26.4-snapshot-5.build.001-alpha)
+
+Test run finished after 25341 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         6 tests failed          ]
+
+
+Failures (6):
+  JUnit Jupiter:SnapshotFrostbiteOwnershipTest:freezingEffectRevalidatesOwnershipAfterDamage(String):[2] "victim"
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest', methodName = 'freezingEffectRevalidatesOwnershipAfterDamage', methodParameterTypes = 'java.lang.String']
+    => org.mockito.exceptions.verification.NeverWantedButInvoked: 
+livingEntity.addEffect(
+    <any net.minecraft.world.effect.MobEffectInstance>,
+    Mock for Frostbite, hashCode: 429817087
+);
+Never wanted here:
+-> at net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+But invoked here:
+-> at net.minecraft.world.entity.monster.zombie.Frostbite.doHurtTarget(Frostbite.java:133) with arguments: [effect.minecraft.freezing, Duration: 60, Mock for Frostbite, hashCode: 429817087]
+
+       net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+       io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest.freezingEffectRevalidatesOwnershipAfterDamage(SnapshotFrostbiteOwnershipTest.java:56)
+  JUnit Jupiter:SnapshotFrostbiteOwnershipTest:freezingEffectRevalidatesOwnershipAfterDamage(String):[3] "attacker"
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest', methodName = 'freezingEffectRevalidatesOwnershipAfterDamage', methodParameterTypes = 'java.lang.String']
+    => org.mockito.exceptions.verification.NeverWantedButInvoked: 
+livingEntity.addEffect(
+    <any net.minecraft.world.effect.MobEffectInstance>,
+    Mock for Frostbite, hashCode: 2145776778
+);
+Never wanted here:
+-> at net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+But invoked here:
+-> at net.minecraft.world.entity.monster.zombie.Frostbite.doHurtTarget(Frostbite.java:133) with arguments: [effect.minecraft.freezing, Duration: 60, Mock for Frostbite, hashCode: 2145776778]
+
+       net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+       io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest.freezingEffectRevalidatesOwnershipAfterDamage(SnapshotFrostbiteOwnershipTest.java:56)
+  JUnit Jupiter:SnapshotFrostbiteOwnershipTest:freezingEffectRevalidatesOwnershipAfterDamage(String):[4] "victim-removed"
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest', methodName = 'freezingEffectRevalidatesOwnershipAfterDamage', methodParameterTypes = 'java.lang.String']
+    => org.mockito.exceptions.verification.NeverWantedButInvoked: 
+livingEntity.addEffect(
+    <any net.minecraft.world.effect.MobEffectInstance>,
+    Mock for Frostbite, hashCode: 894839760
+);
+Never wanted here:
+-> at net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+But invoked here:
+-> at net.minecraft.world.entity.monster.zombie.Frostbite.doHurtTarget(Frostbite.java:133) with arguments: [effect.minecraft.freezing, Duration: 60, Mock for Frostbite, hashCode: 894839760]
+
+       net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+       io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest.freezingEffectRevalidatesOwnershipAfterDamage(SnapshotFrostbiteOwnershipTest.java:56)
+  JUnit Jupiter:SnapshotFrostbiteOwnershipTest:freezingEffectRevalidatesOwnershipAfterDamage(String):[5] "attacker-removed"
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest', methodName = 'freezingEffectRevalidatesOwnershipAfterDamage', methodParameterTypes = 'java.lang.String']
+    => org.mockito.exceptions.verification.NeverWantedButInvoked: 
+livingEntity.addEffect(
+    <any net.minecraft.world.effect.MobEffectInstance>,
+    Mock for Frostbite, hashCode: 1112101951
+);
+Never wanted here:
+-> at net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+But invoked here:
+-> at net.minecraft.world.entity.monster.zombie.Frostbite.doHurtTarget(Frostbite.java:133) with arguments: [effect.minecraft.freezing, Duration: 60, Mock for Frostbite, hashCode: 1112101951]
+
+       net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+       io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest.freezingEffectRevalidatesOwnershipAfterDamage(SnapshotFrostbiteOwnershipTest.java:56)
+  JUnit Jupiter:SnapshotFrostbiteOwnershipTest:freezingEffectRevalidatesOwnershipAfterDamage(String):[6] "victim-world"
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest', methodName = 'freezingEffectRevalidatesOwnershipAfterDamage', methodParameterTypes = 'java.lang.String']
+    => org.mockito.exceptions.verification.NeverWantedButInvoked: 
+livingEntity.addEffect(
+    <any net.minecraft.world.effect.MobEffectInstance>,
+    Mock for Frostbite, hashCode: 971485317
+);
+Never wanted here:
+-> at net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+But invoked here:
+-> at net.minecraft.world.entity.monster.zombie.Frostbite.doHurtTarget(Frostbite.java:133) with arguments: [effect.minecraft.freezing, Duration: 60, Mock for Frostbite, hashCode: 971485317]
+
+       net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+       io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest.freezingEffectRevalidatesOwnershipAfterDamage(SnapshotFrostbiteOwnershipTest.java:56)
+  JUnit Jupiter:SnapshotFrostbiteOwnershipTest:freezingEffectRevalidatesOwnershipAfterDamage(String):[7] "attacker-world"
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest', methodName = 'freezingEffectRevalidatesOwnershipAfterDamage', methodParameterTypes = 'java.lang.String']
+    => org.mockito.exceptions.verification.NeverWantedButInvoked: 
+livingEntity.addEffect(
+    <any net.minecraft.world.effect.MobEffectInstance>,
+    Mock for Frostbite, hashCode: 1172528092
+);
+Never wanted here:
+-> at net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+But invoked here:
+-> at net.minecraft.world.entity.monster.zombie.Frostbite.doHurtTarget(Frostbite.java:133) with arguments: [effect.minecraft.freezing, Duration: 60, Mock for Frostbite, hashCode: 1172528092]
+
+       net.minecraft.world.entity.LivingEntity.addEffect(LivingEntity.java:1168)
+       io.papermc.paper.porting.SnapshotFrostbiteOwnershipTest.freezingEffectRevalidatesOwnershipAfterDamage(SnapshotFrostbiteOwnershipTest.java:56)

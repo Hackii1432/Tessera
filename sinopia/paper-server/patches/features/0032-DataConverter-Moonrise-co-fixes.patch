@@ -5,10 +5,10 @@ Subject: [PATCH] DataConverter, Moonrise & co fixes
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index d4e60de0df69f2929024b513f3c637d5e27cf6fa..b9606ee0c31788ab75f8aa828c50a9f6628740b3 100644
+index 20e356bcf8a611dd12a2bbd1e815d9b4bbd79124..10f45926b60a17a41d2758d3d2eec14793decbe1 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -408,9 +408,9 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -411,9 +411,9 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
      }
  
      @Override
@@ -21,10 +21,10 @@ index d4e60de0df69f2929024b513f3c637d5e27cf6fa..b9606ee0c31788ab75f8aa828c50a9f6
          return savedChunks;
      }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index cf7342a5f6123e4f84f89ba5c5c0b431f6ae563a..ab2acc58e0e91dc35e1f254558a6f1660e3a5303 100644
+index 5d1d4a01b5f6640a643ba422a4132346923ceead..44a0a624dd200760919e624fad9df8a8562c163e 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1835,9 +1835,14 @@ public class ServerGamePacketListenerImpl
+@@ -1836,9 +1836,14 @@ public class ServerGamePacketListenerImpl
      private boolean hasNewCollision(final ServerLevel level, final Entity entity, final AABB oldBox, final AABB newBox) {
          final List<AABB> collisionsBB = new java.util.ArrayList<>();
          final List<VoxelShape> collisionsVoxel = new java.util.ArrayList<>();
@@ -41,10 +41,10 @@ index cf7342a5f6123e4f84f89ba5c5c0b431f6ae563a..ab2acc58e0e91dc35e1f254558a6f166
          );
  
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index bd9823d842261242dda70e850980cc000ff1d0cf..d29976beb9aae7b85636feb52ff7d9489c3d2024 100644
+index f76a178349f3df515c0ffccf3492850038aecfc0..103a235026fd16b1cff1a6f232e0570ce94f56ad 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -1538,7 +1538,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1537,7 +1537,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          if (entity instanceof net.minecraft.world.entity.decoration.ArmorStand && !entity.level().paperConfig().entities.armorStands.doCollisionEntityLookups)
              return false;
          // Paper start - optimise collisions

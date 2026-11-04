@@ -355,10 +355,10 @@ index 0000000000000000000000000000000000000000..829f7685904fd741e00403647ae76d32
 +    }
 +}
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index ec7cb2668ec8fe437a5528ae509e385c72ffaba6..9eed4954c5604043660f55b4a146b46f43f9d34c 100644
+index 85b51837e019babed38f61fe64e12af0ab826be2..a97d010facfc7370bf239afd40b3eebee92de452 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -885,6 +885,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -881,6 +881,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
                  profiler.pop();
              }
  
@@ -366,7 +366,7 @@ index ec7cb2668ec8fe437a5528ae509e385c72ffaba6..9eed4954c5604043660f55b4a146b46f
              this.entityTickList
                  .forEach(
                      entity -> {
-@@ -1402,12 +1403,15 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1398,12 +1399,15 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          profiler.push(entity.typeHolder()::getRegisteredName);
          profiler.incrementCounter("tickNonPassenger");
          entity.commonTick();
@@ -383,7 +383,7 @@ index ec7cb2668ec8fe437a5528ae509e385c72ffaba6..9eed4954c5604043660f55b4a146b46f
          }
          // Paper start - log detailed entity tick information
          } finally {
-@@ -1418,7 +1422,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1414,7 +1418,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          // Paper end - log detailed entity tick information
      }
  
@@ -392,7 +392,7 @@ index ec7cb2668ec8fe437a5528ae509e385c72ffaba6..9eed4954c5604043660f55b4a146b46f
          if (entity.isRemoved() || entity.getVehicle() != vehicle) {
              entity.stopRiding();
          } else if (entity instanceof Player || this.entityTickList.contains(entity)) {
-@@ -1426,12 +1430,20 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1422,12 +1426,20 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              profiler.push(entity.typeHolder()::getRegisteredName);
              profiler.incrementCounter("tickPassenger");
              entity.commonTick();
@@ -415,7 +415,7 @@ index ec7cb2668ec8fe437a5528ae509e385c72ffaba6..9eed4954c5604043660f55b4a146b46f
          }
      }
 diff --git a/net/minecraft/world/entity/AgeableMob.java b/net/minecraft/world/entity/AgeableMob.java
-index 340c95dd91be73a2101feeb93f7f455bf60f32a0..6541fe108f60d2c55a47f0bb5ba3b17f270cd5fa 100644
+index 4f746f22cc63219952b000ecef4df122d608edd3..25568c2302dbd94d2d4beae3d632bf91ff19bca9 100644
 --- a/net/minecraft/world/entity/AgeableMob.java
 +++ b/net/minecraft/world/entity/AgeableMob.java
 @@ -197,6 +197,21 @@ public abstract class AgeableMob extends PathfinderMob {
@@ -441,7 +441,7 @@ index 340c95dd91be73a2101feeb93f7f455bf60f32a0..6541fe108f60d2c55a47f0bb5ba3b17f
      public void aiStep() {
          super.aiStep();
 diff --git a/net/minecraft/world/entity/AreaEffectCloud.java b/net/minecraft/world/entity/AreaEffectCloud.java
-index 3cc8da512c5f901b2ee2bd75a7c9a6d3f13dcb41..05023b8827d9d603deec3021ab5b9fb4afb1b54d 100644
+index e94e884a31a78a4393a8d60f092004257be25618..c542537f920aa05cc3dd6c8853e72a6b85d3a345 100644
 --- a/net/minecraft/world/entity/AreaEffectCloud.java
 +++ b/net/minecraft/world/entity/AreaEffectCloud.java
 @@ -140,6 +140,16 @@ public class AreaEffectCloud extends Entity implements TraceableEntity {
@@ -462,10 +462,10 @@ index 3cc8da512c5f901b2ee2bd75a7c9a6d3f13dcb41..05023b8827d9d603deec3021ab5b9fb4
      public void tick() {
          super.tick();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index c170088d17c18991be3972ec0323d0bb7b11bfcc..b283efa402faf851361295cdec453e78a821b770 100644
+index dfbe36fbe0214acd318d6f53f0b1cd69d19979be..39fad94a474b2efaa879680f36e8a1b0a770b84d 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -388,6 +388,15 @@ public abstract class Entity
+@@ -383,6 +383,15 @@ public abstract class Entity
      private final int despawnTime; // Paper - entity despawn time limit
      public int totalEntityAge; // Paper - age-like counter for all entities
      public final io.papermc.paper.entity.activation.ActivationType activationType = io.papermc.paper.entity.activation.ActivationType.activationTypeFor(this); // Paper - EAR 2/tracking ranges
@@ -481,7 +481,7 @@ index c170088d17c18991be3972ec0323d0bb7b11bfcc..b283efa402faf851361295cdec453e78
      // CraftBukkit end
  
      // Paper start
-@@ -554,6 +563,13 @@ public abstract class Entity
+@@ -549,6 +558,13 @@ public abstract class Entity
          this.position = Vec3.ZERO;
          this.blockPosition = BlockPos.ZERO;
          this.chunkPosition = ChunkPos.ZERO;
@@ -495,7 +495,7 @@ index c170088d17c18991be3972ec0323d0bb7b11bfcc..b283efa402faf851361295cdec453e78
          SynchedEntityData.Builder entityDataBuilder = new SynchedEntityData.Builder(this);
          entityDataBuilder.define(DATA_SHARED_FLAGS_ID, (byte)0);
          entityDataBuilder.define(DATA_AIR_SUPPLY_ID, this.getMaxAirSupply());
-@@ -1168,6 +1184,10 @@ public abstract class Entity
+@@ -1159,6 +1175,10 @@ public abstract class Entity
          } else {
              if (moverType == MoverType.PISTON) {
                  delta = this.limitPistonMovement(delta);
@@ -506,7 +506,7 @@ index c170088d17c18991be3972ec0323d0bb7b11bfcc..b283efa402faf851361295cdec453e78
                  if (delta.equals(Vec3.ZERO)) {
                      return;
                  }
-@@ -1183,6 +1203,13 @@ public abstract class Entity
+@@ -1174,6 +1194,13 @@ public abstract class Entity
                  this.stuckSpeedMultiplier = Vec3.ZERO;
                  this.setDeltaMovement(Vec3.ZERO);
              }
@@ -521,10 +521,10 @@ index c170088d17c18991be3972ec0323d0bb7b11bfcc..b283efa402faf851361295cdec453e78
              delta = this.maybeBackOffFromEdge(delta, moverType);
              Vec3 movement = this.collide(delta);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index bd4620b289afbf8c883093a4ed51b4944543d17a..8bcdafee9133137ee8c335ce62c9b799d743872e 100644
+index 896074771188b220057d55c2e46902fc2d52cbe3..109534a5fe6fce65fb3cdad25e4bafba32700697 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -3381,6 +3381,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3405,6 +3405,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      protected void playAttackSound() {
      }
  
@@ -540,10 +540,10 @@ index bd4620b289afbf8c883093a4ed51b4944543d17a..8bcdafee9133137ee8c335ce62c9b799
      public void tick() {
          super.tick();
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index c8d7aca95500306e73d28267cfb72d01329e197f..98ae2e45e9967e1151241432990074447108ada7 100644
+index fd416af8ae4d3decd997488b656d5b0a04b803cb..6f51d9d0bd5c89d388c06b231b53c4328dbad6b1 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -216,6 +216,20 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -217,6 +217,20 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          return this.lookControl;
      }
  
@@ -640,7 +640,7 @@ index d46e0e3a4a7fc3bb3f1dd695d4cc563778b99db0..c6e9b155c2341c13d569f28f54f0c1d2
                          }
                      }
 diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index 469ab01df66e33ef83d2a7344b9e8544ce4dcfdd..ed893f66f5eed97abc4ee3a5da0b5c9d88859ac3 100644
+index ad553e7de35f52661b3b846cdfc31b34c3168714..3ffb9eb3647d1f4ca04834669193a8ee4909e37e 100644
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
 @@ -126,6 +126,29 @@ public class ItemEntity extends Entity implements TraceableEntity {
@@ -674,7 +674,7 @@ index 469ab01df66e33ef83d2a7344b9e8544ce4dcfdd..ed893f66f5eed97abc4ee3a5da0b5c9d
      public void tick() {
          if (this.getItem().isEmpty()) {
 diff --git a/net/minecraft/world/entity/npc/villager/Villager.java b/net/minecraft/world/entity/npc/villager/Villager.java
-index 5096dee853cd0b74e62cd90b2638a3235c378e00..beef841f54a666891ccbd22d7849a9b1805c2638 100644
+index 9100865ebb98cdfbf2615209e31d5f34e5e898b8..cc84eb2b189b8d4b5f4723067c757b9871be62fe 100644
 --- a/net/minecraft/world/entity/npc/villager/Villager.java
 +++ b/net/minecraft/world/entity/npc/villager/Villager.java
 @@ -230,9 +230,27 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
@@ -724,7 +724,7 @@ index 5096dee853cd0b74e62cd90b2638a3235c378e00..beef841f54a666891ccbd22d7849a9b1
      }
  
 diff --git a/net/minecraft/world/entity/projectile/FireworkRocketEntity.java b/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
-index d08c61a31b2d4099c4a5ffae771b2089903cc093..5b61c20fcac6825a1891c674870f40074eff22d3 100644
+index 1e4dd13eb980193b7d6266697f5bda3a148e05fb..cbf8cc463de1b94da1c2d898de49de1b2e5a0efd 100644
 --- a/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
 +++ b/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
 @@ -112,6 +112,21 @@ public class FireworkRocketEntity extends Projectile implements ItemSupplier {
@@ -810,10 +810,10 @@ index f46cca0467bb4da5511bc953ce5b43fa606bf978..445c5cafad71028171c1f26193966177
 +
  }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 4677d7724be10499d71d23c32f9c66517005dc5b..1df11298a56e63fa394741eb14f1476a76c43127 100644
+index e8d264695e795c324a5ff3e523f884457c418cca..906c3f8e0f5ca368574f26e037ec41b9a3a183b8 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -154,6 +154,12 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -151,6 +151,12 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      @Nullable
      public List<net.minecraft.world.entity.item.ItemEntity> captureDrops;
      public final it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap<SpawnCategory> ticksPerSpawnCategory = new it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap<>();
@@ -827,7 +827,7 @@ index 4677d7724be10499d71d23c32f9c66517005dc5b..1df11298a56e63fa394741eb14f1476a
      public final org.spigotmc.SpigotWorldConfig spigotConfig; // Spigot
      // Paper start - add paper world config
 diff --git a/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java b/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
-index 13c2cd857102ffd67bd5297ad4cf716a1c6cd875..90aa405bbcb99777b59af5d07c9059acb280c302 100644
+index 1ef7de2214889ebe0236dccef758530af62528c3..ebce66b9138ed68e64bad0eb40e0ac1bebd678a1 100644
 --- a/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
 +++ b/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
 @@ -145,6 +145,10 @@ public class PistonMovingBlockEntity extends BlockEntity {

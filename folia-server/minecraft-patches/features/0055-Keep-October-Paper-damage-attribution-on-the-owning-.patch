@@ -5,10 +5,10 @@ Subject: [PATCH] Keep October Paper damage attribution on the owning region
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 2ba3f69c69d95adbab00978724f062aca83aa402..966baafef48422bfcd854b5bb1103b3928e56f38 100644
+index 60005516a8641f812ff1588917637cac34369f3c..2b22dae32ce4c649035a2abb91ee21a600d4297a 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -279,7 +279,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -276,7 +276,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      private BlockPos lastPos;
      private Optional<BlockPos> lastClimbablePos = Optional.empty();
      protected @Nullable DamageSource lastDamageSource; // Paper - Backport MC-311924 fix
@@ -17,25 +17,11 @@ index 2ba3f69c69d95adbab00978724f062aca83aa402..966baafef48422bfcd854b5bb1103b39
      protected int autoSpinAttackTicks;
      protected float autoSpinAttackDmg;
      protected @Nullable ItemStack autoSpinAttackItemStack;
-diff --git a/net/minecraft/world/entity/decoration/ArmorStand.java b/net/minecraft/world/entity/decoration/ArmorStand.java
-index bde1ccf8b1a16347ca02e89d2cedd4695d4edb2f..0359c2d30be65a7c0e632a64159d684d37345e24 100644
---- a/net/minecraft/world/entity/decoration/ArmorStand.java
-+++ b/net/minecraft/world/entity/decoration/ArmorStand.java
-@@ -574,7 +574,8 @@ public class ArmorStand extends LivingEntity {
-         }
-         // Paper end - pass damage source for event
-         // final Entity attributedTo = source == null ? null : source.getEntity(); // Paper - Backport MC-311924 fix
--        this.lastDamageSource = source; // // Paper - Backport MC-311924 fix
-+        this.lastDamageSource = source; // Paper - Backport MC-311924 fix
-+        this.lastDamageStamp = this.level().getRedstoneGameTime(); // Tessera - preserve Folia's region-local damage timeout
-         this.remove(Entity.RemovalReason.KILLED);
-         this.gameEvent(GameEvent.ENTITY_DIE); // Paper - Backport MC-311924 fix
-     }
 diff --git a/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java b/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
-index 3adfffd3f0a7e6b4867248f6483a36ca9f5f1ee3..b9f1675b2174387d64bbbd37de9fbb671528f204 100644
+index ee702069de8ae6c14bf14f70dde038b818983007..81456d91ae5301f9caea3725072a4e110486d8bb 100644
 --- a/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
-@@ -90,7 +90,10 @@ public class SculkShriekerBlockEntity extends BlockEntity implements GameEventLi
+@@ -92,7 +92,10 @@ public class SculkShriekerBlockEntity extends BlockEntity implements GameEventLi
      public static @Nullable ServerPlayer tryGetPlayer(final @Nullable Entity sourceEntity) {
      // Paper start - check global player list where appropriate; ensure level is the same for sculk events
          final ServerPlayer player = tryGetPlayer0(sourceEntity);

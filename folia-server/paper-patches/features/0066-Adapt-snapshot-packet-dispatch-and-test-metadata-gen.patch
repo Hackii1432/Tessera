@@ -1,0 +1,344 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:08:32 +0100
+Subject: [PATCH] Adapt snapshot packet dispatch and test metadata generation
+ and native codecs
+
+
+diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
+index fdb8458dac77e08d8e6fbb2a4d35cca45e794dd3..c35e9a04193bd9d20b92c6d5aadaeb2760622756 100644
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
+@@ -287,7 +287,7 @@ public class CraftPlayer extends CraftHumanEntity implements Player, PluginMessa
+         }
+     }
+ 
+-    public <T extends net.minecraft.network.PacketListener> void schedulePacket(T listener, net.minecraft.network.protocol.Packet<T> packet) {
++    public <T extends net.minecraft.network.PacketListener & net.minecraft.network.PacketProcessor.Handler> void schedulePacket(T listener, net.minecraft.network.protocol.Packet<? super T> packet) {
+         if (!this.packetProcessor.scheduleIfPossible(listener, packet)) {
+             return;
+         }
+diff --git a/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java b/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+index b6b4e457e1a6aa49ebadea61112d67c89dd1cbc3..2d2426f828d50505e72fe40b0de6a9410ceb3e76 100644
+--- a/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
++++ b/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+@@ -60,10 +60,54 @@ class CustomSnapshotTerrainTest {
+         }
+ 
+         ChunkTerrainBuilder surface() {
++            return surface(new BlockRule(Blocks.GRASS_BLOCK.defaultBlockState()), mock(DensitySamplerSet.class));
++        }
++
++        ChunkTerrainBuilder surface(net.minecraft.world.level.levelgen.material.rule.MaterialRule rule, DensitySamplerSet samplers) {
+             RandomState random = mock(RandomState.class);
+             when(random.materialSystem()).thenReturn(mock(MaterialSystem.class));
+-            return new ChunkTerrainBuilder(random, mock(DensitySamplerSet.class), volume,
+-                new BlockRule(Blocks.GRASS_BLOCK.defaultBlockState()), chunk, Set.of(), null, true);
++            return new ChunkTerrainBuilder(random, samplers, volume,
++                rule, chunk, Set.of(), null, true);
++        }
++    }
++
++    private static ChunkTerrainBuilder densitySurface(Fixture f, float value, boolean failCompilation) {
++        var samplers = mock(DensitySamplerSet.class);
++        var function = mock(net.minecraft.world.level.levelgen.densityfunction.DensityFunction.class);
++        when(function.domainAxes()).thenReturn(net.minecraft.world.level.levelgen.densityfunction.DensityFunction.AXIS_Y);
++        var sampler = mock(net.minecraft.world.level.levelgen.densityfunction.DensitySampler.Bound.class);
++        when(samplers.get(function)).thenReturn(sampler);
++        doAnswer(i -> { i.<net.minecraft.world.level.levelgen.densityfunction.DensityBuffer>getArgument(0).fill(value); return null; })
++            .when(sampler).sampleVolume(any(), any());
++        var rule = mock(net.minecraft.world.level.levelgen.material.rule.MaterialRule.class);
++        when(rule.compile(any())).thenAnswer(i -> {
++            var context = i.<net.minecraft.world.level.levelgen.material.MaterialRuleContext>getArgument(0);
++            var density = context.getDensitiesInChunk(function, true);
++            if (failCompilation) throw new IllegalStateException("material rule failed");
++            return (net.minecraft.world.level.levelgen.material.rule.RuleEvaluator)(x, y, z) -> {
++                assertEquals(value, density.get(), "Nested terrain generation must not reuse an active density buffer");
++                return Blocks.GRASS_BLOCK.defaultBlockState();
++            };
++        });
++        return f.surface(rule, samplers);
++    }
++
++    @Test
++    void failedCompilationAndNestedGenerationKeepMaterialBuffersIndependent() {
++        Fixture outer = new Fixture();
++        Fixture nested = new Fixture();
++        outer.sections[0].setBlockState(3, 15, 5, Blocks.STONE.defaultBlockState());
++        nested.sections[0].setBlockState(3, 15, 5, Blocks.STONE.defaultBlockState());
++        assertThrows(IllegalStateException.class, () -> densitySurface(outer, 9.0F, true));
++        try (var first = densitySurface(outer, 1.0F, false)) {
++            try (var second = densitySurface(nested, 2.0F, false)) {
++                second.buildCustomSurface(nested.chunk, nested.noise);
++                first.buildCustomSurface(outer.chunk, outer.noise);
++            }
++            first.buildCustomSurface(outer.chunk, outer.noise);
++        }
++        try (var subsequent = densitySurface(outer, 3.0F, false)) {
++            subsequent.buildCustomSurface(outer.chunk, outer.noise);
+         }
+     }
+ 
+@@ -73,7 +117,7 @@ class CustomSnapshotTerrainTest {
+         // Plugin noise writes on both sides of y=0, including a non-quart-aligned column.
+         f.sections[0].setBlockState(3, 15, 5, Blocks.STONE.defaultBlockState());
+         f.sections[1].setBlockState(3, 0, 5, Blocks.STONE.defaultBlockState());
+-        f.surface().buildCustomSurface(f.chunk, f.noise);
++        try (var surface = f.surface()) { surface.buildCustomSurface(f.chunk, f.noise); }
+         assertEquals(Blocks.GRASS_BLOCK.defaultBlockState(), f.sections[0].getBlockState(3, 15, 5));
+         assertEquals(Blocks.GRASS_BLOCK.defaultBlockState(), f.sections[1].getBlockState(3, 0, 5));
+         assertTrue(f.sections[1].getBlockState(4, 0, 5).isAir());
+@@ -102,7 +146,7 @@ class CustomSnapshotTerrainTest {
+         mask.carve(3, -1, 5);
+         mask.carve(3, 0, 5);
+         when(f.aquifer.computeSubstance(anyInt(), anyInt(), anyInt(), anyDouble())).thenReturn(Blocks.AIR.defaultBlockState());
+-        CustomChunkTerrainBuilder.applyCarvers(f.chunk, f.noise, mask, f.surface());
++        try (var surface = f.surface()) { CustomChunkTerrainBuilder.applyCarvers(f.chunk, f.noise, mask, surface); }
+         assertTrue(f.sections[0].getBlockState(3, 15, 5).isAir());
+         assertEquals(Blocks.BEDROCK.defaultBlockState(), f.sections[1].getBlockState(3, 0, 5));
+         verify(f.aquifer).computeSubstance(35, -1, -43, 0.0);
+diff --git a/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java b/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java
+index c8f5f38b10d7983ca7937342c03d689acb25064e..31bb2de86a9d15681b93c34e952d7183a102b9e6 100644
+--- a/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java
++++ b/src/test/java/io/papermc/paper/porting/CustomTerrainRegressionTest.java
+@@ -48,7 +48,9 @@ class CustomTerrainRegressionTest {
+     }
+ 
+     private static NoiseBasedChunkGenerator noise(int height) {
+-        NoiseGeneratorSettings settings = mock(NoiseGeneratorSettings.class);
++        NoiseGeneratorSettings settings = mock(NoiseGeneratorSettings.class, RETURNS_DEEP_STUBS);
++        when(settings.aquifers()).thenReturn(java.util.Optional.empty());
++        when(settings.defaultFluid()).thenReturn(net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
+         when(settings.noiseSettings()).thenReturn(new NoiseSettings(0, height));
+         when(settings.materialRule()).thenReturn(Holder.direct(mock(MaterialRule.class)));
+         return new NoiseBasedChunkGenerator(mock(BiomeSource.class), Holder.direct(settings));
+@@ -91,7 +93,7 @@ class CustomTerrainRegressionTest {
+         }
+ 
+         CompletableFuture<ChunkAccess> generate(ChunkAccess chunk) {
+-            return this.generator.buildTerrain(chunk, null, null, null, null, null, Set.of());
++            return this.generator.buildTerrain(chunk, this.delegate instanceof NoiseBasedChunkGenerator ? net.minecraft.world.level.levelgen.blending.Blender.empty() : null, null, null, null, Set.of());
+         }
+ 
+         void assertViewsReleased() {
+@@ -108,7 +110,7 @@ class CustomTerrainRegressionTest {
+         doAnswer(i -> {
+             f.phases.add("vanilla");
+             return CompletableFuture.completedFuture(chunk);
+-        }).when(f.delegate).buildTerrain(eq(chunk), isNull(), isNull(), isNull(), isNull(), isNull(), anySet());
++        }).when(f.delegate).buildTerrain(eq(chunk), isNull(), isNull(), isNull(), isNull(), anySet());
+         assertSame(chunk, f.generate(chunk).join());
+         assertEquals(vanillaNoise ? List.of("vanilla", "noise", "surface", "bedrock", "legacy", "caves")
+             : List.of("noise", "surface", "bedrock", "legacy", "caves"), f.phases);
+@@ -131,6 +133,7 @@ class CustomTerrainRegressionTest {
+         try (var beardifier = mockStatic(Beardifier.class);
+              var noiseChunks = mockConstruction(NoiseChunk.class, (noise, context) ->
+                  when(noise.volume()).thenReturn(new DensityVolume(16, 16, 16, 32, 0, -112)))) {
++            beardifier.when(() -> Beardifier.forStructuresInChunk(any(), any())).thenReturn(mock(Beardifier.class));
+             assertSame(chunk, f.generate(chunk).join());
+             assertEquals(List.of("noise", "surface", "bedrock", "legacy", "caves"), f.phases);
+             verify(f.plugin).shouldGenerateNoise(any(), any(), eq(2), eq(-7));
+@@ -165,7 +168,7 @@ class CustomTerrainRegressionTest {
+     void asynchronousDelegateFailureDoesNotRunPluginCallbacks() {
+         Fixture f = new Fixture(mock(net.minecraft.world.level.chunk.ChunkGenerator.class));
+         when(f.plugin.shouldGenerateNoise(any(), any(), anyInt(), anyInt())).thenReturn(true);
+-        when(f.delegate.buildTerrain(any(), isNull(), isNull(), isNull(), isNull(), isNull(), anySet()))
++        when(f.delegate.buildTerrain(any(), isNull(), isNull(), isNull(), isNull(), anySet()))
+             .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("delegate failure")));
+         assertThrows(java.util.concurrent.CompletionException.class, () -> f.generate(chunk(2)).join());
+         assertTrue(f.phases.isEmpty());
+diff --git a/src/test/java/io/papermc/paper/porting/PaperOctober22ChunkStateTest.java b/src/test/java/io/papermc/paper/porting/PaperOctober22ChunkStateTest.java
+index 5172b106775cee1e8078c5395ee2331e8d517986..54b2c4611f57fe83916710b01ae7a9d10e7ea35f 100644
+--- a/src/test/java/io/papermc/paper/porting/PaperOctober22ChunkStateTest.java
++++ b/src/test/java/io/papermc/paper/porting/PaperOctober22ChunkStateTest.java
+@@ -31,13 +31,13 @@ class PaperOctober22ChunkStateTest {
+         tag.putInt("DataVersion", SharedConstants.getCurrentVersion().dataVersion().version());
+         tag.putInt("xPos", 5);
+         tag.putInt("zPos", -3);
+-        tag.putString("Status", status);
++        tag.putString("status", status);
+         return tag;
+     }
+ 
+     @Test void absentPartialAndFullMetadataAreDistinguished() throws Exception {
+         assertEquals(ChunkGenerationState.NOT_GENERATED, classify(null));
+-        assertEquals(ChunkGenerationState.PARTIAL, classify(tag("minecraft:noise")));
++        assertEquals(ChunkGenerationState.PARTIAL, classify(tag("minecraft:terrain")));
+         assertEquals(ChunkGenerationState.GENERATED, classify(tag("minecraft:full")));
+     }
+ 
+@@ -53,6 +53,19 @@ class PaperOctober22ChunkStateTest {
+         assertThrows(IllegalStateException.class, () -> classify(future));
+     }
+ 
++    @Test void snapshotRetrogenStillRequiresGenerationForPreviouslyFullChunks() throws Exception {
++        var full = tag("minecraft:biomes");
++        var retrogen = new CompoundTag();
++        retrogen.putString("target_status", "minecraft:full");
++        var rerun = new net.minecraft.nbt.ListTag();
++        rerun.add(net.minecraft.nbt.StringTag.valueOf("minecraft:biomes"));
++        retrogen.put("statuses_to_rerun", rerun);
++        full.put("retrogen", retrogen);
++        assertEquals(ChunkGenerationState.OUTDATED, classify(full));
++        retrogen.putString("target_status", "minecraft:terrain");
++        assertEquals(ChunkGenerationState.PARTIAL, classify(full));
++    }
++
+     private static ServerLevel unloadedWorld() throws Exception {
+         var world = mock(ServerLevel.class);
+         var scheduler = mock(ChunkTaskScheduler.class);
+diff --git a/src/test/java/io/papermc/paper/porting/PaperOctober22GenerationTest.java b/src/test/java/io/papermc/paper/porting/PaperOctober22GenerationTest.java
+index d6baac27fc5c4c01458f68018d25b5187d151397..bd41679ca46fce5aa98a30a023f19711e68d2007 100644
+--- a/src/test/java/io/papermc/paper/porting/PaperOctober22GenerationTest.java
++++ b/src/test/java/io/papermc/paper/porting/PaperOctober22GenerationTest.java
+@@ -25,17 +25,16 @@ class PaperOctober22GenerationTest {
+         var biomes = registries.lookupOrThrow(Registries.BIOME);
+         var plains = biomes.getOrThrow(Biomes.PLAINS);
+         var desert = biomes.getOrThrow(Biomes.DESERT);
+-        var section = new LevelChunkSection(PalettedContainerFactory.create(registries), null, null, 0);
+         List<BlockPos> calls = new ArrayList<>();
+         AtomicInteger sequence = new AtomicInteger();
+-        section.fillBiomesFromNoise((x, y, z) -> {
+-            calls.add(new BlockPos(x, y, z));
++        var section = PalettedContainerFactory.create(registries).createForNoiseBiomes((x, y, z) -> {
++            calls.add(new BlockPos(x - 8, y + 4, z - 16));
+             return (sequence.getAndIncrement() & 1) == 0 ? plains : desert;
+-        }, -8, 4, -16);
++        });
+         List<BlockPos> vanilla = new ArrayList<>();
+         for (int x = 0; x < 4; ++x) for (int y = 0; y < 4; ++y) for (int z = 0; z < 4; ++z) {
+             vanilla.add(new BlockPos(x - 8, y + 4, z - 16));
+-            assertSame((vanilla.size() & 1) == 1 ? plains : desert, section.getNoiseBiome(x, y, z));
++            assertSame((vanilla.size() & 1) == 1 ? plains : desert, section.get(x, y, z));
+         }
+         assertEquals(vanilla, calls);
+         assertEquals(64, sequence.get());
+diff --git a/src/test/java/io/papermc/paper/porting/PaperOctober22NbtAndRegionTest.java b/src/test/java/io/papermc/paper/porting/PaperOctober22NbtAndRegionTest.java
+index bf1b5cb820536e3023a8f668a500e3b658b57085..18205bcd401bdfac7bc4f5c33bc5984f6ee4d89a 100644
+--- a/src/test/java/io/papermc/paper/porting/PaperOctober22NbtAndRegionTest.java
++++ b/src/test/java/io/papermc/paper/porting/PaperOctober22NbtAndRegionTest.java
+@@ -108,7 +108,7 @@ class PaperOctober22NbtAndRegionTest {
+         tag.putInt("xPos", pos.x());
+         tag.putInt("zPos", pos.z());
+         tag.putLong("LastUpdate", 99);
+-        tag.putString("Status", "minecraft:full");
++        tag.putString("status", "minecraft:full");
+         return tag;
+     }
+ 
+diff --git a/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java b/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea5577d7d03082c960e417d9ad0c8142ba62ac81
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
+@@ -0,0 +1,110 @@
++package io.papermc.paper.porting;
++
++import io.netty.buffer.ByteBuf;
++import io.netty.buffer.Unpooled;
++import io.netty.channel.ChannelInboundHandlerAdapter;
++import io.netty.channel.ChannelOutboundHandlerAdapter;
++import io.netty.channel.embedded.EmbeddedChannel;
++import io.papermc.paper.configuration.GlobalConfiguration;
++import java.util.Arrays;
++import javax.crypto.Cipher;
++import javax.crypto.spec.IvParameterSpec;
++import javax.crypto.spec.SecretKeySpec;
++import net.minecraft.network.Connection;
++import net.minecraft.network.HandlerNames;
++import net.minecraft.network.VarInt;
++import net.minecraft.network.protocol.PacketFlow;
++import org.bukkit.support.environment.Normal;
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++@Normal
++class SnapshotNetworkNativeTest {
++    private static EmbeddedChannel channel(Connection connection) {
++        EmbeddedChannel channel = new EmbeddedChannel();
++        channel.pipeline().addLast(HandlerNames.SPLITTER, new ChannelInboundHandlerAdapter());
++        channel.pipeline().addLast(HandlerNames.PREPENDER, new ChannelOutboundHandlerAdapter());
++        connection.channel = channel;
++        return channel;
++    }
++
++    private static byte[] take(ByteBuf buffer) {
++        try {
++            byte[] result = new byte[buffer.readableBytes()];
++            buffer.readBytes(result);
++            return result;
++        } finally {
++            buffer.release();
++        }
++    }
++
++    @Test
++    void nativeCipherDirectionsKeepIndependentContinuousState() throws Exception {
++        byte[] keyBytes = new byte[16];
++        Arrays.fill(keyBytes, (byte) 37);
++        var key = new SecretKeySpec(keyBytes, "AES");
++        Cipher referenceOut = Cipher.getInstance("AES/CFB8/NoPadding");
++        Cipher referenceIn = Cipher.getInstance("AES/CFB8/NoPadding");
++        referenceOut.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(keyBytes));
++        referenceIn.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(keyBytes));
++        Connection connection = new Connection(PacketFlow.SERVERBOUND);
++        EmbeddedChannel channel = channel(connection);
++        try {
++            connection.setEncryptionKey(key);
++            var encrypt = channel.pipeline().get(HandlerNames.ENCRYPT);
++            for (int length : new int[] {3, 41, 5}) {
++                byte[] outgoing = new byte[length];
++                byte[] incoming = new byte[length + 7];
++                Arrays.fill(outgoing, (byte) length);
++                Arrays.fill(incoming, (byte) (length + 1));
++                byte[] expected = referenceOut.update(outgoing);
++                assertTrue(channel.writeOutbound(Unpooled.wrappedBuffer(outgoing)));
++                assertArrayEquals(expected, take(channel.readOutbound()));
++                assertTrue(channel.writeInbound(Unpooled.wrappedBuffer(referenceIn.update(incoming))));
++                assertArrayEquals(incoming, take(channel.readInbound()));
++                connection.setEncryptionKey(key);
++                assertSame(encrypt, channel.pipeline().get(HandlerNames.ENCRYPT), "A repeated enable must not restart either cipher stream");
++            }
++        } finally {
++            channel.finishAndReleaseAll();
++        }
++    }
++
++    @Test
++    void compressionThresholdUpdatesRetainNativeHandlersAndRoundTripBothDirections() {
++        GlobalConfiguration configuration = new GlobalConfiguration();
++        configuration.misc = configuration.new Misc();
++        try (var global = mockStatic(GlobalConfiguration.class)) {
++            global.when(GlobalConfiguration::get).thenReturn(configuration);
++            Connection connection = new Connection(PacketFlow.SERVERBOUND);
++            EmbeddedChannel channel = channel(connection);
++            try {
++                connection.setupCompression(1, true);
++                var encoder = channel.pipeline().get(HandlerNames.COMPRESS);
++                var decoder = channel.pipeline().get(HandlerNames.DECOMPRESS);
++                for (int threshold : new int[] {1, 128, 0}) {
++                    connection.setupCompression(threshold, true);
++                    assertSame(encoder, channel.pipeline().get(HandlerNames.COMPRESS));
++                    assertSame(decoder, channel.pipeline().get(HandlerNames.DECOMPRESS));
++                    byte[] data = new byte[64];
++                    Arrays.fill(data, (byte) 91);
++                    assertTrue(channel.writeOutbound(Unpooled.wrappedBuffer(data)));
++                    ByteBuf encoded = channel.readOutbound();
++                    assertEquals(threshold > data.length ? 0 : data.length, VarInt.read(encoded.duplicate()));
++                    assertTrue(channel.writeInbound(encoded));
++                    assertArrayEquals(data, take(channel.readInbound()));
++                }
++                connection.setupCompression(-1, true);
++                assertNull(channel.pipeline().get(HandlerNames.COMPRESS));
++                assertNull(channel.pipeline().get(HandlerNames.DECOMPRESS));
++                connection.setupCompression(1, true);
++                assertNotSame(encoder, channel.pipeline().get(HandlerNames.COMPRESS));
++                assertNotSame(decoder, channel.pipeline().get(HandlerNames.DECOMPRESS));
++            } finally {
++                channel.finishAndReleaseAll();
++            }
++        }
++    }
++}

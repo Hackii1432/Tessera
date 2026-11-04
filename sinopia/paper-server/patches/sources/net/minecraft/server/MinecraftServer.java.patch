@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -188,11 +_,13 @@
+@@ -189,11 +_,13 @@
  import org.slf4j.Logger;
  
  public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTask> implements CommandSource, ServerInfo, ChunkIOErrorReporter {
@@ -15,16 +15,16 @@
      private static final int OVERLOADED_TICKS_THRESHOLD = 20;
      private static final long OVERLOADED_WARNING_INTERVAL_NANOS = 10L * TimeUtil.NANOSECONDS_PER_SECOND;
      private static final int OVERLOADED_TICKS_WARNING_INTERVAL = 100;
-@@ -215,7 +_,7 @@
+@@ -216,7 +_,7 @@
      protected final PlayerDataStorage playerDataStorage;
      private final SavedDataStorage savedDataStorage;
-     private final List<Runnable> tickables = Lists.newArrayList();
+     private final List<Runnable> tickables = new ArrayList<>();
 -    private final GameRules gameRules;
 +    // Paper - per-level GameRules
      private MetricsRecorder metricsRecorder = InactiveMetricsRecorder.INSTANCE;
      private Consumer<ProfileResults> onMetricsRecordingStopped = results -> this.stopRecordingMetrics();
      private Consumer<Path> onMetricsRecordingFinished = ignored -> {};
-@@ -223,7 +_,7 @@
+@@ -224,7 +_,7 @@
      private MinecraftServer.@Nullable TimeProfiler debugCommandProfiler;
      private boolean debugCommandProfilerDelayStart;
      private ServerConnectionListener connection;
@@ -33,8 +33,8 @@
      private @Nullable ServerStatus status;
      private ServerStatus.@Nullable Favicon statusIcon;
      private final RandomSource random = RandomSource.create();
-@@ -234,13 +_,14 @@
-     private Map<ResourceKey<Level>, ServerLevel> levels = Maps.newLinkedHashMap();
+@@ -235,13 +_,14 @@
+     private Map<ResourceKey<Level>, ServerLevel> levels = new LinkedHashMap<>();
      private PlayerList playerList;
      private volatile boolean running = true;
 +    private volatile boolean isRestarting = false; // Paper - flag to signify we're attempting to restart
@@ -49,7 +49,7 @@
      private int playerIdleTimeout;
      private final long[] tickTimesNanos = new long[100];
      private long aggregatedTickTimesNanos = 0L;
-@@ -268,7 +_,7 @@
+@@ -269,7 +_,7 @@
      private @Nullable CommandStorage commandStorage;
      private final CustomBossEvents customBossEvents;
      private final RandomSequences randomSequences;
@@ -58,7 +58,7 @@
      private final ServerFunctionManager functionManager;
      private boolean enforceWhitelist;
      private boolean usingWhitelist;
-@@ -286,13 +_,14 @@
+@@ -287,13 +_,14 @@
      private final SuppressedExceptionCollector suppressedExceptions = new SuppressedExceptionCollector();
      private final DiscontinuousFrame tickFrame;
      private final PacketProcessor packetProcessor;
@@ -75,7 +75,7 @@
          if (Runtime.getRuntime().availableProcessors() > 4) {
              thread.setPriority(8);
          }
-@@ -303,7 +_,124 @@
+@@ -304,7 +_,124 @@
          return server;
      }
  
@@ -200,7 +200,7 @@
          final Thread serverThread,
          final LevelStorageSource.LevelStorageAccess storageSource,
          final PackRepository packRepository,
-@@ -317,28 +_,28 @@
+@@ -318,28 +_,28 @@
          final NotificationManager notificationManager
      ) {
          super("Server", propagatesCrashes);
@@ -237,7 +237,7 @@
          this.fixerUpper = fixerUpper;
          this.functionManager = new ServerFunctionManager(this, this.resources.managers.getFunctionLibrary());
          HolderGetter<Block> blockLookup = this.registries.compositeAccess().lookupOrThrow(Registries.BLOCK).filterFeatures(this.worldData.enabledFeatures());
-@@ -353,7 +_,14 @@
+@@ -354,7 +_,14 @@
          this.clockManager = this.getDataStorage().computeIfAbsent(ServerClockManager.TYPE);
          this.clockManager.init(this);
          this.customBossEvents = this.savedDataStorage.computeIfAbsent(CustomBossEvents.TYPE);
@@ -253,7 +253,7 @@
      }
  
      protected abstract boolean initServer() throws IOException;
-@@ -386,15 +_,15 @@
+@@ -387,15 +_,15 @@
          };
      }
  
@@ -274,7 +274,7 @@
          if (profiledDuration != null) {
              profiledDuration.finish(true);
          }
-@@ -408,33 +_,150 @@
+@@ -409,31 +_,144 @@
          }
      }
  
@@ -323,14 +323,12 @@
 +        final ResourceKey<Level> dimensionKey = loading.info().dimensionKey();
 +        final SavedDataStorage savedDataStorage = new SavedDataStorage(this.storageSource.getDimensionPath(dimensionKey).resolve(LevelResource.DATA.id()), this.getFixerUpper(), this.registryAccess());
 +        savedDataStorage.set(WorldGenSettings.TYPE, new WorldGenSettings(worldDataAndGenSettings.genSettings().options(), worldDataAndGenSettings.genSettings().dimensions()));
-         long seed = worldOptions.seed();
-         long biomeZoomSeed = BiomeManager.obfuscateSeed(seed);
          List<CustomSpawner> overworldCustomSpawners = ImmutableList.of(
 -            new PhantomSpawner(), new PatrolSpawner(), new CatSpawner(), new VillageSiege(), new WanderingTraderSpawner(this.savedDataStorage)
 -        );
 -        LevelStem overworldData = dimensions.getValue(LevelStem.OVERWORLD);
 -        ServerLevel overworld = new ServerLevel(
--            this, this.executor, this.storageSource, levelData, Level.OVERWORLD, overworldData, isDebug, biomeZoomSeed, overworldCustomSpawners, true
+-            this, this.executor, this.storageSource, levelData, Level.OVERWORLD, overworldData, overworldCustomSpawners, true
 -        );
 -        this.levels.put(Level.OVERWORLD, overworld);
 +            new PhantomSpawner(), new PatrolSpawner(), new CatSpawner(), new VillageSiege(), new WanderingTraderSpawner(savedDataStorage) // Paper - save to world data
@@ -360,8 +358,6 @@
 +                worldDataAndGenSettings.genSettings(),
 +                dimensionKey,
 +                levelStem,
-+                worldDataAndGenSettings.data().isDebugWorld(),
-+                biomeZoomSeed,
 +                overworldCustomSpawners,
 +                true,
 +                loading.info().stemKey(),
@@ -391,8 +387,6 @@
 +                worldDataAndGenSettings.genSettings(),
 +                dimensionKey,
 +                levelStem,
-+                this.worldData.isDebugWorld(),
-+                biomeZoomSeed,
 +                spawners,
 +                true,
 +                loading.info().stemKey(),
@@ -439,7 +433,7 @@
                  }
              } catch (Throwable t) {
                  CrashReport report = CrashReport.forThrowable(t, "Exception initializing level");
-@@ -451,25 +_,7 @@
+@@ -454,23 +_,7 @@
          }
  
          GlobalPos focusPos = this.selectLevelLoadFocusPos();
@@ -451,9 +445,7 @@
 -            if (name != LevelStem.OVERWORLD) {
 -                ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, name.identifier());
 -                DerivedLevelData derivedLevelData = new DerivedLevelData(this.worldData, levelData);
--                level = new ServerLevel(
--                    this, this.executor, this.storageSource, derivedLevelData, dimension, entry.getValue(), isDebug, biomeZoomSeed, ImmutableList.of(), false
--                );
+-                level = new ServerLevel(this, this.executor, this.storageSource, derivedLevelData, dimension, entry.getValue(), ImmutableList.of(), false);
 -                this.levels.put(dimension, level);
 -            } else {
 -                level = overworld;
@@ -466,7 +458,7 @@
      }
  
      private static void setInitialSpawn(
-@@ -485,6 +_,28 @@
+@@ -486,6 +_,28 @@
              levelData.setSpawn(LevelData.RespawnData.of(level.dimension(), BlockPos.ZERO.above(80), 0.0F, 0.0F));
          } else {
              ServerChunkCache chunkSource = level.getChunkSource();
@@ -495,17 +487,23 @@
              ChunkPos spawnChunk = chunkSource.getGenerator().getOrigin(chunkSource.randomState());
              levelLoadListener.start(LevelLoadListener.Stage.PREPARE_GLOBAL_SPAWN, 0);
              levelLoadListener.updateFocus(level.dimension(), spawnChunk);
-@@ -530,19 +_,22 @@
+@@ -531,22 +_,25 @@
          }
      }
  
 -    private void setupDebugLevel(final WorldData worldData) {
 +    private void setupDebugLevel(final WorldData worldData, final ServerLevel level) { // Paper - pass level
-         worldData.setDifficulty(Difficulty.PEACEFUL);
+         worldData.setDifficulty(Difficulty.NORMAL);
          worldData.setDifficultyLocked(true);
          ServerLevelData levelData = worldData.overworldData();
 -        this.getGameRules().set(GameRules.ADVANCE_WEATHER, false, this);
-+        level.getGameRules().set(GameRules.ADVANCE_WEATHER, false, level); // Paper - per-level GameRules
+-        this.getGameRules().set(GameRules.ADVANCE_TIME, false, this);
+-        this.getGameRules().set(GameRules.SPAWN_WANDERING_TRADERS, false, this);
+-        this.getGameRules().set(GameRules.TNT_EXPLODES, false, this);
++        level.getGameRules().set(GameRules.ADVANCE_WEATHER, false, level);
++        level.getGameRules().set(GameRules.ADVANCE_TIME, false, level);
++        level.getGameRules().set(GameRules.SPAWN_WANDERING_TRADERS, false, level);
++        level.getGameRules().set(GameRules.TNT_EXPLODES, false, level);
          this.clockManager.moveToTimeMarker(this.registryAccess().getOrThrow(WorldClocks.OVERWORLD), ClockTimeMarkers.NOON);
          levelData.setGameType(GameType.SPECTATOR);
      }
@@ -522,7 +520,7 @@
              chunkLoadCounter.track(level, () -> {
                  TicketStorage savedTickets = level.getDataStorage().get(TicketStorage.TYPE);
                  if (savedTickets != null) {
-@@ -551,17 +_,19 @@
+@@ -555,17 +_,19 @@
              });
          }
  
@@ -548,7 +546,7 @@
      }
  
      protected GlobalPos selectLevelLoadFocusPos() {
-@@ -623,19 +_,49 @@
+@@ -627,19 +_,49 @@
          this.stopServer();
      }
  
@@ -599,7 +597,7 @@
          }
  
          LOGGER.info("Saving worlds");
-@@ -678,6 +_,20 @@
+@@ -682,6 +_,20 @@
          } catch (IOException e) {
              LOGGER.error("Failed to unlock level {}", this.storageSource.getLevelId(), e);
          }
@@ -620,7 +618,7 @@
      }
  
      public String getLocalIp() {
-@@ -693,6 +_,14 @@
+@@ -697,6 +_,14 @@
      }
  
      public void halt(final boolean wait) {
@@ -635,7 +633,7 @@
          this.running = false;
          if (wait) {
              try {
-@@ -703,6 +_,122 @@
+@@ -707,6 +_,122 @@
          }
      }
  
@@ -758,7 +756,7 @@
      protected void runServer() {
          try {
              if (!this.initServer()) {
-@@ -710,30 +_,73 @@
+@@ -714,30 +_,73 @@
              }
  
              this.nextTickTimeNanos = Util.getNanos();
@@ -846,7 +844,7 @@
  
                  boolean sprinting = thisTickNanos == 0L;
                  if (this.debugCommandProfilerDelayStart) {
-@@ -741,7 +_,7 @@
+@@ -745,7 +_,7 @@
                      this.debugCommandProfiler = new MinecraftServer.TimeProfiler(Util.getNanos(), this.tickCount);
                  }
  
@@ -855,7 +853,7 @@
  
                  try (Profiler.Scope ignored = Profiler.use(this.createProfiler())) {
                      this.processPacketsAndTick(sprinting);
-@@ -750,7 +_,7 @@
+@@ -754,7 +_,7 @@
                      this.mayHaveDelayedTasks = true;
                      this.delayedTasksMaxNextTickTimeNanos = Math.max(Util.getNanos() + thisTickNanos, this.nextTickTimeNanos);
                      this.startMeasuringTaskExecutionTime();
@@ -864,7 +862,7 @@
                      this.finishMeasuringTaskExecutionTime();
                      if (sprinting) {
                          this.tickRateManager.endTickWork();
-@@ -784,7 +_,7 @@
+@@ -788,7 +_,7 @@
              } catch (Throwable t) {
                  LOGGER.error("Exception stopping the server", t);
              } finally {
@@ -873,7 +871,7 @@
              }
          }
      }
-@@ -836,7 +_,14 @@
+@@ -840,7 +_,14 @@
      }
  
      private boolean haveTime() {
@@ -889,7 +887,7 @@
      }
  
      public NotificationManager notificationManager() {
-@@ -844,11 +_,11 @@
+@@ -848,11 +_,11 @@
      }
  
      protected void waitUntilNextTick() {
@@ -903,7 +901,7 @@
          } finally {
              this.waitingForNextTick = false;
          }
-@@ -866,18 +_,38 @@
+@@ -870,18 +_,38 @@
      }
  
      @Override
@@ -946,7 +944,7 @@
          this.mayHaveDelayedTasks = mayHaveMoreTasks;
          return mayHaveMoreTasks;
      }
-@@ -887,15 +_,16 @@
+@@ -891,15 +_,16 @@
              return true;
          }
  
@@ -965,7 +963,7 @@
      }
  
      @Override
-@@ -947,26 +_,44 @@
+@@ -951,26 +_,44 @@
      }
  
      protected void tickServer(final BooleanSupplier haveTime) {
@@ -1011,7 +1009,7 @@
          this.tickCount++;
          this.tickRateManager.tick();
          this.tickChildren(haveTime);
-@@ -976,11 +_,18 @@
+@@ -980,11 +_,18 @@
          }
  
          this.ticksUntilAutosave--;
@@ -1031,7 +1029,7 @@
          profiler.push("tallying");
          long tickTime = Util.getNanos() - nano;
          int tickIndex = this.tickCount % 100;
-@@ -996,16 +_,16 @@
+@@ -1000,16 +_,16 @@
          ProfilerFiller profiler = Profiler.get();
          profiler.push("tick");
          this.tickFrame.start();
@@ -1052,7 +1050,7 @@
          LOGGER.debug("Autosave started");
          ProfilerFiller profiler = Profiler.get();
          profiler.push("save");
-@@ -1047,7 +_,7 @@
+@@ -1051,7 +_,7 @@
      private ServerStatus buildServerStatus() {
          ServerStatus.Players players = this.buildPlayerStatus();
          return new ServerStatus(
@@ -1061,7 +1059,7 @@
              Optional.of(players),
              Optional.of(ServerStatus.Version.current()),
              Optional.ofNullable(this.statusIcon),
-@@ -1062,7 +_,7 @@
+@@ -1067,7 +_,7 @@
              return new ServerStatus.Players(maxPlayers, players.size(), List.of());
          }
  
@@ -1070,7 +1068,7 @@
          ObjectArrayList<NameAndId> sample = new ObjectArrayList<>(sampleSize);
          int offset = Mth.nextInt(this.random, 0, players.size() - sampleSize);
  
-@@ -1078,12 +_,46 @@
+@@ -1083,12 +_,46 @@
      protected void tickChildren(final BooleanSupplier haveTime) {
          ProfilerFiller profiler = Profiler.get();
          this.getPlayerList().getPlayers().forEach(playerx -> playerx.connection.suspendFlushing());
@@ -1118,7 +1116,7 @@
              profiler.pop();
          }
  
-@@ -1093,10 +_,20 @@
+@@ -1098,10 +_,20 @@
              profiler.pop();
          }
  
@@ -1139,7 +1137,7 @@
              profiler.push(() -> level + " " + level.dimension().identifier());
              profiler.push("tick");
  
-@@ -1110,7 +_,9 @@
+@@ -1115,7 +_,9 @@
  
              profiler.pop();
              profiler.pop();
@@ -1149,7 +1147,7 @@
  
          profiler.popPush("connection");
          this.tickConnection();
-@@ -1140,9 +_,12 @@
+@@ -1145,9 +_,12 @@
          this.serverActivityMonitor.tick();
      }
  
@@ -1164,7 +1162,7 @@
          this.effectiveRespawnData = respawnLevel.getWorldBorderAdjustedRespawnData(respawnData);
      }
  
-@@ -1153,7 +_,11 @@
+@@ -1158,7 +_,11 @@
      public void forceGameTimeSynchronization() {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("timeSync");
@@ -1177,21 +1175,21 @@
          profiler.pop();
      }
  
-@@ -1181,6 +_,22 @@
+@@ -1186,6 +_,22 @@
          return this.levels.get(dimension);
      }
  
 +    // CraftBukkit start
 +    public void addLevel(ServerLevel level) {
 +        Map<ResourceKey<Level>, ServerLevel> oldLevels = this.levels;
-+        Map<ResourceKey<Level>, ServerLevel> newLevels = Maps.newLinkedHashMap(oldLevels);
++        Map<ResourceKey<Level>, ServerLevel> newLevels = new LinkedHashMap<>(oldLevels);
 +        newLevels.put(level.dimension(), level);
 +        this.levels = Collections.unmodifiableMap(newLevels);
 +    }
 +
 +    public void removeLevel(ServerLevel level) {
 +        Map<ResourceKey<Level>, ServerLevel> oldLevels = this.levels;
-+        Map<ResourceKey<Level>, ServerLevel> newLevels = Maps.newLinkedHashMap(oldLevels);
++        Map<ResourceKey<Level>, ServerLevel> newLevels = new LinkedHashMap<>(oldLevels);
 +        newLevels.remove(level.dimension());
 +        this.levels = Collections.unmodifiableMap(newLevels);
 +    }
@@ -1200,7 +1198,7 @@
      public Set<ResourceKey<Level>> levelKeys() {
          return this.levels.keySet();
      }
-@@ -1204,7 +_,7 @@
+@@ -1209,7 +_,7 @@
      }
  
      public String getServerModName() {
@@ -1209,7 +1207,7 @@
      }
  
      public ServerClockManager clockManager() {
-@@ -1243,7 +_,11 @@
+@@ -1256,7 +_,11 @@
  
      @Override
      public void sendSystemMessage(final Component message) {
@@ -1222,7 +1220,7 @@
      }
  
      public KeyPair getKeyPair() {
-@@ -1280,11 +_,17 @@
+@@ -1293,11 +_,17 @@
          }
      }
  
@@ -1245,7 +1243,7 @@
          }
      }
  
-@@ -1300,6 +_,11 @@
+@@ -1313,6 +_,11 @@
  
      public void setDifficultyLocked(final boolean locked) {
          this.worldData.setDifficultyLocked(locked);
@@ -1257,7 +1255,7 @@
          this.getPlayerList().getPlayers().forEach(this::sendDifficultyUpdate);
      }
  
-@@ -1360,10 +_,20 @@
+@@ -1373,10 +_,20 @@
  
      @Override
      public String getMotd() {
@@ -1279,7 +1277,7 @@
          this.motd = motd;
      }
  
-@@ -1393,16 +_,20 @@
+@@ -1406,16 +_,20 @@
          int count = 0;
  
          for (ServerPlayer player : this.getPlayerList().getPlayers()) {
@@ -1303,7 +1301,7 @@
      }
  
      public boolean isReady() {
-@@ -1469,7 +_,7 @@
+@@ -1486,7 +_,7 @@
      @Override
      public void executeIfPossible(final Runnable command) {
          if (this.isStopped()) {
@@ -1312,7 +1310,7 @@
          }
  
          super.executeIfPossible(command);
-@@ -1504,7 +_,16 @@
+@@ -1525,7 +_,16 @@
          return this.functionManager;
      }
  
@@ -1329,7 +1327,7 @@
          CompletableFuture<Void> result = CompletableFuture.<ImmutableList>supplyAsync(
                  () -> packsToEnable.stream()
                      .map(this.packRepository::getPack)
-@@ -1516,7 +_,7 @@
+@@ -1537,7 +_,7 @@
              .thenCompose(
                  packsToLoad -> {
                      CloseableResourceManager resources = new MultiPackResourceManager(PackType.SERVER_DATA, packsToLoad);
@@ -1338,7 +1336,7 @@
                      return ReloadableServerResources.loadResources(
                              resources,
                              this.registries,
-@@ -1536,17 +_,35 @@
+@@ -1557,17 +_,35 @@
                  }
              )
              .thenAcceptAsync(newResources -> {
@@ -1376,7 +1374,7 @@
              }, this);
          if (this.isSameThread()) {
              this.managedBlock(result::isDone);
-@@ -1561,7 +_,7 @@
+@@ -1582,7 +_,7 @@
          DataPackConfig dataPackConfig = initialDataConfig.dataPacks();
          FeatureFlagSet forcedFeatures = initMode ? FeatureFlagSet.of() : initialDataConfig.enabledFeatures();
          FeatureFlagSet allowedFeatures = initMode ? FeatureFlags.REGISTRY.allFlags() : initialDataConfig.enabledFeatures();
@@ -1385,7 +1383,7 @@
          if (safeMode) {
              return configureRepositoryWithSelection(packRepository, List.of("vanilla"), forcedFeatures, false);
          }
-@@ -1616,7 +_,7 @@
+@@ -1637,7 +_,7 @@
      private static WorldDataConfiguration configureRepositoryWithSelection(
          final PackRepository packRepository, final Collection<String> selected, final FeatureFlagSet forcedFeatures, final boolean disableInactive
      ) {
@@ -1394,7 +1392,7 @@
          enableForcedFeaturePacks(packRepository, forcedFeatures);
          DataPackConfig packConfig = getSelectedPacks(packRepository, disableInactive);
          FeatureFlagSet packRequestedFeatures = packRepository.getRequestedFeatureFlags().join(forcedFeatures);
-@@ -1648,7 +_,7 @@
+@@ -1669,7 +_,7 @@
                  }
              }
  
@@ -1403,10 +1401,10 @@
          }
      }
  
-@@ -1665,8 +_,8 @@
+@@ -1686,8 +_,8 @@
              UserWhiteList whiteList = playerList.getWhiteList();
  
-             for (ServerPlayer player : Lists.newArrayList(playerList.getPlayers())) {
+             for (ServerPlayer player : List.copyOf(playerList.getPlayers())) {
 -                if (!whiteList.isWhiteListed(player.nameAndId())) {
 -                    player.connection.disconnect(Component.translatable("multiplayer.disconnect.not_whitelisted"));
 +                if (!whiteList.isWhiteListed(player.nameAndId()) && !this.getPlayerList().isOp(player.nameAndId())) { // Paper - Fix kicking ops when whitelist is reloaded (MC-171420)
@@ -1414,7 +1412,7 @@
                  }
              }
          }
-@@ -1688,12 +_,12 @@
+@@ -1709,12 +_,12 @@
      }
  
      public ServerLevel findRespawnDimension() {
@@ -1429,7 +1427,7 @@
      public void setRespawnData(final LevelData.RespawnData respawnData) {
          ServerLevelData levelData = this.worldData.overworldData();
          LevelData.RespawnData oldRespawnData = levelData.getRespawnData();
-@@ -1761,17 +_,20 @@
+@@ -1782,17 +_,20 @@
          return this.randomSequences;
      }
  
@@ -1455,16 +1453,16 @@
      }
  
      public boolean isEnforceWhitelist() {
-@@ -1854,7 +_,7 @@
+@@ -1875,7 +_,7 @@
      private void dumpGameRules(final Path path) throws IOException {
          try (Writer output = Files.newBufferedWriter(path)) {
-             final List<String> entries = Lists.newArrayList();
+             final List<String> entries = new ArrayList<>();
 -            final GameRules gameRules = this.getGameRules();
 +            final GameRules gameRules = this.overworld().getGameRules(); // Paper - per-level GameRules
              gameRules.visitGameRuleTypes(new GameRuleTypeVisitor() {
                  @Override
                  public <T> void visit(final GameRule<T> gameRule) {
-@@ -1911,6 +_,17 @@
+@@ -1932,6 +_,17 @@
          }
      }
  
@@ -1482,7 +1480,7 @@
      private ProfilerFiller createProfiler() {
          if (this.willStartRecordingMetrics) {
              this.metricsRecorder = ActiveMetricsRecorder.createStarted(
-@@ -2038,16 +_,22 @@
+@@ -2059,16 +_,22 @@
      }
  
      public void logChatMessage(final Component message, final ChatType.Bound chatType, final @Nullable String tag) {
@@ -1509,7 +1507,7 @@
      }
  
      public boolean logIPs() {
-@@ -2058,8 +_,9 @@
+@@ -2079,8 +_,9 @@
          LOGGER.debug("Received custom click action {} with payload {}", id, payload.orElse(null));
      }
  
@@ -1520,7 +1518,7 @@
      }
  
      public boolean setAutoSave(final boolean enable) {
-@@ -2085,12 +_,14 @@
+@@ -2106,12 +_,14 @@
          return false;
      }
  
@@ -1538,7 +1536,7 @@
                  player.connection.send(new ClientboundEntityEventPacket(player, event));
              }
          } else if (rule == GameRules.LIMITED_CRAFTING || rule == GameRules.IMMEDIATE_RESPAWN) {
-@@ -2098,20 +_,21 @@
+@@ -2119,20 +_,21 @@
                  ? ClientboundGameEventPacket.LIMITED_CRAFTING
                  : ClientboundGameEventPacket.IMMEDIATE_RESPAWN;
              ClientboundGameEventPacket packet = new ClientboundGameEventPacket(eventType, (Boolean)value ? 1.0F : 0.0F);
@@ -1565,7 +1563,7 @@
          }
      }
  
-@@ -2124,12 +_,14 @@
+@@ -2145,12 +_,14 @@
          return this.savedDataStorage;
      }
  
@@ -1582,7 +1580,7 @@
      }
  
      public boolean acceptsTransfers() {
-@@ -2288,4 +_,53 @@
+@@ -2314,4 +_,53 @@
              };
          }
      }

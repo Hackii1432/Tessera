@@ -23,15 +23,21 @@ import static org.junit.jupiter.api.Assertions.*;
 class MoonrisePalettePackingTest {
     private static final List<String> VALUES = java.util.stream.IntStream.range(0, 8192).mapToObj(i -> "entry_" + i).toList();
 
-    private static Strategy<String> strategy(boolean biomes) {
+    enum PaletteKind { BLOCK_STATES, NOISE_BIOMES, BIOMES }
+
+    private static Strategy<String> strategy(PaletteKind kind) {
         IdMapper<String> map = new IdMapper<>();
         VALUES.forEach(map::add);
-        return biomes ? Strategy.createForBiomes(map) : Strategy.createForBlockStates(map);
+        return switch (kind) {
+            case BLOCK_STATES -> Strategy.createForBlockStates(map);
+            case NOISE_BIOMES -> Strategy.createForNoiseBiomes(map);
+            case BIOMES -> Strategy.createForBiomes(map);
+        };
     }
 
-    private static PalettedContainer<String> container(Strategy<String> strategy, int distinct, boolean biomes, String[] presets) {
+    private static PalettedContainer<String> container(Strategy<String> strategy, int distinct, String[] presets) {
         var container = new PalettedContainer<>(VALUES.getFirst(), strategy, presets);
-        int axisBits = biomes ? 2 : 4;
+        int axisBits = Integer.numberOfTrailingZeros(strategy.countPerAxis());
         int mask = (1 << axisBits) - 1;
         for (int i = 0; i < strategy.entryCount(); i++) {
             container.set(i & mask, i >> (2 * axisBits), (i >> axisBits) & mask, VALUES.get(i % distinct));
@@ -46,14 +52,16 @@ class MoonrisePalettePackingTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"false,1", "false,2", "false,16", "false,17", "false,256", "false,257", "false,4096",
-        "true,1", "true,2", "true,8", "true,9", "true,64"})
-    void blockAndBiomePalettesRoundTripAcrossStorageWidths(boolean biomes, int distinct) {
-        Strategy<String> strategy = strategy(biomes);
-        var container = container(strategy, distinct, biomes, null);
+    @CsvSource({"BLOCK_STATES,1", "BLOCK_STATES,2", "BLOCK_STATES,16", "BLOCK_STATES,17", "BLOCK_STATES,256", "BLOCK_STATES,257", "BLOCK_STATES,4096",
+        "NOISE_BIOMES,1", "NOISE_BIOMES,2", "NOISE_BIOMES,8", "NOISE_BIOMES,9", "NOISE_BIOMES,64",
+        "BIOMES,1", "BIOMES,2", "BIOMES,8", "BIOMES,9", "BIOMES,16", "BIOMES,17", "BIOMES,256", "BIOMES,257", "BIOMES,4096"})
+    void blockAndBiomePalettesRoundTripAcrossStorageWidths(PaletteKind kind, int distinct) {
+        Strategy<String> strategy = strategy(kind);
+        assertEquals(kind == PaletteKind.NOISE_BIOMES ? 64 : 4096, strategy.entryCount());
+        var container = container(strategy, distinct, null);
         var first = container.pack(strategy);
         // Reuse this thread's cache before consuming the first result's lazy stream.
-        check(container(strategy, distinct == 1 ? 2 : 1, biomes, null).pack(strategy), strategy.entryCount(), distinct == 1 ? 2 : 1);
+        check(container(strategy, distinct == 1 ? 2 : 1, null).pack(strategy), strategy.entryCount(), distinct == 1 ? 2 : 1);
         check(first, strategy.entryCount(), distinct);
         Codec<PalettedContainer<String>> codec = PalettedContainer.codecRW(Codec.STRING, strategy, VALUES.getFirst(), null);
         var encoded = codec.encodeStart(NbtOps.INSTANCE, container).getOrThrow();
@@ -62,8 +70,8 @@ class MoonrisePalettePackingTest {
 
     @Test
     void unusedAntiXrayPresetsDoNotChangeSavedStates() {
-        Strategy<String> strategy = strategy(false);
-        var container = container(strategy, 2, false, new String[] {VALUES.get(30), VALUES.get(300)});
+        Strategy<String> strategy = strategy(PaletteKind.BLOCK_STATES);
+        var container = container(strategy, 2, new String[] {VALUES.get(30), VALUES.get(300)});
         check(container.pack(strategy), strategy.entryCount(), 2);
     }
 
@@ -74,8 +82,8 @@ class MoonrisePalettePackingTest {
             for (int task = 0; task < 32; task++) {
                 final int distinct = task % 2 == 0 ? 17 : 257;
                 tasks.add(() -> {
-                    Strategy<String> strategy = strategy(false);
-                    var container = container(strategy, distinct, false, null);
+                    Strategy<String> strategy = strategy(PaletteKind.BLOCK_STATES);
+                    var container = container(strategy, distinct, null);
                     for (int iteration = 0; iteration < 12; iteration++) check(container.pack(strategy), strategy.entryCount(), distinct);
                     return null;
                 });

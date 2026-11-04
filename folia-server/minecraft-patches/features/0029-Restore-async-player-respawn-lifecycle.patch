@@ -5,10 +5,10 @@ Subject: [PATCH] Restore async player respawn lifecycle
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 093163f06ef85fccddc9f182bfb6008eca6bf269..74dceb17b5829affecb5feeb11687964bd170ba5 100644
+index 44f8139c66b984f19c5b637a0d7edf27bda21cf2..58da1516e415889651483b522b2eb29a3d7b4d18 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -292,6 +292,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -296,6 +296,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      // therefore concurrent; entity data itself is read through region-owned NBT
      // snapshots maintained by ThrownEnderpearl.
      private final Set<ThrownEnderpearl> enderPearls = ConcurrentHashMap.newKeySet();
@@ -16,7 +16,7 @@ index 093163f06ef85fccddc9f182bfb6008eca6bf269..74dceb17b5829affecb5feeb11687964
      // Tessera end - restore vanilla ender pearl ownership
      private boolean postEffectsDirty = true;
      private long timeEntitySatOnShoulder;
-@@ -1748,7 +1749,24 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1795,7 +1796,24 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              Runnable consumeAnchorCharge = null; // Paper - Fix SPIGOT-5989 (don't use charge until after respawn event)
              Optional<Vec3> standUpPosition = RespawnAnchorBlock.findStandUpPosition(EntityTypes.PLAYER, level, pos);
              if (!forced && consumeSpawnBlock && standUpPosition.isPresent()) {
@@ -42,7 +42,7 @@ index 093163f06ef85fccddc9f182bfb6008eca6bf269..74dceb17b5829affecb5feeb11687964
              }
              final Runnable finalConsumeAnchorCharge = consumeAnchorCharge; // Paper - Fix SPIGOT-5989
  
-@@ -1820,103 +1838,298 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1867,103 +1885,298 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              throw new IllegalStateException("Dead player should not be a vehicle or passenger");
          }
  

@@ -21,4 +21,16 @@ public interface Jukebox extends BlockData {
      * @param hasRecord the new 'has_record' value
      */
     void setHasRecord(boolean hasRecord);
+
+    /**
+     * Gets whether the jukebox uses the container above it as a playlist.
+     * @return the playlist mode
+     */
+    boolean isPlaylistMode();
+
+    /**
+     * Sets the playlist flag on these block data. This does not create a container.
+     * @param playlistMode the new playlist mode
+     */
+    void setPlaylistMode(boolean playlistMode);
 }

@@ -5,10 +5,10 @@ Subject: [PATCH] Synchronize observer sleep transitions
 
 
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b31b3ef606 100644
+index 6f9b6cf5b2b1232d80d43491c67aeacf83d11522..4ba9d719aba8a580c576bc4517fb9f160eecae14 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -77,6 +77,7 @@ public class ServerEntity {
+@@ -76,6 +76,7 @@ public class ServerEntity {
      private boolean wasOnGround;
      private @Nullable List<SynchedEntityData.DataValue<?>> trackedDataValues;
      private final Set<net.minecraft.server.network.ServerPlayerConnection> trackedPlayers; // Paper
@@ -16,7 +16,7 @@ index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b3
  
      public ServerEntity(
          final ServerLevel level,
-@@ -100,6 +101,7 @@ public class ServerEntity {
+@@ -99,6 +100,7 @@ public class ServerEntity {
          this.lastSentYHeadRot = Mth.packDegrees(entity.getYHeadRot());
          this.wasOnGround = entity.onGround();
          this.trackedDataValues = entity.getEntityData().getNonDefaultValues();
@@ -24,7 +24,7 @@ index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b3
      }
  
      // Paper start - fix desync when a player is added to the tracker
-@@ -116,6 +118,15 @@ public class ServerEntity {
+@@ -115,6 +117,15 @@ public class ServerEntity {
          }
          // Paper end - optimise collisions
          this.entity.updateDataBeforeSync();
@@ -40,7 +40,7 @@ index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b3
          List<Entity> passengers = this.entity.getPassengers();
          if (!passengers.equals(this.lastPassengers)) {
              this.synchronizer.sendToTrackingPlayers(new ClientboundSetPassengersPacket(this.entity));
-@@ -173,7 +184,7 @@ public class ServerEntity {
+@@ -172,7 +183,7 @@ public class ServerEntity {
                  this.handleMinecartPosRot(newMinecartBehavior, yRotn, xRotn, shouldSendRotation);
              } else {
                  this.teleportDelay++;
@@ -49,7 +49,7 @@ index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b3
                  this.interpolationTracker.clear();
                  MovementPacket<ClientGamePacketListener> packet;
                  if (this.entity instanceof AbstractArrow) {
-@@ -212,8 +223,14 @@ public class ServerEntity {
+@@ -211,8 +222,14 @@ public class ServerEntity {
                  }
  
                  if (packet != null) {
@@ -64,7 +64,7 @@ index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b3
                      if (packet.hasPosition()) {
                          this.positionCodec.setBase(currentPosition);
                      }
-@@ -237,6 +254,7 @@ public class ServerEntity {
+@@ -236,6 +253,7 @@ public class ServerEntity {
  
              this.entity.needsSync = false;
              this.forceStateResync = false; // Paper - fix desync when a player is added to the tracker
@@ -72,7 +72,7 @@ index 461589b0f3bdff4da2f6347c81968ab416ac41d4..bdb58af0a0507fda7224cb215f0356b3
          }
  
          this.tickCount++;
-@@ -437,11 +455,35 @@ public class ServerEntity {
+@@ -436,11 +454,35 @@ public class ServerEntity {
      }
  
      private void sendDirtyEntityData() {

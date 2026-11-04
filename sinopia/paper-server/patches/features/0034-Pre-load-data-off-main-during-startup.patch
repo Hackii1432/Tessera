@@ -5,7 +5,7 @@ Subject: [PATCH] Pre-load data off-main during startup
 
 
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index c22cc4387e7cc5da7d38ee14ed7f187b5d9507f4..aa7f2ba4d931f98ce15c52dc2b99f07504149582 100644
+index b498eaf3eb4289c8f3092bdb61f9d96e6f2f536a..f4753db0892bcc57ce687eb70c426e24f11db460 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
 @@ -102,7 +102,10 @@ public class Main {
@@ -34,10 +34,10 @@ index c22cc4387e7cc5da7d38ee14ed7f187b5d9507f4..aa7f2ba4d931f98ce15c52dc2b99f075
              Path settingsFile = Paths.get("server.properties");
              DedicatedServerSettings settings = new DedicatedServerSettings(options); // CraftBukkit - CLI argument support
 diff --git a/net/minecraft/world/level/block/Blocks.java b/net/minecraft/world/level/block/Blocks.java
-index 65b83bea42266e4fb1cb6f88167acf15e85075e8..b98b81eff59bf20aa8aa87c97f1c6b4238e3dffb 100644
+index 2ed425451695fda5fcfe7ac5627e9ebd92bb90c9..266e748569c75acfb50229d22d219a402a0f4d5b 100644
 --- a/net/minecraft/world/level/block/Blocks.java
 +++ b/net/minecraft/world/level/block/Blocks.java
-@@ -5937,12 +5937,24 @@ public class Blocks {
+@@ -5885,12 +5885,24 @@ public class Blocks {
  
      static {
          SolidDebugger.runAndDump(() -> {

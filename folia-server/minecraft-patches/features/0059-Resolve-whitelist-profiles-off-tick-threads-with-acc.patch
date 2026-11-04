@@ -6,10 +6,10 @@ Subject: [PATCH] Resolve whitelist profiles off tick threads with accurate
 
 
 diff --git a/com/mojang/authlib/services/MinecraftServicesProfileRepository.java b/com/mojang/authlib/services/MinecraftServicesProfileRepository.java
-index 65adccd1952bb9f6b8c46ac72cd725f37ece0829..6049ef63c4fd7ed01f1d409b82f00174aa1dffec 100644
+index b67481851678dc4ac6559c8771df0ddfd406567a..45ed5fb51eb589ff6a3ac8ca6a17093e243a1158 100644
 --- a/com/mojang/authlib/services/MinecraftServicesProfileRepository.java
 +++ b/com/mojang/authlib/services/MinecraftServicesProfileRepository.java
-@@ -124,6 +124,21 @@ public class MinecraftServicesProfileRepository implements GameProfileRepository
+@@ -126,6 +126,21 @@ public class MinecraftServicesProfileRepository implements GameProfileRepository
          }
      }
  
@@ -194,10 +194,10 @@ index 0000000000000000000000000000000000000000..a39782e6eb3a5c74e407a9f87abf38f8
 +    }
 +}
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 46301dcc6c1de1bc5da8e06657de84e791ca3050..84bb38c94d0769062a9cb48d56e178cce3759d54 100644
+index 2ca33220f2f386d0eb4280bb860c2237c60f3428..0f828e173d71f1a1198ddab96da6038094dcd548 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -402,6 +402,12 @@ public class Commands {
+@@ -403,6 +403,12 @@ public class Commands {
  
          try {
              if (commandChain != null) {
@@ -210,7 +210,7 @@ index 46301dcc6c1de1bc5da8e06657de84e791ca3050..84bb38c94d0769062a9cb48d56e178cc
                  // New NBT branches must not expose an unsafe selector in an earlier
                  // execute modifier, before the accessor can check its target's owner.
                  if (!tessera$validateNbtSelectors(commandChain, sender)) {
-@@ -454,6 +460,85 @@ public class Commands {
+@@ -455,6 +461,85 @@ public class Commands {
          }
      }
  
@@ -431,10 +431,10 @@ index 3bc559b636288d38192c64a2aba15c062898182f..591e25d7223c8846a38f9f6f62beb5a2
                  success++;
              }
 diff --git a/net/minecraft/server/players/CachedUserNameToIdResolver.java b/net/minecraft/server/players/CachedUserNameToIdResolver.java
-index 7443744e3f256983e52a1cefcaf66082e4a46a7b..78f123a651ee6fbfa69337d214c1d0775399eec5 100644
+index 45eba1f88be682c65a82343c6bdb129641105d03..9ab9d395536999f229ac1599d3d5aac1b9f9724f 100644
 --- a/net/minecraft/server/players/CachedUserNameToIdResolver.java
 +++ b/net/minecraft/server/players/CachedUserNameToIdResolver.java
-@@ -120,6 +120,40 @@ public class CachedUserNameToIdResolver implements UserNameToIdResolver {
+@@ -121,6 +121,40 @@ public class CachedUserNameToIdResolver implements UserNameToIdResolver {
      }
      // Paper end
  

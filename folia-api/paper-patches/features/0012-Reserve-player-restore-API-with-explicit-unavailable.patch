@@ -139,10 +139,10 @@ index 0000000000000000000000000000000000000000..d16775636f7cac3f374a6091c1491609
 +    SERVER_STOPPING
 +}
 diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index 006e2d5111aed6dfd7d422604a93f6641e192c53..81feca677e547391112c1949420990e1c7e77b4c 100644
+index 77bec027b67f4b4b28723b7429e55e6583c688ee..cf37e0ffc699583d05df1340aef26e02b1eb42e3 100644
 --- a/src/main/java/org/bukkit/Bukkit.java
 +++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -2932,6 +2932,14 @@ public final class Bukkit {
+@@ -2969,6 +2969,14 @@ public final class Bukkit {
          return server.getTesseraCapabilities();
      }
  
@@ -158,10 +158,10 @@ index 006e2d5111aed6dfd7d422604a93f6641e192c53..81feca677e547391112c1949420990e1
       * Returns Tessera's asynchronous runtime world manager.
       *
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index 394ecf413bf60dc5e28406269cde6358f8a30a86..a1c9127e363bece607d9828ecdf7f3a5415c7c2a 100644
+index d8e77a7fc24b8b68cc35df1ac177c0fedf17a5ad..46ae58dc1a7d61df9626e8352de76f3773a008dd 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2714,6 +2714,12 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2749,6 +2749,12 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       * @return runtime world manager
       */
      @NotNull io.papermc.paper.world.RuntimeWorldManager getRuntimeWorldManager();

@@ -58,6 +58,7 @@ public abstract class CraftParticle<D> implements Keyed {
     }
 
     public static net.minecraft.core.particles.ParticleType<?> bukkitToMinecraft(Particle bukkit) {
+        if (bukkit == Particle.ITEM_SNOWBALL) return net.minecraft.core.particles.ParticleTypes.ITEM;
         Preconditions.checkArgument(bukkit != null);
 
         return CraftRegistry.getMinecraftRegistry(Registries.PARTICLE_TYPE)
@@ -65,6 +66,9 @@ public abstract class CraftParticle<D> implements Keyed {
     }
 
     public static <D> ParticleOptions createParticleParam(Particle particle, D data) {
+        if (particle == Particle.ITEM_SNOWBALL) {
+            return new ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, net.minecraft.world.item.Items.SNOWBALL);
+        }
         Preconditions.checkArgument(particle != null, "particle cannot be null");
 
         data = CraftParticle.convertLegacy(data);

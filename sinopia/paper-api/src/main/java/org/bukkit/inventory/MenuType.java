@@ -98,6 +98,8 @@ public interface MenuType extends Keyed, io.papermc.paper.world.flag.FeatureDepe
      * A MenuType which represents a hopper.
      */
     MenuType.Typed<InventoryView, LocationInventoryViewBuilder<InventoryView>> HOPPER = get("hopper");
+    /** A jukebox playlist menu with 27 slots. */
+    MenuType.Typed<InventoryView, InventoryViewBuilder<InventoryView>> JUKEBOX = get("jukebox");
     /**
      * A MenuType which represents a lectern, a book like view.
      */

@@ -3,7 +3,7 @@
 @@ -177,6 +_,16 @@
  
      @Override
-     public <T> Optional<T> visit(final FormattedText.ContentConsumer<T> output) {
+     public <T> Optional<T> visitUnbounded(final FormattedText.ContentConsumer<T> output) {
 +        // Paper start - Count visited parts
 +        try {
 +            return this.visit(new TranslatableContentConsumer<>(output));
@@ -15,9 +15,9 @@
 +    private <T> Optional<T> visit(TranslatableContentConsumer<T> output) {
 +        // Paper end - Count visited parts
          this.decompose();
+         int decomposedPartsSize = this.decomposedParts.size();
  
-         for (FormattedText part : this.decomposedParts) {
-@@ -188,6 +_,27 @@
+@@ -189,6 +_,27 @@
  
          return Optional.empty();
      }

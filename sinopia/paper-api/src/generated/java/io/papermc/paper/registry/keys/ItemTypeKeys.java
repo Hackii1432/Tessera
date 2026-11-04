@@ -11631,6 +11631,202 @@ public final class ItemTypeKeys {
      */
     public static final TypedKey<ItemType> ZOMBIFIED_PIGLIN_SPAWN_EGG = create(key("zombified_piglin_spawn_egg"));
 
+    /**
+     * {@code minecraft:brittle_ice}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> BRITTLE_ICE = create(key("brittle_ice"));
+
+    /**
+     * {@code minecraft:chiseled_packed_ice}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> CHISELED_PACKED_ICE = create(key("chiseled_packed_ice"));
+
+    /**
+     * {@code minecraft:frostbite_spawn_egg}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> FROSTBITE_SPAWN_EGG = create(key("frostbite_spawn_egg"));
+
+    /**
+     * {@code minecraft:ice_ball}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> ICE_BALL = create(key("ice_ball"));
+
+    /**
+     * {@code minecraft:ice_crystal}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> ICE_CRYSTAL = create(key("ice_crystal"));
+
+    /**
+     * {@code minecraft:icicle}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> ICICLE = create(key("icicle"));
+
+    /**
+     * {@code minecraft:packed_ice_brick_slab}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> PACKED_ICE_BRICK_SLAB = create(key("packed_ice_brick_slab"));
+
+    /**
+     * {@code minecraft:packed_ice_brick_stairs}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> PACKED_ICE_BRICK_STAIRS = create(key("packed_ice_brick_stairs"));
+
+    /**
+     * {@code minecraft:packed_ice_brick_wall}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> PACKED_ICE_BRICK_WALL = create(key("packed_ice_brick_wall"));
+
+    /**
+     * {@code minecraft:packed_ice_bricks}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> PACKED_ICE_BRICKS = create(key("packed_ice_bricks"));
+
+    /**
+     * {@code minecraft:calcite_pillar}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> CALCITE_PILLAR = create(key("calcite_pillar"));
+
+    /**
+     * {@code minecraft:calcite_slab}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> CALCITE_SLAB = create(key("calcite_slab"));
+
+    /**
+     * {@code minecraft:calcite_stairs}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> CALCITE_STAIRS = create(key("calcite_stairs"));
+
+    /**
+     * {@code minecraft:calcite_wall}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> CALCITE_WALL = create(key("calcite_wall"));
+
+    /**
+     * {@code minecraft:chiseled_soulshale}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> CHISELED_SOULSHALE = create(key("chiseled_soulshale"));
+
+    /**
+     * {@code minecraft:music_disc_flurry}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> MUSIC_DISC_FLURRY = create(key("music_disc_flurry"));
+
+    /**
+     * {@code minecraft:polished_calcite}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE = create(key("polished_calcite"));
+
+    /**
+     * {@code minecraft:polished_calcite_brick_slab}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_BRICK_SLAB = create(key("polished_calcite_brick_slab"));
+
+    /**
+     * {@code minecraft:polished_calcite_brick_stairs}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_BRICK_STAIRS = create(key("polished_calcite_brick_stairs"));
+
+    /**
+     * {@code minecraft:polished_calcite_brick_wall}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_BRICK_WALL = create(key("polished_calcite_brick_wall"));
+
+    /**
+     * {@code minecraft:polished_calcite_bricks}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_BRICKS = create(key("polished_calcite_bricks"));
+
+    /**
+     * {@code minecraft:polished_calcite_slab}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_SLAB = create(key("polished_calcite_slab"));
+
+    /**
+     * {@code minecraft:polished_calcite_stairs}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_STAIRS = create(key("polished_calcite_stairs"));
+
+    /**
+     * {@code minecraft:polished_calcite_wall}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> POLISHED_CALCITE_WALL = create(key("polished_calcite_wall"));
+
+    /**
+     * {@code minecraft:snow_brick_slab}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> SNOW_BRICK_SLAB = create(key("snow_brick_slab"));
+
+    /**
+     * {@code minecraft:snow_brick_stairs}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> SNOW_BRICK_STAIRS = create(key("snow_brick_stairs"));
+
+    /**
+     * {@code minecraft:snow_brick_wall}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> SNOW_BRICK_WALL = create(key("snow_brick_wall"));
+
+    /**
+     * {@code minecraft:snow_bricks}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<ItemType> SNOW_BRICKS = create(key("snow_bricks"));
+
     private ItemTypeKeys() {
     }
 

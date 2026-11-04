@@ -1,0 +1,187 @@
+warning: in the working copy of 'net/minecraft/server/commands/EffectCommands.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'net/minecraft/server/commands/FillCommand.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'net/minecraft/server/commands/SetBlockCommand.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'net/minecraft/server/level/ChunkMap.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'net/minecraft/server/level/ServerLevel.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'net/minecraft/world/level/Level.java', LF will be replaced by CRLF the next time Git touches it
+Applying: Region Threading Base
+Applying: Max pending logins
+Applying: Add chunk system throughput counters to /tps
+Applying: Prevent block updates in non-loaded or non-owned chunks
+Applying: Block reading in-world tile entities on worldgen threads
+Applying: Sync vehicle position to player position on player data load
+Applying: Region profiler
+Using index info to reconstruct a base tree...
+M	net/minecraft/server/MinecraftServer.java
+M	net/minecraft/server/level/ChunkMap.java
+M	net/minecraft/server/level/ServerChunkCache.java
+M	net/minecraft/server/level/ServerLevel.java
+M	net/minecraft/world/level/Level.java
+M	net/minecraft/world/level/chunk/LevelChunk.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/world/level/chunk/LevelChunk.java
+Auto-merging net/minecraft/world/level/Level.java
+Auto-merging net/minecraft/server/level/ServerLevel.java
+Auto-merging net/minecraft/server/level/ServerChunkCache.java
+CONFLICT (content): Merge conflict in net/minecraft/server/level/ServerChunkCache.java
+Auto-merging net/minecraft/server/level/ChunkMap.java
+Auto-merging net/minecraft/server/MinecraftServer.java
+Patch failed at 0007 Region profiler
+error: Failed to merge in the changes.
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+warning: in the working copy of 'net/minecraft/server/level/ServerChunkCache.java', LF will be replaced by CRLF the next time Git touches it
+Applying: Region profiler
+Applying: Add watchdog thread
+Applying: Tessera gamerules and portal behavior
+Applying: Implement Folia-compatible tick command
+Applying: Restore vanilla ender pearl behavior
+Using index info to reconstruct a base tree...
+M	net/minecraft/server/level/ServerPlayer.java
+M	net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+CONFLICT (content): Merge conflict in net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+Auto-merging net/minecraft/server/level/ServerPlayer.java
+CONFLICT (content): Merge conflict in net/minecraft/server/level/ServerPlayer.java
+Patch failed at 0011 Restore vanilla ender pearl behavior
+error: Failed to merge in the changes.
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+warning: in the working copy of 'net/minecraft/server/level/ServerPlayer.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java', LF will be replaced by CRLF the next time Git touches it
+Applying: Restore vanilla ender pearl behavior
+Applying: Adapt portal transitions to updated Paper API
+Applying: Fix neutral mob aggression after player death
+Applying: Tessera runtime world lifecycle
+Applying: Tessera region-safe Bukkit scoreboards
+Applying: Harden Tessera runtime world shutdown
+Applying: Drain runtime world lifecycle barriers
+Applying: Forgive village defense aggression after player death
+Using index info to reconstruct a base tree...
+M	net/minecraft/server/level/ServerPlayer.java
+M	net/minecraft/world/entity/animal/golem/IronGolem.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/world/entity/animal/golem/IronGolem.java
+Auto-merging net/minecraft/server/level/ServerPlayer.java
+CONFLICT (content): Merge conflict in net/minecraft/server/level/ServerPlayer.java
+Patch failed at 0018 Forgive village defense aggression after player death
+error: Failed to merge in the changes.
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+warning: in the working copy of 'net/minecraft/server/level/ServerPlayer.java', LF will be replaced by CRLF the next time Git touches it
+Applying: Forgive village defense aggression after player death
+Applying: Resolve Tessera console command world contexts
+Applying: Restore Folia-safe locator bar
+Applying: Route console entity selectors to their region
+Applying: Keep Ender Dragon collision lookups region-local
+Applying: Thread check eigencraft redstone and game events
+Applying: Route console block reads to their region
+Applying: Support region-safe runtime chunk post-processing
+Applying: Clear Nether travel origin on player death
+Applying: Add runtime world group snapshot barriers
+Applying: Restore region-safe async portal routing events
+Applying: Restore async player respawn lifecycle
+Applying: Drain and seal runtime snapshots on region owners
+Applying: Flush and protect global level snapshot storage
+Applying: Tessera 26.3 compatibility and owner-thread dispatch
+Applying: Guard dragon respawn crystal ownership
+Applying: Silence player support block resync logging
+Applying: Synchronize observer sleep transitions
+Applying: Open placed sign editor once
+Applying: Keep distant block break aborts region owned
+Applying: Keep suggestion validation on the current player region
+Applying: Require operator status for tick control
+Applying: Initialize regional lag compensation from the shared clock
+Applying: Route spectator portals through regional teleportation
+Using index info to reconstruct a base tree...
+M	net/minecraft/server/level/ServerPlayerGameMode.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/server/level/ServerPlayerGameMode.java
+CONFLICT (content): Merge conflict in net/minecraft/server/level/ServerPlayerGameMode.java
+Patch failed at 0041 Route spectator portals through regional teleportation
+error: Failed to merge in the changes.
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+warning: in the working copy of 'net/minecraft/server/level/ServerPlayerGameMode.java', LF will be replaced by CRLF the next time Git touches it
+Applying: Route spectator portals through regional teleportation
+Applying: Revalidate region ownership after new entity events
+Applying: Add player-first regional TPS views and player queries
+Applying: Keep Paper main optimisations and callbacks region-owned
+Using index info to reconstruct a base tree...
+M	net/minecraft/server/level/ServerChunkCache.java
+M	net/minecraft/server/network/ServerGamePacketListenerImpl.java
+M	net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
+CONFLICT (content): Merge conflict in net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
+Auto-merging net/minecraft/server/network/ServerGamePacketListenerImpl.java
+Auto-merging net/minecraft/server/level/ServerChunkCache.java
+Patch failed at 0044 Keep Paper main optimisations and callbacks region-owned
+error: Failed to merge in the changes.
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+warning: in the working copy of 'net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java', LF will be replaced by CRLF the next time Git touches it
+Applying: Keep Paper main optimisations and callbacks region-owned
+Applying: Keep tameable owner combat on the owning region
+Applying: Connect native player restore components without enabling v1
+Applying: Complete native restore login admission client transfer and shutdown drain
+Applying: Revalidate sulfur cube ownership after swallow callbacks
+Applying: Honor stored peaceful despawn overrides before entity loading
+Applying: Queue snapshot barriers after releasing region enumeration lock
+Applying: Restore opt-in End portal duplication with owned tick continuations
+Applying: Restore Vanilla falling-block End arrival clearance
+Applying: Keep Ender eye locating independent of portal gamerule
+Applying: Add native region-safe pregeneration and freeze-aware cleanup
+Applying: Keep October Paper damage attribution on the owning region
+Applying: Restore region-owned data commands and atomic command storage
+Applying: Restore TPS utilisation capacity and retain current pregeneration history
+Applying: Drain logging before dedicated server JVM exit
+Applying: Resolve whitelist profiles off tick threads with accurate failures
+Applying: Exclude dragon eggs from unsafe End portal duplication
+Applying: Stop accepted disconnect ticks while draining native connection cleanup
+Applying: Backport October Moonrise optimisations preserving region ownership
+Using index info to reconstruct a base tree...
+M	net/minecraft/world/level/block/state/BlockBehaviour.java
+M	net/minecraft/world/level/chunk/LevelChunk.java
+M	net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
+M	net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+M	net/minecraft/world/level/levelgen/material/MaterialRuleContext.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/world/level/levelgen/material/MaterialRuleContext.java
+Auto-merging net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+Auto-merging net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
+Auto-merging net/minecraft/world/level/chunk/LevelChunk.java
+Auto-merging net/minecraft/world/level/block/state/BlockBehaviour.java
+Removing ca/spottedleaf/moonrise/patches/fast_palette/FastPaletteData.java
+Removing ca/spottedleaf/moonrise/patches/fast_palette/FastPalette.java
+Applying: Migrate hidden item components and embedded structure states through native DFU
+Applying: Publish runtime recipe catalogs atomically and refresh on player owners
+Applying: Stop sulfur cube ignition and explosion work after owner-changing callbacks
+Applying: Add exact ten-second scheduler reports for native spark
+Applying: Register bundled spark fallback in the correct startup phase
+Applying: Guard stale navigation paths with region ownership checks
+Applying: Integrate October Paper and Moonrise updates with region ownership
+Applying: Revalidate bundle air and sorting callbacks on current owners
+Applying: Guard native alliances area effects and cached AI targets by region ownership
+Applying: Region-own native debug sources and publish immutable subscribers
+Applying: Adapt final Tessera palette and chunk metadata paths to snapshot schemas
+Applying: Scope custom terrain cleanup around the allocated surface builder
+Applying: Resolve snapshot navigation login and utility signature changes
+Applying: Revalidate snapshot ball enchantment participants after damage callbacks
+Applying: Guard snapshot frostbite attacks across callback ownership changes

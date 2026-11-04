@@ -9,6 +9,29 @@ Importiert aus PaperMC/Paper, Commit
 Ursprüngliche Lizenzen und Autorenhinweise bleiben erhalten. Dekompilierter
 Minecraft-Code ist nicht enthalten; Änderungen daran bleiben Patches.
 
+## Aktueller Portierungsstand: 26.4 Snapshot 7
+
+Auf dem Branch ver/26.4.x wird die bereits lokal portierte Snapshot-5-Basis
+auf Minecraft 26.4-snapshot-7 mit Mache 26.4-snapshot-7+build.1 und API 26.4
+weitergeführt. Tessera verwendet Build 002-alpha. Mache-Herkunft ist
+0a8522bb9fbc8773facbe85e6f5b74682e91cc91; die Mojang-Basis hat Datenversion
+5127/main und Protokoll 1073742169, Paketformate 102.0 und 126.0.
+
+Paper dev/26.4 steht beim erneuten Quellenabgleich vom 04.11.2026 weiterhin
+auf 806b0db07c2c625f80cf47a1f6cab4d1735d1b8e und Minecraft Snapshot 5.
+Es wurde kein Paper-Snapshot-7-Commit importiert. Die direkten Anpassungen
+an Mache/Mojang erhalten unsere neueren main-Backports bis
+e415f5e030435d3108d7b623b41b9e47901e9d12, Leafpile 1.3.2, Moonrise,
+DataConverter und die aktiven Sinopia-/Tessera-Feature-Schichten.
+paperRef bleibt Importprovenienz; die historische oldPaperCommit-Hilfe
+bleibt deaktiviert.
+
+Den aktuellen, tatsächlich ausgeführten Abnahmestand enthält der
+[Snapshot-7-Portierungsbericht](../docs/PORTIERUNG-26.4-snapshot-7.md).
+Der [Snapshot-5-Bericht](../docs/PORTIERUNG-26.4-snapshot-5.md) und seine
+Nachweise bleiben als datierte Ausgangsbasis erhalten. Die nachfolgenden
+Abschnitte beschreiben die historische 26.3-Integration.
+
 Lokale Integrationsänderungen:
 
 - Name der Basis: Sinopia. Tessera bleibt das finale Serverprodukt.

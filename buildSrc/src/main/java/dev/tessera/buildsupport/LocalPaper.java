@@ -58,8 +58,13 @@ public final class LocalPaper {
     }
 
     static String git(Path dir, String... args) throws Exception {
-        List<String> command = new ArrayList<>(List.of("git", "-c", "safe.directory=" + dir.toString().replace('\\', '/'),
-            "-c", "core.autocrlf=false", "-c", "core.longpaths=true", "-c", "commit.gpgsign=false"));
+        return git(dir, false, args);
+    }
+
+    private static String git(Path dir, boolean preserveWorktreeConfig, String... args) throws Exception {
+        List<String> command = new ArrayList<>(List.of("git", "-c", "safe.directory=" + dir.toString().replace('\\', '/')));
+        if (!preserveWorktreeConfig) command.addAll(List.of("-c", "core.autocrlf=false"));
+        command.addAll(List.of("-c", "core.longpaths=true", "-c", "commit.gpgsign=false"));
         command.addAll(List.of(args));
         ProcessBuilder builder = new ProcessBuilder(command).directory(dir.toFile()).redirectErrorStream(true);
         for (String variable : List.of("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
@@ -155,7 +160,9 @@ public final class LocalPaper {
         if (!git(workspace, "diff", "--name-only", "--diff-filter=U").isEmpty()) throw new IOException("Unresolved Paper workspace conflicts");
         Path minecraft = workspace.resolve("paper-server/src/minecraft/java");
         if (Files.exists(minecraft.resolve(".git"))) {
-            if (!git(minecraft, "status", "--porcelain").isEmpty()
+            // Paperweight owns this repository's checkout policy. Overriding autocrlf
+            // here incorrectly marks a clean Windows checkout as edited.
+            if (!git(minecraft, true, "status", "--porcelain").isEmpty()
                 || Files.exists(minecraft.resolve(".git/rebase-apply")) || Files.exists(minecraft.resolve(".git/rebase-merge"))) {
                 throw new IOException("Minecraft workspace has uncommitted changes/conflicts; rebuild its patches first");
             }

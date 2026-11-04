@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:44:55 +0100
+Subject: [PATCH] Revalidate snapshot ball enchantment participants after
+ damage callbacks
+
+
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java
+index fd42a29ff9d02cbaeb2cd829392387476140db69..daf2727fa9fa83214625840e017c1ec8a79930fb 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java
+@@ -63,6 +63,17 @@ public abstract class ThrowableBallProjectile extends ThrowableItemProjectile {
+             DamageSource source = this.damageSources().thrown(this, this.getOwner());
+             entity.hurtServer(serverLevel, source, damage);
+             if (damage > 0 && entity instanceof LivingEntity mob) {
++                // Tessera - damage callbacks may transfer any participant to another owner.
++                Entity attacker = source.getEntity();
++                if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)
++                    || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(mob)
++                    || (attacker != null && !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(attacker))) {
++                    return;
++                }
++                if (this.isRemoved() || mob.isRemoved() || this.level() != serverLevel || mob.level() != serverLevel
++                    || (attacker != null && (attacker.isRemoved() || attacker.level() != serverLevel))) {
++                    return;
++                }
+                 EnchantmentHelper.doPostAttackEffectsWithItemSource(serverLevel, mob, source, this.getWeaponItem());
+             }
+         }

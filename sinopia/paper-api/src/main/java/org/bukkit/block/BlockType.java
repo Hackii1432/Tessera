@@ -27,6 +27,8 @@ import org.bukkit.block.data.Rotatable;
 import org.bukkit.block.data.Snowable;
 import org.bukkit.block.data.Waterlogged;
 import org.bukkit.block.data.type.AmethystCluster;
+import org.bukkit.block.data.type.Icicle;
+import org.bukkit.block.data.type.IceCrystal;
 import org.bukkit.block.data.type.Bamboo;
 import org.bukkit.block.data.type.Barrel;
 import org.bukkit.block.data.type.Bed;
@@ -528,6 +530,40 @@ public interface BlockType extends Keyed, Translatable, net.kyori.adventure.tran
     BlockType.Typed<BlockData> CACTUS_FLOWER = getBlockType("cactus_flower");
 
     BlockType.Typed<Cake> CAKE = getBlockType("cake");
+
+    BlockType.Typed<Orientable> CALCITE_PILLAR = getBlockType("calcite_pillar");
+
+    BlockType.Typed<Slab> CALCITE_SLAB = getBlockType("calcite_slab");
+
+    BlockType.Typed<Stairs> CALCITE_STAIRS = getBlockType("calcite_stairs");
+
+    BlockType.Typed<Wall> CALCITE_WALL = getBlockType("calcite_wall");
+
+    BlockType.Typed<BlockData> CHISELED_SOULSHALE = getBlockType("chiseled_soulshale");
+
+    BlockType.Typed<BlockData> POLISHED_CALCITE = getBlockType("polished_calcite");
+
+    BlockType.Typed<Slab> POLISHED_CALCITE_BRICK_SLAB = getBlockType("polished_calcite_brick_slab");
+
+    BlockType.Typed<Stairs> POLISHED_CALCITE_BRICK_STAIRS = getBlockType("polished_calcite_brick_stairs");
+
+    BlockType.Typed<Wall> POLISHED_CALCITE_BRICK_WALL = getBlockType("polished_calcite_brick_wall");
+
+    BlockType.Typed<BlockData> POLISHED_CALCITE_BRICKS = getBlockType("polished_calcite_bricks");
+
+    BlockType.Typed<Slab> POLISHED_CALCITE_SLAB = getBlockType("polished_calcite_slab");
+
+    BlockType.Typed<Stairs> POLISHED_CALCITE_STAIRS = getBlockType("polished_calcite_stairs");
+
+    BlockType.Typed<Wall> POLISHED_CALCITE_WALL = getBlockType("polished_calcite_wall");
+
+    BlockType.Typed<Slab> SNOW_BRICK_SLAB = getBlockType("snow_brick_slab");
+
+    BlockType.Typed<Stairs> SNOW_BRICK_STAIRS = getBlockType("snow_brick_stairs");
+
+    BlockType.Typed<Wall> SNOW_BRICK_WALL = getBlockType("snow_brick_wall");
+
+    BlockType.Typed<BlockData> SNOW_BRICKS = getBlockType("snow_bricks");
 
     BlockType.Typed<BlockData> CALCITE = getBlockType("calcite");
 
@@ -1672,6 +1708,22 @@ public interface BlockType extends Keyed, Translatable, net.kyori.adventure.tran
     BlockType.Typed<Stairs> OXIDIZED_CUT_COPPER_STAIRS = getBlockType("oxidized_cut_copper_stairs");
 
     BlockType.Typed<LightningRod> OXIDIZED_LIGHTNING_ROD = getBlockType("oxidized_lightning_rod");
+
+    BlockType.Typed<Ageable> BRITTLE_ICE = getBlockType("brittle_ice");
+
+    BlockType.Typed<BlockData> CHISELED_PACKED_ICE = getBlockType("chiseled_packed_ice");
+
+    BlockType.Typed<Wall> PACKED_ICE_BRICK_WALL = getBlockType("packed_ice_brick_wall");
+
+    BlockType.Typed<Slab> PACKED_ICE_BRICK_SLAB = getBlockType("packed_ice_brick_slab");
+
+    BlockType.Typed<BlockData> PACKED_ICE_BRICKS = getBlockType("packed_ice_bricks");
+
+    BlockType.Typed<Stairs> PACKED_ICE_BRICK_STAIRS = getBlockType("packed_ice_brick_stairs");
+
+    BlockType.Typed<Icicle> ICICLE = getBlockType("icicle");
+
+    BlockType.Typed<IceCrystal> ICE_CRYSTAL = getBlockType("ice_crystal");
 
     BlockType.Typed<BlockData> PACKED_ICE = getBlockType("packed_ice");
 

@@ -6,10 +6,10 @@ Subject: [PATCH] Exclude dragon eggs from unsafe End portal duplication
 Keep the ordinary Folia transfer/physics path for dragon eggs, reject source snapshots on capture and completion, and disable the legacy force-tick duplication flag. Leave all other falling blocks and End arrival geometry unchanged.
 
 diff --git a/net/minecraft/world/entity/item/FallingBlockEntity.java b/net/minecraft/world/entity/item/FallingBlockEntity.java
-index d124bdc4057da3b83865d9b7794f61a161c9dded..3c685215aa3f6a66ac0349d803df931b521d7377 100644
+index 020e18664aedf0b51b99883be224ace20b4106a5..1e22bc174bed2fa062d5b4c340d96890c7385d60 100644
 --- a/net/minecraft/world/entity/item/FallingBlockEntity.java
 +++ b/net/minecraft/world/entity/item/FallingBlockEntity.java
-@@ -306,6 +306,12 @@ public class FallingBlockEntity extends Entity {
+@@ -303,6 +303,12 @@ public class FallingBlockEntity extends Entity {
          return super.tessera$getEndPortalPlatformOrigin(origin, targetPosition);
      }
  
@@ -22,7 +22,7 @@ index d124bdc4057da3b83865d9b7794f61a161c9dded..3c685215aa3f6a66ac0349d803df931b
      private boolean tessera$runTickPrefix(final Block block) {
          if (this.tessera$continuationOnly) {
              return false;
-@@ -323,7 +329,7 @@ public class FallingBlockEntity extends Entity {
+@@ -320,7 +326,7 @@ public class FallingBlockEntity extends Entity {
              return true;
          }
          if (this.isAlive()
@@ -31,7 +31,7 @@ index d124bdc4057da3b83865d9b7794f61a161c9dded..3c685215aa3f6a66ac0349d803df931b
              && this.portalProcess != null
              && this.portalProcess.isSamePortal((net.minecraft.world.level.block.Portal) Blocks.END_PORTAL)) {
              this.tessera$insidePortalTick = true;
-@@ -357,10 +363,10 @@ public class FallingBlockEntity extends Entity {
+@@ -354,10 +360,10 @@ public class FallingBlockEntity extends Entity {
      protected void tessera$portalTransferQueued(final ServerLevel origin, final ServerLevel destination, final Entity.PortalType type) {
          // No passenger trees, unrelated teleports, Nether portals or plugin redirection
          // to a non-End dimension. The disabled setting follows Folia's existing path.
@@ -45,7 +45,7 @@ index d124bdc4057da3b83865d9b7794f61a161c9dded..3c685215aa3f6a66ac0349d803df931b
              return;
          }
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot capture falling-block portal continuation off owner");
-@@ -397,7 +403,7 @@ public class FallingBlockEntity extends Entity {
+@@ -394,7 +400,7 @@ public class FallingBlockEntity extends Entity {
          final FallingBlockEntity continuation = this.tessera$portalContinuation;
          this.tessera$portalContinuation = null;
          if (continuation == null || !transferring
@@ -54,7 +54,7 @@ index d124bdc4057da3b83865d9b7794f61a161c9dded..3c685215aa3f6a66ac0349d803df931b
              || this.level() != continuation.level() || !this.position().equals(continuation.position())) {
              return null;
          }
-@@ -539,7 +545,7 @@ public class FallingBlockEntity extends Entity {
+@@ -536,7 +542,7 @@ public class FallingBlockEntity extends Entity {
          ResourceKey<Level> oldDimension = this.level().dimension();
          boolean fromOrToEnd = (oldDimension == Level.END || newDimension == Level.END) && oldDimension != newDimension;
          Entity newEntity = super.teleport(transition);

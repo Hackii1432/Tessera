@@ -627,6 +627,27 @@ public final class BiomeTagKeys {
      */
     public static final TagKey<Biome> WITHOUT_ZOMBIE_SIEGES = create(key("without_zombie_sieges"));
 
+    /**
+     * {@code #minecraft:generated_in_below_zero_retrogen}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<Biome> GENERATED_IN_BELOW_ZERO_RETROGEN = create(key("generated_in_below_zero_retrogen"));
+
+    /**
+     * {@code #minecraft:is_cave}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<Biome> IS_CAVE = create(key("is_cave"));
+
+    /**
+     * {@code #minecraft:spawns_cold_variants_underground}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<Biome> SPAWNS_COLD_VARIANTS_UNDERGROUND = create(key("spawns_cold_variants_underground"));
+
     private BiomeTagKeys() {
     }
 

@@ -5,7 +5,7 @@ Subject: [PATCH] Route console entity selectors to their region
 
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 9b47f173ff2ed744184302a67822fb09f21472bc..9c777c479e352293bd1258b8589ece8c3c93658c 100644
+index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5813a2f94 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
 @@ -19,6 +19,7 @@ import java.util.HashMap;
@@ -26,7 +26,7 @@ index 9b47f173ff2ed744184302a67822fb09f21472bc..9c777c479e352293bd1258b8589ece8c
  import net.minecraft.commands.execution.ExecutionContext;
  import net.minecraft.commands.synchronization.ArgumentTypeInfos;
  import net.minecraft.commands.synchronization.ArgumentUtils;
-@@ -362,6 +366,13 @@ public class Commands {
+@@ -363,6 +367,13 @@ public class Commands {
          this.performCommand(this.dispatcher.parse(command, sender), command);
      }
  
@@ -40,7 +40,7 @@ index 9b47f173ff2ed744184302a67822fb09f21472bc..9c777c479e352293bd1258b8589ece8c
      public static String trimOptionalPrefix(final String command) {
          return command.startsWith("/") ? command.substring(1) : command;
      }
-@@ -372,6 +383,15 @@ public class Commands {
+@@ -373,6 +384,15 @@ public class Commands {
      }
  
      public void performCommand(final ParseResults<CommandSourceStack> command, final String commandString, final boolean throwCommandError) {
@@ -56,7 +56,7 @@ index 9b47f173ff2ed744184302a67822fb09f21472bc..9c777c479e352293bd1258b8589ece8c
          org.spigotmc.AsyncCatcher.catchOp("Cannot perform command async");
          // Paper end
          CommandSourceStack sender = command.getContext().getSource();
-@@ -380,6 +400,15 @@ public class Commands {
+@@ -381,6 +401,15 @@ public class Commands {
  
          try {
              if (commandChain != null) {
@@ -72,7 +72,7 @@ index 9b47f173ff2ed744184302a67822fb09f21472bc..9c777c479e352293bd1258b8589ece8c
                  executeCommandInContext(
                      sender,
                      executionContext -> ExecutionContext.queueInitialCommandExecution(
-@@ -387,6 +416,7 @@ public class Commands {
+@@ -388,6 +417,7 @@ public class Commands {
                      )
                  );
              }
@@ -80,7 +80,7 @@ index 9b47f173ff2ed744184302a67822fb09f21472bc..9c777c479e352293bd1258b8589ece8c
              // Paper start
          } catch (Throwable e) { // always gracefully handle it, no matter how bad:tm:
              if (throwCommandError) throw e; // rethrow directly if requested
-@@ -410,11 +440,124 @@ public class Commands {
+@@ -411,11 +441,124 @@ public class Commands {
                  sender.sendFailure(Component.literal(Util.describeError(e)));
                  LOGGER.error("'/{}' threw an exception", commandString, e);
              }
@@ -285,10 +285,10 @@ index 6c05b9276bdc267a36376f6c64592a50e4b2b36e..a5890223c91c274bf95df4ff099d5756
      }
  
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 05106be8c363a04da5311860cc4ed7d83aae7fb9..d610cb1be84a92b1b574309f0037a544db832b65 100644
+index a07eaf730f7535ef14cc5c39f58ae7469951b2ff..e9c92f8f8318c366eb267308dabe18dc77a6abe8 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -920,23 +920,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -933,23 +933,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          if (command.isBlank()) return ""; // Paper - Do not process empty rcon commands
  
          rconConsoleSource.prepareForCommand();

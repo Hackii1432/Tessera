@@ -76,6 +76,12 @@ public class ParticleTest {
     public void testRightParticleParamCreation(Particle bukkit) {
         net.minecraft.core.particles.ParticleType<?> minecraft = CraftParticle.bukkitToMinecraft(bukkit);
 
+        if (bukkit == Particle.ITEM_SNOWBALL) {
+            ItemParticleOption option = this.createAndTest(bukkit, minecraft, null, ItemParticleOption.class);
+            assertTrue(option.getItem().is(net.minecraft.world.item.Items.SNOWBALL));
+            return;
+        }
+
         if (bukkit.getDataType().equals(Void.class)) {
             this.testEmptyData(bukkit, minecraft);
             return;

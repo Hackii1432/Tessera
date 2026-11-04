@@ -1,7 +1,7 @@
 // Offline, loopback-only protocol clients. Packet IDs come from this checkout,
 // not an external protocol library. These clients do not render the world.
 import net from 'node:net';
-import {inflateSync} from 'node:zlib';
+import {deflateSync, inflateSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 
@@ -40,7 +40,9 @@ export async function connectPlayer(repo, port, username, observe = () => {}, co
       const size = readVi(response);
       if (!size || response.length < size.end + size.value) return;
       const id = readVi(response, size.end), len = readVi(response, id.end);
-      resolve(JSON.parse(response.subarray(len.end, len.end + len.value)).version.protocol);
+      const status = JSON.parse(response.subarray(len.end, len.end + len.value));
+      observe({type: 'status', username, version: status.version});
+      resolve(status.version.protocol);
       probe.end();
     });
   });
@@ -51,13 +53,15 @@ export async function connectPlayer(repo, port, username, observe = () => {}, co
   const loginIn = packetMap(repo, 'login/LoginProtocols.java', 'CLIENTBOUND');
   const loginOut = packetMap(repo, 'login/LoginProtocols.java', 'SERVERBOUND');
   const socket = net.connect({host: '127.0.0.1', port});
-  let buffered = Buffer.alloc(0), state = 'login', compressed = false;
+  let buffered = Buffer.alloc(0), state = 'login', compressed = false, compressionThreshold = -1;
   let position = [0, 0, 0], rotation = [0, 0];
   const extendedAck = readFileSync(path.join(repo, 'folia-server/src/minecraft/java/net/minecraft/network/protocol/game/ServerboundAcceptTeleportationPacket.java'), 'utf8').includes('double x, double y, double z');
   const send = (id, data = Buffer.alloc(0)) => {
     if (process.env.SNAPSHOT_PROTOCOL_DEBUG) console.log('SEND', username, state, id, data.length);
     let body = Buffer.concat([vi(id), data]);
-    if (compressed) body = Buffer.concat([vi(0), body]);
+    if (compressed) body = body.length >= compressionThreshold
+      ? Buffer.concat([vi(body.length), deflateSync(body)])
+      : Buffer.concat([vi(0), body]);
     socket.write(Buffer.concat([vi(body.length), body]));
   };
   const handshake = (version, intent) => {
@@ -87,8 +91,29 @@ export async function connectPlayer(repo, port, username, observe = () => {}, co
           const id = readVi(packet), data = packet.subarray(id.end);
           if (process.env.SNAPSHOT_PROTOCOL_DEBUG && state !== 'play') console.log('PACKET', username, state, id.value, data.length);
           if (state === 'login') {
-            if (id.value === loginIn.LOGIN_COMPRESSION) compressed = true;
-            else if (id.value === loginIn.LOGIN_FINISHED) { observe({type: 'login', username}); send(loginOut.LOGIN_ACKNOWLEDGED); state = 'config'; }
+            if (id.value === loginIn.LOGIN_COMPRESSION) {
+              compressionThreshold = readVi(data).value;
+              compressed = true;
+            } else if (id.value === loginIn.SETUP_COMPRESSION) {
+              // 26.4 configures the threshold now and enables framing only after an options acknowledgement.
+              compressionThreshold = readVi(data).value;
+            } else if (id.value === loginIn.APPLY_OPTIONS) {
+              if (data[0] & 1) throw Error('Offline smoke client cannot negotiate online-mode encryption');
+              send(loginOut.OPTIONS_APPLIED);
+              if (data[0] & 2) {
+                if (compressionThreshold < 0) throw Error('Compression enabled without a threshold');
+                compressed = true;
+              }
+            } else if (id.value === loginIn.LOGIN_FINISHED) {
+              observe({type: 'login', username});
+              // This acknowledgement itself still uses the previous framing.
+              send(loginOut.LOGIN_ACKNOWLEDGED);
+              if (loginIn.APPLY_OPTIONS !== undefined && (data.at(-1) & 2)) {
+                if (compressionThreshold < 0) throw Error('Login enabled compression without a threshold');
+                compressed = true;
+              }
+              state = 'config';
+            }
             else if (id.value === loginIn.LOGIN_DISCONNECT) throw Error('Login rejected: ' + data.toString());
           } else if (state === 'config') {
             if (id.value === configIn.SELECT_KNOWN_PACKS) {

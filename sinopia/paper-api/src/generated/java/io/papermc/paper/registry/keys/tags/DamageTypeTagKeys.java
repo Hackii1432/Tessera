@@ -277,6 +277,13 @@ public final class DamageTypeTagKeys {
      */
     public static final TagKey<DamageType> WITHER_IMMUNE_TO = create(key("wither_immune_to"));
 
+    /**
+     * {@code #minecraft:no_hurt_sound}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<DamageType> NO_HURT_SOUND = create(key("no_hurt_sound"));
+
     private DamageTypeTagKeys() {
     }
 

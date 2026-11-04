@@ -7,10 +7,10 @@ Selective backport of Paper 2307f8f477997c9dbe17f789007c22356070e3a9,
 adapted for Sinopia and Tessera. See docs/PAPER-BACKPORTS-2026-09-15.md.
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/generator/CustomChunkGenerator.java b/src/main/java/org/bukkit/craftbukkit/generator/CustomChunkGenerator.java
-index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f3a5fb988 100644
+index cdc63158365819cd71a54743036707aafa58cc30..72d273a1e53bb61301e3e1d9f9384dcc58d181ac 100644
 --- a/src/main/java/org/bukkit/craftbukkit/generator/CustomChunkGenerator.java
 +++ b/src/main/java/org/bukkit/craftbukkit/generator/CustomChunkGenerator.java
-@@ -56,8 +56,8 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -54,8 +54,8 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
      private final net.minecraft.world.level.chunk.ChunkGenerator delegate;
      private final ChunkGenerator generator;
      private final ServerLevel world;
@@ -21,7 +21,7 @@ index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f
      private boolean implementBaseHeight = true;
  
      @Deprecated
-@@ -153,20 +153,23 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -152,20 +152,23 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
  
          CraftChunkData chunkData = new CraftChunkData(this.world.getWorld(), protoChunk);
  
@@ -54,7 +54,7 @@ index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f
          // return if new api is used
          if (this.newApi) {
              return;
-@@ -174,7 +177,8 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -173,7 +176,8 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
  
          // old ChunkGenerator logic, for backwards compatibility
          // Call the bukkit ChunkGenerator before structure generation so correct biome information is available.
@@ -64,7 +64,7 @@ index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f
  
          // Get default biome data for chunk
          CustomBiomeGrid biomeGrid = new CustomBiomeGrid(protoChunk);
-@@ -182,10 +186,10 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -181,10 +185,10 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
          ChunkData data;
          try {
              if (this.generator.isParallelCapable()) {
@@ -77,7 +77,7 @@ index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f
                  }
              }
          } catch (UnsupportedOperationException exception) {
-@@ -255,8 +259,11 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -254,8 +258,11 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
          CraftChunkData chunkData = new CraftChunkData(this.world.getWorld(), chunk);
          random.setDecorationSeed(this.world.getSeed(), 0, 0);
  
@@ -91,7 +91,7 @@ index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f
      }
  
      @Override
-@@ -284,6 +291,7 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -282,6 +289,7 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
              return chunkAccess;
          };
  
@@ -99,7 +99,7 @@ index c4dd529d63d4e53e03161ee22c1e464f2475beba..1e017025f56ea15e45556f6be342353f
          return future == null ? CompletableFuture.supplyAsync(() -> work.apply(chunk), io.papermc.paper.FeatureHooks.getWorldgenExecutor()) : future.thenApply(work); // Paper - chunk system
      }
  
-@@ -301,8 +309,11 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
+@@ -299,8 +307,11 @@ public class CustomChunkGenerator extends InternalChunkGenerator {
          int z = chunk.getPos().z();
          CraftChunkData chunkData = new CraftChunkData(this.world.getWorld(), chunk);
          random.setLargeFeatureWithSalt(INITIAL_SEED, x, z, 0);

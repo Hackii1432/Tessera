@@ -1,3 +1,4 @@
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -29,10 +30,7 @@ const flat = JSON.stringify({biome: 'minecraft:plains', lakes: false, features: 
 writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nenforce-secure-profile=false\nwhite-list=false\ngamemode=creative\ndifficulty=peaceful\nnetwork-compression-threshold=256\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\nallow-flight=true\n`);
 writeFileSync(path.join(work, 'config/paper-global.yml'), '_version: 31\nthreaded-regions:\n  threads: 4\nspark:\n  enabled: false\n');
 copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-const vanilla = path.join(repo, 'folia-server/.gradle/caches/paperweight/taskCache/downloadServerJar.jar');
-if (!existsSync(vanilla) || createHash('sha256').update(readFileSync(vanilla)).digest('hex') !== 'd052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64') throw Error('Verified Mojang 26.3 bundler unavailable');
-mkdirSync(path.join(work, 'cache'));
-copyFileSync(vanilla, path.join(work, 'cache/mojang_26.3.jar'));
+copyBootstrapCache(repo, work);
 console.log('NAV_FIXTURE', work, 'PORT', port, 'SHA256', sha256);
 const child = spawn(java, ['-XX:ActiveProcessorCount=4', '-Xms512M', '-Xmx3G', '-jar', fixtureJar, '--nogui'],
   {cwd: work, windowsHide: true, env: {...process.env, TESSERA_SMOKE_MODE: 'native-navigation', TESSERA_NAV_EXPECT_BUG: String(baseline)}, stdio: ['pipe', 'pipe', 'pipe']});

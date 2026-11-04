@@ -1,0 +1,119 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 03:03:12 +0100
+Subject: [PATCH] Guard snapshot frostbite attacks across callback ownership
+ changes
+
+
+diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
+index 0230b973d7434dc426528dc9ba8b9f798df1f3c5..30b12211d3e91975eb08566a32847e1c232bb38e 100644
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -1633,6 +1633,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+ 
+     @Override
+     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
++        if (!Entity.tessera$isOwnedEntity(this, level) || !Entity.tessera$isOwnedEntity(target, level)) return false; // Tessera - validate cached attack target
+         float dmg = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+         ItemStack weaponItem = this.getWeaponItem();
+         DamageSource damageSource = weaponItem.getDamageSource(this);
+@@ -1640,13 +1641,17 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+         dmg += weaponItem.getItem().getAttackDamageBonus(target, dmg, damageSource);
+         Vec3 oldMovement = target.getDeltaMovement();
+         boolean wasHurt = target.hurtServer(level, damageSource, dmg);
++        if (!Entity.tessera$isOwnedEntity(this, level) || !Entity.tessera$isOwnedEntity(target, level)) return wasHurt; // Tessera - damage callback
+         if (wasHurt) {
+             this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, dmg, true);
++            if (!Entity.tessera$isOwnedEntity(this, level) || !Entity.tessera$isOwnedEntity(target, level)) return true; // Tessera - knockback callback
+             if (target instanceof LivingEntity livingTarget) {
+                 weaponItem.hurtEnemy(livingTarget, this);
+             }
+ 
++            if (!Entity.tessera$isOwnedEntity(this, level) || !Entity.tessera$isOwnedEntity(target, level)) return true; // Tessera - weapon callback
+             EnchantmentHelper.doPostAttackEffects(level, target, damageSource);
++            if (!Entity.tessera$isOwnedEntity(this, level) || !Entity.tessera$isOwnedEntity(target, level)) return true; // Tessera - enchantment callback
+             this.setLastHurtMob(target);
+             this.playAttackSound();
+         }
+diff --git a/net/minecraft/world/entity/monster/zombie/Frostbite.java b/net/minecraft/world/entity/monster/zombie/Frostbite.java
+index 2974016059306e3547785992c798092a683f9961..82d64f0ffc70172885a0865497a281d9f530ce24 100644
+--- a/net/minecraft/world/entity/monster/zombie/Frostbite.java
++++ b/net/minecraft/world/entity/monster/zombie/Frostbite.java
+@@ -129,6 +129,14 @@ public class Frostbite extends RangedZombie {
+     @Override
+     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
+         boolean result = super.doHurtTarget(level, target);
++        // Tessera - damage callbacks can retire or transfer either participant.
++        if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)
++            || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(target)) {
++            return result;
++        }
++        if (this.isRemoved() || target.isRemoved() || this.level() != level || target.level() != level) {
++            return result;
++        }
+         if (result && target instanceof LivingEntity livingEntity) {
+             livingEntity.addEffect(new MobEffectInstance(MobEffects.FREEZING, 60), this);
+         }
+@@ -161,7 +169,12 @@ public class Frostbite extends RangedZombie {
+ 
+     @Override
+     public void performRangedAttack(final LivingEntity target, final float power) {
++        Level attackLevel = this.level(); // Tessera - capture before projectile-spawn callbacks
+         super.performRangedAttack(target, power);
++        if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)
++            || this.isRemoved() || this.level() != attackLevel) {
++            return;
++        }
+         this.swingForAttack(InteractionHand.MAIN_HAND);
+     }
+ 
+diff --git a/net/minecraft/world/entity/monster/zombie/RangedZombie.java b/net/minecraft/world/entity/monster/zombie/RangedZombie.java
+index d8674616fc6d11baf3eee148403ad707d99019f5..0a2fc3e2ef34480ff0de9331ecc115be1c2ceea5 100644
+--- a/net/minecraft/world/entity/monster/zombie/RangedZombie.java
++++ b/net/minecraft/world/entity/monster/zombie/RangedZombie.java
+@@ -51,6 +51,15 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
+ 
+     @Override
+     public void performRangedAttack(final LivingEntity target, final float power) {
++        // Tessera - cached targets and projectile-spawn callbacks can change ownership.
++        if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)
++            || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(target)) {
++            return;
++        }
++        Level attackLevel = this.level();
++        if (this.isRemoved() || target.isRemoved() || target.level() != attackLevel) {
++            return;
++        }
+         ItemStack mainHandItem = this.getMainHandItem();
+         ItemStack itemStack = mainHandItem.is(this.getRangedWeaponType()) ? mainHandItem : new ItemStack(this.getRangedWeaponType());
+         Projectile projectile = this.getProjectile(this.level(), this, itemStack);
+@@ -71,6 +80,10 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
+             );
+         }
+ 
++        if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)
++            || this.isRemoved() || this.level() != attackLevel) {
++            return;
++        }
+         this.playSound(this.getRangedAttackSound(), 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+     }
+ 
+diff --git a/net/minecraft/world/entity/monster/zombie/Zombie.java b/net/minecraft/world/entity/monster/zombie/Zombie.java
+index 1621691aca28cc9f7e114b63db5e83c00cc68535..cb0cfdf1827ae1e554c3511b0f01d129e88a0633 100644
+--- a/net/minecraft/world/entity/monster/zombie/Zombie.java
++++ b/net/minecraft/world/entity/monster/zombie/Zombie.java
+@@ -374,12 +374,13 @@ public class Zombie extends Monster {
+     @Override
+     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
+         boolean result = super.doHurtTarget(level, target);
++        if (!Entity.tessera$isOwnedEntity(this, level) || !Entity.tessera$isOwnedEntity(target, level)) return result; // Tessera - superclass damage callbacks
+         if (result) {
+             float difficulty = level.getCurrentDifficultyAt(this.blockPosition()).getEffectiveDifficulty();
+             if (this.getMainHandItem().isEmpty() && this.isOnFire() && this.random.nextFloat() < difficulty * 0.3F) {
+                 // CraftBukkit start
+                 org.bukkit.event.entity.EntityCombustByEntityEvent event = new org.bukkit.event.entity.EntityCombustByEntityEvent(this.getBukkitEntity(), target.getBukkitEntity(), (float) (2 * (int)difficulty));
+-                if (event.callEvent()) {
++                if (event.callEvent() && Entity.tessera$isOwnedEntity(this, level) && Entity.tessera$isOwnedEntity(target, level)) {
+                     target.igniteForSeconds(event.getDuration(), false);
+                 }
+                 // CraftBukkit end

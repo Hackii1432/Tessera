@@ -5,10 +5,10 @@ Subject: [PATCH] Harden Tessera runtime world failure paths
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 02453b31b6379909d08681a8a80c09e030989196..a8e8d94fdf37423bd7efb0703cbdd18c1bcf8651 100644
+index 328f0302983cf1b8baf35d78c7a7c7d0a98cec1e..3c2dada80ce059e5e8f230c47fdbfe951eefe0c4 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -1217,8 +1217,13 @@ public final class CraftServer implements Server {
+@@ -1216,8 +1216,13 @@ public final class CraftServer implements Server {
                      + "use Bukkit.getRuntimeWorldManager().createWorldAsync(...)"
              );
          }
@@ -23,7 +23,7 @@ index 02453b31b6379909d08681a8a80c09e030989196..a8e8d94fdf37423bd7efb0703cbdd18c
          if (!result.successful()) {
              throw new IllegalStateException("World creation failed (" + result.status() + "): " + result.message(), result.cause());
          }
-@@ -1472,8 +1477,12 @@ public final class CraftServer implements Server {
+@@ -1468,8 +1473,12 @@ public final class CraftServer implements Server {
          this.worlds = Collections.unmodifiableMap(updated);
      }
  
@@ -39,7 +39,7 @@ index 02453b31b6379909d08681a8a80c09e030989196..a8e8d94fdf37423bd7efb0703cbdd18c
      // Tessera end - runtime world lifecycle
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 6054700c8d5319fe7993b12ef5435a1677b8c4b8..af3f879caa4f0a7f1f59a9601617a154208adbca 100644
+index 055e74f7a1fca8e9dc8693ce6ecc526e78444e85..bf6352a5172eef245e795f67c4c2f71f0efabc62 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -2048,6 +2048,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {

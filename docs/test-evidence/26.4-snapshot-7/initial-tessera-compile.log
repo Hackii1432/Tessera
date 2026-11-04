@@ -1,0 +1,664 @@
+Calculating task graph as no cached configuration is available for tasks: :folia-server:compileJava :folia-server:compileTestJava :test-plugin:compileJava
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :folia-api:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\co\aikar\timings\TimingHistory.java:49: Warnung: [removal] TimingsManager in co.aikar.timings ist veraltet und wurde zum Entfernen markiert
+import static co.aikar.timings.TimingsManager.FULL_SERVER_TICK;
+                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\co\aikar\timings\TimingHistory.java:50: Warnung: [removal] TimingsManager in co.aikar.timings ist veraltet und wurde zum Entfernen markiert
+import static co.aikar.timings.TimingsManager.MINUTE_REPORTS;
+                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\co\aikar\timings\TimingHistory.java:51: Warnung: [removal] JSONUtil in co.aikar.util ist veraltet und wurde zum Entfernen markiert
+import static co.aikar.util.JSONUtil.*;
+                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\co\aikar\timings\TimingHistoryEntry.java:31: Warnung: [removal] JSONUtil in co.aikar.util ist veraltet und wurde zum Entfernen markiert
+import static co.aikar.util.JSONUtil.toArrayMapper;
+                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:109: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+        return getTargetBlock(maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode.NEVER);
+                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:109: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+        return getTargetBlock(maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode.NEVER);
+                                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:123: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public Block getTargetBlock(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:123: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+    public Block getTargetBlock(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:148: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.block.BlockFace getTargetBlockFace(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                                                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:148: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.block.BlockFace getTargetBlockFace(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                                                                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:171: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public default com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance) {
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:172: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+        return getTargetBlockInfo(maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode.NEVER);
+                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:172: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+        return getTargetBlockInfo(maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode.NEVER);
+                                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:186: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:186: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:186: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, @NotNull com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode);
+                                                                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:219: Warnung: [removal] TargetEntityInfo in com.destroystokyo.paper.entity ist veraltet und wurde zum Entfernen markiert
+    public default com.destroystokyo.paper.entity.TargetEntityInfo getTargetEntityInfo(int maxDistance) {
+                                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\LivingEntity.java:246: Warnung: [removal] TargetEntityInfo in com.destroystokyo.paper.entity ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.entity.TargetEntityInfo getTargetEntityInfo(int maxDistance, boolean ignoreBlocks);
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Cat.java:71: Warnung: [removal] OldEnum in org.bukkit.util ist veraltet und wurde zum Entfernen markiert
+    interface Type extends OldEnum<Type>, Keyed {
+                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Cat.java:71: Warnung: [removal] OldEnum in org.bukkit.util ist veraltet und wurde zum Entfernen markiert
+    interface Type extends OldEnum<Type>, Keyed {
+                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Enderman.java:32: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public MaterialData getCarriedMaterial();
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Enderman.java:41: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public void setCarriedMaterial(@NotNull MaterialData material);
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Ghast.java:6: Warnung: [removal] Flying in org.bukkit.entity ist veraltet und wurde zum Entfernen markiert
+public interface Ghast extends Flying, Enemy {
+                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Phantom.java:10: Warnung: [removal] Flying in org.bukkit.entity ist veraltet und wurde zum Entfernen markiert
+public interface Phantom extends Flying, Enemy {
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\NamespacedKey.java:26: Warnung: [removal] Namespaced in com.destroystokyo.paper ist veraltet und wurde zum Entfernen markiert
+public final class NamespacedKey implements Key, com.destroystokyo.paper.Namespaced {
+                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\plugin\Plugin.java:124: Warnung: [removal] PluginLoader in org.bukkit.plugin ist veraltet und wurde zum Entfernen markiert
+    public PluginLoader getPluginLoader();
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Server.java:2716: Warnung: [removal] PotionBrewer in org.bukkit.potion ist veraltet und wurde zum Entfernen markiert
+    @NotNull org.bukkit.potion.PotionBrewer getPotionBrewer();
+                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\generator\ChunkGenerator.java:663: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+        public void setBlock(int x, int y, int z, @NotNull MaterialData material);
+                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\generator\ChunkGenerator.java:709: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+        public void setRegion(int xMin, int yMin, int zMin, int xMax, int yMax, int zMax, @NotNull MaterialData material);
+                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\generator\ChunkGenerator.java:753: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+        public MaterialData getTypeAndData(int x, int y, int z);
+               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\block\Biome.java:26: Warnung: [removal] OldEnum in org.bukkit.util ist veraltet und wurde zum Entfernen markiert
+public interface Biome extends OldEnum<Biome>, Keyed, net.kyori.adventure.translation.Translatable { // Paper - Adventure translations
+                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\block\Biome.java:26: Warnung: [removal] OldEnum in org.bukkit.util ist veraltet und wurde zum Entfernen markiert
+public interface Biome extends OldEnum<Biome>, Keyed, net.kyori.adventure.translation.Translatable { // Paper - Adventure translations
+                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\block\Biome.java:171: Warnung: [removal] constructLegacyCustomBiome() in InternalAPIBridge ist veraltet und wurde zum Entfernen markiert
+    Biome CUSTOM = InternalAPIBridge.get().constructLegacyCustomBiome();
+                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\World.java:2605: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public FallingBlock spawnFallingBlock(@NotNull Location location, @NotNull MaterialData data) throws IllegalArgumentException;
+                                                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\World.java:2621: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public FallingBlock spawnFallingBlock(@NotNull Location location, @NotNull BlockData data) throws IllegalArgumentException;
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\World.java:2870: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public boolean isBedWorks();
+                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\block\Block.java:35: Warnung: [removal] Translatable in org.bukkit ist veraltet und wurde zum Entfernen markiert
+public interface Block extends Metadatable, Translatable, net.kyori.adventure.translation.Translatable { // Paper - translatable
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\block\Block.java:793: Warnung: [removal] getTranslationKey() in Translatable ist veraltet und wurde zum Entfernen markiert
+    String getTranslationKey();
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Player.java:76: Warnung: [removal] Conversable in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginMessageRecipient, net.kyori.adventure.identity.Identified, net.kyori.adventure.bossbar.BossBarViewer, com.destroystokyo.paper.network.NetworkClient, ObjectContentsLike { // Paper
+                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Player.java:893: Warnung: [removal] getKey() in Sound ist veraltet und wurde zum Entfernen markiert
+        this.stopSound(sound.getKey().getKey(), category);
+                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\HumanEntity.java:81: Warnung: [removal] Property in InventoryView ist veraltet und wurde zum Entfernen markiert
+    public boolean setWindowProperty(InventoryView.Property prop, int value);
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\conversations\Conversable.java:42: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public boolean beginConversation(@NotNull Conversation conversation);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\conversations\Conversable.java:49: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public void abandonConversation(@NotNull Conversation conversation);
+                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\conversations\Conversable.java:57: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public void abandonConversation(@NotNull Conversation conversation, @NotNull ConversationAbandonedEvent details);
+                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\conversations\Conversable.java:57: Warnung: [removal] ConversationAbandonedEvent in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public void abandonConversation(@NotNull Conversation conversation, @NotNull ConversationAbandonedEvent details);
+                                                                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:34: Warnung: [removal] Translatable in org.bukkit ist veraltet und wurde zum Entfernen markiert
+public class ItemStack implements Cloneable, ConfigurationSerializable, Translatable, net.kyori.adventure.text.event.HoverEventSource<net.kyori.adventure.text.event.HoverEvent.ShowItem>, net.kyori.adventure.translation.Translatable, io.papermc.paper.persistence.PersistentDataViewHolder, DataComponentHolder { // Paper
+                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:669: Warnung: [removal] getTranslationKey() in Translatable ist veraltet und wurde zum Entfernen markiert
+    public String getTranslationKey() {
+                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:36: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    private MaterialData data = null;
+            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:152: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+                type = Bukkit.getUnsafe().fromLegacy(new MaterialData(type, data == null ? 0 : data), true);
+                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:154: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+                type = Bukkit.getUnsafe().fromLegacy(new MaterialData(type, data == null ? (byte) damage : data), true);
+                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:261: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public MaterialData getData() {
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:277: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public void setData(@Nullable MaterialData data) {
+                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:283: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+            if ((data.getClass() == mat.getData()) || (data.getClass() == MaterialData.class)) {
+                                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:526: Warnung: [removal] LEGACY_PREFIX in Material ist veraltet und wurde zum Entfernen markiert
+            type = Material.getMaterial(Material.LEGACY_PREFIX + (String) args.get("type"));
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:529: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+            type = Bukkit.getUnsafe().fromLegacy(new MaterialData(type, dataVal), true);
+                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:882: Warnung: [removal] getI18NDisplayName(@org.jetbrains.annotations.Nullable ItemStack) in ItemFactory ist veraltet und wurde zum Entfernen markiert
+        return Bukkit.getServer().getItemFactory().getI18NDisplayName(this);
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:1096: Warnung: [removal] ItemRarity in io.papermc.paper.inventory ist veraltet und wurde zum Entfernen markiert
+    public io.papermc.paper.inventory.ItemRarity getRarity() {
+                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\inventory\ItemStack.java:1097: Warnung: [removal] ItemRarity in io.papermc.paper.inventory ist veraltet und wurde zum Entfernen markiert
+        return io.papermc.paper.inventory.ItemRarity.valueOf(this.getItemMeta().getRarity().name());
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Arrow.java:21: Warnung: [removal] PotionData in org.bukkit.potion ist veraltet und wurde zum Entfernen markiert
+    void setBasePotionData(@Nullable PotionData data);
+                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\entity\Arrow.java:31: Warnung: [removal] PotionData in org.bukkit.potion ist veraltet und wurde zum Entfernen markiert
+    PotionData getBasePotionData();
+    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:150: Warnung: [removal] Translatable in org.bukkit ist veraltet und wurde zum Entfernen markiert
+public enum Material implements Keyed, Translatable, net.kyori.adventure.translation.Translatable { // Paper
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:3771: Warnung: [removal] getTranslationKey() in Translatable ist veraltet und wurde zum Entfernen markiert
+    public String getTranslationKey() {
+                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2011: Warnung: [removal] Wood in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WOOD(5, org.bukkit.material.Wood.class),
+                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2013: Warnung: [removal] Sapling in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_SAPLING(6, org.bukkit.material.Sapling.class),
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2017: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WATER(8, org.bukkit.material.MaterialData.class),
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2019: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_STATIONARY_WATER(9, org.bukkit.material.MaterialData.class),
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2021: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_LAVA(10, org.bukkit.material.MaterialData.class),
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2023: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_STATIONARY_LAVA(11, org.bukkit.material.MaterialData.class),
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2035: Warnung: [removal] Tree in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_LOG(17, org.bukkit.material.Tree.class),
+                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2037: Warnung: [removal] Leaves in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_LEAVES(18, org.bukkit.material.Leaves.class),
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2047: Warnung: [removal] Dispenser in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_DISPENSER(23, org.bukkit.material.Dispenser.class),
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2049: Warnung: [removal] Sandstone in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_SANDSTONE(24, org.bukkit.material.Sandstone.class),
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2053: Warnung: [removal] Bed in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_BED_BLOCK(26, org.bukkit.material.Bed.class),
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2055: Warnung: [removal] PoweredRail in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_POWERED_RAIL(27, org.bukkit.material.PoweredRail.class),
+                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2057: Warnung: [removal] DetectorRail in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_DETECTOR_RAIL(28, org.bukkit.material.DetectorRail.class),
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2059: Warnung: [removal] PistonBaseMaterial in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_PISTON_STICKY_BASE(29, org.bukkit.material.PistonBaseMaterial.class),
+                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2063: Warnung: [removal] LongGrass in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_LONG_GRASS(31, org.bukkit.material.LongGrass.class),
+                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2067: Warnung: [removal] PistonBaseMaterial in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_PISTON_BASE(33, org.bukkit.material.PistonBaseMaterial.class),
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2069: Warnung: [removal] PistonExtensionMaterial in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_PISTON_EXTENSION(34, org.bukkit.material.PistonExtensionMaterial.class),
+                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2071: Warnung: [removal] Wool in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WOOL(35, org.bukkit.material.Wool.class),
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2087: Warnung: [removal] Step in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_DOUBLE_STEP(43, org.bukkit.material.Step.class),
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2089: Warnung: [removal] Step in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_STEP(44, org.bukkit.material.Step.class),
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2101: Warnung: [removal] Torch in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_TORCH(50, org.bukkit.material.Torch.class),
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2107: Warnung: [removal] Stairs in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WOOD_STAIRS(53, org.bukkit.material.Stairs.class),
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2109: Warnung: [removal] Chest in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_CHEST(54, org.bukkit.material.Chest.class),
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2111: Warnung: [removal] RedstoneWire in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_REDSTONE_WIRE(55, org.bukkit.material.RedstoneWire.class),
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2119: Warnung: [removal] Crops in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_CROPS(59, org.bukkit.material.Crops.class),
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2121: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_SOIL(60, org.bukkit.material.MaterialData.class),
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2123: Warnung: [removal] Furnace in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_FURNACE(61, org.bukkit.material.Furnace.class),
+                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2125: Warnung: [removal] Furnace in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_BURNING_FURNACE(62, org.bukkit.material.Furnace.class),
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2127: Warnung: [removal] Sign in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_SIGN_POST(63, org.bukkit.material.Sign.class),
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2129: Warnung: [removal] Door in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WOODEN_DOOR(64, org.bukkit.material.Door.class),
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2131: Warnung: [removal] Ladder in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_LADDER(65, org.bukkit.material.Ladder.class),
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2133: Warnung: [removal] Rails in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_RAILS(66, org.bukkit.material.Rails.class),
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2135: Warnung: [removal] Stairs in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_COBBLESTONE_STAIRS(67, org.bukkit.material.Stairs.class),
+                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2137: Warnung: [removal] Sign in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WALL_SIGN(68, org.bukkit.material.Sign.class),
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2139: Warnung: [removal] Lever in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_LEVER(69, org.bukkit.material.Lever.class),
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2141: Warnung: [removal] PressurePlate in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_STONE_PLATE(70, org.bukkit.material.PressurePlate.class),
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2143: Warnung: [removal] Door in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_IRON_DOOR_BLOCK(71, org.bukkit.material.Door.class),
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-api\src\main\java\org\bukkit\Material.java:2145: Warnung: [removal] PressurePlate in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    LEGACY_WOOD_PLATE(72, org.bukkit.material.PressurePlate.class),
+                                             ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden oder überschreiben zusätzlich eine veraltete API, die zum Entfernen markiert ist.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+100 Warnungen
+
+> Task :folia-server:processResources
+> Task :folia-server:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftEntity.java:606: Warnung: [removal] setLastDamageCause(@org.jetbrains.annotations.Nullable EntityDamageEvent) in Entity ist veraltet und wurde zum Entfernen markiert
+    public void setLastDamageCause(EntityDamageEvent event) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\world\level\Level.java:1075: Warnung: [removal] CapturedBlockState in org.bukkit.craftbukkit.block ist veraltet und wurde zum Entfernen markiert
+                blockstate = org.bukkit.craftbukkit.block.CapturedBlockState.getTreeBlockState(this, pos, updateFlags);
+                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\level\ChunkMap.java:1120: Fehler: Symbol nicht gefunden
+        for (ChunkMap.TrackedEntity trackedEntity : this.entityMap.values()) {
+                                                        ^
+  Symbol: Variable entityMap
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\world\entity\player\Player.java:2002: Warnung: [removal] PlayerAttackEntityCooldownResetEvent in com.destroystokyo.paper.event.player ist veraltet und wurde zum Entfernen markiert
+            if (new com.destroystokyo.paper.event.player.PlayerAttackEntityCooldownResetEvent((org.bukkit.entity.Player) this.getBukkitEntity(), entity.getBukkitEntity(), this.getAttackStrengthScale(0F)).callEvent()) {
+                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\level\ServerPlayer.java:3763: Warnung: [removal] PlayerSpawnChangeEvent in org.bukkit.event.player ist veraltet und wurde zum Entfernen markiert
+        org.bukkit.event.player.PlayerSpawnChangeEvent dumbEvent = new org.bukkit.event.player.PlayerSpawnChangeEvent(
+                               ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\level\ServerPlayer.java:3763: Warnung: [removal] PlayerSpawnChangeEvent in org.bukkit.event.player ist veraltet und wurde zum Entfernen markiert
+        org.bukkit.event.player.PlayerSpawnChangeEvent dumbEvent = new org.bukkit.event.player.PlayerSpawnChangeEvent(
+                                                                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\level\ServerPlayer.java:3768: Warnung: [removal] PlayerSpawnChangeEvent in org.bukkit.event.player ist veraltet und wurde zum Entfernen markiert
+                ? org.bukkit.event.player.PlayerSpawnChangeEvent.Cause.RESET
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\level\ServerPlayer.java:3769: Warnung: [removal] PlayerSpawnChangeEvent in org.bukkit.event.player ist veraltet und wurde zum Entfernen markiert
+                : org.bukkit.event.player.PlayerSpawnChangeEvent.Cause.valueOf(cause.name())
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\io\papermc\paper\command\brigadier\PaperCommandSourceStack.java:20: Warnung: [removal] BukkitBrigadierCommandSource in com.destroystokyo.paper.brigadier ist veraltet und wurde zum Entfernen markiert
+public interface PaperCommandSourceStack extends CommandSourceStack, BukkitBrigadierCommandSource {
+                                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:966: Warnung: [removal] getCategory() in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public EntityCategory getCategory() {
+                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:348: Warnung: [removal] setItemInUseTicks(int) in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public void setItemInUseTicks(int ticks) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:343: Warnung: [removal] getItemInUseTicks() in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public int getItemInUseTicks() {
+               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:337: Warnung: [removal] getItemInUse() in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public ItemStack getItemInUse() {
+                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:267: Warnung: [removal] getTargetEntityInfo(int,boolean) in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.entity.TargetEntityInfo getTargetEntityInfo(int maxDistance, boolean ignoreBlocks) {
+                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:254: Warnung: [removal] getTargetBlockInfo(int,@org.jetbrains.annotations.NotNull FluidMode) in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:243: Warnung: [removal] getTargetBlockFace(int,@org.jetbrains.annotations.NotNull FluidMode) in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.block.BlockFace getTargetBlockFace(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:238: Warnung: [removal] getTargetBlock(int,@org.jetbrains.annotations.NotNull FluidMode) in LivingEntity ist veraltet und wurde zum Entfernen markiert
+    public Block getTargetBlock(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:238: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public Block getTargetBlock(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:238: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+    public Block getTargetBlock(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:243: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.block.BlockFace getTargetBlockFace(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:243: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.block.BlockFace getTargetBlockFace(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:254: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:254: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                                                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:254: Warnung: [removal] FluidMode in TargetBlockInfo ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.block.TargetBlockInfo getTargetBlockInfo(int maxDistance, com.destroystokyo.paper.block.TargetBlockInfo.FluidMode fluidMode) {
+                                                                                                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:257: Warnung: [removal] TargetBlockInfo in com.destroystokyo.paper.block ist veraltet und wurde zum Entfernen markiert
+            return new com.destroystokyo.paper.block.TargetBlockInfo(result.getHitBlock(), result.getHitBlockFace());
+                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:267: Warnung: [removal] TargetEntityInfo in com.destroystokyo.paper.entity ist veraltet und wurde zum Entfernen markiert
+    public com.destroystokyo.paper.entity.TargetEntityInfo getTargetEntityInfo(int maxDistance, boolean ignoreBlocks) {
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftLivingEntity.java:269: Warnung: [removal] TargetEntityInfo in com.destroystokyo.paper.entity ist veraltet und wurde zum Entfernen markiert
+        return rayTrace == null ? null : new com.destroystokyo.paper.entity.TargetEntityInfo(rayTrace.getEntity().getBukkitEntity(), new org.bukkit.util.Vector(rayTrace.getLocation().x, rayTrace.getLocation().y, rayTrace.getLocation().z));
+                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftHumanEntity.java:627: Warnung: [removal] setWindowProperty(Property,int) in HumanEntity ist veraltet und wurde zum Entfernen markiert
+    public boolean setWindowProperty(InventoryView.Property prop, int value) {
+                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftHumanEntity.java:627: Warnung: [removal] Property in InventoryView ist veraltet und wurde zum Entfernen markiert
+    public boolean setWindowProperty(InventoryView.Property prop, int value) {
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2866: Warnung: [removal] spigot() in Server ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.Server.Spigot spigot() {
+                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:256: Warnung: [removal] SimplePluginManager in org.bukkit.plugin ist veraltet und wurde zum Entfernen markiert
+    private final SimplePluginManager pluginManager; // Paper - Move down
+                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:428: Warnung: [removal] SimplePluginManager in org.bukkit.plugin ist veraltet und wurde zum Entfernen markiert
+        this.pluginManager = new SimplePluginManager(this, commandMap);
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2787: Warnung: [removal] <T>getRegistry(Class<T>) in RegistryAccess ist veraltet und wurde zum Entfernen markiert
+        return io.papermc.paper.registry.RegistryAccess.registryAccess().getRegistry(aClass);
+                                                                        ^
+  Dabei ist T eine Typvariable:
+    T erweitert Keyed, deklariert in Methode <T>getRegistry(Class<T>)
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2827: Warnung: [removal] getConfig() in Spigot ist veraltet und wurde zum Entfernen markiert
+        public YamlConfiguration getConfig() {
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2832: Warnung: [removal] getBukkitConfig() in Spigot ist veraltet und wurde zum Entfernen markiert
+        public YamlConfiguration getBukkitConfig() {
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2837: Warnung: [removal] getSpigotConfig() in Spigot ist veraltet und wurde zum Entfernen markiert
+        public YamlConfiguration getSpigotConfig() {
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2842: Warnung: [removal] getPaperConfig() in Spigot ist veraltet und wurde zum Entfernen markiert
+        public YamlConfiguration getPaperConfig() {
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:2847: Warnung: [removal] restart() in Spigot ist veraltet und wurde zum Entfernen markiert
+        public void restart() {
+                    ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\com\mojang\brigadier\exceptions\CommandSyntaxException.java:80: Warnung: [removal] PaperBrigadier in io.papermc.paper.brigadier ist veraltet und wurde zum Entfernen markiert
+        return io.papermc.paper.brigadier.PaperBrigadier.componentFromMessage(this.message);
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2267: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public boolean beginConversation(Conversation conversation) {
+                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2272: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public void abandonConversation(Conversation conversation) {
+                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2273: Warnung: [removal] ConversationAbandonedEvent in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+        this.conversationTracker.abandonConversation(conversation, new ConversationAbandonedEvent(conversation, new ManuallyAbandonedConversationCanceller()));
+                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2273: Warnung: [removal] ManuallyAbandonedConversationCanceller in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+        this.conversationTracker.abandonConversation(conversation, new ConversationAbandonedEvent(conversation, new ManuallyAbandonedConversationCanceller()));
+                                                                                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2277: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public void abandonConversation(Conversation conversation, ConversationAbandonedEvent details) {
+                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2277: Warnung: [removal] ConversationAbandonedEvent in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public void abandonConversation(Conversation conversation, ConversationAbandonedEvent details) {
+                                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftPlayer.java:2489: Warnung: [removal] Property in InventoryView ist veraltet und wurde zum Entfernen markiert
+    public boolean setWindowProperty(Property prop, int value) {
+                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\map\CraftMapCanvas.java:79: Warnung: [removal] getBasePixel(int,int) in MapCanvas ist veraltet und wurde zum Entfernen markiert
+    public byte getBasePixel(int x, int y) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\map\CraftMapCanvas.java:72: Warnung: [removal] getPixel(int,int) in MapCanvas ist veraltet und wurde zum Entfernen markiert
+    public byte getPixel(int x, int y) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\map\CraftMapCanvas.java:43: Warnung: [removal] matchColor(@org.jetbrains.annotations.NotNull Color) in MapPalette ist veraltet und wurde zum Entfernen markiert
+        this.setPixel(x, y, (color == null) ? -1 : MapPalette.matchColor(color));
+                                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\map\CraftMapCanvas.java:53: Warnung: [removal] getColor(byte) in MapPalette ist veraltet und wurde zum Entfernen markiert
+        return MapPalette.getColor(pixel);
+                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\map\CraftMapCanvas.java:58: Warnung: [removal] getColor(byte) in MapPalette ist veraltet und wurde zum Entfernen markiert
+        return MapPalette.getColor(this.getBasePixel(x, y));
+                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\map\CraftMapCanvas.java:128: Warnung: [removal] imageToBytes(@org.jetbrains.annotations.NotNull Image) in MapPalette ist veraltet und wurde zum Entfernen markiert
+        byte[] bytes = MapPalette.imageToBytes(temp);
+                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:12: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    private LinkedList<Conversation> conversationQueue = new LinkedList<>();
+                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:14: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public synchronized boolean beginConversation(Conversation conversation) {
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:26: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public synchronized void abandonConversation(Conversation conversation, ConversationAbandonedEvent details) {
+                                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:26: Warnung: [removal] ConversationAbandonedEvent in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+    public synchronized void abandonConversation(Conversation conversation, ConversationAbandonedEvent details) {
+                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:42: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+        LinkedList<Conversation> oldQueue = this.conversationQueue;
+                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:43: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+        this.conversationQueue = new LinkedList<Conversation>();
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:44: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+        for (Conversation conversation : oldQueue) {
+             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:46: Warnung: [removal] ConversationAbandonedEvent in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+                conversation.abandon(new ConversationAbandonedEvent(conversation, new ManuallyAbandonedConversationCanceller()));
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:46: Warnung: [removal] ManuallyAbandonedConversationCanceller in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+                conversation.abandon(new ConversationAbandonedEvent(conversation, new ManuallyAbandonedConversationCanceller()));
+                                                                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\conversations\ConversationTracker.java:55: Warnung: [removal] Conversation in org.bukkit.conversations ist veraltet und wurde zum Entfernen markiert
+            Conversation conversation = this.conversationQueue.getFirst();
+            ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\world\level\levelgen\Heightmap.java:65: Warnung: [removal] getHighestSectionPosition() in ChunkAccess ist veraltet und wurde zum Entfernen markiert
+            int highestSectionPosition = chunk.getHighestSectionPosition() + 16;
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:276: Warnung: [removal] setRawData(byte) in BlockState ist veraltet und wurde zum Entfernen markiert
+    public void setRawData(byte data) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:253: Warnung: [removal] getRawData() in BlockState ist veraltet und wurde zum Entfernen markiert
+    public byte getRawData() {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:153: Warnung: [removal] setData(@org.jetbrains.annotations.NotNull MaterialData) in BlockState ist veraltet und wurde zum Entfernen markiert
+    public void setData(final MaterialData data) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:163: Warnung: [removal] getData() in BlockState ist veraltet und wurde zum Entfernen markiert
+    public MaterialData getData() {
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:153: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public void setData(final MaterialData data) {
+                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:157: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+            Preconditions.checkArgument((data.getClass() == mat.getData()) || (data.getClass() == MaterialData.class), "Provided data is not of type %s, found %s", mat.getData().getName(), data.getClass().getName());
+                                                                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlockState.java:163: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public MaterialData getData() {
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1725: Warnung: [removal] setGameRuleValue(@org.jetbrains.annotations.NotNull String,@org.jetbrains.annotations.NotNull String) in World ist veraltet und wurde zum Entfernen markiert
+    public boolean setGameRuleValue(String rule, String value) {
+                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1709: Warnung: [removal] getGameRuleValue(@org.jetbrains.annotations.Nullable String) in World ist veraltet und wurde zum Entfernen markiert
+    public String getGameRuleValue(String rule) {
+                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1390: Warnung: [removal] getAllowAnimals() in World ist veraltet und wurde zum Entfernen markiert
+    public boolean getAllowAnimals() {
+                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1385: Warnung: [removal] setSpawnFlags(boolean,boolean) in World ist veraltet und wurde zum Entfernen markiert
+    public void setSpawnFlags(boolean allowMonsters, boolean allowAnimals) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1346: Warnung: [removal] spawnFallingBlock(@org.jetbrains.annotations.NotNull Location,@org.jetbrains.annotations.NotNull Material,byte) in World ist veraltet und wurde zum Entfernen markiert
+    public FallingBlock spawnFallingBlock(Location location, org.bukkit.Material material, byte data) throws IllegalArgumentException {
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1340: Warnung: [removal] spawnFallingBlock(@org.jetbrains.annotations.NotNull Location,@org.jetbrains.annotations.NotNull MaterialData) in World ist veraltet und wurde zum Entfernen markiert
+    public FallingBlock spawnFallingBlock(Location location, MaterialData data) throws IllegalArgumentException {
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1340: Warnung: [removal] MaterialData in org.bukkit.material ist veraltet und wurde zum Entfernen markiert
+    public FallingBlock spawnFallingBlock(Location location, MaterialData data) throws IllegalArgumentException {
+                                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1715: Warnung: [removal] <T>getByName(@org.jetbrains.annotations.NotNull String) in GameRule ist veraltet und wurde zum Entfernen markiert
+        org.bukkit.GameRule<?> bukkit = org.bukkit.GameRule.getByName(rule);
+                                                           ^
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>getByName(@org.jetbrains.annotations.NotNull String)
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1730: Warnung: [removal] <T>getByName(@org.jetbrains.annotations.NotNull String) in GameRule ist veraltet und wurde zum Entfernen markiert
+        org.bukkit.GameRule<?> bukkit = org.bukkit.GameRule.getByName(rule);
+                                                           ^
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>getByName(@org.jetbrains.annotations.NotNull String)
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:1754: Warnung: [removal] <T>getByName(@org.jetbrains.annotations.NotNull String) in GameRule ist veraltet und wurde zum Entfernen markiert
+        org.bukkit.GameRule<?> bukkit = org.bukkit.GameRule.getByName(rule);
+                                                           ^
+  Dabei ist T eine Typvariable:
+    T erweitert Object, deklariert in Methode <T>getByName(@org.jetbrains.annotations.NotNull String)
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:2043: Warnung: [removal] Spigot in World ist veraltet und wurde zum Entfernen markiert
+    private final org.bukkit.World.Spigot spigot = new org.bukkit.World.Spigot() {
+                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:2043: Warnung: [removal] Spigot in World ist veraltet und wurde zum Entfernen markiert
+    private final org.bukkit.World.Spigot spigot = new org.bukkit.World.Spigot() {
+                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:2056: Warnung: [removal] Spigot in World ist veraltet und wurde zum Entfernen markiert
+    public org.bukkit.World.Spigot spigot() {
+                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlock.java:734: Warnung: [removal] getTranslationKey() in Block ist veraltet und wurde zum Entfernen markiert
+    public String getTranslationKey() {
+                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlock.java:754: Warnung: [removal] isValidTool(@org.jetbrains.annotations.NotNull ItemStack) in Block ist veraltet und wurde zum Entfernen markiert
+    public boolean isValidTool(ItemStack tool) {
+                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlock.java:169: Warnung: [removal] getData() in Block ist veraltet und wurde zum Entfernen markiert
+    public byte getData() {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\block\CraftBlock.java:734: Warnung: [removal] getTranslationKey() in Translatable ist veraltet und wurde zum Entfernen markiert
+    public String getTranslationKey() {
+                  ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\network\ServerGamePacketListenerImpl.java:3627: Warnung: [removal] PlayerRecipeBookClickEvent in org.bukkit.event.player ist veraltet und wurde zum Entfernen markiert
+                            if (org.bukkit.event.player.PlayerRecipeBookClickEvent.getHandlerList().getRegisteredListeners().length > 0) {
+                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\server\network\ServerGamePacketListenerImpl.java:3635: Warnung: [removal] PlayerRecipeBookClickEvent in org.bukkit.event.player ist veraltet und wurde zum Entfernen markiert
+                                org.bukkit.event.player.PlayerRecipeBookClickEvent event = CraftEventFactory.callRecipeBookClickEvent(this.player, bukkitRecipe, makeAll);
+                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\world\level\biome\BiomeSpecialEffects.java:90: Warnung: [removal] BIOME_INFO_NOISE in Biome ist veraltet und wurde zum Entfernen markiert
+                double groundValue = Biome.BIOME_INFO_NOISE.get(x * 0.0225, z * 0.0225);
+                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\world\level\NaturalSpawner.java:91: Warnung: [removal] CHUNK_GEN in SpawnReason ist veraltet und wurde zum Entfernen markiert
+                            entity.spawnReason == org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CHUNK_GEN)) {
+                                                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\folia-server\src\minecraft\java\net\minecraft\world\level\NaturalSpawner.java:556: Warnung: [removal] CHUNK_GEN in SpawnReason ist veraltet und wurde zum Entfernen markiert
+                                        level.addFreshEntityWithPassengers(mob, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CHUNK_GEN); // CraftBukkit
+                                                                                                                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftAbstractInventoryView.java:236: Warnung: [removal] Property in InventoryView ist veraltet und wurde zum Entfernen markiert
+    public boolean setProperty(@NotNull final Property prop, final int value) {
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftAbstractInventoryView.java:237: Warnung: [removal] setWindowProperty(Property,int) in HumanEntity ist veraltet und wurde zum Entfernen markiert
+        return this.getPlayer().setWindowProperty(prop, value);
+                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:74: Warnung: [removal] setMaximumRepairCost(int) in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public void setMaximumRepairCost(int levels) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:68: Warnung: [removal] getMaximumRepairCost() in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public int getMaximumRepairCost() {
+               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:62: Warnung: [removal] setRepairCost(int) in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public void setRepairCost(int i) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:56: Warnung: [removal] getRepairCost() in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public int getRepairCost() {
+               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:50: Warnung: [removal] setRepairCostAmount(int) in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public void setRepairCostAmount(int amount) {
+                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:44: Warnung: [removal] getRepairCostAmount() in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public int getRepairCostAmount() {
+               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftInventoryAnvil.java:38: Warnung: [removal] getRenameText() in AnvilInventory ist veraltet und wurde zum Entfernen markiert
+    public String getRenameText() {
+                  ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden oder überschreiben zusätzlich eine veraltete API, die zum Entfernen markiert ist.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+1 Fehler
+100 Warnungen
+
+> Task :folia-server:compileJava FAILED
+
+
+[Incubating] Problems report is available at: file:///C:/Users/hunte/IdeaProjects/Tessera/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':folia-server:compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\main\java\org\bukkit\craftbukkit\entity\CraftEntity.java:606: Warnung: [removal] setLastDamageCause(@org.jetbrains.annotations.Nullable EntityDamageEvent) in Entity ist veraltet und wurde zum Entfernen markiert
+      public void setLastDamageCause(EntityDamageEvent event) {
+                  ^
+  1 Fehler
+  100 Warnungen
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 48s
+5 actionable tasks: 3 executed, 2 up-to-date
+Configuration cache entry stored.

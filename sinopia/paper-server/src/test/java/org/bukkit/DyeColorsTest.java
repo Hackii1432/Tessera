@@ -14,7 +14,7 @@ public class DyeColorsTest {
     @EnumSource(DyeColor.class)
     public void checkColor(DyeColor dye) {
         Color color = dye.getColor();
-        int nmsColorArray = net.minecraft.world.item.DyeColor.byId(dye.getWoolData()).getTextureDiffuseColor(); // Paper - remap fix
+        int nmsColorArray = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(net.minecraft.world.item.DyeColor.byId(dye.getWoolData()));
         Color nmsColor = Color.fromARGB(nmsColorArray);
         assertThat(color, is(nmsColor));
     }
@@ -23,7 +23,7 @@ public class DyeColorsTest {
     @EnumSource(org.bukkit.DyeColor.class)
     public void checkFireworkColor(org.bukkit.DyeColor dye) {
         Color color = dye.getFireworkColor();
-        int nmsColor = net.minecraft.world.item.DyeColor.byId(dye.getWoolData()).getFireworkColor(); // Paper - remap fix
+        int nmsColor = net.minecraft.world.item.component.FireworkExplosion.defaultFireworkTint(net.minecraft.world.item.DyeColor.byId(dye.getWoolData()));
         assertThat(color, is(Color.fromRGB(nmsColor)));
     }
 }

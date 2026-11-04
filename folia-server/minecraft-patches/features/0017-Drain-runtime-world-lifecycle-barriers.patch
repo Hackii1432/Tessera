@@ -5,7 +5,7 @@ Subject: [PATCH] Drain runtime world lifecycle barriers
 
 
 diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
-index 72a2cca829db0ef33a7000bbe6453c468863b840..ef62b14b440a99f16a9d300c37e76958a036c0c8 100644
+index 4aa1e43e6599e9e69e21c86c3a566bba4c9a80d0..bb0a31be3b6ae48c63f0428cfb7af165026f15ae 100644
 --- a/io/papermc/paper/threadedregions/RegionizedServer.java
 +++ b/io/papermc/paper/threadedregions/RegionizedServer.java
 @@ -109,7 +109,19 @@ public final class RegionizedServer {
@@ -63,7 +63,7 @@ index 6b1730f00081dc7da1d849eff791940458c8c1c3..c059d196368b238c2e66a4056af41ccf
              }
              final ca.spottedleaf.leafprofiler.RegionizedProfiler.Handle profiler = io.papermc.paper.threadedregions.TickRegionScheduler.getProfiler(); // Folia - profiler
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 3c2df7cc692e03331cd3359c205be02fa4df85d1..e9d0512b62b0bb0daa90c4d4cb84d91e17478184 100644
+index 740022c4ad680375dfb0c7ccccd3e8265c818aeb..86a9d8e58043a041f641f0e58245a0c120d85ed5 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -757,6 +757,16 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet

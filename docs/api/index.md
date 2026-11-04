@@ -1,15 +1,17 @@
 ---
 title: "Tessera API für Pluginentwickler"
-description: "Öffentliche Erweiterungen und regionsichere Nutzung der integrierten Paper-/Folia-Basis unter Minecraft 26.3."
+description: "Öffentliche Erweiterungen und regionsichere Nutzung der integrierten Paper-/Folia-Basis auf dem 26.4-Snapshot-Zweig."
 navTitle: "Einstieg"
 order: 0
-updated: 2026-11-01
-minecraftVersion: "26.3"
+updated: 2026-11-04
+minecraftVersion: "26.4-snapshot-7"
 badge: "Referenz"
 ---
 
-Diese Referenz beschreibt den geprüften Quellstand von Tessera **26.3 Build
-024-beta**, Java **25**, auf `ver/26.3.x`. Sie ergänzt die geerbte Bukkit-,
+Diese Referenz begleitet Tessera **26.4 Snapshot 7 Build 002-alpha**, Java **25**,
+auf `ver/26.4.x`. Der aktuelle Stand der lokalen Build- und nativen Abnahme ist im Repository-Bericht
+`docs/PORTIERUNG-26.4-snapshot-7.md` dokumentiert.
+Sie ergänzt die geerbte Bukkit-,
 Paper-, Folia- und Adventure-API, ersetzt aber nicht deren gesamte Javadoc.
 
 ## Herkunft der Schnittstellen
@@ -48,6 +50,7 @@ explizite Transaktionsaufrufe gestartet, nicht automatisch für jeden SMP.
 - [Entity-Physik, Mob-, SulfurCube- und Poplar-Kompatibilität](entity-and-tree-compatibility.md)
 - [Chunk-Generierungsstatus](chunk-generation-state.md) und [neue Paper-APIs ab Build 022](paper-api-022.md)
 - [Plattformkompatibilität](compatibility.md) und [Fehlerbehandlung](error-handling.md)
+- [Plugin-Anpassungen für den 26.4-Snapshot-Zweig](snapshot-26-4.md)
 
 ## Grundregeln für Beispiele
 

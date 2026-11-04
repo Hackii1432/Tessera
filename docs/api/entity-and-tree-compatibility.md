@@ -3,8 +3,8 @@ title: "Mob-, SulfurCube- und Poplar-APIs"
 description: "Übernommene Paper-APIs für Waffen, Entity-Physik, Friedlich-Despawn, SulfurCube-Ausrüstung und Poplar-Bäume mit Tesseras Regionsregeln."
 navTitle: "Entities und Bäume"
 order: 115
-updated: 2026-10-26
-minecraftVersion: "26.3"
+updated: 2026-11-04
+minecraftVersion: "26.4-snapshot-7"
 badge: "Paper-Kompatibilität"
 ---
 
@@ -142,6 +142,16 @@ insbesondere ist `EntityAddToWorldEvent` kein allgemein zulässiger Ort dafür.
 Dies ist kein künstlicher Spieler-Interact-Aufruf
 und erzeugt nicht automatisch `SulfurCubeSwallowItemEvent`. Eventhandler dürfen
 keine anschließende gültige Ownership voraussetzen; siehe [Events](events.md).
+
+### Cold-Archetyp ab Snapshot 7
+
+Mit `BLUE_ICE` verwendet der native Cold-Archetyp Orts-Effekte, die Wasser
+unter dem Cube einfrieren können. `EntityBlockFormEvent` bleibt abbrechbar.
+Entfernung, Transfer oder Besitzerverlust im Callback beendet die weitere
+Arbeit auf dem alten Besitzer; bereits ausgeführte Blockänderungen bleiben
+erhalten. Neue Effekte erweitern die Zuständigkeit des EntitySchedulers nicht
+auf fremde Regionen. Die Grenzen der Registry-Builder-Abbildung stehen in den
+[Snapshot-Hinweisen](snapshot-26-4.md#cold-sulfur-cube-und-registry-anpassungen).
 
 ### Direkter Slot-Zugriff
 

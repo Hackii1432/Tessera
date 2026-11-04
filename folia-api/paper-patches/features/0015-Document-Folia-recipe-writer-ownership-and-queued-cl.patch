@@ -6,10 +6,10 @@ Subject: [PATCH] Document Folia recipe writer ownership and queued client
 
 
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb4ae27ae5 100644
+index 46ae58dc1a7d61df9626e8352de76f3773a008dd..7484b5ec6b6e618dbc439c2c7c252232a6c8a30a 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -964,6 +964,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -999,6 +999,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
      /**
       * Updates all advancement, tag, and recipe data to all connected clients.
       * Useful for updating clients to new advancements/recipes/tags.
@@ -18,7 +18,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       * @see #updateRecipes()
       */
      void updateResources();
-@@ -971,6 +973,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1006,6 +1008,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
      /**
       * Updates recipe data and the recipe book to each player. Useful for
       * updating clients to new recipes.
@@ -27,7 +27,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       * @see #updateResources()
       */
      void updateRecipes();
-@@ -1026,6 +1030,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1061,6 +1065,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       * <p>
       * Players still have to discover recipes via {@link Player#discoverRecipe(NamespacedKey)}
       * before seeing them in their recipe book.
@@ -36,7 +36,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       *
       * @param recipe the recipe to add
       * @return true if the recipe was added, false if it wasn't for some reason
-@@ -1052,6 +1058,9 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1087,6 +1093,9 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
      /**
       * Adds multiple recipes to the crafting manager at once, resending recipes only once
       * after all have been added.
@@ -46,7 +46,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       *
       * @apiNote This method differs from {@link #addRecipe} in that it will only resend the recipe book once instead of once per every recipe added
       * @param recipes the recipes to add
-@@ -1205,6 +1214,9 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1240,6 +1249,9 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
  
      /**
       * Get an iterator through the list of crafting recipes.
@@ -56,7 +56,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       *
       * @return an iterator
       */
-@@ -1213,11 +1225,13 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1248,11 +1260,13 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
  
      /**
       * Clears the list of crafting recipes.
@@ -70,7 +70,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       */
      public void resetRecipes();
  
-@@ -1235,6 +1249,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1270,6 +1284,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       * <b>Note that removing a recipe may cause permanent loss of data
       * associated with that recipe (eg whether it has been discovered by
       * players).</b>
@@ -79,7 +79,7 @@ index a1c9127e363bece607d9828ecdf7f3a5415c7c2a..9a22074c500bb0a48e7ad88d39cc1deb
       *
       * @param key NamespacedKey of recipe to remove.
       * @return True if recipe was removed
-@@ -1260,6 +1276,9 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -1295,6 +1311,9 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
  
      /**
       * Remove multiple recipes from the server.

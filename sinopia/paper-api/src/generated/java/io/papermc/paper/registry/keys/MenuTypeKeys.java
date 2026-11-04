@@ -200,6 +200,13 @@ public final class MenuTypeKeys {
      */
     public static final TypedKey<MenuType> STONECUTTER = create(key("stonecutter"));
 
+    /**
+     * {@code minecraft:jukebox}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<MenuType> JUKEBOX = create(key("jukebox"));
+
     private MenuTypeKeys() {
     }
 

@@ -6,7 +6,7 @@ Subject: [PATCH] Guard October Paper passenger spawns and API dragon respawns
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index af3f879caa4f0a7f1f59a9601617a154208adbca..f107a0e3aa942a5a3b64869b64f5d683dc961c88 100644
+index bf6352a5172eef245e795f67c4c2f71f0efabc62..c94491f6d9c2f02128e8d04b0f01f8eff595be1a 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -982,9 +982,21 @@ public class CraftWorld extends CraftRegionAccessor implements World {

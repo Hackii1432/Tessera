@@ -95,10 +95,10 @@ index c8d01f6ea513d621963971b3c6ff3d9e52d48fc2..b3cc9558f779b439d5e5b14da4a002f2
      }
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 312eb46539d556d245bcf02b50865ac02b3df26f..4295b081c4fa3625f90568527cf53312e8121357 100644
+index 6354c51738e6d23c73ea3131aeed638fe8f29c03..da7f470a8eb738195d90ca6df878593aa733946c 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-@@ -377,6 +377,7 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -378,6 +378,7 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
      @Override
      public boolean isInvulnerableTo(final org.bukkit.damage.@NonNull DamageSource source) {
          Preconditions.checkArgument(source != null, "DamageSource cannot be null");
@@ -106,7 +106,7 @@ index 312eb46539d556d245bcf02b50865ac02b3df26f..4295b081c4fa3625f90568527cf53312
          return this.getHandle().isInvulnerableTo((ServerLevel) this.getHandle().level(), ((CraftDamageSource) source).getHandle());
      }
  
-@@ -832,11 +833,15 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -836,11 +837,15 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      @Override
      public void swingHand(org.bukkit.inventory.EquipmentSlot hand, io.papermc.paper.datacomponent.item.SwingAnimation swingAnimation) {

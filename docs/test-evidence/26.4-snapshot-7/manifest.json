@@ -1,0 +1,436 @@
+{
+  "date": "2026-11-04T13:13:00.413Z",
+  "baseCommit": "f41b829bdaa086a987f0eeae5a5ae381d6a51cae",
+  "paperCommit": "806b0db07c2c625f80cf47a1f6cab4d1735d1b8e",
+  "macheCommit": "0a8522bb9fbc8773facbe85e6f5b74682e91cc91",
+  "mache": "26.4-snapshot-7+build.1",
+  "branch": "ver/26.4.x",
+  "baseline": "Full local Snapshot 5 tree including staged, unstaged and untracked files; root HEAD alone is the historical 26.3 base.",
+  "jar": "build/libs/tessera-server-26.4-snapshot-7.build.002-alpha.jar",
+  "sha256": "8172c58fd860c1b01f45e7ef5d571daaa63b5b3172a0c3671590bb4f397d77aa",
+  "bytes": 57009593,
+  "javaToolOptions": "-XX:ActiveProcessorCount=4",
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 209,
+      "tests": 10663,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10576
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "native": [
+    {
+      "name": "october",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 48074
+    },
+    {
+      "name": "debug",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 39970
+    },
+    {
+      "name": "alliance",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 38193
+    },
+    {
+      "name": "pregen",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 148925
+    },
+    {
+      "name": "snapshot",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 30361
+    },
+    {
+      "name": "navigation",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 34015
+    },
+    {
+      "name": "restore",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 68429
+    },
+    {
+      "name": "spark",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 104325
+    },
+    {
+      "name": "flight",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 43529
+    },
+    {
+      "name": "portal",
+      "passed": true,
+      "code": 0,
+      "elapsedMs": 190558
+    },
+    {
+      "name": "worldgen-startup",
+      "passed": true,
+      "missing": {
+        "name": "missing-settings",
+        "passed": true,
+        "code": 0,
+        "ready": true,
+        "timedOut": false,
+        "elapsedMs": 53022
+      },
+      "corrupt": {
+        "name": "corrupt-settings",
+        "passed": true,
+        "code": 0,
+        "ready": false,
+        "timedOut": false,
+        "elapsedMs": 11341
+      }
+    }
+  ],
+  "files": {
+    "native-october.log.gz": {
+      "sha256": "104f3c7002c5954077050a8e8b52e5388fe6e3c672a096564b4b53f79c61cb75",
+      "bytes": 3789
+    },
+    "native-october.json": {
+      "sha256": "b346fab248ca9e55fad2faba5fef922c59988c3e9f1507e908a67398b4ee8bdb",
+      "bytes": 23385
+    },
+    "native-debug.log.gz": {
+      "sha256": "182b1d798c2611bd5c5c3d2a4f2734dd037f42272f514bfe47f0ed5749e41fa8",
+      "bytes": 3782
+    },
+    "native-debug.json": {
+      "sha256": "6f05ba18f875afed22c0570e38d4246d0c66dc9dede221eee174c8eb746af16b",
+      "bytes": 33601
+    },
+    "native-alliance.log.gz": {
+      "sha256": "b5164e0ea6f03652a99fabe24a18a72b62671af1df127931aa41d9acb27fdfbb",
+      "bytes": 3976
+    },
+    "native-alliance.json": {
+      "sha256": "68815544dcc8c620461230b50929dcdf0d947cc8c3b1d68dd1561ae86c829d50",
+      "bytes": 10696
+    },
+    "native-pregen.log.gz": {
+      "sha256": "178140b1b89c6d3a0af121bf9a7544ca0d077e317f6fa4737ccc244da0531895",
+      "bytes": 5429
+    },
+    "native-pregen.json": {
+      "sha256": "47675a64228244d0f2973567acde9ff4ea885c101da43421ac706b8220c5ef50",
+      "bytes": 6037
+    },
+    "native-snapshot.log.gz": {
+      "sha256": "1833e17ef5a5c3831992b843b5775698ee508748dad4fdb177f5a55ffbcf826b",
+      "bytes": 4087
+    },
+    "native-snapshot.json": {
+      "sha256": "5062cc336282bee708f0a7ec6d2aeac626d71da51d81aa85a45e77bebaafb909",
+      "bytes": 1809
+    },
+    "native-navigation.log.gz": {
+      "sha256": "e6c477b8caee674d8a1c2f8be8a248d90985d6d347fbaaae57b5ce3970a1ad09",
+      "bytes": 4420
+    },
+    "native-navigation.json": {
+      "sha256": "ae164ef02c69dfbec18b18c291bc4f32390aca44a56bb297e6aa7e6dd5e84324",
+      "bytes": 11016
+    },
+    "native-restore.log.gz": {
+      "sha256": "8c6f50f8d47022d1cf47ca3c480ea7bb39b259efa89f9a06fc335170c62f4313",
+      "bytes": 3816
+    },
+    "native-restore.json": {
+      "sha256": "9cc5b03e42cf0c64cdd52bb0820e7ff163c6b30cb31a3e93afbaaebff6e3a687",
+      "bytes": 28922
+    },
+    "native-spark.log.gz": {
+      "sha256": "f03f6491e08d94b14336bb26e7f1a68f752fbfc1fac692fd220e5130bbb1dfbc",
+      "bytes": 4655
+    },
+    "native-spark.json": {
+      "sha256": "d3b145daf2ff380de8e8cb56a3f6c3a47c3f823c88473109b6296f3f5e247e2f",
+      "bytes": 80949
+    },
+    "native-flight.log.gz": {
+      "sha256": "e4c73d5eed48c385384317e5131bd7eee8c95bca82b7386280cecf612297271c",
+      "bytes": 3444
+    },
+    "native-flight.json": {
+      "sha256": "6fd13c33167954b1807e1daac8f4e45984ac66c0ee5ad77b8b8db194cbdd3ec7",
+      "bytes": 3756
+    },
+    "native-portal.log.gz": {
+      "sha256": "384e0b78780023e2d28b867760b6ced4e1125653851686c407620eaf7c1e00eb",
+      "bytes": 4784
+    },
+    "native-portal-1.json": {
+      "sha256": "03173225721759ca36a15eb38a88326865befb20a6c085b19e25e9887cbd7803",
+      "bytes": 5029
+    },
+    "native-portal-2.json": {
+      "sha256": "55a44fc9b3ea96d6b963d3579c5129b691db6ac21e15ad8945e1d89fc9eb46bd",
+      "bytes": 5027
+    },
+    "native-worldgen.json": {
+      "sha256": "920fa19a1f8d26dcb4b3f0fcf0e84bfda87693dba8c9bc117a208be533a57798",
+      "bytes": 761
+    },
+    "native-worldgen-runner.log": {
+      "sha256": "8ff9a757552c99f052022db1f44a651c645965c36f87b4115aa986fe03fd3c4a",
+      "bytes": 501
+    },
+    "native-worldgen-missing-settings.log.gz": {
+      "sha256": "729a37361147f882c8ff79147a96391f724694fda9f29f623be49a862ada1dae",
+      "bytes": 4831
+    },
+    "native-worldgen-corrupt-settings.log.gz": {
+      "sha256": "8f4980a26dc902e5543bfe8742d81357481e947e298e7410a249f1cae7aa3f02",
+      "bytes": 1921
+    },
+    "junit-folia-api.xml.gz": {
+      "sha256": "e105a1496131bafd65f553ea14890f0f3866522c032d9147a2d7da509752da8a",
+      "bytes": 7205
+    },
+    "junit-folia-server.xml.gz": {
+      "sha256": "4b462691eed4c392d69085418f29897bad8862d175b4d83108994dc6da4b8714",
+      "bytes": 129054
+    },
+    "junit-paper-checkstyle.xml.gz": {
+      "sha256": "272e7f0584f8d5f92b72cb4f47f256ffaac97e37a3b26b1d1dbd559586bb422f",
+      "bytes": 393
+    },
+    "buildTessera.log": {
+      "sha256": "b81e73e2f1b51a791f7528433344ad741bfc8800fbc05885d0ba1b25388057a1",
+      "bytes": 70328
+    },
+    "buildTessera-first-attempt.log": {
+      "sha256": "3c52bcd17a9cd215dac305f06028d913a117a468114e0ed598afbad88768470d",
+      "bytes": 144230
+    },
+    "buildTessera-first-attempt-tests.jsonl": {
+      "sha256": "5e39ecb8141b96b1890095b76fec6dd720bbb1137161ae1283466cf7222c22b9",
+      "bytes": 1394
+    },
+    "api-examples.log": {
+      "sha256": "bb52d5ecdebc9cf5fef7ee922068eb1c0abd27a303d7320c0e742638510cdf2a",
+      "bytes": 858
+    },
+    "api-docs-validation.log": {
+      "sha256": "7b31af7bdd82eabfc01d39c09ae3aadb61c8cac26ff41a9bee0f3b9dc9156376",
+      "bytes": 85
+    },
+    "changelogs-validation.log": {
+      "sha256": "c22506db7196dcce15a0504a3d9e5027954e5235bb192d3b71de75a82318503c",
+      "bytes": 134
+    },
+    "documentation-validator-tests.log": {
+      "sha256": "ea0d87ee404a5a6d8ab9660c640495c8474a76826e315f695aaf6c66b8f5ec13",
+      "bytes": 2870
+    },
+    "protocol-client-tests.log": {
+      "sha256": "75dc554d99ac81deba1d486c5c8237160d880fc55db201addcf98caceeaea8a4",
+      "bytes": 593
+    },
+    "buildsupport-check.log": {
+      "sha256": "9aea690acaa6755db481bfc2bfd3e0a65286ad9e7eb4afcc2e1b83aae7ee4c4f",
+      "bytes": 704
+    },
+    "sinopia-capture-01.log": {
+      "sha256": "c3d21eaabaa742541c783e840532ee5ba51ff0baba04b50719d5e99522c3e7f0",
+      "bytes": 2383
+    },
+    "sinopia-capture-02.log": {
+      "sha256": "b453e0a5527c7940cc0c0dc94c3216d17345b78c02332121d70c8aa58eb27c99",
+      "bytes": 1917
+    },
+    "tessera-rebuild-native.log": {
+      "sha256": "44c1c08d653be6b4f46a01018b1deb6bec9972508d8c6ce6f39b0c233484d456",
+      "bytes": 2287
+    },
+    "tessera-rebuild-tests.log": {
+      "sha256": "55f3bceb18f2c28bd11a3935c5377a5539bed30f13b23bf74380655ed136cec2",
+      "bytes": 1065
+    },
+    "source-merge.log": {
+      "sha256": "d4c0aa5dbe860cfa60dd30fb755965388b121c23740b7f1329fecedd87c0bbed",
+      "bytes": 3965
+    },
+    "sinopia-feature-replay.log": {
+      "sha256": "9f5b1392e2fc035e902bf937d901e4f345c5324af2b4a0d73838893eeb124848",
+      "bytes": 12923
+    },
+    "tessera-native-replay.log": {
+      "sha256": "19ed5d6d246f06efa3e905402b09b4b703216bf2e042a408198ed05042ed4aa7",
+      "bytes": 12754
+    },
+    "tessera-server-replay.log": {
+      "sha256": "2fd64c0a448e7fe95c76c8751baec5e6659262b67625950293dc9cdd35ac231a",
+      "bytes": 604
+    },
+    "initial-sinopia-apply.log": {
+      "sha256": "b4f47cbfba82f4d114cd0deae1d741a8456e4fda95000037344b3486f3d9f832",
+      "bytes": 8362
+    },
+    "initial-sinopia-compile.log": {
+      "sha256": "68316bf867a55601b51d0d98a5ec0bffa3afd3d3ab9d10e28b3b28296ab5a754",
+      "bytes": 20596
+    },
+    "initial-tessera-apply.log": {
+      "sha256": "6f299c7ec87b631d3d93115b67f8324b6689f7bd5c801661862eea0bcb5312c9",
+      "bytes": 9669
+    },
+    "initial-tessera-server-apply.log": {
+      "sha256": "1cf1576259418abde0577db4b7a43d4dcb0e214e737ab3d2850166f16044ca65",
+      "bytes": 6522
+    },
+    "initial-tessera-compile.log": {
+      "sha256": "80ba05abe448f757e1c744a8e04b5eb37955e34650a0c1d6cb2ff974df89595b",
+      "bytes": 72873
+    },
+    "test-compilation-errors.log": {
+      "sha256": "e33a271e05786843eaf106f3822bc0255b12b2e360d5fd1aa419f0d4aed3932f",
+      "bytes": 92683
+    },
+    "combined-apply-compile-attempt.log": {
+      "sha256": "869200c662702fea256493b4e69f159ed5b26a9460c219beaa799b03c82a180b",
+      "bytes": 52130
+    },
+    "filtered-test-attempt.log": {
+      "sha256": "671099eb64e44b872f5c28ae52b3556cfe56d3ca46e499d9a74492a035e5c8d6",
+      "bytes": 58015
+    },
+    "artifact-inspection.json": {
+      "sha256": "10567b52a9b26aba37104e814f1b0e03cd575fba64e2b7f21064a43fe4d80003",
+      "bytes": 6527
+    },
+    "runtime-libraries.list": {
+      "sha256": "0adf226fc6ef6327b94ad7297e50ac5f1eab2344823a2f98463a627560a8c93f",
+      "bytes": 18473
+    },
+    "spark-oshi-inspection.json": {
+      "sha256": "bd30d5354cb36331620fad35f8597539b1f6765aa8fc132335b48b03ede972c6",
+      "bytes": 121
+    },
+    "preservation.json": {
+      "sha256": "8857b9a4d943b174d6a271fb3d36b55a6f5ffa6c2114ef1e0fc5cd80e48e67a0",
+      "bytes": 470
+    },
+    "staging-preservation.json": {
+      "sha256": "43514d4fdd3f7a8365993d7e32f055c3ee37cc4cb103cf5c3ddffe4f7b9720d7",
+      "bytes": 443
+    },
+    "skip-comparison.json": {
+      "sha256": "b9f185a2dd9c7906adb2c8c69748b5b64e942b93e57e70b40494851f77a8fb00",
+      "bytes": 188
+    },
+    "vanilla-ffm-probe.log": {
+      "sha256": "2b7bf87c744a8efa43c2fe1ba46b64f63829b2ccc6743546735437eb084323b7",
+      "bytes": 13021
+    },
+    "verified-sources.json": {
+      "sha256": "d13eb002e37c3f8a9413ddc5721ab96f497cf0ea7c8fd4ba2652101407b70336",
+      "bytes": 1098
+    },
+    "patch-mapping.json": {
+      "sha256": "d61b974c5b4f8f376273ad6060e5f1a26131d4b244b76fe0b015e6f4a302b446",
+      "bytes": 414100
+    },
+    "version.json": {
+      "sha256": "27f999d369f72b178e47397f810f4d8234227cd4d8c58c77406c5df667b3b6e3",
+      "bytes": 472
+    },
+    "native-matrix.json": {
+      "sha256": "fdea992436aaed21828c6a15aad6930bace165bfaaf499ffd8ae1ef48214b3c0",
+      "bytes": 2440
+    },
+    "SHA256SUMS": {
+      "sha256": "566405d81ec831bd5fa210d4722720cb9583f6b4a7a7550052d8ac328db074ea",
+      "bytes": 117
+    }
+  },
+  "snapshot7Regressions": [
+    {
+      "name": "io.papermc.paper.porting.Snapshot7LocationEffectOwnershipTest",
+      "tests": 7,
+      "skipped": 0,
+      "passed": 7
+    },
+    {
+      "name": "io.papermc.paper.porting.Snapshot7NaturalHealingTest",
+      "tests": 5,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "name": "io.papermc.paper.porting.Snapshot7RegistryTest",
+      "tests": 5,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "name": "io.papermc.paper.porting.Snapshot7SoundMigrationTest",
+      "tests": 4,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "name": "net.minecraft.world.entity.Snapshot7MovementTest",
+      "tests": 4,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "name": "net.minecraft.world.entity.Snapshot7CallbackContinuationTest",
+      "tests": 9,
+      "skipped": 0,
+      "passed": 9
+    },
+    {
+      "name": "net.minecraft.server.commands.Snapshot7EffectCommandOwnershipTest",
+      "tests": 8,
+      "skipped": 0,
+      "passed": 8
+    },
+    {
+      "name": "net.minecraft.server.level.Snapshot7TrackingPhaseTest",
+      "tests": 8,
+      "skipped": 0,
+      "passed": 8
+    }
+  ]
+}

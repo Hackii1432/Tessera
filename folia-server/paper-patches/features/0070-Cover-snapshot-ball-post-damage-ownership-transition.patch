@@ -1,0 +1,89 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:53:51 +0100
+Subject: [PATCH] Cover snapshot ball post-damage ownership transitions
+
+
+diff --git a/src/test/java/net/minecraft/world/entity/projectile/throwableitemprojectile/SnapshotBallOwnershipTest.java b/src/test/java/net/minecraft/world/entity/projectile/throwableitemprojectile/SnapshotBallOwnershipTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..999a50e1ac0536d9f5c1630c2fb8c0a1c2f7fbc7
+--- /dev/null
++++ b/src/test/java/net/minecraft/world/entity/projectile/throwableitemprojectile/SnapshotBallOwnershipTest.java
+@@ -0,0 +1,60 @@
++package net.minecraft.world.entity.projectile.throwableitemprojectile;
++
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import java.util.concurrent.atomic.AtomicBoolean;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.damagesource.DamageSource;
++import net.minecraft.world.damagesource.DamageSources;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.item.ItemStack;
++import net.minecraft.world.item.Items;
++import net.minecraft.world.item.enchantment.EnchantmentHelper;
++import net.minecraft.world.phys.EntityHitResult;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++
++import static org.mockito.ArgumentMatchers.*;
++import static org.mockito.Mockito.*;
++
++@AllFeatures
++class SnapshotBallOwnershipTest {
++    @ParameterizedTest
++    @ValueSource(strings = {"local", "victim", "projectile", "attacker", "victim-removed", "victim-world"})
++    void postAttackEffectsRevalidateParticipantsAfterDamageCallbacks(String change) {
++        ServerLevel level = mock(ServerLevel.class);
++        ServerLevel otherLevel = mock(ServerLevel.class);
++        LivingEntity victim = mock(LivingEntity.class);
++        LivingEntity attacker = mock(LivingEntity.class);
++        ThrowableBallProjectile ball = mock(ThrowableBallProjectile.class, CALLS_REAL_METHODS);
++        EntityHitResult hit = new EntityHitResult(victim);
++        DamageSources sources = mock(DamageSources.class);
++        DamageSource damage = mock(DamageSource.class);
++        ItemStack weapon = new ItemStack(Items.ICE_BALL);
++        AtomicBoolean afterDamage = new AtomicBoolean();
++        doReturn(level).when(ball).level();
++        doReturn(attacker).when(ball).getOwner();
++        doReturn(sources).when(ball).damageSources();
++        doReturn(2).when(ball).getDamage(hit);
++        doReturn(weapon).when(ball).getWeaponItem();
++        when(attacker.level()).thenReturn(level);
++        when(victim.level()).thenAnswer(call -> afterDamage.get() && change.equals("victim-world") ? otherLevel : level);
++        when(victim.isRemoved()).thenAnswer(call -> afterDamage.get() && change.equals("victim-removed"));
++        when(sources.thrown(ball, attacker)).thenReturn(damage);
++        when(damage.getEntity()).thenReturn(attacker);
++        when(victim.hurtServer(level, damage, 2)).thenAnswer(call -> { afterDamage.set(true); return true; });
++        try (var threads = mockStatic(TickThread.class); var enchantments = mockStatic(EnchantmentHelper.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(any(Entity.class))).thenAnswer(call -> {
++                Entity entity = call.getArgument(0);
++                return !afterDamage.get() || !(change.equals("victim") && entity == victim
++                    || change.equals("projectile") && entity == ball || change.equals("attacker") && entity == attacker);
++            });
++            ball.onHitEntity(hit);
++            verify(victim).hurtServer(level, damage, 2);
++            enchantments.verify(() -> EnchantmentHelper.doPostAttackEffectsWithItemSource(level, victim, damage, weapon),
++                change.equals("local") ? times(1) : never());
++            if (!change.equals("local")) verify(ball, never()).getWeaponItem();
++        }
++    }
++}
+diff --git a/src/test/java/net/minecraft/world/entity/projectile/throwableitemprojectile/SnapshotBallOwnershipTestSuite.java b/src/test/java/net/minecraft/world/entity/projectile/throwableitemprojectile/SnapshotBallOwnershipTestSuite.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..6422eb7281e9ad5524a13ad33b16ae6860b34918
+--- /dev/null
++++ b/src/test/java/net/minecraft/world/entity/projectile/throwableitemprojectile/SnapshotBallOwnershipTestSuite.java
+@@ -0,0 +1,11 @@
++package net.minecraft.world.entity.projectile.throwableitemprojectile;
++
++import org.junit.platform.suite.api.ConfigurationParameter;
++import org.junit.platform.suite.api.SelectClasses;
++import org.junit.platform.suite.api.Suite;
++
++@Suite
++@SelectClasses(SnapshotBallOwnershipTest.class)
++@ConfigurationParameter(key = "TestSuite", value = "AllFeatures")
++public class SnapshotBallOwnershipTestSuite {
++}

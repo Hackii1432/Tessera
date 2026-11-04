@@ -35,10 +35,10 @@ index f9111654dd0fba78c119c6c9ebc5c6f72096b3c2..2c4cc929984e03ddd509bea4ad5643a9
                  }
  
 diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
-index cf267f286c96cf58f85ec50929c87774805e44a3..ae413110f3f446dbd23c025c2e966977cc5f0b1f 100644
+index a8856d0ce8a0bbcfa303eb3f46f0a763d7999ce4..7d0da939c6d58b7aa4ab8775f3826866885ecb02 100644
 --- a/net/minecraft/util/datafix/DataFixers.java
 +++ b/net/minecraft/util/datafix/DataFixers.java
-@@ -1691,11 +1691,14 @@ public class DataFixers {
+@@ -1653,11 +1653,14 @@ public class DataFixers {
          fixerUpper.addFixer(new SignsOpFlagFix(v5002));
          Schema v5006 = fixerUpper.addSchema(5006, SAME_NAMESPACED);
          fixerUpper.addFixer(new BlockStateFieldNamesFix(v5006));
@@ -53,14 +53,14 @@ index cf267f286c96cf58f85ec50929c87774805e44a3..ae413110f3f446dbd23c025c2e966977
          Schema v5009 = fixerUpper.addSchema(5009, SAME_NAMESPACED);
          fixerUpper.addFixer(new BlendingDataNoValueHeightFix(v5009));
          fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaRemoveTemptedMemoryFix(v5009)); // Sinopia - Paper's V5009 correction on our vanilla DFU path
-@@ -1724,6 +1727,7 @@ public class DataFixers {
+@@ -1686,6 +1689,7 @@ public class DataFixers {
          fixerUpper.addFixer(new MergeTerrainChunkStatusFix(v5013));
          Schema v5014 = fixerUpper.addSchema(5014, SAME_NAMESPACED);
          fixerUpper.addFixer(new RemoveBlockTransformerComponentFix(v5014));
 +        fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaHiddenComponentsFix(v5014, "minecraft:block_transformer"));
          Schema v5016 = fixerUpper.addSchema(5016, SAME_NAMESPACED);
          fixerUpper.addFixer(new UnfilledBuriedTreasureMapFix(v5016));
-     }
+         Schema v5116 = fixerUpper.addSchema(5116, V5116::new);
 diff --git a/net/minecraft/util/datafix/fixes/SinopiaHiddenComponentsFix.java b/net/minecraft/util/datafix/fixes/SinopiaHiddenComponentsFix.java
 new file mode 100644
 index 0000000000000000000000000000000000000000..74e5e7686b2cf25ad90f83d44bf04e6551345a57

@@ -1,3 +1,4 @@
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 // Real startup recovery/failure paths on a copy of an owned disposable fixture.
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -30,7 +31,7 @@ writeFileSync(path.join(work, '.tessera-disposable-fixture'), 'Owned worldgen st
 cpSync(path.join(source, 'world'), path.join(work, 'world'), {recursive: true});
 copyFileSync(jar, path.join(work, 'server.jar'));
 copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-copyFileSync(path.join(source, 'cache/mojang_26.3.jar'), path.join(work, 'cache/mojang_26.3.jar'));
+copyBootstrapCache(repo, work);
 writeFileSync(path.join(work, 'eula.txt'), 'eula=true\n');
 writeFileSync(path.join(work, 'config/paper-global.yml'), '_version: 31\nthreaded-regions:\n  threads: 4\nspark:\n  enabled: false\n');
 const listener = net.createServer();

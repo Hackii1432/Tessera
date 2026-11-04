@@ -5,10 +5,10 @@ Subject: [PATCH] Flush and protect global level snapshot storage
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 64af32a8f319275036a5e10f85958418ef2b5d3e..003b5f1f2500bd5a3be277b1f45057ff18560368 100644
+index 34dc42ba4be7f6e89e7d6ccd844607f0e487d605..f75334594546453fea544c89447d5a1d42827301 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1001,7 +1001,36 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1003,7 +1003,36 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      }
  
      // Paper start - split out global level data
@@ -46,10 +46,10 @@ index 64af32a8f319275036a5e10f85958418ef2b5d3e..003b5f1f2500bd5a3be277b1f45057ff
  
          GameProfile singleplayerProfile = this.getSingleplayerProfile();
 diff --git a/net/minecraft/world/level/storage/LevelStorageSource.java b/net/minecraft/world/level/storage/LevelStorageSource.java
-index 01b4ea4159d1885c4f409cca85297342bf485d56..f518578ef8db5a6f6a77bae2fe2045f6216ff56f 100644
+index d3ed32a299ed5dbb1f4f257a70187748e8286797..3a66556164d9b5334888522ee8962685829bd718 100644
 --- a/net/minecraft/world/level/storage/LevelStorageSource.java
 +++ b/net/minecraft/world/level/storage/LevelStorageSource.java
-@@ -596,7 +596,18 @@ public class LevelStorageSource {
+@@ -587,7 +587,18 @@ public class LevelStorageSource {
              this.saveLevelData(root);
          }
  
@@ -68,7 +68,7 @@ index 01b4ea4159d1885c4f409cca85297342bf485d56..f518578ef8db5a6f6a77bae2fe2045f6
              Path worldDir = this.levelDirectory.path();
  
              try {
-@@ -604,8 +615,11 @@ public class LevelStorageSource {
+@@ -595,8 +606,11 @@ public class LevelStorageSource {
                  NbtIo.writeCompressed(root, dataFile);
                  Path oldDataFile = this.levelDirectory.oldDataFile();
                  Path currentFile = this.levelDirectory.dataFile();

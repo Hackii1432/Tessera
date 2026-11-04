@@ -18,7 +18,7 @@ index 75bbbf47c3d44df0ea559c39a55c1188655ddb0d..66cef4686c608e549c899d26c4e0292f
                  } catch (final Throwable thr) {
                      LOGGER.error("Failed to close player inventory for player: " + player, thr);
 diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
-index 1aedc6584aca920f49bd9c10dd6378bfb17b238b..01977bfaaa6456e07e1437699f3fc96cab334e4d 100644
+index 76cfa9e7d3b2c73b7523e9d68a5291a7b577331d..4f251b3e6ae9ffcfba9eaac620530ce870ecb255 100644
 --- a/io/papermc/paper/threadedregions/RegionizedServer.java
 +++ b/io/papermc/paper/threadedregions/RegionizedServer.java
 @@ -470,6 +470,7 @@ public final class RegionizedServer {
@@ -79,10 +79,10 @@ index 92a60619fa94e8db16b6dbb5e09fb2a06c5296c8..d3f574d257eb090a7e0b7637f6130907
  
          AtomicReferenceArray<Result> results = new AtomicReferenceArray<>(entities.size());
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 003b5f1f2500bd5a3be277b1f45057ff18560368..75e05ebfa1b7920be29d2768852ac3fca6cdb245 100644
+index f75334594546453fea544c89447d5a1d42827301..f76c12421bcc883dfb72ae2a45b363a769593c62 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -2034,10 +2034,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2037,10 +2037,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          profiler.push("timeSync");
          // Folia start - region threading
          final io.papermc.paper.threadedregions.RegionizedWorldData worldData = io.papermc.paper.threadedregions.TickRegionScheduler.getCurrentRegionizedWorldData();
@@ -145,10 +145,10 @@ index e71746072144d4c8b68fdbc990a72d3c49974425..927e89bf4d13d81b21f043f74b1a7a7d
                  .withOptionalParameter(LootContextParams.THIS_ENTITY, source.getEntity())
                  .withParameter(LootContextParams.ORIGIN, source.getPosition());
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index 8f0ed17e2ebcbf025968e465dfea34616549039d..93bf12f2abcd3ca90a4c78e34a9f65e19b2b7e53 100644
+index a2089933f8f9248d711086f86074368e91f77eef..11557c439e0d705a6cd8232dc3d2034a6e9ddd27 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -868,7 +868,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -875,7 +875,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
  
          // Folia start - region threading
          @Override
@@ -158,10 +158,10 @@ index 8f0ed17e2ebcbf025968e465dfea34616549039d..93bf12f2abcd3ca90a4c78e34a9f65e1
                  throw new UnsupportedOperationException();
              }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 7ff67e34f8e92ae3ad0f091af611cf7386d577e5..3d5f3779478d823a6fd25f1dffd5f841050d3acd 100644
+index e83ef671c1623a1e91297796918fc6068c254086..0373bb9a272b33fec1b8f654d6c917897de77f48 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -1046,7 +1046,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1042,7 +1042,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
          this.debugSynchronizers.tick(this.server.debugSubscribers());
          profiler.pop();
@@ -204,7 +204,7 @@ index 60adf82ee5b5a71d7d54fe51728dba052eba1e82..523eb36c8b587923e5ef22e371cc71cc
  
      private ClockNetworkState packNetworkState(
 diff --git a/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java b/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java
-index 226d49d10a10c6f601b6eb961e8f7ac4aad54db8..53b47d04f3643775ee6b12f40a1c48eeb5f2e794 100644
+index 736fd9e0cc1e6a952f1a09b85d0ae55b3675d1c7..fe20b9271d43a76a9b2bec85af51b2566ee6a9ab 100644
 --- a/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java
 @@ -150,7 +150,7 @@ public class TheEndGatewayBlockEntity extends TheEndPortalBlockEntity {

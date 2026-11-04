@@ -1,0 +1,109 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:13:19 +0100
+Subject: [PATCH] Resolve snapshot navigation login and utility signature
+ changes
+
+
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+index 72480d40a6873c6a9b33d71497e8a1b38ea5f366..e91a29feba6a1fccbaaa186cfba9c61137148604 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+@@ -473,7 +473,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
+     public boolean addEntityForShutdownTeleportComplete(final Entity entity) {
+         final BlockPos pos = entity.blockPosition();
+         final int sectionX = pos.getX() >> 4;
+-        final int sectionY = Mth.clamp(pos.getY() >> 4, WorldUtil.getMinSection(this.world), WorldUtil.getMaxSection(this.world));
++        final int sectionY = Math.clamp(pos.getY() >> 4, WorldUtil.getMinSection(this.world), WorldUtil.getMaxSection(this.world));
+         final int sectionZ = pos.getZ() >> 4;
+         final ChunkEntitySlices slices = this.getOrCreateChunk(sectionX, sectionZ);
+ 
+diff --git a/ca/spottedleaf/moonrise/patches/nbt_rw/FastNBTSerialiser.java b/ca/spottedleaf/moonrise/patches/nbt_rw/FastNBTSerialiser.java
+index f3e112b6d097a0eae6859c4e9918cd9d7a538bd1..7fa23f68be7d95d3c7fd6cea201ee52cb69bb249 100644
+--- a/ca/spottedleaf/moonrise/patches/nbt_rw/FastNBTSerialiser.java
++++ b/ca/spottedleaf/moonrise/patches/nbt_rw/FastNBTSerialiser.java
+@@ -15,7 +15,7 @@ public final class FastNBTSerialiser {
+             if (!stringFallback) {
+                 throw ex;
+             }
+-            Util.logAndPauseIfInIde("Failed to write NBT String", ex);
++            net.minecraft.util.DevUtil.logAndPauseIfInIde("Failed to write NBT String", ex);
+             out.writeUTF("");
+         }
+     }
+diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
+index 44e4fc49b88340ecdeeb0226a866ca2ecf471afe..a9a88e7cdd417996f348a3db750980ece6c43c45 100644
+--- a/net/minecraft/network/Connection.java
++++ b/net/minecraft/network/Connection.java
+@@ -1037,8 +1037,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+                 } else if (packetListener instanceof net.minecraft.server.network.ServerLoginPacketListenerImpl loginPacketListener) {
+                     if (loginPacketListener.state.ordinal() >= net.minecraft.server.network.ServerLoginPacketListenerImpl.State.VERIFYING.ordinal()) {
+                         net.minecraft.server.MinecraftServer.getServer().getPlayerList().removeConnection(
+-                                loginPacketListener.authenticatedProfile.name(),
+-                                loginPacketListener.authenticatedProfile.id(), this
++                                loginPacketListener.resolvedUserProfile.name(),
++                                loginPacketListener.resolvedUserProfile.id(), this
+                         );
+                     }
+                 }
+diff --git a/net/minecraft/server/ServerScoreboard.java b/net/minecraft/server/ServerScoreboard.java
+index 10e8d4db5a25aa92667f4f2c774aab3fa5c232c2..f65d8b33d92115e88326412c5901f761b73d7df7 100644
+--- a/net/minecraft/server/ServerScoreboard.java
++++ b/net/minecraft/server/ServerScoreboard.java
+@@ -346,7 +346,7 @@ public class ServerScoreboard extends Scoreboard {
+         for (final PlayerTeam team : List.copyOf(this.getPlayerTeams())) {
+             packets.add(ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(team, true));
+         }
+-        final Set<Objective> objectives = Sets.newHashSet();
++        final Set<Objective> objectives = new HashSet<>();
+         for (final DisplaySlot slot : DisplaySlot.values()) {
+             final Objective objective = this.getDisplayObjective(slot);
+             if (objective != null && objectives.add(objective)) {
+@@ -358,7 +358,7 @@ public class ServerScoreboard extends Scoreboard {
+ 
+     public synchronized VersionedPacketBatch tessera$removalSnapshot() {
+         final List<Packet<?>> packets = new ArrayList<>();
+-        final Set<Objective> objectives = Sets.newHashSet();
++        final Set<Objective> objectives = new HashSet<>();
+         for (final DisplaySlot slot : DisplaySlot.values()) {
+             final Objective objective = this.getDisplayObjective(slot);
+             if (objective != null && objectives.add(objective)) {
+diff --git a/net/minecraft/world/entity/ai/navigation/PathNavigation.java b/net/minecraft/world/entity/ai/navigation/PathNavigation.java
+index 31ef8fa6804c0449cd067f7740460e6d98e112f3..b6f6f4e10f77167053237222c76a55b67012afb9 100644
+--- a/net/minecraft/world/entity/ai/navigation/PathNavigation.java
++++ b/net/minecraft/world/entity/ai/navigation/PathNavigation.java
+@@ -358,7 +358,7 @@ public abstract class PathNavigation {
+         this.stop();
+         this.targetPos = null;
+         this.hasDelayedRecomputation = false;
+-        this.resetStuckTimeout();
++        this.resetTimeout();
+         // Cancel only stale AI steering, not rider input, velocity or jump momentum.
+         this.mob.getMoveControl().setWait();
+     }
+diff --git a/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java b/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
+index 4f96bbb63973f00aa06ae5f1865e08fc50f2fb52..104b3e2e53f98c9478296c29971072446497884b 100644
+--- a/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
++++ b/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
+@@ -380,7 +380,7 @@ public class EnderDragon extends Mob implements Enemy {
+     private List<Entity> getEntitiesOnCurrentRegion(
+         final ServerLevel level, final Entity except, final AABB boundingBox, final Predicate<? super Entity> predicate
+     ) {
+-        final List<Entity> entities = Lists.newArrayList();
++        final List<Entity> entities = new ArrayList<>();
+         // The dragon's multipart hitboxes can temporarily point into another region (notably at the world origin on its first tick).
+         // Query the concurrent entity lookup and only expose entities owned by this tick thread to the collision handlers below.
+         level.moonrise$getEntityLookup().getEntities(except, boundingBox, entities, null);
+diff --git a/net/minecraft/world/level/chunk/ImposterProtoChunk.java b/net/minecraft/world/level/chunk/ImposterProtoChunk.java
+index c4b3ad9828b3e67ea4b0793d787be90f7aa16bcf..2211595164dc292ed19c337a3dc1e09b88869b0c 100644
+--- a/net/minecraft/world/level/chunk/ImposterProtoChunk.java
++++ b/net/minecraft/world/level/chunk/ImposterProtoChunk.java
+@@ -92,7 +92,7 @@ public class ImposterProtoChunk extends ProtoChunk implements ca.spottedleaf.moo
+     @Override
+     public @Nullable BlockEntity getBlockEntity(final BlockPos pos) {
+         // Folia start - block reading possibly in-world block data for worldgen threads
+-        if (!this.allowWrites && !ca.spottedleaf.moonrise.common.util.TickThread.isTickThread()) {
++        if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThread()) {
+             return null;
+         }
+         // Folia end - block reading possibly in-world block data for worldgen threads

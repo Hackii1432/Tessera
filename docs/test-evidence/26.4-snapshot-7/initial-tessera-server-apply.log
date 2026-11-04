@@ -1,0 +1,122 @@
+Calculating task graph as configuration cache cannot be reused because an input to task ':buildSrc:compileJava' has changed.
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :prepareSinopia
+Sinopia snapshot: 24ab1de51e2263be51f71177ca5511d2d3e37413
+
+> Task :checkoutPaperRepo
+> Task :folia-server:filterPaperServerFromPaper
+
+> Task :folia-server:applyPaperServerFilePatches
+Applied 0 patches
+
+> Task :folia-server:applyPaperServerFeaturePatches
+Applying: Region Threading Base
+Applying: Update Logo
+Applying: Build changes
+Applying: Fix tests by removing them
+Applying: Region profiler
+Applying: Add watchdog thread
+Applying: Add TPS From Region
+Applying: Tessera branding
+Applying: Tessera runtime world lifecycle
+Applying: Tessera region-safe Bukkit scoreboards
+Applying: Harden Tessera runtime world failure paths
+Applying: Test region-safe player scoreboards
+Applying: Validate and bound runtime world storage lifecycle
+Applying: Include Tessera tests in server suites
+Applying: Diagnose Tessera runtime world identity mismatches
+Applying: Test Tessera console command world contexts
+Applying: Test region-safe vanilla entity selectors
+Applying: Guard Tessera branding
+Applying: Implement fresh runtime world group snapshots
+Applying: Fix online runtime snapshot phase ordering
+Applying: Include shared level root in runtime snapshots
+Applying: Add tested restore transaction primitives without enabling live restore
+Applying: Test Tessera 26.3 region command compatibility
+Applying: Test dragon respawn crystal ownership
+Applying: Test observer sleep synchronization
+Applying: Test sign placement editor
+Applying: Test Paper backport clock and block abort ownership
+Applying: Isolate custom generation callback state
+Applying: Test suggestion ownership and custom terrain callbacks
+Applying: Test operator-only tick command access
+Applying: Test September backport regional ownership
+Applying: Publish safe TPS region lookup and test health commands
+Applying: Guard post effects and mending with current player ownership
+Applying: Test regional ownership of tameable combat goals
+Applying: Add owner-drained native restore components and admission tests
+Applying: Implement native player restore contract one with durable owner-drained transactions
+Applying: Test Paper beta backports and Folia ownership boundaries
+Applying: Preserve offline player identity and metadata through native restore
+Applying: Test snapshot region barrier ticket lock ordering
+Applying: Test owned End portal falling-block continuation guards
+Applying: Test Vanilla falling-block End arrival geometry
+Applying: Test Ender eye use and portal-only gamerule guards
+Applying: Add pregeneration command checkpoints and lifecycle coordination
+Applying: Guard October Paper passenger spawns and API dragon respawns by ownership
+Applying: Test owned NBT commands and atomic shared storage
+Applying: Simplify latest pregeneration status and test TPS pool capacity
+Applying: Serialize logging shutdown and test terminal close ordering
+Applying: Preserve profile hooks and test nonblocking whitelist resolution
+Applying: Test dragon egg exclusion from End portal duplication
+Applying: Test accepted disconnect idempotence and native queue draining
+Applying: Adapt batched recipe APIs iterators and potion resets to global ownership
+Applying: Test October Moonrise typed APIs data migrations and recipe publication
+Applying: Enable bundled spark with region-safe Tessera adapters
+Applying: Test native spark region statistics and unsupported tick filters
+Applying: fixup! Enable bundled spark with region-safe Tessera adapters
+Applying: Harden spark sender snapshots and demand-driven region reports
+Applying: Preserve spark sender identity across permission snapshots
+Applying: Keep spark sampling alive when pooled duration statistics are unavailable
+Applying: Annotate unavailable spark duration results as nullable
+Applying: Avoid global waits for unsupported spark world details
+Applying: Test navigation ownership and no-load guarantees
+Applying: Guard October entity APIs and test native chunk metadata NBT region files and shutdown
+Applying: Test October API ownership recipe priority and vanilla generation order
+Applying: Revalidate alliance callbacks and test region-safe native entity access
+Applying: Test region-owned debug subscriptions sources and lifecycle
+Applying: Adapt snapshot packet dispatch and test metadata generation and native codecs
+Using index info to reconstruct a base tree...
+M	src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+Falling back to patching base and 3-way merge...
+Auto-merging src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+CONFLICT (content): Merge conflict in src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+Patch failed at 0066 Adapt snapshot packet dispatch and test metadata generation and native codecs
+error: Failed to merge in the changes.
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+
+***   Please review above details and finish the apply then
+***   save the changes with `./gradlew rebuildPatches`
+
+> Task :folia-server:applyPaperServerFeaturePatches FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':folia-server:applyPaperServerFeaturePatches' (registered by plugin 'io.papermc.paperweight.core').
+> io.papermc.paperweight.PaperweightException: Failed to apply patches
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 38s
+7 actionable tasks: 5 executed, 2 up-to-date
+Configuration cache entry stored.

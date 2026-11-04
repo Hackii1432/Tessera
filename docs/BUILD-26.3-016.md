@@ -17,7 +17,7 @@ Paperweight-, Leafpile- oder DataConverter-Migration.
 - Nach vollständiger erneuter Anwendung: Minecraft-HEAD
   `aed3c6d0277c8bad6d2648c430050b80d67616a4`, Server-HEAD
   `4713db5e648474d21d1d0e8aee45f6702e58bdf0`.
-- [Sinopia-Minecraft-Patch 0048](../sinopia/paper-server/patches/features/0048-Backport-October-Paper-correctness-fixes-and-invocat.patch),
+- [Sinopia-Minecraft-Patch, damals 0048](../sinopia/paper-server/patches/features/0047-Backport-October-Paper-correctness-fixes-and-invocat.patch),
   [Tessera-Minecraft-Patch 0055](../folia-server/minecraft-patches/features/0055-Keep-October-Paper-damage-attribution-on-the-owning-.patch)
   und [Tessera-Server-Patch 0044](../folia-server/paper-patches/features/0044-Guard-October-Paper-passenger-spawns-and-API-dragon-.patch).
   Normale Sinopia-API-/Adapterquellen und die Aufruf-Scope-Hilfe sind direkt versioniert.

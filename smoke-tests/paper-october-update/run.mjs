@@ -1,3 +1,4 @@
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
@@ -25,23 +26,7 @@ const flat = JSON.stringify({biome: 'minecraft:plains', lakes: false, features: 
 writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nenforce-secure-profile=false\nwhite-list=false\nenforce-whitelist=false\ngamemode=creative\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\nallow-flight=true\n`);
 writeFileSync(path.join(work, 'config/paper-global.yml'), '_version: 31\nthreaded-regions:\n  threads: 4\n');
 copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-for (const entry of readdirSync(path.join(repo, 'build'), {withFileTypes: true})) {
-  if (!entry.isDirectory() || entry.name === path.basename(work)) continue;
-  const cache = path.join(repo, 'build', entry.name, 'cache');
-  if (!existsSync(cache)) continue;
-  const files = readdirSync(cache).filter(file => file.endsWith('.jar'));
-  if (!files.length) continue;
-  mkdirSync(path.join(work, 'cache'));
-  for (const file of files) copyFileSync(path.join(cache, file), path.join(work, 'cache', file));
-  break;
-}
-// Reuse the verified Mojang bundler from this 26.3 build, if no native fixture cache exists.
-const vanilla = path.join(repo, 'folia-server/.gradle/caches/paperweight/taskCache/downloadServerJar.jar');
-if (!existsSync(path.join(work, 'cache/mojang_26.3.jar')) && existsSync(vanilla)
-    && createHash('sha256').update(readFileSync(vanilla)).digest('hex') === 'd052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64') {
-  mkdirSync(path.join(work, 'cache'), {recursive: true});
-  copyFileSync(vanilla, path.join(work, 'cache/mojang_26.3.jar'));
-}
+copyBootstrapCache(repo, work);
 console.log('UPDATE_FIXTURE', work, 'PORT', port, 'SHA256', sha256);
 const child = spawn(java, ['-XX:ActiveProcessorCount=4', '-Xms512M', '-Xmx3G', '-jar', jar, '--nogui'],
   {cwd: work, windowsHide: true, env: {...process.env, TESSERA_SMOKE_MODE: 'paper-october-update'}, stdio: ['pipe', 'pipe', 'pipe']});
@@ -73,6 +58,16 @@ const packetCounts = Object.fromEntries(['UpdateAlpha', 'UpdateBeta'].map(name =
 }]));
 const passed = code === 0 && !timedOut && clientFailure === null && log.includes('UPDATE_PASS')
   && joins === 2 && kicks === 0 && disconnects === 0
+  && ['snapshot runtime metadata 26.4-snapshot-7 protocol=1073742169 data=5127 resource=102.0 datapack=126.0 stable=false',
+    'snapshot Frostbite native wrapper on owner', 'snapshot IceBall launch and owner item mapping',
+    'snapshot native ice block properties', 'snapshot adjacent block biomes retain distinct values',
+    'snapshot jukebox menu native slots', 'cold cube native location effect freezes water',
+    'cold cube callback preserves water cancel', 'cold cube callback preserves water remove',
+    'cold cube callback preserves water transfer', 'cold cube callback stops remaining effects remove',
+    'cold cube callback stops remaining effects transfer', 'cold cube callback dimension transfer completed',
+    'cold cube transfer retains destination entity', 'snapshot 7 chiseled soulshale sound group',
+    'snapshot 7 flurry native item', 'snapshot 7 native sound mappings accepted'].every(marker => checks?.includes(marker))
+  && checks?.split(/\r?\n/).filter(marker => marker.startsWith('snapshot 7 native block and item ')).length === 17
   && ['unloaded metadata query without generation', 'metadata query did not load chunk',
     'scheduler callback cancellation final state 0', 'scheduler callback cancellation final state 1',
     'scheduler callback cancellation final state 2', 'scheduler callback cancellation final state 3',

@@ -6,7 +6,7 @@ Subject: [PATCH] Complete native restore login admission client transfer and
 
 
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 386454a00893ce4ff249ada777559c164c0b8cba..af94eaa1b956a54c79b8f3fe5993515dfc604e99 100644
+index efe28cd32673ad8859d9c58a69156d5c1c3bd045..ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
 @@ -121,6 +121,32 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
@@ -42,7 +42,7 @@ index 386454a00893ce4ff249ada777559c164c0b8cba..af94eaa1b956a54c79b8f3fe5993515d
      public org.bukkit.event.player.PlayerResourcePackStatusEvent.@Nullable Status resourcePackStatus; // Paper
      // Paper start - Optimize network
      public boolean isPending = true;
-@@ -951,6 +977,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -968,6 +994,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
                  // LOGGER.warn("handleDisconnection() called twice"); // Paper - Don't log useless message
              } else {
                  //this.disconnectionHandled = true; // Folia - region threading - may be called concurrently during configuration stage - set above
@@ -51,10 +51,10 @@ index 386454a00893ce4ff249ada777559c164c0b8cba..af94eaa1b956a54c79b8f3fe5993515d
                  PacketListener disconnectListener = packetListener != null ? packetListener : this.disconnectListener;
                  if (disconnectListener != null) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 75e05ebfa1b7920be29d2768852ac3fca6cdb245..c111922b651a8b886d82b6eddeb13ef46a71d816 100644
+index f76c12421bcc883dfb72ae2a45b363a769593c62..a8811cf3c6e013035014c602722d8b78961e4f82 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1095,6 +1095,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1097,6 +1097,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          // Close the admission gate before the region scheduler is halted. Any
          // already-started operation is reconciled by RegionShutdownThread.
          if (this.server != null) {
@@ -62,7 +62,7 @@ index 75e05ebfa1b7920be29d2768852ac3fca6cdb245..c111922b651a8b886d82b6eddeb13ef4
              this.server.tessera$beginRuntimeWorldManagerShutdown();
          }
          // Tessera end - runtime world lifecycle
-@@ -1209,6 +1210,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1211,6 +1212,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          // Only now may stop-interrupted API futures report SERVER_STOPPING:
          // every world and global storage worker has completed its final flush.
          if (this.server != null) {
@@ -86,10 +86,10 @@ index 0d62b2230436d39c7554edcf33b3224aa04376e6..b6e4c0bdce695fab69889eec3a8ce368
          DataFixTypes.ADVANCEMENTS.wrapCodec(PlayerAdvancements.Data.CODEC, fixer, 1343)
              .parse(JsonOps.INSTANCE, json.deepCopy()).getOrThrow();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa644e70569d 100644
+index 499ce10f42a70beb07d04fe8abcb7d48e2800650..206407af7ee3dc425a6d6f9089bfebffde4006c1 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -261,7 +261,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -265,7 +265,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      private final ServerRecipeBook recipeBook;
      private @Nullable Vec3 levitationStartPos;
      private int levitationStartTime;
@@ -98,7 +98,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
      private int requestedViewDistance = 2;
      public String language = null; // Paper - default to null
      public java.util.Locale adventure$locale = java.util.Locale.US; // Paper
-@@ -519,6 +519,35 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -523,6 +523,35 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      // A native player loaded before a store replacement must not save over it.
      public long tessera$playerStoreGeneration = org.bukkit.craftbukkit.world.PlayerStoreFence.INSTANCE.generation();
      private boolean tessera$restoring;
@@ -134,7 +134,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
  
      /** Called only with a preflighted detached state on the destination owner. */
      public void tessera$replaceRestore(final ServerPlayer fresh, final CompoundTag tag) {
-@@ -546,6 +575,18 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -550,6 +579,18 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          this.frictionState = fresh.frictionState;
          this.persistentInvisibility = fresh.persistentInvisibility;
          this.maxAirTicks = fresh.maxAirTicks;
@@ -153,7 +153,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
          this.tessera$restoring = true;
          try {
              this.load(net.minecraft.world.level.storage.TagValueInput.create(ProblemReporter.DISCARDING, this.registryAccess(), tag.copy()));
-@@ -563,6 +604,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -567,6 +608,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          restoredAttributes.addAll(this.getAttributes().getAttributesToSync());
          this.connection.send(new net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket(this.getId(), restoredAttributes));
          this.connection.send(new ClientboundSetExperiencePacket(this.experienceProgress, this.totalExperience, this.experienceLevel));
@@ -161,7 +161,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
          this.connection.resetPosition();
          this.lastSentExp = -1;
          this.lastSentHealth = -1.0F;
-@@ -890,12 +932,16 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -933,12 +975,16 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      public java.util.concurrent.CompletionStage<Void> tessera$loadAndSpawnEnderPearls(final ValueInput playerInput) {
@@ -180,7 +180,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
              } catch (final Throwable failure) {
                  child.completeExceptionally(failure);
              }
-@@ -903,7 +949,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -946,7 +992,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          return java.util.concurrent.CompletableFuture.allOf(children.toArray(java.util.concurrent.CompletableFuture[]::new)).minimalCompletionStage();
      }
  
@@ -190,7 +190,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
          Optional<ResourceKey<Level>> pearlLevelKey = pearlInput.read("ender_pearl_dimension", Level.RESOURCE_KEY_CODEC);
          if (!pearlLevelKey.isEmpty()) {
              ServerLevel pearlLevel = this.level().getServer().getLevel(pearlLevelKey.get());
-@@ -923,6 +970,26 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -966,6 +1013,26 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
                  final int chunkZ = net.minecraft.core.SectionPos.blockToSectionCoord(position.z);
                  final Runnable decode = () -> {
                      try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(LOGGER)) {
@@ -217,7 +217,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
                          Entity pearl = EntityType.loadEntityRecursive(
                              net.minecraft.world.level.storage.TagValueInput.create(reporter, pearlLevel.registryAccess(), saved),
                              pearlLevel, EntitySpawnReason.LOAD, net.minecraft.world.entity.EntityProcessor.NOP);
-@@ -938,6 +1005,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -981,6 +1048,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
                      chunkX, chunkZ, net.minecraft.server.level.FullChunkStatus.ENTITY_TICKING, true,
                      ca.spottedleaf.concurrentutil.util.Priority.HIGHER, chunk -> {
                          try {
@@ -225,7 +225,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
                              if (chunk == null) throw new IllegalStateException("Ender pearl chunk is unavailable");
                              ServerPlayer.placeEnderPearlTicket(pearlLevel, new ChunkPos(chunkX, chunkZ));
                              // Queuing (not inline execution) lets the chunk-load
-@@ -960,6 +1028,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1003,6 +1071,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      private void tessera$scheduleLoadedEnderPearl(final ServerLevel pearlLevel, final ThrownEnderpearl enderPearl, final java.util.concurrent.CompletableFuture<Void> completion) {
          Runnable queueSpawn = () -> {
              try {
@@ -234,7 +234,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
                  io.papermc.paper.threadedregions.RegionizedServer.getInstance().taskQueue.queueOrExecuteTickTask(
              pearlLevel,
              enderPearl.chunkPosition().x(),
-@@ -982,8 +1052,14 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1025,8 +1095,14 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      private void tessera$addLoadedEnderPearl(final ServerLevel pearlLevel, final ThrownEnderpearl enderPearl, final java.util.concurrent.CompletableFuture<Void> completion) {
@@ -249,7 +249,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
              ServerPlayer.placeEnderPearlTicket(pearlLevel, enderPearl.chunkPosition());
              completion.complete(null);
              return;
-@@ -1002,6 +1078,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1045,6 +1121,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              // The saved player copy raced an already-active world copy. Keep
              // exactly one entity and reconnect that copy to the current player.
              existingEnderPearl.getBukkitEntity().taskScheduler.scheduleRestore(entity -> {
@@ -257,7 +257,7 @@ index 7c7e5ef429170ec9bc8218a8574e574a8a449d1f..ec9b8b7d9229fa357d691f868980aa64
                  final ThrownEnderpearl current = (ThrownEnderpearl)entity;
                  if (current.owner != null && !current.owner.getUUID().equals(this.getUUID())) {
                      throw new IllegalStateException("Saved ender pearl has another owner");
-@@ -2556,6 +2633,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2603,6 +2680,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      public void triggerDimensionChangeTriggers(final ServerLevel oldLevel) {
@@ -321,10 +321,10 @@ index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f7180396
              this.disconnect(DISCONNECT_REASON_INVALID_DATA);
          }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 5c30d09c0d075e401e753714b134ddffa55683fa..f70c5594425c639a69bb52efefc2e602333ef39d 100644
+index 0f8b025af83e9ec83c58171185cabecca4d032a9..3ae51f6f1c89e158a3c3be5c89ce77a4ea0ab2ce 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2418,11 +2418,13 @@ public class ServerGamePacketListenerImpl
+@@ -2419,11 +2419,13 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void onDisconnect(final DisconnectionDetails details) {
@@ -340,18 +340,18 @@ index 5c30d09c0d075e401e753714b134ddffa55683fa..f70c5594425c639a69bb52efefc2e602
          super.onDisconnect(details);
      }
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 7a8a41c9d82327cf8c2230bba215d9a8d986eb48..c2344b366bc2137145854dd70a0e3e53b34e3a9c 100644
+index 7bc31f31009f973719dff07593ed76cc1ce92015..3bef09a1eac7a255a43109a76b3ade24de5698f2 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -91,6 +91,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -102,6 +102,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
          // Paper end - login cookie API
  
          if (this.state == ServerLoginPacketListenerImpl.State.VERIFYING) {
 +            if (!this.connection.tessera$admitLogin()) return; // Native restore admission; keep the connection, retry next global tick.
              // Folia start - region threading - rewrite login process
-             String name = this.authenticatedProfile.name();
-             java.util.UUID uniqueId = this.authenticatedProfile.id();
-@@ -216,6 +217,12 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+             String name = this.resolvedUserProfile.name();
+             java.util.UUID uniqueId = this.resolvedUserProfile.id();
+@@ -227,6 +228,12 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
      }
  
      private void verifyLoginAndFinishConnectionSetup(final GameProfile profile) {
@@ -448,10 +448,10 @@ index 62b4c7c73c789f362e0f7d53daac82b13d6e45c0..aa09e90ce99d4a2a682284eed359becf
              this.tessera$storeAdmission.close();
              this.tessera$storeAdmission = null;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index d56af56703cad06220dc6438f0fd5df65199b18e..552921317eec7b5267d868c748f23fa3eb615b88 100644
+index 4ec6e4ac9769910fd14c68f2d254f80ef213ecd9..80beed6a417d807e9dcdf5285aefa97b2146683a 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -489,7 +489,10 @@ public abstract class PlayerList {
+@@ -488,7 +488,10 @@ public abstract class PlayerList {
  
      protected void save(final ServerPlayer player) {
          try (var access = org.bukkit.craftbukkit.world.PlayerStoreFence.INSTANCE.tryWrite(player.tessera$playerStoreGeneration)) {
@@ -463,7 +463,7 @@ index d56af56703cad06220dc6438f0fd5df65199b18e..552921317eec7b5267d868c748f23fa3
              try (var scope = org.bukkit.craftbukkit.world.PlayerStoreFence.INSTANCE.enter(access)) {
                  this.tessera$saveAdmitted(player);
              }
-@@ -597,11 +600,12 @@ public abstract class PlayerList {
+@@ -596,11 +599,12 @@ public abstract class PlayerList {
  
          player.unRide();
  
@@ -477,7 +477,7 @@ index d56af56703cad06220dc6438f0fd5df65199b18e..552921317eec7b5267d868c748f23fa3
              // Tessera end - restore vanilla ender pearl ownership
          }
  
-@@ -636,6 +640,11 @@ public abstract class PlayerList {
+@@ -635,6 +639,11 @@ public abstract class PlayerList {
          }
          // This removes the scoreboard (and player reference) for the specific player in the manager
          this.cserver.getScoreboardManager().removePlayer(player.getBukkitEntity());
@@ -490,10 +490,10 @@ index d56af56703cad06220dc6438f0fd5df65199b18e..552921317eec7b5267d868c748f23fa3
          return playerQuitEvent.quitMessage(); // Paper - Adventure
      }
 diff --git a/net/minecraft/stats/ServerStatsCounter.java b/net/minecraft/stats/ServerStatsCounter.java
-index 4e353f89d05be262890f3944f160ccfacee234ab..f5d931db129e239d92e57de6c7ddd23ca4f5297a 100644
+index f7dced934ad1c98855b8390eae80675835090e0a..ed1a6768090f98b5d8d6c4609cf1ad0eb2de9df5 100644
 --- a/net/minecraft/stats/ServerStatsCounter.java
 +++ b/net/minecraft/stats/ServerStatsCounter.java
-@@ -154,6 +154,10 @@ public class ServerStatsCounter extends StatsCounter {
+@@ -148,6 +148,10 @@ public class ServerStatsCounter extends StatsCounter {
          return result;
      }
  
@@ -505,10 +505,10 @@ index 4e353f89d05be262890f3944f160ccfacee234ab..f5d931db129e239d92e57de6c7ddd23c
          this.dirty.addAll(this.stats.keySet());
      }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index b0c4c61f84f3420e1babb9aa6f0bc16e67a025ce..698b3618fa4b293c2a28d25324d0aa4ffe9b08c6 100644
+index 41099ea5655efb0beacdb9d44dc639c37b5d4962..2e47d2c4355bbf08a53023b6f38d5b07025c5733 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4617,7 +4617,7 @@ public abstract class Entity
+@@ -4631,7 +4631,7 @@ public abstract class Entity
          // TODO any events that can modify go HERE
  
          // check for same region
@@ -518,10 +518,10 @@ index b0c4c61f84f3420e1babb9aa6f0bc16e67a025ce..698b3618fa4b293c2a28d25324d0aa4f
                  && (((teleportFlags & TELEPORT_FLAG_LOAD_CHUNK) == 0L) || destination.areChunksLoadedForMove(this.getBoundingBoxAt(pos.x, pos.y, pos.z)))) {
              boolean hasPassengers = !this.passengers.isEmpty();
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index c9bb1d4d3303ae6dbf0b7a41be489762e18a7030..1d7f327a67c74d750a213a6f220696a4ee146ccb 100644
+index 3bad13f350e214ffc2e825a0529251ed1a9e3b68..1ef7495beb95571bf63760f5653a5e5d70471afc 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -166,21 +166,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -167,21 +167,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
      }
  
      public void tessera$unloadWithOwner() {
@@ -553,7 +553,7 @@ index c9bb1d4d3303ae6dbf0b7a41be489762e18a7030..1d7f327a67c74d750a213a6f220696a4
          }
  
          try {
-@@ -193,6 +193,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -194,6 +194,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
          } finally {
              this.tessera$completeOwnerUnload(pendingUnload);
          }

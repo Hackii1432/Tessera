@@ -86,7 +86,7 @@ index 0003a548fe4a48ecfe3534f3de309a920568b773..fae764ffd6858c920cafd2fba4444793
 +    // Paper end - Use Velocity cipher
  }
 diff --git a/net/minecraft/network/CompressionDecoder.java b/net/minecraft/network/CompressionDecoder.java
-index 8497561d90bf6165d1e56a044b3b409c234e1ef8..ddd5daf92d03dd343e6164d55fff638509175e6d 100644
+index 8497561d90bf6165d1e56a044b3b409c234e1ef8..dcde1bcc7dff3bdee0a72ebae59cb3830483f422 100644
 --- a/net/minecraft/network/CompressionDecoder.java
 +++ b/net/minecraft/network/CompressionDecoder.java
 @@ -12,14 +12,22 @@ import java.util.zip.Inflater;
@@ -159,7 +159,7 @@ index 8497561d90bf6165d1e56a044b3b409c234e1ef8..ddd5daf92d03dd343e6164d55fff6385
  
 -    public void setThreshold(final int threshold, final boolean validateDecompressed) {
 +    // Paper start - Use Velocity cipher
-+    public void setThreshold(final com.velocitypowered.natives.compression.VelocityCompressor compressor, final int threshold, final boolean validateDecompressed) {
++    public void setThreshold(final com.velocitypowered.natives.compression.@org.jspecify.annotations.Nullable VelocityCompressor compressor, final int threshold, final boolean validateDecompressed) {
 +        if (this.compressor == null && compressor != null) { // Only re-configure once. Re-reconfiguring would require closing the native compressor.
 +            this.compressor = compressor;
 +            this.inflater = null;
@@ -267,19 +267,21 @@ index 595db570b0ade9cad7de77d2ab7b10d9e68699df..ac095f59d9f17d8239d6493d1c1e3942
 +    // Paper end - Use Velocity cipher
  }
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index e6a394027842a41fa1aa7f0a3777d79849db4137..8e80e2025fb3ab5e61bf84c1fbd0ec4ee8ab12de 100644
+index 50c1697a370705e436a5450161153e6f5a88f824..aeb2d942bcbe4a62a21d3c66f14af7992a2a9533 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -783,10 +783,24 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -785,18 +785,31 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          return connection;
      }
  
 -    public void setEncryptionKey(final Cipher decryptCipher, final Cipher encryptCipher) {
--        this.channel.pipeline().addBefore(HandlerNames.SPLITTER, HandlerNames.DECRYPT, new CipherDecoder(decryptCipher));
--        this.channel.pipeline().addBefore(HandlerNames.PREPENDER, HandlerNames.ENCRYPT, new CipherEncoder(encryptCipher));
+-        this.setInboundEncryptionKey(decryptCipher);
+-        this.setOutboundEncryptionKey(encryptCipher);
+-    }
 +    // Paper start - Use Velocity cipher
 +    private boolean encrypted;
-+
+ 
+-    public void setInboundEncryptionKey(final Cipher decryptCipher) {
 +    public void setEncryptionKey(final javax.crypto.SecretKey key) throws net.minecraft.util.CryptException {
 +        if (!this.encrypted) {
 +            try {
@@ -287,40 +289,50 @@ index e6a394027842a41fa1aa7f0a3777d79849db4137..8e80e2025fb3ab5e61bf84c1fbd0ec4e
 +                final com.velocitypowered.natives.encryption.VelocityCipher encryptionCipher = com.velocitypowered.natives.util.Natives.cipher.get().forEncryption(key);
 +
 +                this.encrypted = true;
-+                this.channel.pipeline().addBefore(HandlerNames.SPLITTER, HandlerNames.DECRYPT, new CipherDecoder(decryptionCipher));
-+                this.channel.pipeline().addBefore(HandlerNames.PREPENDER, HandlerNames.ENCRYPT, new CipherEncoder(encryptionCipher));
++                this.setInboundEncryptionKey(decryptionCipher);
++                this.setOutboundEncryptionKey(encryptionCipher);
 +            } catch (final java.security.GeneralSecurityException e) {
 +                throw new net.minecraft.util.CryptException(e);
 +            }
 +        }
++    }
++    public void setInboundEncryptionKey(final com.velocitypowered.natives.encryption.VelocityCipher decryptCipher) {
+         this.channel.pipeline().addBefore(HandlerNames.SPLITTER, HandlerNames.DECRYPT, new CipherDecoder(decryptCipher));
+     }
+ 
+-    public void setOutboundEncryptionKey(final Cipher encryptCipher) {
++    public void setOutboundEncryptionKey(final com.velocitypowered.natives.encryption.VelocityCipher encryptCipher) {
+         this.channel.pipeline().addBefore(HandlerNames.PREPENDER, HandlerNames.ENCRYPT, new CipherEncoder(encryptCipher));
      }
 +    // Paper end - Use Velocity cipher
  
      public boolean isConnected() {
          return this.channel != null && this.channel.isOpen();
-@@ -820,16 +834,17 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -847,9 +860,10 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
  
-     public void setupCompression(final int threshold, final boolean validateDecompressed) {
-         if (threshold >= 0) {
-+            com.velocitypowered.natives.compression.VelocityCompressor compressor = com.velocitypowered.natives.util.Natives.compress.get().create(io.papermc.paper.configuration.GlobalConfiguration.get().misc.compressionLevel.or(-1)); // Paper - Use Velocity cipher
-             if (this.channel.pipeline().get(HandlerNames.DECOMPRESS) instanceof CompressionDecoder compressionDecoder) {
--                compressionDecoder.setThreshold(threshold, validateDecompressed);
-+                compressionDecoder.setThreshold(compressor, threshold, validateDecompressed); // Paper - Use Velocity cipher
-             } else {
--                this.channel.pipeline().addAfter(HandlerNames.SPLITTER, HandlerNames.DECOMPRESS, new CompressionDecoder(threshold, validateDecompressed));
-+                this.channel.pipeline().addAfter(HandlerNames.SPLITTER, HandlerNames.DECOMPRESS, new CompressionDecoder(compressor, threshold, validateDecompressed)); // Paper - Use Velocity cipher
-             }
- 
-             if (this.channel.pipeline().get(HandlerNames.COMPRESS) instanceof CompressionEncoder compressionEncoder) {
-                 compressionEncoder.setThreshold(threshold);
-             } else {
--                this.channel.pipeline().addAfter(HandlerNames.PREPENDER, HandlerNames.COMPRESS, new CompressionEncoder(threshold));
-+                this.channel.pipeline().addAfter(HandlerNames.PREPENDER, HandlerNames.COMPRESS, new CompressionEncoder(compressor, threshold)); // Paper - Use Velocity cipher
-             }
-             this.channel.pipeline().fireUserEventTriggered(io.papermc.paper.network.ConnectionEvent.COMPRESSION_THRESHOLD_SET); // Paper - Add Channel initialization listeners
+     public void setupInboundCompression(final int threshold, final boolean validateDecompressed) {
+         if (this.channel.pipeline().get(HandlerNames.DECOMPRESS) instanceof CompressionDecoder compressionDecoder) {
+-            compressionDecoder.setThreshold(threshold, validateDecompressed);
++            compressionDecoder.setThreshold(null, threshold, validateDecompressed); // Paper - retain the handler's existing native compressor
          } else {
+-            this.channel.pipeline().addAfter(HandlerNames.SPLITTER, HandlerNames.DECOMPRESS, new CompressionDecoder(threshold, validateDecompressed));
++            final var compressor = com.velocitypowered.natives.util.Natives.compress.get().create(io.papermc.paper.configuration.GlobalConfiguration.get().misc.compressionLevel.or(-1));
++            this.channel.pipeline().addAfter(HandlerNames.SPLITTER, HandlerNames.DECOMPRESS, new CompressionDecoder(compressor, threshold, validateDecompressed));
+         }
+     }
+ 
+@@ -857,7 +871,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+         if (this.channel.pipeline().get(HandlerNames.COMPRESS) instanceof CompressionEncoder compressionEncoder) {
+             compressionEncoder.setThreshold(threshold);
+         } else {
+-            this.channel.pipeline().addAfter(HandlerNames.PREPENDER, HandlerNames.COMPRESS, new CompressionEncoder(threshold));
++            final var compressor = com.velocitypowered.natives.util.Natives.compress.get().create(io.papermc.paper.configuration.GlobalConfiguration.get().misc.compressionLevel.or(-1));
++            this.channel.pipeline().addAfter(HandlerNames.PREPENDER, HandlerNames.COMPRESS, new CompressionEncoder(compressor, threshold));
+         }
+     }
+ 
 diff --git a/net/minecraft/server/network/ServerConnectionListener.java b/net/minecraft/server/network/ServerConnectionListener.java
-index 62c4d6ecdf7ea12a5d63be2951facedafce95030..a2439ef4073a01ab3b9136322a01052ce480efbe 100644
+index 6370d06ac42241b2ead1cb068e5ac01224cd959e..0c763694924883e6f521054ff7bb6826faeff52e 100644
 --- a/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/net/minecraft/server/network/ServerConnectionListener.java
 @@ -71,6 +71,10 @@ public class ServerConnectionListener {
@@ -335,17 +347,17 @@ index 62c4d6ecdf7ea12a5d63be2951facedafce95030..a2439ef4073a01ab3b9136322a01052c
                  .add(
                      new ServerBootstrap()
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index dd2c5b7bd16ca17e253501fbc49cc21c8a06d603..a1855a257c3ac801bbd371ca4508af755550d737 100644
+index 2accb3b9ea8cff0db0e300689f7d4a4622325014..7ea04a16c01e0973d9ac62c64487ee2ab7146eac 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -256,9 +256,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
-             SecretKey secretKey = packet.getSecretKey(serverPrivateKey);
-             digest = new BigInteger(Crypt.digestData("", this.server.getKeyPair().getPublic(), secretKey)).toString(16);
-             this.state = ServerLoginPacketListenerImpl.State.AUTHENTICATING;
--            Cipher decryptCipher = Crypt.getCipher(Cipher.DECRYPT_MODE, secretKey);
--            Cipher encryptCipher = Crypt.getCipher(Cipher.ENCRYPT_MODE, secretKey);
--            this.connection.setEncryptionKey(decryptCipher, encryptCipher);
-+            this.connection.setEncryptionKey(secretKey); // Paper - Use Velocity cipher
-         } catch (CryptException e) {
-             throw new IllegalStateException("Protocol error", e);
-         }
+@@ -396,9 +396,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+             this.pendingSecretKey = null;
+ 
+             try {
+-                Cipher decryptCipher = Crypt.getCipher(Cipher.DECRYPT_MODE, secretKey);
+-                Cipher encryptCipher = Crypt.getCipher(Cipher.ENCRYPT_MODE, secretKey);
+-                this.connection.setEncryptionKey(decryptCipher, encryptCipher);
++                this.connection.setEncryptionKey(secretKey); // Paper - enable native ciphers only after the snapshot options acknowledgement
+             } catch (CryptException e) {
+                 throw new IllegalStateException("Protocol error", e);
+             }

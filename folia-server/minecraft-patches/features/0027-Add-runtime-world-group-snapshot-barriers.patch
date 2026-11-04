@@ -5,7 +5,7 @@ Subject: [PATCH] Add runtime world group snapshot barriers
 
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index e9d0512b62b0bb0daa90c4d4cb84d91e17478184..77292a0aebf8def5c5f7d9c04ef6203898623381 100644
+index 86a9d8e58043a041f641f0e58245a0c120d85ed5..34a1e9ec0c4253ea818559a3f424ee096921ccae 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -731,6 +731,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -29,10 +29,10 @@ index e9d0512b62b0bb0daa90c4d4cb84d91e17478184..77292a0aebf8def5c5f7d9c04ef62038
              || state == RuntimeLifecycleState.INITIALIZING
              || state == RuntimeLifecycleState.QUIESCING;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 3512a12d9706f5b88ee7efe9d9932f29083f9055..35ce89c6c9e98d0b8bc30ba32cf9af3e1586cbb7 100644
+index 146630ba833c77016a8a3ca548e2bc0a6bd0f792..d13011887a1cd9999db96fbbfc8bb55112de49a7 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -502,6 +502,18 @@ public abstract class PlayerList {
+@@ -501,6 +501,18 @@ public abstract class PlayerList {
          }
      }
  

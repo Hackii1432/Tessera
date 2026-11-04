@@ -5,10 +5,10 @@ Subject: [PATCH] Revalidate sulfur cube ownership after swallow callbacks
 
 
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index 2607ed7962378e9b59e9278b6ade40bb6951bb8d..ec9037217e7954b9decc049e72bc22e41198091e 100644
+index dbfe2a7608b51582d3b0d8a3cd31d7d5715bb470..8f41c5ac617349d376986529635af91d4e575de7 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-@@ -551,6 +551,10 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -624,6 +624,10 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
      }
  
      public boolean equipItem(final ItemStack heldItem) {
@@ -19,7 +19,7 @@ index 2607ed7962378e9b59e9278b6ade40bb6951bb8d..ec9037217e7954b9decc049e72bc22e4
          if (this.isBaby()) {
              return false;
          }
-@@ -564,6 +568,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -637,6 +641,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
              Vec3 equipmentSpawnOffset = this.getAttachments().getAverage(EntityAttachment.PASSENGER);
              if (this.level() instanceof ServerLevel serverLevel) {
                  this.spawnAtLocation(serverLevel, this.getItemBySlot(EquipmentSlot.BODY), equipmentSpawnOffset);
@@ -27,7 +27,7 @@ index 2607ed7962378e9b59e9278b6ade40bb6951bb8d..ec9037217e7954b9decc049e72bc22e4
              }
          }
  
-@@ -574,6 +579,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -647,6 +652,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
                  Map<EquipmentSlot, ItemStack> lastEquipmentItems = Util.makeEnumMap(EquipmentSlot.class, slot -> ItemStack.EMPTY);
                  lastEquipmentItems.put(EquipmentSlot.BODY, swallowedItem);
                  this.collectEquipmentChanges(lastEquipmentItems);
@@ -35,7 +35,7 @@ index 2607ed7962378e9b59e9278b6ade40bb6951bb8d..ec9037217e7954b9decc049e72bc22e4
              }
          }
  
-@@ -581,6 +587,11 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -654,6 +660,11 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
          return true;
      }
  

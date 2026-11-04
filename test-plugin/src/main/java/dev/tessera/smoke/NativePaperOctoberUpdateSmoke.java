@@ -43,6 +43,10 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
     private volatile CompletableFuture<Void> destinationPrime;
     private volatile CompletableFuture<Boolean> cubeTransfer;
     private volatile int callbackTickCount;
+    private volatile SulfurCube coldCube;
+    private volatile String coldAction;
+    private final AtomicInteger coldEvents = new AtomicInteger();
+    private volatile CompletableFuture<Boolean> coldTransfer;
     private World normal;
     private World mirror;
     private World nether;
@@ -81,6 +85,8 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
             Object first = onPlayer(one, TickRegionScheduler::getCurrentRegion).get(10, TimeUnit.SECONDS);
             Object second = onPlayer(two, TickRegionScheduler::getCurrentRegion).get(10, TimeUnit.SECONDS);
             require(first != second, "two distinct native player regions");
+            onPlayer(one, () -> { snapshotApis(one); return null; }).get(15, TimeUnit.SECONDS);
+            testColdCube();
             CompletableFuture.allOf(onPlayer(one, () -> { playerApis(one); return null; }),
                 onPlayer(two, () -> { playerApis(two); return null; })).get(15, TimeUnit.SECONDS);
             testLatestApis(one, two);
@@ -144,6 +150,148 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
             this.plugin.getLogger().log(java.util.logging.Level.SEVERE, "UPDATE_FAIL", failure);
         } finally {
             Bukkit.getGlobalRegionScheduler().execute(this.plugin, () -> { server().tickRateManager().setFrozen(false); Bukkit.shutdown(); });
+        }
+    }
+
+    private void snapshotApis(Player player) {
+        var version = net.minecraft.SharedConstants.getCurrentVersion();
+        require(version.id().equals("26.4-snapshot-7") && version.protocolVersion() == 1073742169
+            && version.dataVersion().version() == 5127 && version.dataVersion().series().equals("main") && !version.stable()
+            && version.packVersion(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
+                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(102, 0))
+            && version.packVersion(net.minecraft.server.packs.PackType.SERVER_DATA)
+                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(126, 0)),
+            "snapshot runtime metadata 26.4-snapshot-7 protocol=1073742169 data=5127 resource=102.0 datapack=126.0 stable=false");
+        World world = player.getWorld();
+        Location location = player.getLocation().add(1, 0, 1);
+        org.bukkit.entity.Frostbite frostbite = world.spawn(location, org.bukkit.entity.Frostbite.class, entity -> entity.setAI(false));
+        org.bukkit.entity.IceBall ball = null;
+        try {
+            require(frostbite.getHealth() > 0 && frostbite.getType() == org.bukkit.entity.EntityType.FROSTBITE,
+                "snapshot Frostbite native wrapper on owner");
+            ball = frostbite.launchProjectile(org.bukkit.entity.IceBall.class);
+            require(ball.getItem().getType() == Material.ICE_BALL && ball.getShooter() == frostbite,
+                "snapshot IceBall launch and owner item mapping");
+        } finally {
+            if (ball != null) ball.remove();
+            frostbite.remove();
+        }
+
+        org.bukkit.block.Block block = world.getBlockAt(location.getBlockX(), location.getBlockY(), location.getBlockZ());
+        var original = block.getBlockData();
+        int x = block.getX(), y = block.getY(), z = block.getZ();
+        var originalBiome = world.getBiome(x, y, z);
+        var adjacentBiome = world.getBiome(x + 1, y, z);
+        try {
+            block.setType(Material.ICICLE, false);
+            var data = (org.bukkit.block.data.type.Icicle) block.getBlockData();
+            data.setAttached(true);
+            data.setVerticalDirection(org.bukkit.block.BlockFace.DOWN);
+            block.setBlockData(data, false);
+            require(((org.bukkit.block.data.type.Icicle) block.getBlockData()).isAttached(),
+                "snapshot native ice block properties");
+            world.setBiome(x, y, z, org.bukkit.block.Biome.PLAINS);
+            world.setBiome(x + 1, y, z, org.bukkit.block.Biome.ICE_CAVES);
+            var snapshot = block.getChunk().getChunkSnapshot(false, true, false);
+            require(snapshot.getBiome(x & 15, y, z & 15) == org.bukkit.block.Biome.PLAINS
+                && snapshot.getBiome((x + 1) & 15, y, z & 15) == org.bukkit.block.Biome.ICE_CAVES,
+                "snapshot adjacent block biomes retain distinct values");
+        } finally {
+            block.setBlockData(original, false);
+            world.setBiome(x, y, z, originalBiome);
+            world.setBiome(x + 1, y, z, adjacentBiome);
+        }
+        var menu = org.bukkit.inventory.MenuType.JUKEBOX.create(player, net.kyori.adventure.text.Component.text("Snapshot playlist"));
+        require(menu.getTopInventory().getSize() == 27, "snapshot jukebox menu native slots");
+        player.openInventory(menu);
+        player.closeInventory();
+        try {
+            for (String name : List.of("CALCITE_PILLAR", "CALCITE_SLAB", "CALCITE_STAIRS", "CALCITE_WALL",
+                "POLISHED_CALCITE", "POLISHED_CALCITE_SLAB", "POLISHED_CALCITE_STAIRS", "POLISHED_CALCITE_WALL",
+                "POLISHED_CALCITE_BRICKS", "POLISHED_CALCITE_BRICK_SLAB", "POLISHED_CALCITE_BRICK_STAIRS", "POLISHED_CALCITE_BRICK_WALL",
+                "SNOW_BRICKS", "SNOW_BRICK_SLAB", "SNOW_BRICK_STAIRS", "SNOW_BRICK_WALL", "CHISELED_SOULSHALE")) {
+                Material material = Material.valueOf(name);
+                var state = material.createBlockData();
+                block.setBlockData(state, false);
+                require(block.getType() == material && block.getBlockData().equals(state)
+                    && new ItemStack(material).getType() == material, "snapshot 7 native block and item " + name);
+            }
+            require(block.getBlockSoundGroup().breakSound() == org.bukkit.Sound.BLOCK_CHISELED_SOULSHALE_BREAK,
+                "snapshot 7 chiseled soulshale sound group");
+            var disc = world.dropItem(location, new ItemStack(Material.MUSIC_DISC_FLURRY));
+            try {
+                require(disc.getItemStack().getType() == Material.MUSIC_DISC_FLURRY,
+                    "snapshot 7 flurry native item");
+            } finally { disc.remove(); }
+            world.playSound(location, org.bukkit.Sound.BLOCK_ICE_CRYSTAL_AMBIENT, 1, 1);
+            world.playSound(location, org.bukkit.Sound.ENTITY_PARROT_IMITATE_FROSTBITE, 1, 1);
+            world.playSound(location, org.bukkit.Sound.MUSIC_DISC_FLURRY, 0, 1);
+            require(true, "snapshot 7 native sound mappings accepted");
+        } finally { block.setBlockData(original, false); }
+    }
+
+    private void testColdCube() throws Exception {
+        global(() -> { server().tickRateManager().setFrozen(true); return null; }).get(10, TimeUnit.SECONDS);
+        try {
+            for (String action : List.of("local", "cancel", "remove", "transfer")) {
+                onRegion(this.normal, 0, () -> {
+                    this.coldAction = action;
+                    this.coldEvents.set(0);
+                    for (int x = 4; x <= 12; x++) for (int z = 4; z <= 12; z++) {
+                        this.normal.getBlockAt(x, 198, z).setType(Material.STONE, false);
+                        this.normal.getBlockAt(x, 199, z).setType(Material.WATER, false);
+                        this.normal.getBlockAt(x, 200, z).setType(Material.AIR, false);
+                    }
+                    this.coldCube = this.normal.spawn(new Location(this.normal, 8.5, 200, 8.5), SulfurCube.class, entity -> {
+                        entity.setAdult(); entity.setAI(false); entity.setGravity(false); entity.setPersistent(true);
+                    });
+                    require(this.coldCube.swallow(new ItemStack(Material.BLUE_ICE)), "cold cube blue ice accepted " + action);
+                    var handle = ((org.bukkit.craftbukkit.entity.CraftSulfurCube)this.coldCube).getHandle();
+                    handle.setOnGround(true);
+                    var method = handle.getClass().getDeclaredMethod("onChangedBlock",
+                        net.minecraft.server.level.ServerLevel.class, net.minecraft.core.BlockPos.class);
+                    method.setAccessible(true);
+                    method.invoke(handle, ((CraftWorld)this.normal).getHandle(), handle.blockPosition());
+                    int frozen = 0;
+                    for (int x = 4; x <= 12; x++) for (int z = 4; z <= 12; z++) {
+                        if (this.normal.getBlockAt(x, 199, z).getType() == Material.FROSTED_ICE) frozen++;
+                    }
+                    require(this.coldEvents.get() > 0, "cold cube native location effect reached block event " + action);
+                    if (action.equals("local")) {
+                        require(frozen > 0, "cold cube native location effect freezes water");
+                    } else {
+                        require(frozen == 0, "cold cube callback preserves water " + action);
+                        if (!action.equals("cancel")) require(this.coldEvents.get() == 1,
+                            "cold cube callback stops remaining effects " + action);
+                    }
+                    if (action.equals("local") || action.equals("cancel")) this.coldCube.remove();
+                    return null;
+                }).get(15, TimeUnit.SECONDS);
+                if (action.equals("transfer")) {
+                    require(this.coldTransfer.get(20, TimeUnit.SECONDS), "cold cube callback dimension transfer completed");
+                    onRegion(this.nether, 0, () -> {
+                        require(this.coldCube.isValid() && this.coldCube.getWorld() == this.nether,
+                            "cold cube transfer retains destination entity");
+                        this.coldCube.remove();
+                        return null;
+                    }).get(10, TimeUnit.SECONDS);
+                }
+                this.coldCube = null;
+            }
+        } finally {
+            global(() -> { server().tickRateManager().setFrozen(false); return null; }).get(10, TimeUnit.SECONDS);
+        }
+    }
+
+    @EventHandler
+    public void coldCubeBlockForm(org.bukkit.event.block.EntityBlockFormEvent event) {
+        if (this.coldCube == null || event.getEntity() != this.coldCube) return;
+        this.coldEvents.incrementAndGet();
+        switch (this.coldAction) {
+            case "cancel" -> event.setCancelled(true);
+            case "remove" -> this.coldCube.remove();
+            case "transfer" -> this.coldTransfer = this.coldCube.teleportAsync(new Location(this.nether, 8.5, 200, 8.5));
+            default -> { }
         }
     }
 

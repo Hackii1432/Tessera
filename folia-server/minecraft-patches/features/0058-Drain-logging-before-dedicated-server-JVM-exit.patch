@@ -6,10 +6,10 @@ Subject: [PATCH] Drain logging before dedicated server JVM exit
 Finish async console output before System.exit starts JLine shutdown hooks. Preserve the existing exit code and complete normal region/storage shutdown first.
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index d610cb1be84a92b1b574309f0037a544db832b65..47d1314edd02943d73561225cdfd1982c62638c9 100644
+index e9c92f8f8318c366eb267308dabe18dc77a6abe8..679109d3c8f45e471f0bfeea07c9eac60f6b61e5 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -524,7 +524,13 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -527,7 +527,13 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          }
  
          this.hasFullyShutdown = true; // Paper - Improved watchdog support

@@ -6,10 +6,10 @@ Subject: [PATCH] Restore region-owned data commands and atomic command storage
 Register owner-only entity reads and loaded block mutations while keeping Entity.load and cross-region copies unsupported. Resolve console/RCON identities before predicates, guard bounded player and foreign self filters, and await ownership reroutes. Serialize namespace mutations and detached saved-data snapshots under the same container lock; do not expose live tags.
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e791ca3050 100644
+index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237c60f3428 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -212,7 +212,7 @@ public class Commands {
+@@ -213,7 +213,7 @@ public class Commands {
          //CloneCommands.register(this.dispatcher, context); // Folia - region threading - TODO
          ComputeCommand.register(this.dispatcher, context);
          DamageCommand.register(this.dispatcher, context);
@@ -18,7 +18,7 @@ index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e7
          //DataPackCommand.register(this.dispatcher, context); // Folia - region threading - TODO
          //DebugCommand.register(this.dispatcher); // Folia - region threading - TODO
          DefaultGameModeCommands.register(this.dispatcher);
-@@ -402,6 +402,12 @@ public class Commands {
+@@ -403,6 +403,12 @@ public class Commands {
  
          try {
              if (commandChain != null) {
@@ -31,7 +31,7 @@ index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e7
                  final CommandSourceStack regionTarget = tessera$findRegionTarget(commandChain, sender);
                  if (regionTarget != null
                      && !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(
-@@ -474,8 +480,13 @@ public class Commands {
+@@ -475,8 +481,13 @@ public class Commands {
                  chunkZ,
                  () -> {
                      try {
@@ -47,7 +47,7 @@ index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e7
                      } catch (final Throwable throwable) {
                          completion.completeExceptionally(throwable);
                      }
-@@ -514,10 +525,6 @@ public class Commands {
+@@ -515,10 +526,6 @@ public class Commands {
                      target = target.withPosition(Vec3Argument.getVec3(context.copyFor(target), "pos"));
                  }
  
@@ -58,7 +58,7 @@ index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e7
                  final String blockPositionArgument = tessera$findLocalBlockReadPosition(context);
                  if (blockPositionArgument != null) {
                      final net.minecraft.core.BlockPos blockPosition = BlockPosArgument.getBlockPos(
-@@ -526,6 +533,32 @@ public class Commands {
+@@ -527,6 +534,32 @@ public class Commands {
                      return target.withPosition(Vec3.atCenterOf(blockPosition));
                  }
  
@@ -91,7 +91,7 @@ index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e7
                  if (stage.getStage() == ContextChain.Stage.EXECUTE) {
                      return null;
                  }
-@@ -541,10 +574,9 @@ public class Commands {
+@@ -542,10 +575,9 @@ public class Commands {
          final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context
      ) {
          final boolean blockConditional = tessera$hasArgumentType(context, BlockPredicateArgument.class);
@@ -105,7 +105,7 @@ index 2b5811a990cde8e07d8f1a97daf24fcd90bb14a1..46301dcc6c1de1bc5da8e06657de84e7
              return null;
          }
  
-@@ -560,7 +592,38 @@ public class Commands {
+@@ -561,7 +593,38 @@ public class Commands {
          final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context,
          final String name
      ) {
@@ -274,10 +274,10 @@ index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504ee
          return this.aabb != null ? this.aabb.move(pos) : null;
      }
 diff --git a/net/minecraft/server/commands/ExecuteCommand.java b/net/minecraft/server/commands/ExecuteCommand.java
-index 1a3de1a672b3157e7433b83252b798aa08ca8ed5..69239cffb5fee3d15ece582ed38c3e7610e885f9 100644
+index 9770c6f7433c811acaea1b04262d978f07cb31f1..b882447c21fa3184463d0521c389ccd00bc6a8c9 100644
 --- a/net/minecraft/server/commands/ExecuteCommand.java
 +++ b/net/minecraft/server/commands/ExecuteCommand.java
-@@ -303,7 +303,7 @@ public class ExecuteCommand {
+@@ -302,7 +302,7 @@ public class ExecuteCommand {
                  )
          );
  
@@ -286,7 +286,7 @@ index 1a3de1a672b3157e7433b83252b798aa08ca8ed5..69239cffb5fee3d15ece582ed38c3e76
              provider.wrap(
                  literal,
                  p -> p.then(
-@@ -446,11 +446,10 @@ public class ExecuteCommand {
+@@ -445,11 +445,10 @@ public class ExecuteCommand {
      ) {
          return source.withCallback((success, result) -> {
              try {

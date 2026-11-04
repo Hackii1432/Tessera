@@ -159,6 +159,7 @@ public interface Biome extends OldEnum<Biome>, Keyed, net.kyori.adventure.transl
     Biome WINDSWEPT_SAVANNA = getBiome("windswept_savanna");
 
     Biome WOODED_BADLANDS = getBiome("wooded_badlands");
+    Biome ICE_CAVES = getBiome("ice_caves");
     // End generate - Biome
 
     /**

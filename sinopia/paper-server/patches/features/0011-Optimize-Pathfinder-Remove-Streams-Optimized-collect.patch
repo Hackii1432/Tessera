@@ -16,10 +16,10 @@ This lets us get faster foreach iteration, as well as avoids map lookups on
 the values when needed.
 
 diff --git a/net/minecraft/world/level/pathfinder/PathFinder.java b/net/minecraft/world/level/pathfinder/PathFinder.java
-index 8f29c76b050e6d5cc3f93ce008be2de1e869b2d6..989ef3dacc6692a47ff777a77e4d88408bc5125e 100644
+index 911d3ebbfb889ed9a456dc95af14c3fd8009df4a..e0a51d6d3b2d26e7ba20b88efa97273c36600e76 100644
 --- a/net/minecraft/world/level/pathfinder/PathFinder.java
 +++ b/net/minecraft/world/level/pathfinder/PathFinder.java
-@@ -55,20 +55,24 @@ public class PathFinder {
+@@ -54,20 +54,24 @@ public class PathFinder {
              return null;
          }
  
@@ -48,16 +48,16 @@ index 8f29c76b050e6d5cc3f93ce008be2de1e869b2d6..989ef3dacc6692a47ff777a77e4d8840
          from.g = 0.0F;
          from.h = this.getBestH(from, targets);
          from.f = from.h;
-@@ -77,7 +81,7 @@ public class PathFinder {
+@@ -76,7 +80,7 @@ public class PathFinder {
          boolean captureDebug = this.captureDebug.getAsBoolean();
          Set<Node> closedSet = captureDebug ? new HashSet<>() : Set.of();
          int count = 0;
--        Set<Target> reachedTargets = Sets.newHashSetWithExpectedSize(targets.size());
-+        List<Map.Entry<Target, BlockPos>> reachedTargets = Lists.newArrayListWithExpectedSize(targets.size()); // Paper - optimize collection
+-        Set<Target> reachedTargets = new HashSet<>(targets.size());
++        List<Map.Entry<Target, BlockPos>> reachedTargets = new java.util.ArrayList<>(targets.size()); // Paper - optimize collection
          int maxVisitedNodesAdjusted = (int)(this.maxVisitedNodes * maxVisitedNodesMultiplier);
  
          while (!this.openSet.isEmpty()) {
-@@ -88,10 +92,14 @@ public class PathFinder {
+@@ -87,10 +91,14 @@ public class PathFinder {
              Node current = this.openSet.pop();
              current.closed = true;
  
@@ -74,7 +74,7 @@ index 8f29c76b050e6d5cc3f93ce008be2de1e869b2d6..989ef3dacc6692a47ff777a77e4d8840
                  }
              }
  
-@@ -126,34 +134,41 @@ public class PathFinder {
+@@ -125,34 +133,41 @@ public class PathFinder {
              }
          }
  

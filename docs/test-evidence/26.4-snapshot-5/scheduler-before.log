@@ -1,0 +1,44 @@
+Nov. 04, 2026 3:15:24 AM org.bukkit.support.extension.BaseExtension isTestCase
+INFORMATION: Running tests with environment: AllFeatures
+[03:15:45 INFO]: Found new data pack paper, loading it automatically
+[03:15:50 INFO]: Loaded 1881 advancements
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[03:15:53 INFO]: [MoonriseCommon] Paper is using 5 worker threads, 1 I/O threads
+[03:15:54 INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 2 target thread(s)
+Nov. 04, 2026 3:15:54 AM org.bukkit.Bukkit setServer
+INFORMATION: This server is running org.bukkit.support.DummyServerHelper version 26.4-snapshot-5-DEV (2026-11-04T02:15:50Z) (Implementing API version 26.4-snapshot-5.build.001-alpha)
+
+Test run finished after 29927 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         2 tests found           ]
+[         0 tests skipped         ]
+[         2 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         2 tests failed          ]
+
+
+Failures (2):
+  JUnit Jupiter:SnapshotChunkScheduleTest:everyNativeStatusHasFiniteSchedulingBounds()
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotChunkScheduleTest', methodName = 'everyNativeStatusHasFiniteSchedulingBounds', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unconfigured chunk status: minecraft:noise_biomes ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:48)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:204)
+       io.papermc.paper.porting.SnapshotChunkScheduleTest.everyNativeStatusHasFiniteSchedulingBounds(SnapshotChunkScheduleTest.java:24)
+  JUnit Jupiter:SnapshotChunkScheduleTest:loadingFeaturesRetainsNativeNoiseBiomeCleanup()
+    MethodSource [className = 'io.papermc.paper.porting.SnapshotChunkScheduleTest', methodName = 'loadingFeaturesRetainsNativeNoiseBiomeCleanup', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: The snapshot FEATURES load step must execute its noise-biome cleanup ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+       org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:69)
+       org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:41)
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:255)
+       io.papermc.paper.porting.SnapshotChunkScheduleTest.loadingFeaturesRetainsNativeNoiseBiomeCleanup(SnapshotChunkScheduleTest.java:38)

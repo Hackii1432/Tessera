@@ -1,7 +1,8 @@
 package org.bukkit.block.data;
 
 /**
- * 'attached' denotes whether a tripwire hook or string forms a complete
+ * 'attached' describes attachment to a support or connection. For an icicle it
+ * identifies its supporting end. For a tripwire hook or string it denotes a complete
  * tripwire circuit and is ready to trigger.
  * <br>
  * Updating the property on a tripwire hook will change the texture to indicate

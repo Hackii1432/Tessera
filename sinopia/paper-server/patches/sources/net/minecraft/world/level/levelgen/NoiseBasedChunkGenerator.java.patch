@@ -1,32 +1,85 @@
 --- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-@@ -220,9 +_,10 @@
-         final BiomeManager biomeManager,
-         final Set<Holder<Biome>> possibleBiomes,
-         final MaterialRule materialRule
-+        , final net.minecraft.server.level.ServerLevel serverLevel // Paper - Flat bedrock generator settings
+@@ -232,10 +_,34 @@
+         final @Nullable WorldGenRegion carverBiomeRegion,
+         final Set<Holder<Biome>> possibleBiomes
      ) {
-         if (!SharedConstants.debugVoidTerrain(protoChunk.getPos()) && !SharedConstants.DEBUG_DISABLE_SURFACE) {
--            WorldGenerationContext context = new WorldGenerationContext(this, protoChunk.getHeightAccessorForGeneration());
-+            WorldGenerationContext context = new WorldGenerationContext(this, protoChunk.getHeightAccessorForGeneration(), serverLevel); // Paper - Flat bedrock generator settings
-             randomState.surfaceSystem().buildSurface(randomState, biomeManager, context, protoChunk, noiseChunk, materialRule, possibleBiomes);
++        // Paper start - Bukkit chunk generator callbacks
++        return this.buildTerrain(chunk, blender, randomState, structureManager, carverBiomeRegion, possibleBiomes, null);
++    }
++
++    public CompletableFuture<ChunkAccess> buildTerrain(
++        final ChunkAccess chunk,
++        final Blender blender,
++        final RandomState randomState,
++        final StructureManager structureManager,
++        final @Nullable WorldGenRegion carverBiomeRegion,
++        final Set<Holder<Biome>> possibleBiomes,
++        final org.bukkit.craftbukkit.generator.@Nullable CustomChunkGenerator customGenerator
++    ) {
++        // Paper end - Bukkit chunk generator callbacks
+         NoiseSettings noiseSettings = this.settings.value().noiseSettings().clampToHeightAccessor(chunk.getHeightAccessorForGeneration());
++        // Paper start - Bukkit chunk generator callbacks
++        if (customGenerator != null && (noiseSettings.height() <= 0 || SharedConstants.debugVoidTerrain(chunk.getPos()))) {
++            return CompletableFuture.supplyAsync(() -> {
++                customGenerator.fillFromNoise(chunk);
++                customGenerator.buildSurface(chunk);
++                customGenerator.applyCarvers(chunk);
++                return chunk;
++            }, io.papermc.paper.FeatureHooks.getWorldgenExecutor());
++        }
++        // Paper end - Bukkit chunk generator callbacks
+         return noiseSettings.height() > 0 && !SharedConstants.debugVoidTerrain(chunk.getPos())
+             ? CompletableFuture.supplyAsync(
+-                () -> this.buildTerrain(chunk, blender, randomState, structureManager, carverBiomeRegion, possibleBiomes, noiseSettings),
++                () -> this.buildTerrain(chunk, blender, randomState, structureManager, carverBiomeRegion, possibleBiomes, noiseSettings, customGenerator), // Paper - Bukkit chunk generator callbacks
+                 Util.backgroundExecutor().forName("buildTerrain")
+             )
+             : CompletableFuture.completedFuture(chunk);
+@@ -249,6 +_,7 @@
+         final @Nullable WorldGenRegion carverBiomeRegion,
+         final Set<Holder<Biome>> possibleBiomes,
+         final NoiseSettings noiseSettings
++        , final org.bukkit.craftbukkit.generator.@Nullable CustomChunkGenerator customGenerator // Paper - Bukkit chunk generator callbacks
+     ) {
+         ProfilerFiller profiler = Profiler.get();
+         DensityVolume volume = chunkVolume(chunk, noiseSettings);
+@@ -258,7 +_,8 @@
+             Climate.Sampler noiseClimateSampler = this.settings.value().noiseRouter().createClimateSampler(noiseChunk.cachingSamplers());
+             NoiseBiomeResolver noiseBiomeResolver = this.biomeSource.createResolver(noiseClimateSampler);
+ 
+-            CarvingMask carvingMask;
++            CarvingMask carvingMask = null; // Paper - Bukkit chunk generator callbacks
++            if (customGenerator == null || customGenerator.shouldGenerateCaves(chunk)) // Paper - Bukkit chunk generator callbacks
+             try (Zone terrainBuilder = profiler.zone("generateCarvingMask")) {
+                 carvingMask = this.generateCarvingMask(
+                     chunk, blender, randomState, carverBiomeRegion, noiseBiomeResolver, chunk.getHeightAccessorForGeneration(), randomState.verticalAnchors()
+@@ -266,12 +_,27 @@
+             }
+ 
+             ChunkTerrainBuilder terrainBuilder = new ChunkTerrainBuilder(
+-                randomState, noiseChunk.cachingSamplers(), noiseChunk.volumeWithBlocks(), this.settings.value().materialRule().value(), chunk, possibleBiomes
++                randomState,
++                noiseChunk.cachingSamplers(),
++                noiseChunk.volumeWithBlocks(),
++                this.settings.value().materialRule().value(),
++                chunk,
++                possibleBiomes
++                , structureManager.level.getMinecraftWorld() // Paper - Flat bedrock generator settings
++                , customGenerator == null || customGenerator.shouldGenerateSurface(chunk) // Paper - Bukkit chunk generator callbacks
+             );
+ 
++            if (customGenerator == null || customGenerator.shouldGenerateNoise(chunk)) // Paper - Bukkit chunk generator callbacks
+             try (Zone var16 = profiler.zone("fillChunk")) {
+                 terrainBuilder.fillChunk(chunk, noiseChunk, carvingMask);
+             }
++            // Paper start - Bukkit chunk generator callbacks
++            if (customGenerator != null) {
++                customGenerator.fillFromNoise(chunk);
++                customGenerator.buildSurface(chunk);
++                customGenerator.applyCarvers(chunk);
++            }
++            // Paper end - Bukkit chunk generator callbacks
+ 
+             return chunk;
          }
-     }
-@@ -241,7 +_,7 @@
-             WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(RandomSupport.generateUniqueSeed()));
-             int range = 8;
-             ChunkPos pos = chunk.getPos();
--            WorldGenerationContext context = new WorldGenerationContext(this, chunk.getHeightAccessorForGeneration());
-+            WorldGenerationContext context = new WorldGenerationContext(this, chunk.getHeightAccessorForGeneration(), carverBiomeRegion.getMinecraftWorld());  // Paper - Flat bedrock generator settings
-             int protectedBlocksOnTop = chunk.isUpgrading() ? 0 : 7;
-             int maxY = context.getMinGenY() + context.getGenDepth() - 1 - protectedBlocksOnTop;
-             CarvingMask mask = new CarvingMask(context.getMinGenY() + 1, maxY);
-@@ -392,7 +_,7 @@
-                 MaterialRule materialRule = this.settings.value().materialRule().value();
- 
-                 try (Zone var41 = profiler.zone("buildSurface")) {
--                    this.buildSurface(chunk, noiseChunk, randomState, biomeManager, possibleBiomes, materialRule);
-+                    this.buildSurface(chunk, noiseChunk, randomState, biomeManager, possibleBiomes, materialRule, structureManager.level.getMinecraftWorld()); // Paper - Flat bedrock generator settings
-                 }
- 
-                 try (Zone var42 = profiler.zone("generateCarvers")) {

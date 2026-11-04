@@ -6,10 +6,10 @@ Subject: [PATCH] Test October API ownership recipe priority and vanilla
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 04ad79fa2995c97291dd184999fe06fcdc72f238..a228485e1163993d8704d5667ed58343954b4cb4 100644
+index 452882553c75ff1819f8f797cdce299272cfd866..f6d82bb503dfb9d9fef25f0233345f76576253ad 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -1948,6 +1948,8 @@ public final class CraftServer implements Server {
+@@ -1944,6 +1944,8 @@ public final class CraftServer implements Server {
          Preconditions.checkArgument(mapIcon != null, "mapIcon cannot be null");
  
          final ServerLevel level = ((CraftWorld) world).getHandle();
@@ -18,7 +18,7 @@ index 04ad79fa2995c97291dd184999fe06fcdc72f238..a228485e1163993d8704d5667ed58343
          final StructureSearchResult structureSearchResult = world.locateNearestStructure(location, structureType, radius, findUnexplored);
          if (structureSearchResult == null) {
              return null;
-@@ -1964,6 +1966,8 @@ public final class CraftServer implements Server {
+@@ -1960,6 +1962,8 @@ public final class CraftServer implements Server {
          Preconditions.checkArgument(mapIcon != null, "mapIcon cannot be null");
  
          final ServerLevel level = ((CraftWorld) world).getHandle();

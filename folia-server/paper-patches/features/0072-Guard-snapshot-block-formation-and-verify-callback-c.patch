@@ -1,0 +1,274 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 13:26:33 +0100
+Subject: [PATCH] Guard snapshot block formation and verify callback
+ continuations
+
+
+diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
+index deabdc40c950f193c20bd1a7815900fde61ebb57..9dbc5213f9277e3a4067f515c6a846b355bf4c96 100644
+--- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
++++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
+@@ -1998,11 +1998,16 @@ public class CraftEventFactory {
+     }
+ 
+     public static boolean handleBlockFormEvent(Level level, BlockPos pos, net.minecraft.world.level.block.state.BlockState state, @net.minecraft.world.level.block.Block.UpdateFlags int flags, @Nullable Entity entity, boolean checkSetResult) {
++        if (entity != null && (!Entity.tessera$isOwnedEntity(entity, level)
++                || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(level, pos))) return false;
+         CraftBlockState snapshot = CraftBlockStates.getBlockState(level, pos);
+         snapshot.setBlock(state);
+ 
+         BlockFormEvent event = (entity == null) ? new BlockFormEvent(snapshot.getBlock(), snapshot) : new EntityBlockFormEvent(entity.getBukkitEntity(), snapshot.getBlock(), snapshot);
+         if (event.callEvent()) {
++            // Tessera - callbacks may remove or transfer the entity before the first block write.
++            if (entity != null && (!Entity.tessera$isOwnedEntity(entity, level)
++                || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(level, pos))) return false;
+             boolean result = snapshot.place(flags);
+             return !checkSetResult || result;
+         }
+diff --git a/src/test/java/io/papermc/paper/porting/Snapshot7LocationEffectOwnershipTest.java b/src/test/java/io/papermc/paper/porting/Snapshot7LocationEffectOwnershipTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..0855de4a3e4f4b1442e590728d34c0a3c4c94970
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/Snapshot7LocationEffectOwnershipTest.java
+@@ -0,0 +1,85 @@
++package io.papermc.paper.porting;
++
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import java.util.Optional;
++import java.util.concurrent.atomic.AtomicBoolean;
++import net.minecraft.core.BlockPos;
++import net.minecraft.core.Holder;
++import net.minecraft.core.Vec3i;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.util.RandomSource;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.item.enchantment.EnchantedItemInUse;
++import net.minecraft.world.item.enchantment.LevelBasedValue;
++import net.minecraft.world.item.enchantment.effects.ReplaceDisk;
++import net.minecraft.world.level.Level;
++import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.level.gameevent.GameEvent;
++import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
++import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
++import net.minecraft.world.phys.Vec3;
++import org.bukkit.craftbukkit.event.CraftEventFactory;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.ArgumentMatchers.*;
++import static org.mockito.Mockito.*;
++
++@AllFeatures
++class Snapshot7LocationEffectOwnershipTest {
++    @ParameterizedTest
++    @ValueSource(strings = {"local", "owner", "removed", "world", "block"})
++    void blockFormCallbackCannotContinueAfterLosingEntity(String change) {
++        ServerLevel level = mock(ServerLevel.class);
++        ServerLevel other = mock(ServerLevel.class);
++        Entity entity = mock(Entity.class);
++        AtomicBoolean afterCallback = new AtomicBoolean();
++        when(entity.level()).thenAnswer(call -> afterCallback.get() && change.equals("world") ? other : level);
++        when(entity.isRemoved()).thenAnswer(call -> afterCallback.get() && change.equals("removed"));
++        when(entity.getRandom()).thenReturn(mock(RandomSource.class));
++        BlockPredicate predicate = mock(BlockPredicate.class);
++        when(predicate.test(eq(level), any(BlockPos.class))).thenReturn(true);
++        BlockStateProvider provider = mock(BlockStateProvider.class);
++        when(provider.getState(eq(level), any(RandomSource.class), any(BlockPos.class))).thenReturn(Blocks.FROSTED_ICE.defaultBlockState());
++        ReplaceDisk effect = new ReplaceDisk(LevelBasedValue.constant(2), LevelBasedValue.constant(1), Vec3i.ZERO,
++            Optional.of(predicate), Holder.direct(provider), Optional.of(GameEvent.BLOCK_PLACE));
++        try (var threads = mockStatic(TickThread.class); var events = mockStatic(CraftEventFactory.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(entity)).thenAnswer(call -> !afterCallback.get() || !change.equals("owner"));
++            threads.when(() -> TickThread.isTickThreadFor(any(Level.class), any(BlockPos.class), eq(1)))
++                .thenAnswer(call -> !afterCallback.get() || !change.equals("block"));
++            events.when(() -> CraftEventFactory.handleBlockFormEvent(eq(level), any(BlockPos.class), any(), anyInt(), eq(entity), eq(true)))
++                .thenAnswer(call -> { afterCallback.set(true); return true; });
++            effect.apply(level, 1, mock(EnchantedItemInUse.class), entity, new Vec3(0.5, 1, 0.5));
++            assertTrue(afterCallback.get(), "Reach the actual block event");
++            if (change.equals("local")) {
++                verify(predicate, atLeast(2)).test(eq(level), any(BlockPos.class));
++                verify(level, atLeastOnce()).gameEvent(eq(entity), eq(GameEvent.BLOCK_PLACE), any(BlockPos.class));
++            } else {
++                verify(predicate, times(1)).test(eq(level), any(BlockPos.class));
++                verify(level, never()).gameEvent(eq(entity), eq(GameEvent.BLOCK_PLACE), any(BlockPos.class));
++            }
++        }
++    }
++
++    @ParameterizedTest
++    @ValueSource(booleans = {false, true})
++    void foreignBlocksAreRejectedBeforePredicatesOrProviders(boolean owned) {
++        ServerLevel level = mock(ServerLevel.class);
++        Entity entity = mock(Entity.class);
++        when(entity.level()).thenReturn(level);
++        when(entity.getRandom()).thenReturn(mock(RandomSource.class));
++        BlockPredicate predicate = mock(BlockPredicate.class);
++        BlockStateProvider provider = mock(BlockStateProvider.class);
++        ReplaceDisk effect = new ReplaceDisk(LevelBasedValue.constant(2), LevelBasedValue.constant(1), Vec3i.ZERO,
++            Optional.of(predicate), Holder.direct(provider), Optional.empty());
++        try (var threads = mockStatic(TickThread.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(entity)).thenReturn(true);
++            threads.when(() -> TickThread.isTickThreadFor(any(Level.class), any(BlockPos.class), eq(1))).thenReturn(owned);
++            effect.apply(level, 1, mock(EnchantedItemInUse.class), entity, new Vec3(0.5, 1, 0.5));
++            if (owned) verify(predicate, atLeastOnce()).test(eq(level), any(BlockPos.class));
++            else verifyNoInteractions(predicate, provider);
++        }
++    }
++}
+diff --git a/src/test/java/net/minecraft/server/commands/Snapshot7EffectCommandOwnershipTest.java b/src/test/java/net/minecraft/server/commands/Snapshot7EffectCommandOwnershipTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..1f735ec572e630ff501328b16e56872811c63bb2
+--- /dev/null
++++ b/src/test/java/net/minecraft/server/commands/Snapshot7EffectCommandOwnershipTest.java
+@@ -0,0 +1,53 @@
++package net.minecraft.server.commands;
++
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import java.util.List;
++import java.util.concurrent.atomic.AtomicBoolean;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.effect.MobEffectInstance;
++import net.minecraft.world.effect.MobEffects;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.LivingEntity;
++import org.bukkit.event.entity.EntityPotionEffectEvent;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.CsvSource;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.ArgumentMatchers.*;
++import static org.mockito.Mockito.*;
++
++@AllFeatures
++class Snapshot7EffectCommandOwnershipTest {
++    @ParameterizedTest
++    @CsvSource({"add,local", "add,owner", "add,removed", "add,world", "remove,local", "remove,owner", "remove,removed", "remove,world"})
++    void effectTagsCountSuccessfulChangesAndStopAfterAnOwnerChangingCallback(String operation, String change) throws Exception {
++        LivingEntity target = mock(LivingEntity.class);
++        ServerLevel source = mock(ServerLevel.class);
++        ServerLevel destination = mock(ServerLevel.class);
++        AtomicBoolean callback = new AtomicBoolean();
++        when(target.level()).thenAnswer(call -> callback.get() && change.equals("world") ? destination : source);
++        when(target.isRemoved()).thenAnswer(call -> callback.get() && change.equals("removed"));
++        when(target.addEffect(any(MobEffectInstance.class), isNull(), eq(EntityPotionEffectEvent.Cause.COMMAND)))
++            .thenAnswer(call -> { callback.set(true); return true; });
++        when(target.removeEffect(any(), eq(EntityPotionEffectEvent.Cause.COMMAND)))
++            .thenAnswer(call -> { callback.set(true); return true; });
++        List<?> effects = List.of(MobEffects.SPEED, MobEffects.SLOWNESS);
++        try (var threads = mockStatic(TickThread.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(target)).thenAnswer(call -> !callback.get() || !change.equals("owner"));
++            int expected = change.equals("local") ? 2 : 1;
++            if (operation.equals("add")) {
++                var method = EffectCommands.class.getDeclaredMethod("addEffects", Iterable.class, LivingEntity.class, Entity.class, Integer.class, int.class, boolean.class);
++                method.setAccessible(true);
++                assertEquals(expected, method.invoke(null, effects, target, null, 5, 1, true));
++                verify(target, times(expected)).addEffect(any(MobEffectInstance.class), isNull(), eq(EntityPotionEffectEvent.Cause.COMMAND));
++            } else {
++                var method = EffectCommands.class.getDeclaredMethod("removeEffects", Iterable.class, LivingEntity.class);
++                method.setAccessible(true);
++                assertEquals(expected, method.invoke(null, effects, target));
++                verify(target, times(expected)).removeEffect(any(), eq(EntityPotionEffectEvent.Cause.COMMAND));
++            }
++            assertTrue(callback.get());
++        }
++    }
++}
+diff --git a/src/test/java/net/minecraft/world/entity/Snapshot7CallbackContinuationTest.java b/src/test/java/net/minecraft/world/entity/Snapshot7CallbackContinuationTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..6c1c126e5093d9ffab5c4a8d195d987adda1d41d
+--- /dev/null
++++ b/src/test/java/net/minecraft/world/entity/Snapshot7CallbackContinuationTest.java
+@@ -0,0 +1,90 @@
++package net.minecraft.world.entity;
++
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import java.util.Map;
++import java.util.concurrent.atomic.AtomicBoolean;
++import net.minecraft.core.BlockPos;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.item.ItemStack;
++import net.minecraft.world.item.Items;
++import net.minecraft.world.level.block.Blocks;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.ArgumentMatchers.*;
++import static org.mockito.Mockito.*;
++
++@AllFeatures
++class Snapshot7CallbackContinuationTest {
++    @ParameterizedTest
++    @ValueSource(strings = {"owner", "removed", "world"})
++    void blockFallCallbackStopsBeforeGroundEventAndFallReset(String change) {
++        Entity entity = mock(Entity.class);
++        ServerLevel source = mock(ServerLevel.class);
++        ServerLevel destination = mock(ServerLevel.class);
++        AtomicBoolean callback = new AtomicBoolean();
++        when(entity.level()).thenAnswer(call -> callback.get() && change.equals("world") ? destination : source);
++        when(entity.isRemoved()).thenAnswer(call -> callback.get() && change.equals("removed"));
++        entity.fallDistance = 8.0;
++        var state = mock(net.minecraft.world.level.block.state.BlockState.class);
++        var block = mock(net.minecraft.world.level.block.Block.class);
++        when(state.getBlock()).thenReturn(block);
++        doAnswer(call -> { callback.set(true); return null; }).when(block).fallOn(source, state, BlockPos.ZERO, entity, 8.0);
++        doCallRealMethod().when(entity).checkFallDamage(anyBoolean(), any(), any());
++        try (var threads = mockStatic(TickThread.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(entity)).thenAnswer(call -> !callback.get() || !change.equals("owner"));
++            assertDoesNotThrow(() -> entity.checkFallDamage(true, state, BlockPos.ZERO));
++            assertTrue(callback.get());
++            verify(entity, never()).resetFallDistance();
++            verifyNoInteractions(source, destination);
++            assertEquals(8.0, entity.fallDistance);
++        }
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {"owner", "removed", "world"})
++    void fallDamageStopsBeforeParticlesAndFurtherDamageAfterALocationCallback(String change) {
++        LivingEntity entity = mock(LivingEntity.class);
++        ServerLevel source = mock(ServerLevel.class);
++        ServerLevel destination = mock(ServerLevel.class);
++        AtomicBoolean callback = new AtomicBoolean();
++        when(entity.level()).thenAnswer(call -> callback.get() && change.equals("world") ? destination : source);
++        when(entity.isRemoved()).thenAnswer(call -> callback.get() && change.equals("removed"));
++        entity.fallDistance = 8.0;
++        doAnswer(call -> { callback.set(true); return null; }).when(entity).onChangedBlock(source, BlockPos.ZERO);
++        doCallRealMethod().when(entity).checkFallDamage(anyBoolean(), any(), any());
++        try (var threads = mockStatic(TickThread.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(entity)).thenAnswer(call -> !callback.get() || !change.equals("owner"));
++            entity.checkFallDamage(true, Blocks.STONE.defaultBlockState(), BlockPos.ZERO);
++            assertTrue(callback.get());
++            verify(entity, never()).getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE);
++            verify(entity, never()).resetFallDistance();
++            assertEquals(8.0, entity.fallDistance);
++        }
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {"owner", "removed", "world"})
++    void equipmentDetectionDoesNotPublishTheOldOwnersChangesAfterCallbackLoss(String change) {
++        LivingEntity entity = mock(LivingEntity.class);
++        ServerLevel source = mock(ServerLevel.class);
++        ServerLevel destination = mock(ServerLevel.class);
++        AtomicBoolean callback = new AtomicBoolean();
++        when(entity.level()).thenAnswer(call -> callback.get() && change.equals("world") ? destination : source);
++        when(entity.isRemoved()).thenAnswer(call -> callback.get() && change.equals("removed"));
++        doAnswer(call -> {
++            callback.set(true);
++            return Map.of(EquipmentSlot.BODY, new ItemStack(Items.BLUE_ICE));
++        }).when(entity).collectEquipmentChanges(any());
++        doCallRealMethod().when(entity).detectEquipmentUpdates();
++        try (var threads = mockStatic(TickThread.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(entity)).thenAnswer(call -> !callback.get() || !change.equals("owner"));
++            assertDoesNotThrow(entity::detectEquipmentUpdates);
++            assertTrue(callback.get());
++            verify(source, never()).getChunkSource();
++            verify(destination, never()).getChunkSource();
++        }
++    }
++}

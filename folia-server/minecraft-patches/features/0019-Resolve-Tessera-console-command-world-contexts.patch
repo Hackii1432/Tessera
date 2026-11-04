@@ -5,7 +5,7 @@ Subject: [PATCH] Resolve Tessera console command world contexts
 
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 3fcfdf9d04178f0aa311d72ea735afa426858a1a..ddaf03c6d0109e836c625c30a3cab4f402ba8b03 100644
+index 3e68a03b6f4ccf7d53cf0b25d7082a5d86ae6e00..d50146ab06f2ad3136d643148b629207f195f242 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
 @@ -140,6 +140,7 @@ import net.minecraft.server.commands.WhitelistCommand;
@@ -16,7 +16,7 @@ index 3fcfdf9d04178f0aa311d72ea735afa426858a1a..ddaf03c6d0109e836c625c30a3cab4f4
  import net.minecraft.server.level.ServerPlayer;
  import net.minecraft.server.permissions.PermissionCheck;
  import net.minecraft.server.permissions.PermissionProviderCheck;
-@@ -464,7 +465,19 @@ public class Commands {
+@@ -465,7 +466,19 @@ public class Commands {
          ExecutionContext<CommandSourceStack> currentContext = CURRENT_EXECUTION_CONTEXT.get();
          boolean isTopContext = currentContext == null;
          if (isTopContext) {
@@ -38,10 +38,10 @@ index 3fcfdf9d04178f0aa311d72ea735afa426858a1a..ddaf03c6d0109e836c625c30a3cab4f4
              int forkLimit = gameRules.get(GameRules.MAX_COMMAND_FORKS);
  
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index f357200dd5e58d9059a0f2b17b721224637d5f63..05106be8c363a04da5311860cc4ed7d83aae7fb9 100644
+index 8e696e66d1bedc1543769d47dfa04c0f9dc67879..a07eaf730f7535ef14cc5c39f58ae7469951b2ff 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -574,10 +574,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -577,10 +577,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
              if (event.isCancelled()) continue;
              input = new ConsoleInput(event.getCommand(), input.source);
              // CraftBukkit end

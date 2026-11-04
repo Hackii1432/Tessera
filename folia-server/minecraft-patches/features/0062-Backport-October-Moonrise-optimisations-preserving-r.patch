@@ -1054,10 +1054,10 @@ index df28b83ab34b2e44a6ce2dbb903ef94db5496aaa..f961326218d56f1455df8d3b7b6079e2
          assert isValidNamespace(namespace);
          assert isValidPath(path);
 diff --git a/net/minecraft/server/level/WorldGenRegion.java b/net/minecraft/server/level/WorldGenRegion.java
-index b7ed9cb9a3c14cd0568b83d462d81856a12ea246..5f9dbdc854296041d19566ec48ab9f8ac2e3ae4b 100644
+index 240fb0ddfc0d2128bc9639256fb8b42cac279df3..f0236b1bb37fd74e830306907ad800390963f020 100644
 --- a/net/minecraft/server/level/WorldGenRegion.java
 +++ b/net/minecraft/server/level/WorldGenRegion.java
-@@ -160,9 +160,33 @@ public class WorldGenRegion implements WorldGenLevel {
+@@ -154,9 +154,33 @@ public class WorldGenRegion implements WorldGenLevel {
          this.currentlyGenerating = currentlyGenerating;
      }
  
@@ -1350,11 +1350,29 @@ index a6b5e56465a867a830a920cb4745ee85190b2f0a..6111ecdfaac7c003859040d49d91cc74
          return ret;
      }
      // Paper end - block counting
+diff --git a/net/minecraft/world/level/biome/BiomeResolver.java b/net/minecraft/world/level/biome/BiomeResolver.java
+index 54a19cfaef2f191242f74aac65f29fb8ba48fe55..399819b13b8fcf62e6144592cb4d7e3e041c537d 100644
+--- a/net/minecraft/world/level/biome/BiomeResolver.java
++++ b/net/minecraft/world/level/biome/BiomeResolver.java
+@@ -14,11 +14,11 @@ public interface BiomeResolver {
+     }
+ 
+     default PalettedContainer<Holder<Biome>> fillSection(final PalettedContainerRO<Holder<Biome>> biomes, final int minX, final int minY, final int minZ) {
+-        PalettedContainer<Holder<Biome>> newBiomes = biomes.recreate();
++        PalettedContainer<Holder<Biome>> newBiomes = biomes.recreate(this.getBiome(minX, minY, minZ), 0);
+ 
+         for (int y = 0; y < 16; y++) {
+             for (int z = 0; z < 16; z++) {
+-                for (int x = 0; x < 16; x++) {
++                for (int x = y == 0 && z == 0 ? 1 : 0; x < 16; x++) {
+                     newBiomes.setUnchecked(x, y, z, this.getBiome(minX + x, minY + y, minZ + z));
+                 }
+             }
 diff --git a/net/minecraft/world/level/biome/Climate.java b/net/minecraft/world/level/biome/Climate.java
-index 1f0c020207b5b1eb989ddad742e006a2c7fc2b01..54b608c5d2e36c5dec0fc2cbb1c074da946f6d7a 100644
+index b593d07eb09afc46156ccf47dc57b523c208b559..1e2645fe403cae060552fe5c1db378239e9c1c13 100644
 --- a/net/minecraft/world/level/biome/Climate.java
 +++ b/net/minecraft/world/level/biome/Climate.java
-@@ -166,8 +166,22 @@ public class Climate {
+@@ -202,8 +202,22 @@ public class Climate {
              return this.values;
          }
  
@@ -1378,7 +1396,7 @@ index 1f0c020207b5b1eb989ddad742e006a2c7fc2b01..54b608c5d2e36c5dec0fc2cbb1c074da
          }
  
          @VisibleForTesting
-@@ -243,11 +257,66 @@ public class Climate {
+@@ -279,11 +293,66 @@ public class Climate {
          }
      }
  
@@ -1446,7 +1464,7 @@ index 1f0c020207b5b1eb989ddad742e006a2c7fc2b01..54b608c5d2e36c5dec0fc2cbb1c074da
          private RTree(final Climate.RTree.Node<T> root) {
              this.root = root;
          }
-@@ -397,7 +466,7 @@ public class Climate {
+@@ -433,7 +502,7 @@ public class Climate {
              return leaf.value;
          }
  
@@ -1455,7 +1473,7 @@ index 1f0c020207b5b1eb989ddad742e006a2c7fc2b01..54b608c5d2e36c5dec0fc2cbb1c074da
              private final T value;
  
              private Leaf(final Climate.ParameterPoint parameterPoint, final T value) {
-@@ -426,13 +495,21 @@ public class Climate {
+@@ -462,13 +531,21 @@ public class Climate {
              );
  
              protected long distance(final long[] target) {
@@ -1480,10 +1498,10 @@ index 1f0c020207b5b1eb989ddad742e006a2c7fc2b01..54b608c5d2e36c5dec0fc2cbb1c074da
  
              @Override
 diff --git a/net/minecraft/world/level/block/state/BlockBehaviour.java b/net/minecraft/world/level/block/state/BlockBehaviour.java
-index c7688a567dd3fd6b484b8a179b557eaaa1d63277..830ecc05132a4b9934f504da1f273ef44aa460cf 100644
+index ae0e84dd37a8926b6e22ba858c183d7fea5a0ca6..0f39fa20c712abfded6282e91d87db7f97ac68b9 100644
 --- a/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/net/minecraft/world/level/block/state/BlockBehaviour.java
-@@ -489,6 +489,12 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -492,6 +492,12 @@ public abstract class BlockBehaviour implements FeatureElement {
          private boolean emptyCollisionShape;
          private boolean emptyConstantCollisionShape;
          private VoxelShape constantCollisionShape;
@@ -1496,7 +1514,7 @@ index c7688a567dd3fd6b484b8a179b557eaaa1d63277..830ecc05132a4b9934f504da1f273ef4
  
          private static void initCaches(final VoxelShape shape, final boolean neighbours) {
              ((ca.spottedleaf.moonrise.patches.collisions.shape.CollisionVoxelShape)shape).moonrise$isFullBlock();
-@@ -539,10 +545,24 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -542,10 +548,24 @@ public abstract class BlockBehaviour implements FeatureElement {
          public final VoxelShape moonrise$getConstantContextCollisionShape() {
              return this.constantCollisionShape;
          }
@@ -1521,7 +1539,7 @@ index c7688a567dd3fd6b484b8a179b557eaaa1d63277..830ecc05132a4b9934f504da1f273ef4
              BlockBehaviour.Properties properties = owner.properties;
              this.lightEmission = properties.lightEmission.applyAsInt(this.asState());
              this.useShapeForLightOcclusion = owner.useShapeForLightOcclusion(this.asState());
-@@ -628,6 +648,7 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -631,6 +651,7 @@ public abstract class BlockBehaviour implements FeatureElement {
              this.isConditionallyFullOpaque = this.canOcclude & this.useShapeForLightOcclusion;
              // Paper end - rewrite chunk system
              // Paper start - optimise collisions
@@ -1529,7 +1547,7 @@ index c7688a567dd3fd6b484b8a179b557eaaa1d63277..830ecc05132a4b9934f504da1f273ef4
              if (this.cache != null) {
                  final VoxelShape collisionShape = this.cache.collisionShape;
                  if (this.isAir()) {
-@@ -662,13 +683,45 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -665,13 +686,45 @@ public abstract class BlockBehaviour implements FeatureElement {
          }
  
          public Block getBlock() {
@@ -1578,7 +1596,7 @@ index c7688a567dd3fd6b484b8a179b557eaaa1d63277..830ecc05132a4b9934f504da1f273ef4
          @Deprecated
          public boolean isSolid() {
 diff --git a/net/minecraft/world/level/chunk/ChunkAccess.java b/net/minecraft/world/level/chunk/ChunkAccess.java
-index d0d435f53683bae1a4c333aed18cc36c9797a188..39ea7198f3bbe4525e686504887e0074de80854d 100644
+index 7cd4dc77ba14dc9c90d681c59314031f15e9565d..77d9bd7ab147f4554755e2caccfaaf748458c7be 100644
 --- a/net/minecraft/world/level/chunk/ChunkAccess.java
 +++ b/net/minecraft/world/level/chunk/ChunkAccess.java
 @@ -132,6 +132,14 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
@@ -1611,7 +1629,21 @@ index d0d435f53683bae1a4c333aed18cc36c9797a188..39ea7198f3bbe4525e686504887e0074
          this.locX = chunkPos.x(); this.locZ = chunkPos.z(); // Paper - reduce need for field lookups
          this.chunkPos = chunkPos; this.coordinateKey = ChunkPos.pack(this.locX, this.locZ); // Paper - cache long key
          this.upgradeData = upgradeData;
-@@ -465,14 +481,66 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
+@@ -415,7 +431,12 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
+ 
+     public Set<Holder<Biome>> collectBiomesInPalette(final Set<Holder<Biome>> output) {
+         for (LevelChunkSection section : this.sections) {
+-            section.getBiomes().forEachInPalette(output::add);
++            final PalettedContainerRO<Holder<Biome>> biomes = section.getBiomes();
++            if (((PalettedContainer<Holder<Biome>>)biomes).data.palette() instanceof GlobalPalette<Holder<Biome>>) {
++                biomes.getAll(output::add);
++            } else {
++                biomes.forEachInPalette(output::add);
++            }
+         }
+ 
+         return output;
+@@ -472,13 +493,65 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
  
      @Override
      public int getMinY() {
@@ -1623,8 +1655,8 @@ index d0d435f53683bae1a4c333aed18cc36c9797a188..39ea7198f3bbe4525e686504887e0074
      public int getHeight() {
 -        return this.levelHeightAccessor.getHeight();
 +        return this.height; // Paper - getblock optimisations - cache world height/sections
-     }
- 
++    }
++
 +    // Paper start - getblock optimisations - cache world height/sections
 +    @Override
 +    public int getMaxY() {
@@ -1674,56 +1706,31 @@ index d0d435f53683bae1a4c333aed18cc36c9797a188..39ea7198f3bbe4525e686504887e0074
 +    @Override
 +    public int getSectionYFromSectionIndex(final int sectionIdx) {
 +        return sectionIdx + this.minSectionY;
-+    }
+     }
 +    // Paper end - getblock optimisations - cache world height/sections
-+
+ 
      @Deprecated
      public BiomeGenerationSettings carverBiome(final Supplier<BiomeGenerationSettings> source) {
-         if (this.carverBiomeSettings == null) {
-@@ -485,8 +553,8 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
-     @Override
-     public Holder<Biome> getNoiseBiome(final int quartX, final int quartY, final int quartZ) {
-         // Paper start - get block chunk optimisation
--        int sectionY = (quartY >> 2) - this.minSection;
--        int rel = quartY & 3;
-+        int sectionY = (quartY >> QuartPos.BITS) - this.minSection;
-+        int rel = quartY & QuartPos.MASK;
- 
-         final LevelChunkSection[] sections = this.sections;
- 
-@@ -495,10 +563,10 @@ public abstract class ChunkAccess implements LightChunk, StructureAccess, BiomeR
-             rel = 0;
-         } else if (sectionY >= sections.length) {
-             sectionY = sections.length - 1;
--            rel = 3;
-+            rel = QuartPos.MASK;
-         }
- 
--        return sections[sectionY].getNoiseBiome(quartX & 3, rel, quartZ & 3);
-+        return sections[sectionY].getNoiseBiome(quartX & QuartPos.MASK, rel, quartZ & QuartPos.MASK);
-         // Paper end - get block chunk optimisation
-     }
- 
 diff --git a/net/minecraft/world/level/chunk/ChunkGenerator.java b/net/minecraft/world/level/chunk/ChunkGenerator.java
-index 01eb4b7ac6ff1964c7a9a41c8fd4d33d7d0b9a26..a27c82876e6e343f1ffc795520f50dcc2d381a94 100644
+index 7ac58892de6f6b4ec642519a564517590bccbce2..131e50bd191ed83ed2f986a8d796214e6b4ee1fc 100644
 --- a/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/net/minecraft/world/level/chunk/ChunkGenerator.java
-@@ -134,7 +134,10 @@ public abstract class ChunkGenerator {
-     }
- 
-     private void doCreateBiomes(final Blender blender, final RandomState randomState, final ChunkAccess protoChunk) {
+@@ -137,7 +137,10 @@ public abstract class ChunkGenerator {
+     private void doCreateNoiseBiomes(
+         final Blender blender, final RandomState randomState, final ProtoChunk protoChunk, final PalettedContainerFactory containerFactory
+     ) {
 -        DensityBufferPool bufferPool = randomState.acquireDensityBufferPool();
 +        // Paper start - optimise chunk generation - use thread local allocator
 +        final ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena threadLocalAllocator = ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena.acquire();
 +        DensityBufferPool bufferPool = threadLocalAllocator == null ? randomState.acquireDensityBufferPool() : threadLocalAllocator;
 +        // Paper end - optimise chunk generation - use thread local allocator
+         SamplerContext samplerContext = SamplerContext.builder().enableCaches().useBufferArena(bufferPool).build();
  
          try {
-             Climate.Sampler climateSampler = randomState.createClimateSampler(SamplerContext.builder().enableCaches().useBufferArena(bufferPool).build());
-@@ -151,7 +154,13 @@ public abstract class ChunkGenerator {
-                 );
-             protoChunk.fillBiomesFromNoise(this.decorateBiomeResolver(blender, protoChunk, biomeResolver));
+@@ -156,7 +159,13 @@ public abstract class ChunkGenerator {
+             protoChunk.fillNoiseBiomesFromNoise(containerFactory, this.decorateBiomeResolver(blender, protoChunk, noiseBiomeResolver));
          } finally {
+             samplerContext.clearCaches();
 -            randomState.releaseDensityBufferPool(bufferPool);
 +            // Paper start - optimise chunk generation - use thread local allocator
 +            if (!(bufferPool instanceof ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena threadLocalDensityBufferArena)) {
@@ -1735,25 +1742,6 @@ index 01eb4b7ac6ff1964c7a9a41c8fd4d33d7d0b9a26..a27c82876e6e343f1ffc795520f50dcc
          }
      }
  
-@@ -387,7 +396,17 @@ public abstract class ChunkGenerator {
-                 ChunkAccess chunkInRange = level.getChunk(chunkPos.x(), chunkPos.z());
- 
-                 for (LevelChunkSection section : chunkInRange.getSections()) {
--                    section.getBiomes().getAll(possibleBiomes::add);
-+                    // Paper start - optimise chunk generation
-+                    // We do not need to search the entire biome section, as the biome section is never
-+                    // modified after being created - meaning that the palette only contains entries
-+                    // that are present in the section (provided that the palette is NOT global).
-+                    final PalettedContainerRO<Holder<Biome>> biomes = section.getBiomes();
-+                    if (((PalettedContainer<Holder<Biome>>)biomes).data.palette() instanceof GlobalPalette<Holder<Biome>>) {
-+                        biomes.getAll(possibleBiomes::add);
-+                    } else {
-+                        biomes.forEachInPalette(possibleBiomes::add);
-+                    }
-+                    // Paper end - optimise chunk generation
-                 }
-             });
-             possibleBiomes.retainAll(this.biomeSource.possibleBiomes());
 diff --git a/net/minecraft/world/level/chunk/Configuration.java b/net/minecraft/world/level/chunk/Configuration.java
 index 35e8ea13af811742f0e44afe66b53c3a513f210c..2521b46b128f175d82a9c8d8991346180583588b 100644
 --- a/net/minecraft/world/level/chunk/Configuration.java
@@ -1796,10 +1784,10 @@ index 3ee35885ea1f997bb5a36dd8d5f83b168883ba61..fde0a0e4b2a3b2bd4f2ac893703c70dd
          this(bits);
          values.forEach(this.values::add);
 diff --git a/net/minecraft/world/level/chunk/ImposterProtoChunk.java b/net/minecraft/world/level/chunk/ImposterProtoChunk.java
-index 821fa85d682e5b5dad7c0d1680a14f42c41e2c98..04db1c0b0e33c0789778896b9f0ecab02ed1f1d6 100644
+index 51c60df379465828533194e05ed207819be973b0..c4b3ad9828b3e67ea4b0793d787be90f7aa16bcf 100644
 --- a/net/minecraft/world/level/chunk/ImposterProtoChunk.java
 +++ b/net/minecraft/world/level/chunk/ImposterProtoChunk.java
-@@ -79,6 +79,18 @@ public class ImposterProtoChunk extends ProtoChunk implements ca.spottedleaf.moo
+@@ -77,6 +77,18 @@ public class ImposterProtoChunk extends ProtoChunk implements ca.spottedleaf.moo
      }
      // Paper end - rewrite chunk system
  
@@ -1819,10 +1807,10 @@ index 821fa85d682e5b5dad7c0d1680a14f42c41e2c98..04db1c0b0e33c0789778896b9f0ecab0
      public @Nullable BlockEntity getBlockEntity(final BlockPos pos) {
          // Folia start - block reading possibly in-world block data for worldgen threads
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index ae3abdd03909b0a82bcd142cb3e2cfb35f763c17..27dcfd9368ba614b5c1915f8ce6ba5401e4311bf 100644
+index 3eb67992bad2d2fb87d7741bc84922cfb0172b4e..ca4fea78d96f6421aa42863a8015b750337743fe 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -148,6 +148,11 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -147,6 +147,11 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
      public final BlockState moonrise$getBlock(final int x, final int y, final int z) {
          return this.getBlockStateFinal(x, y, z);
      }
@@ -1835,7 +1823,7 @@ index ae3abdd03909b0a82bcd142cb3e2cfb35f763c17..27dcfd9368ba614b5c1915f8ce6ba540
  
      public LevelChunk(final Level level, final ChunkPos pos) {
 diff --git a/net/minecraft/world/level/chunk/LevelChunkSection.java b/net/minecraft/world/level/chunk/LevelChunkSection.java
-index dc0270de6d13b7b6fc5de463fab05e9cca842480..f2747c5b5da0a6ea5adc70b46541c6daf0944854 100644
+index e7bd04f4da3aec717a1585ef040b734b7e3fd860..b4663e0919f08fe5c687aa9e1e27e6fd25405f95 100644
 --- a/net/minecraft/world/level/chunk/LevelChunkSection.java
 +++ b/net/minecraft/world/level/chunk/LevelChunkSection.java
 @@ -205,21 +205,18 @@ public class LevelChunkSection implements ca.spottedleaf.moonrise.patches.block_
@@ -1887,44 +1875,6 @@ index dc0270de6d13b7b6fc5de463fab05e9cca842480..f2747c5b5da0a6ea5adc70b46541c6da
                      }
                  }
  
-@@ -317,18 +315,30 @@ public class LevelChunkSection implements ca.spottedleaf.moonrise.patches.block_
-     // CraftBukkit end
- 
-     public void fillBiomesFromNoise(final BiomeResolver biomeResolver, final int quartMinX, final int quartMinY, final int quartMinZ) {
--        PalettedContainer<Holder<Biome>> newBiomes = this.biomes.recreate();
--        int size = 4;
--
--        for (int x = 0; x < 4; x++) {
--            for (int y = 0; y < 4; y++) {
--                for (int z = 0; z < 4; z++) {
--                    newBiomes.getAndSetUnchecked(x, y, z, biomeResolver.getNoiseBiome(quartMinX + x, quartMinY + y, quartMinZ + z));
-+        // Paper start - optimise chunk generation
-+        // Seed the palette with the biome at (0, 0, 0) and fill every other position once, so that
-+        // every palette entry is present in the generated section. This also keeps uniform sections
-+        // in a single-value palette instead of retaining an unused default biome.
-+        // Fill in Y/Z/X order, with X varying fastest, to write consecutive storage indices.
-+        final Holder<Biome> first = biomeResolver.getNoiseBiome(quartMinX, quartMinY, quartMinZ);
-+        final PalettedContainer<Holder<Biome>> newBiomes = new PalettedContainer<>(first, this.biomes.strategy, null); // Paper - Anti-Xray
-+
-+        for (int y = 0; y < 4; ++y) {
-+            for (int z = 0; z < 4; ++z) {
-+                // Skip (0, 0, 0): the initial value already fills it, so do not sample it again.
-+                final int startX = y == 0 && z == 0 ? 1 : 0;
-+                for (int x = startX; x < 4; ++x) {
-+                    // Avoid reading the old value.
-+                    newBiomes.set(
-+                        (y << 4) | (z << 2) | x,
-+                        biomeResolver.getNoiseBiome(quartMinX + x, quartMinY + y, quartMinZ + z)
-+                    );
-                 }
-             }
-         }
- 
-         this.biomes = newBiomes;
-+        // Paper end - optimise chunk generation
-     }
- 
-     public LevelChunkSection copy() {
 diff --git a/net/minecraft/world/level/chunk/LinearPalette.java b/net/minecraft/world/level/chunk/LinearPalette.java
 index 58f03cf8b32b141dc7df72568ef902eed53f4a5d..51761bba718b5bc58524454137d7e526c74ce5d3 100644
 --- a/net/minecraft/world/level/chunk/LinearPalette.java
@@ -1963,7 +1913,7 @@ index eec56782be6e6e2c483e7435ff136bf885011eaf..9b9119afd89f60cd88c3d1e6ec4857b9
  
      boolean maybeHas(Predicate<T> predicate);
 diff --git a/net/minecraft/world/level/chunk/PalettedContainer.java b/net/minecraft/world/level/chunk/PalettedContainer.java
-index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e351c1a64 100644
+index 52e7c467e5c1e53391088946447fb636742ec8c6..4f95bb74cd62dc7a1f46a2ed54299f026da65a47 100644
 --- a/net/minecraft/world/level/chunk/PalettedContainer.java
 +++ b/net/minecraft/world/level/chunk/PalettedContainer.java
 @@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
@@ -1984,11 +1934,7 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
 -            ((ca.spottedleaf.moonrise.patches.fast_palette.FastPaletteData<T>)(Object)data).moonrise$setPalette(
 -                ((ca.spottedleaf.moonrise.patches.fast_palette.FastPalette<T>)data.palette).moonrise$getRawPalette((ca.spottedleaf.moonrise.patches.fast_palette.FastPaletteData<T>)(Object)data)
 -            );
-+    private static <T> T readPalette(final PalettedContainer.Data<T> data, final int paletteIdx) {
-+        final Palette<T> palette = data.palette;
-+        if (palette instanceof ca.spottedleaf.moonrise.patches.fast_palette.FastHashMapPalette<T> hashMapPalette) {
-+            return hashMapPalette.valueFor(paletteIdx);
-         }
+-        }
 -    }
 -
 -    private T readPaletteSlow(final PalettedContainer.Data<T> data, final int paletteIdx) {
@@ -2004,7 +1950,11 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
 -        final T ret = palette[paletteIdx];
 -        if (ret == null) {
 -            throw new IllegalArgumentException("Palette index out of bounds");
--        }
++    private static <T> T readPalette(final PalettedContainer.Data<T> data, final int paletteIdx) {
++        final Palette<T> palette = data.palette;
++        if (palette instanceof ca.spottedleaf.moonrise.patches.fast_palette.FastHashMapPalette<T> hashMapPalette) {
++            return hashMapPalette.valueFor(paletteIdx);
+         }
 -        return ret;
 +        return palette.valueFor(paletteIdx);
      }
@@ -2026,15 +1976,15 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
      }
  
      @Deprecated @io.papermc.paper.annotation.DoNotUse // Paper - Anti-Xray
-@@ -153,7 +134,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -160,7 +141,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
          this.strategy = strategy;
-         this.data = this.createOrReuseData(null, 0);
+         this.data = this.createOrReuseData(null, dataBits);
          this.data.palette.idFor(initialValue, this);
 -        this.updateData(this.data); // Paper - optimise palette reads
      }
  
-     private PalettedContainer.Data<T> createOrReuseData(final PalettedContainer.@Nullable Data<T> oldData, final int targetBits) {
-@@ -195,7 +175,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+     private PalettedContainer(final Strategy<T> strategy, final int dataBits) {
+@@ -225,7 +205,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
          PalettedContainer.Data<T> newData = this.createOrReuseData(oldData, bits);
          newData.copyFrom(oldData.palette, oldData.storage);
          this.data = newData;
@@ -2042,7 +1992,7 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
          // Paper start - Anti-Xray
          this.addPresetValues();
          return lastAddedValue == null ? -1 : newData.palette.idFor(lastAddedValue, PaletteResize.noResizeExpected());
-@@ -222,7 +201,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -252,7 +231,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
          final int paletteIdx = this.data.palette.idFor(value, this);
          final PalettedContainer.Data<T> data = this.data;
          final int prev = data.storage.getAndSet(index, paletteIdx);
@@ -2051,16 +2001,16 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
          // Paper end - optimise palette reads
      }
  
-@@ -236,7 +215,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
-         }
+@@ -270,7 +249,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+         this.set(this.strategy.getIndex(x, y, z), value);
      }
  
 -    private void set(final int index, final T value) {
-+    public void set(final int index, final T value) { // Paper - optimise chunk generation - public
++    public void set(final int index, final T value) {
          int id = this.data.palette.idFor(value, this);
          this.data.storage.set(index, id);
      }
-@@ -249,7 +228,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -295,7 +274,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
      public T get(final int index) { // Paper - public
          // Paper start - optimise palette reads
          final PalettedContainer.Data<T> data = this.data;
@@ -2069,7 +2019,7 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
          // Paper end - optimise palette reads
      }
  
-@@ -270,7 +249,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -316,7 +295,6 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
              newData.palette.read(buffer, this.strategy.globalMap());
              buffer.readFixedSizeLongArray(newData.storage.getRaw());
              this.data = newData;
@@ -2077,7 +2027,7 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
              this.addPresetValues(); // Paper - Anti-Xray - Add preset values (inefficient, but this isn't used by the server)
          } finally {
              this.release();
-@@ -513,44 +491,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -568,44 +546,7 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
          void accept(final T entry, final int count);
      }
  
@@ -2124,10 +2074,10 @@ index b7d5093eb63adceb3bc1a89846b292715f8d3e1f..3e8224666dc52555e02fbc46c245f60e
              PaletteResize<T> dummyResizer = PaletteResize.noResizeExpected();
              if (oldPalette.getSize() == 1) {
 diff --git a/net/minecraft/world/level/chunk/ProtoChunk.java b/net/minecraft/world/level/chunk/ProtoChunk.java
-index 769ec921f5ba1ee8146d5abeb287b14a24d1fbfa..d3afcaa32dc9b46147c99972fbcca84be2a8e54d 100644
+index 0504cf9e7abe906d6d1fd13b713cd68f68189020..0188bd47b5f6d7c7ad8e93296a86c3ea628c6381 100644
 --- a/net/minecraft/world/level/chunk/ProtoChunk.java
 +++ b/net/minecraft/world/level/chunk/ProtoChunk.java
-@@ -40,7 +40,7 @@ import net.minecraft.world.ticks.TickContainerAccess;
+@@ -42,7 +42,7 @@ import net.minecraft.world.ticks.TickContainerAccess;
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
  
@@ -2136,8 +2086,8 @@ index 769ec921f5ba1ee8146d5abeb287b14a24d1fbfa..d3afcaa32dc9b46147c99972fbcca84b
      private static final Logger LOGGER = LogUtils.getLogger();
      private volatile @Nullable LevelLightEngine lightEngine;
      private volatile ChunkStatus status = ChunkStatus.EMPTY;
-@@ -48,6 +48,51 @@ public class ProtoChunk extends ChunkAccess {
-     private @Nullable BelowZeroRetrogen belowZeroRetrogen;
+@@ -51,6 +51,51 @@ public class ProtoChunk extends ChunkAccess {
+     private @Nullable NoiseBiomeChunk noiseBiomeChunk;
      private final ProtoChunkTicks<Block> blockTicks;
      private final ProtoChunkTicks<Fluid> fluidTicks;
 +    // Paper start - get block chunk optimisation
@@ -2188,7 +2138,7 @@ index 769ec921f5ba1ee8146d5abeb287b14a24d1fbfa..d3afcaa32dc9b46147c99972fbcca84b
  
      public ProtoChunk(
          final ChunkPos chunkPos,
-@@ -72,6 +117,10 @@ public class ProtoChunk extends ChunkAccess {
+@@ -75,6 +120,10 @@ public class ProtoChunk extends ChunkAccess {
          super(chunkPos, upgradeData, levelHeightAccessor, containerFactory, 0L, sections, blendingData);
          this.blockTicks = blockTicks;
          this.fluidTicks = fluidTicks;
@@ -2199,7 +2149,7 @@ index 769ec921f5ba1ee8146d5abeb287b14a24d1fbfa..d3afcaa32dc9b46147c99972fbcca84b
      }
  
      @Override
-@@ -109,23 +158,12 @@ public class ProtoChunk extends ChunkAccess {
+@@ -112,23 +161,12 @@ public class ProtoChunk extends ChunkAccess {
  
      public BlockState getBlockState(final int x, final int y, final int z) {
          // Paper end
@@ -2277,7 +2227,7 @@ index 06a7f795739df3ccb7cae0aa00c88eb8ceea8073..1e3ae1ae9dac0c98f6840658d690f63d
  
      @Override
 diff --git a/net/minecraft/world/level/chunk/Strategy.java b/net/minecraft/world/level/chunk/Strategy.java
-index 958be147cd940ac430576ca5b4ada70fa5d051e3..38e4abe3307c020ec7e2385a559ff4708b09c899 100644
+index b6382b62b35458a4634538675abf849bc0f12d27..b95cb23eccaad11c8d4a803be8b77f4511115fff 100644
 --- a/net/minecraft/world/level/chunk/Strategy.java
 +++ b/net/minecraft/world/level/chunk/Strategy.java
 @@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
@@ -2399,11 +2349,55 @@ index 7041d673e6f6b7b629d325fee770e640f75725a1..7e2c64b1962fa36e006c0cd4a4f1df46
  
      private static float getBuryContribution(final float dx, final float dy, final float dz) {
          float distanceSq = Mth.lengthSquared(dx, dy, dz);
+diff --git a/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java b/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
+index 9561cba41712575da7c163def1f26af5273a3c86..58dd3f9d8a6c329f408acf401e8c5da5ac95f95b 100644
+--- a/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
++++ b/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
+@@ -25,7 +25,9 @@ import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+ import net.minecraft.world.level.levelgen.material.rule.RuleEvaluator;
+ import org.jspecify.annotations.Nullable;
+ 
+-public class ChunkTerrainBuilder {
++public class ChunkTerrainBuilder implements AutoCloseable {
++    private static final ThreadLocal<ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache> MATERIAL_BUFFERS =
++        ThreadLocal.withInitial(ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache::new);
+     private static final MaterialRule DISABLED_MATERIAL_RULE = new BlockRule(Blocks.STONE.defaultBlockState());
+     private final MaterialRuleContext ruleContext;
+     private final RuleEvaluator ruleEvaluator;
+@@ -46,10 +48,27 @@ public class ChunkTerrainBuilder {
+             randomState.materialSystem(), randomState, expectedVolume, densitySamplers, biomeResolver, possibleBiomes, serverLevel // Paper - Flat bedrock generator settings
+         );
+         MaterialRule modifiedRule = SharedConstants.DEBUG_DISABLE_SURFACE || !generateSurface ? DISABLED_MATERIAL_RULE : materialRule; // Paper - Bukkit chunk generator callbacks
+-        this.ruleEvaluator = modifiedRule.compile(this.ruleContext);
++        final var allocator = MATERIAL_BUFFERS.get();
++        MATERIAL_BUFFERS.set(null);
++        this.ruleContext.moonrise$setDensityBufferAllocator(allocator == null ? null : allocator.acquire());
++        try {
++            this.ruleEvaluator = modifiedRule.compile(this.ruleContext);
++        } catch (RuntimeException | Error failure) {
++            this.close();
++            throw failure;
++        }
+         this.surfaceExtensions = randomState.materialSystem().surfaceExtensions();
+     }
+ 
++    @Override
++    public void close() {
++        final var allocator = this.ruleContext.moonrise$removeDensityBufferAllocator();
++        if (allocator != null) {
++            allocator.release();
++            MATERIAL_BUFFERS.set(allocator);
++        }
++    }
++
+     public void fillChunk(final ChunkAccess chunk, final NoiseChunk noiseChunk, final @Nullable CarvingMask carvingMask) {
+         DensityVolume volume = noiseChunk.volume();
+ 
 diff --git a/net/minecraft/world/level/levelgen/Heightmap.java b/net/minecraft/world/level/levelgen/Heightmap.java
-index 50827f91da97201264e7da29b958ad6297da6540..22990ffcb40304279530462a72c489e8e1207e08 100644
+index 6370f0f2b3a90f4054d07496e3cb70c431c65e2f..dfcba9561ae3df04dbb16260233ea990629305f6 100644
 --- a/net/minecraft/world/level/levelgen/Heightmap.java
 +++ b/net/minecraft/world/level/levelgen/Heightmap.java
-@@ -30,6 +30,17 @@ public class Heightmap {
+@@ -28,6 +28,17 @@ public class Heightmap {
      private final BitStorage data;
      private final Predicate<BlockState> isOpaque;
      private final ChunkAccess chunk;
@@ -2421,7 +2415,7 @@ index 50827f91da97201264e7da29b958ad6297da6540..22990ffcb40304279530462a72c489e8
  
      public Heightmap(final ChunkAccess chunk, final Heightmap.Types heightmapType) {
          this.isOpaque = heightmapType.isOpaque();
-@@ -117,17 +128,29 @@ public class Heightmap {
+@@ -120,17 +131,29 @@ public class Heightmap {
      }
  
      private int getFirstAvailable(final int index) {
@@ -2453,7 +2447,7 @@ index 50827f91da97201264e7da29b958ad6297da6540..22990ffcb40304279530462a72c489e8
          } else {
              LOGGER.warn("Ignoring heightmap data for chunk {}, size does not match; expected: {}, got: {}", chunk.getPos(), rawData.length, data.length);
              primeHeightmaps(chunk, EnumSet.of(type));
-@@ -139,7 +162,7 @@ public class Heightmap {
+@@ -142,7 +165,7 @@ public class Heightmap {
      }
  
      private static int getIndex(final int x, final int z) {
@@ -2462,11 +2456,56 @@ index 50827f91da97201264e7da29b958ad6297da6540..22990ffcb40304279530462a72c489e8
      }
  
      public enum Types implements StringRepresentable {
+diff --git a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+index dcdd0ce2ec5aeecd37efbdfaf08a9da95b52efcd..feb3e44ac3de2ad1f55a36b64c87ff3a5f0a1131 100644
+--- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
++++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+@@ -254,6 +254,9 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+                 customGenerator.buildSurface(chunk);
+                 customGenerator.applyCarvers(chunk);
+                 return chunk;
++                } finally {
++                    if (customTerrain != null) customTerrain.close();
++                }
+             }, io.papermc.paper.FeatureHooks.getWorldgenExecutor());
+         }
+         // Paper end - Bukkit chunk generator callbacks
+@@ -291,6 +294,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+                 }
+                 customGenerator.fillFromNoise(chunk);
+                 ChunkTerrainBuilder customTerrain = null;
++                try {
+                 if (customGenerator.shouldGenerateSurface(chunk)) {
+                     customTerrain = new ChunkTerrainBuilder(randomState, noiseChunk.cachingSamplers(), noiseChunk.volumeWithBlocks(),
+                         this.settings.value().materialRule().value(), chunk, possibleBiomes,
+@@ -320,7 +324,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+                 );
+             }
+ 
+-            ChunkTerrainBuilder terrainBuilder = new ChunkTerrainBuilder(
++            try (ChunkTerrainBuilder terrainBuilder = new ChunkTerrainBuilder(
+                 randomState,
+                 noiseChunk.cachingSamplers(),
+                 noiseChunk.volumeWithBlocks(),
+@@ -329,11 +333,12 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+                 possibleBiomes
+                 , structureManager.level.getMinecraftWorld() // Paper - Flat bedrock generator settings
+                 , true // Paper - Bukkit chunk generator callbacks
+-            );
++            )) {
+ 
+             try (Zone var17 = profiler.zone("fillChunk")) {
+                 terrainBuilder.fillChunk(chunk, noiseChunk, carvingMask);
+             }
++            }
+ 
+             return chunk;
+         }
 diff --git a/net/minecraft/world/level/levelgen/NoiseChunk.java b/net/minecraft/world/level/levelgen/NoiseChunk.java
-index f580638bbe729d0706ebc64c0dcfe03f9f593c8e..738bed8b72741ba801a8d44d0d342c46393f2e8f 100644
+index 35fe5f4993a7b1b3a49c62d958cc941ff86bae51..46c014a66a7c9e37364a75ccc0469b718ba7cf85 100644
 --- a/net/minecraft/world/level/levelgen/NoiseChunk.java
 +++ b/net/minecraft/world/level/levelgen/NoiseChunk.java
-@@ -26,7 +26,10 @@ public class NoiseChunk implements AutoCloseable {
+@@ -37,7 +37,10 @@ public class NoiseChunk implements AutoCloseable {
      ) {
          this.randomState = randomState;
          this.volume = volume;
@@ -2475,13 +2514,13 @@ index f580638bbe729d0706ebc64c0dcfe03f9f593c8e..738bed8b72741ba801a8d44d0d342c46
 +        final ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena threadLocalAllocator = ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena.acquire();
 +        this.bufferPool = threadLocalAllocator == null ? randomState.acquireDensityBufferPool() : threadLocalAllocator;
 +        // Paper end - optimise chunk generation - use thread local allocator
-         ContextMap.Builder samplerUserFields = ContextMap.builder().set(Beardifier.CONTEXT_KEY, beardifier);
-         if (!blender.isEmpty()) {
-             Blender.OutputBuffer blendBuffer = blender.blendOffsetAndFactor(volume);
-@@ -61,6 +64,12 @@ public class NoiseChunk implements AutoCloseable {
- 
-     @Override
+         this.samplerContext = SamplerContext.builder().setUserFields(samplerFields).useBufferArena(this.bufferPool).enableCaches().build();
+         this.cachingSamplers = randomState.samplersWithContext(this.samplerContext);
+         ProfilerFiller profiler = Profiler.get();
+@@ -155,6 +158,12 @@ public class NoiseChunk implements AutoCloseable {
      public void close() {
+         this.densityBuffer.close();
+         this.samplerContext.clearCaches();
 -        this.randomState.releaseDensityBufferPool(this.bufferPool);
 +        // Paper start - optimise chunk generation - use thread local allocator
 +        if (!(this.bufferPool instanceof ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena threadLocalDensityBufferArena)) {
@@ -2493,7 +2532,7 @@ index f580638bbe729d0706ebc64c0dcfe03f9f593c8e..738bed8b72741ba801a8d44d0d342c46
      }
  }
 diff --git a/net/minecraft/world/level/levelgen/densityfunction/DensityBuffer.java b/net/minecraft/world/level/levelgen/densityfunction/DensityBuffer.java
-index ec0ca312c28dc1ba4b4f310ff3f80f22fc3367a5..464fb72348084adcfd5cd40d9e926bb826f1a010 100644
+index 8d99203491e71e80ab747757a4261c69a9c4341d..66f909e96cebcf50c69a33af9eb9d377eec80ea1 100644
 --- a/net/minecraft/world/level/levelgen/densityfunction/DensityBuffer.java
 +++ b/net/minecraft/world/level/levelgen/densityfunction/DensityBuffer.java
 @@ -3,7 +3,7 @@ package net.minecraft.world.level.levelgen.densityfunction;
@@ -2548,7 +2587,7 @@ index d2d24803dd0de42a7a6ffdbddfeed060d59028f2..ee8898d22cf05e749653628f0d9afc6c
      }
  
 diff --git a/net/minecraft/world/level/levelgen/feature/AbstractOreFeature.java b/net/minecraft/world/level/levelgen/feature/AbstractOreFeature.java
-index 304e5d98b3367480eca22380af684f2cd22dd907..bff272eb3478bb0edac30051dbf9da6173c46658 100644
+index 9019d669b302981c1f4ac9132c807ac20ea0ee61..8c2744de5834ee97fc5f099f65a5421520b70e13 100644
 --- a/net/minecraft/world/level/levelgen/feature/AbstractOreFeature.java
 +++ b/net/minecraft/world/level/levelgen/feature/AbstractOreFeature.java
 @@ -19,7 +19,7 @@ public abstract class AbstractOreFeature implements Feature {
@@ -2561,7 +2600,7 @@ index 304e5d98b3367480eca22380af684f2cd22dd907..bff272eb3478bb0edac30051dbf9da61
          this.discardChanceOnAirExposure = discardChanceOnAirExposure;
      }
 diff --git a/net/minecraft/world/level/levelgen/material/MaterialRuleContext.java b/net/minecraft/world/level/levelgen/material/MaterialRuleContext.java
-index 732889c980c3912f66400411b1ed4b3ec42050ce..45a42f68a2aff0f2dae5c7a1abca8c8c1ff81639 100644
+index ee6e1952bee0b3ad9fa09980dd1c19b036f0ebe5..b89be9ca9bf91f2891ce8b28e352721d7d80ce60 100644
 --- a/net/minecraft/world/level/levelgen/material/MaterialRuleContext.java
 +++ b/net/minecraft/world/level/levelgen/material/MaterialRuleContext.java
 @@ -26,7 +26,7 @@ import net.minecraft.world.level.levelgen.synth.Noise;
@@ -2573,10 +2612,10 @@ index 732889c980c3912f66400411b1ed4b3ec42050ce..45a42f68a2aff0f2dae5c7a1abca8c8c
      private static final int HOW_FAR_BELOW_PRELIMINARY_SURFACE_LEVEL_TO_BUILD_SURFACE = 8;
      private final MaterialSystem system;
      private final RandomState randomState;
-@@ -56,6 +56,21 @@ public final class MaterialRuleContext {
-     private int waterHeight;
+@@ -57,6 +57,21 @@ public final class MaterialRuleContext {
      private int stoneDepthBelow;
      private int stoneDepthAbove;
+     public final net.minecraft.server.level.@Nullable ServerLevel serverLevel; // Paper - Flat bedrock generator settings
 +    // Paper start - optimise chunk generation
 +    private ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache allocator;
 +
@@ -2593,124 +2632,62 @@ index 732889c980c3912f66400411b1ed4b3ec42050ce..45a42f68a2aff0f2dae5c7a1abca8c8c
 +    }
 +    // Paper end - optimise chunk generation
  
-     MaterialRuleContext(
+     public MaterialRuleContext(
          final MaterialSystem system,
-@@ -199,7 +214,10 @@ public final class MaterialRuleContext {
-     public MaterialRules.DensityGetter getDensitiesInChunk(final DensityFunction function, final boolean prefill) {
-         DensitySampler.Bound sampler = this.densitySamplers.get(function);
-         if (prefill) {
--            DensityBuffer buffer = DensityBuffer.createUnpooled(this.expectedVolume.size());
-+            // Paper start - optimise chunk generation
-+            // The allocations here are huge (typically 16x16x(1/2 world height)), and avoidable with pooling.
-+            DensityBuffer buffer = this.allocator == null ? DensityBuffer.createUnpooled(this.expectedVolume.size()) : this.allocator.allocate(this.expectedVolume.size());
-+            // Paper end - optimise chunk generation
-             sampler.sampleVolume(buffer, this.expectedVolume);
-             return () -> {
-                 int index = this.expectedVolume.indexOfBlock(this.blockX, this.blockY, this.blockZ);
-diff --git a/net/minecraft/world/level/levelgen/material/MaterialSystem.java b/net/minecraft/world/level/levelgen/material/MaterialSystem.java
-index f3807cc7b5d2313051981683ff13eb147b569af3..b339467cb268a023dd160d011bcc9ee94875fe01 100644
---- a/net/minecraft/world/level/levelgen/material/MaterialSystem.java
-+++ b/net/minecraft/world/level/levelgen/material/MaterialSystem.java
-@@ -82,6 +82,16 @@ public class MaterialSystem {
-         this.icebergSurfaceNoise = randomState.getOrCreateNoise(Noises.ICEBERG_SURFACE);
+@@ -134,7 +149,7 @@ public final class MaterialRuleContext {
+             float preliminarySurfaceLevel;
+             if (index != -1) {
+                 if (this.preliminarySurfaceBuffer == null) {
+-                    this.preliminarySurfaceBuffer = DensityBuffer.createUnpooled(this.expectedVolume2d.size());
++                    this.preliminarySurfaceBuffer = this.allocateDensityBuffer(this.expectedVolume2d.size());
+                     this.densitySamplers.get(this.system.preliminarySurfaceFunction()).sampleVolume(this.preliminarySurfaceBuffer, this.expectedVolume2d);
+                 }
+ 
+@@ -203,6 +218,10 @@ public final class MaterialRuleContext {
+         return this.randomState.getOrCreateRandomFactory(name);
      }
  
-+    // Paper start - optimise chunk generation
-+    private static final ThreadLocal<ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache> BUFFERS_FOR_BUILD_SURFACE = ThreadLocal.withInitial(() -> {
-+        return new ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache();
-+    });
++    private DensityBuffer allocateDensityBuffer(final int size) {
++        return this.allocator == null ? DensityBuffer.createUnpooled(size) : this.allocator.allocate(size);
++    }
 +
-+    private static final ThreadLocal<ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache> BUFFERS_FOR_TOP_MATERIAL = ThreadLocal.withInitial(() -> {
-+        return new ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache();
-+    });
-+    // Paper end - optimise chunk generation
-+
-     public void buildSurface(
-         final RandomState randomState,
-         final BiomeManager biomeManager,
-@@ -133,6 +143,7 @@ public class MaterialSystem {
-         MaterialRuleContext context = new MaterialRuleContext(
-             this, randomState, narrowedVolume, noiseChunk.cachingSamplers(), biomeManager::getBiome, generationContext, possibleBiomes
-         );
-+        context.moonrise$setDensityBufferAllocator(BUFFERS_FOR_BUILD_SURFACE.get().acquire()); // Paper - optimise chunk generation - provide a buffer allocator to significantly reduce memory allocations
-         RuleEvaluator rule = ruleSource.compile(context);
-         BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
+     public MaterialRules.DensityGetter getDensitiesInChunk(final DensityFunction function, final boolean prefill) {
+         MaterialRuleContext.PrefillableDensityGetter densities = this.densityGetterCache.computeIfAbsent(function, f -> {
+             boolean is2d = (f.domainAxes() & DensityFunction.AXIS_Y) == 0;
+@@ -343,7 +362,7 @@ public final class MaterialRuleContext {
  
-@@ -195,6 +206,7 @@ public class MaterialSystem {
-                 }
+         public void prefillIfNeeded() {
+             if (this.prefillBuffer == null) {
+-                this.prefillBuffer = DensityBuffer.createUnpooled(this.prefillVolume.size());
++                this.prefillBuffer = MaterialRuleContext.this.allocateDensityBuffer(this.prefillVolume.size());
+                 this.sampler.sampleVolume(this.prefillBuffer, this.prefillVolume);
              }
          }
-+        BUFFERS_FOR_BUILD_SURFACE.get().release(); // Paper - optimise chunk generation
-     }
- 
-     private static int getSurfaceGradientX(final ChunkAccess protoChunk, final int x, final int z) {
-@@ -237,6 +249,11 @@ public class MaterialSystem {
-     ) {
-         DensityVolume volume = new DensityVolume(1, 1, 1, pos.getX(), pos.getY(), pos.getZ());
-         MaterialRuleContext context = new MaterialRuleContext(this, randomState, volume, densitySamplers, biomeGetter, worldGenerationContext, null);
-+        // Paper start - optimise chunk generation - provide a buffer allocator to significantly reduce memory allocations
-+        final ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache topMaterialAllocator = BUFFERS_FOR_TOP_MATERIAL.get();
-+        context.moonrise$setDensityBufferAllocator(topMaterialAllocator == null ? null : topMaterialAllocator.acquire());
-+        BUFFERS_FOR_TOP_MATERIAL.set(null);
-+        // Paper end - optimise chunk generation
-         RuleEvaluator rule = ruleSource.compile(context);
-         int blockX = pos.getX();
-         int blockY = pos.getY();
-@@ -246,6 +263,13 @@ public class MaterialSystem {
-         context.updateXZ(blockX, blockZ, gradientX, gradientZ);
-         context.updateY(1, 1, underFluid ? blockY + 1 : Integer.MIN_VALUE, blockY);
-         BlockState state = rule.tryApply(blockX, blockY, blockZ);
-+        // Paper start - optimise chunk generation
-+        final ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalFixedDensityBufferCache allocator = context.moonrise$removeDensityBufferAllocator();
-+        if (allocator != null) {
-+            allocator.release();
-+            BUFFERS_FOR_TOP_MATERIAL.set(allocator);
-+        }
-+        // Paper end - optimise chunk generation
-         return Optional.ofNullable(state);
-     }
- 
 diff --git a/net/minecraft/world/level/levelgen/structure/templatesystem/AllOfRuleTest.java b/net/minecraft/world/level/levelgen/structure/templatesystem/AllOfRuleTest.java
-index d63fd86f1fd90a00eb35dc124879d8ee1d59ad5a..39d459593cba39005ec7f1b56fc67fa9e16e7965 100644
+index ec43c3abc2b7ace243467e966818ae5c62668843..ae8acce2dfa8f2c63c4afdceb462cfd98dc66cd2 100644
 --- a/net/minecraft/world/level/levelgen/structure/templatesystem/AllOfRuleTest.java
 +++ b/net/minecraft/world/level/levelgen/structure/templatesystem/AllOfRuleTest.java
-@@ -9,14 +9,16 @@ import net.minecraft.world.level.block.state.BlockState;
- public class AllOfRuleTest extends RuleTest {
-     public static final MapCodec<AllOfRuleTest> CODEC = RuleTest.CODEC.listOf().fieldOf("rules").xmap(AllOfRuleTest::new, t -> t.rules);
-     private final List<RuleTest> rules;
-+    private final RuleTest[] rulesArray; // Paper - optimise chunk generation
- 
-     public AllOfRuleTest(final List<RuleTest> rules) {
-         this.rules = rules;
-+        this.rulesArray = rules.toArray(new RuleTest[0]); // Paper - optimise chunk generation
-     }
+@@ -11,7 +11,8 @@ public record AllOfRuleTest(List<RuleTest> rules) implements RuleTest {
  
      @Override
      public boolean test(final BlockState blockState, final BlockPos pos, final RandomSource random) {
 -        for (RuleTest rule : this.rules) {
-+        for (final RuleTest rule : this.rulesArray) { // Paper - optimise chunk generation
++        for (int i = 0, size = this.rules.size(); i < size; ++i) { // Paper - avoid iterator allocation
++            final RuleTest rule = this.rules.get(i);
              if (!rule.test(blockState, pos, random)) {
                  return false;
              }
 diff --git a/net/minecraft/world/level/levelgen/structure/templatesystem/AnyOfRuleTest.java b/net/minecraft/world/level/levelgen/structure/templatesystem/AnyOfRuleTest.java
-index 80d249aa5900aeafab15a0bf7e5bbaf0a50bad7e..e1a0a7fa37ee6e92241829b98631fb77ce7d7f9f 100644
+index 1447b57efd309fbef4a6cb1e1f3843f24018d1ac..34610991ad09b1b18f009405a0a4de1bda811e10 100644
 --- a/net/minecraft/world/level/levelgen/structure/templatesystem/AnyOfRuleTest.java
 +++ b/net/minecraft/world/level/levelgen/structure/templatesystem/AnyOfRuleTest.java
-@@ -9,14 +9,16 @@ import net.minecraft.world.level.block.state.BlockState;
- public class AnyOfRuleTest extends RuleTest {
-     public static final MapCodec<AnyOfRuleTest> CODEC = RuleTest.CODEC.listOf().fieldOf("rules").xmap(AnyOfRuleTest::new, t -> t.rules);
-     private final List<RuleTest> rules;
-+    private final RuleTest[] rulesArray; // Paper - optimise chunk generation
- 
-     public AnyOfRuleTest(final List<RuleTest> rules) {
-         this.rules = rules;
-+        this.rulesArray = rules.toArray(new RuleTest[0]); // Paper - optimise chunk generation
-     }
+@@ -11,7 +11,8 @@ public record AnyOfRuleTest(List<RuleTest> rules) implements RuleTest {
  
      @Override
      public boolean test(final BlockState blockState, final BlockPos pos, final RandomSource random) {
 -        for (RuleTest rule : this.rules) {
-+        for (final RuleTest rule : this.rulesArray) { // Paper - optimise chunk generation
++        for (int i = 0, size = this.rules.size(); i < size; ++i) { // Paper - avoid iterator allocation
++            final RuleTest rule = this.rules.get(i);
              if (rule.test(blockState, pos, random)) {
                  return true;
              }
@@ -3208,10 +3185,10 @@ index 4884b35596ea7ab327f75f0537affab97df492be..64868bdc6554dea2b1b45fbdac8da655
          float d100xz = 0.0F;
          float d010xz = 0.0F;
 diff --git a/net/minecraft/world/level/material/FluidState.java b/net/minecraft/world/level/material/FluidState.java
-index efa2b4178a6c0c310c23201e1fb3bfe60a1edb00..385408597bff901e8017dd224a34e016dfd16488 100644
+index dc97c659232a7e138652c8a7264f0c9a673cf17a..c5806cb35aab7f8b2487e16f94db8536250d8443 100644
 --- a/net/minecraft/world/level/material/FluidState.java
 +++ b/net/minecraft/world/level/material/FluidState.java
-@@ -45,13 +45,22 @@ public final class FluidState extends StateHolder<Fluid, FluidState> implements
+@@ -46,13 +46,22 @@ public final class FluidState extends StateHolder<Fluid, FluidState> implements
      }
      // Paper end - fluid method optimisations
  
@@ -3235,7 +3212,7 @@ index efa2b4178a6c0c310c23201e1fb3bfe60a1edb00..385408597bff901e8017dd224a34e016
      }
  
      public boolean isSource() {
-@@ -142,8 +151,40 @@ public final class FluidState extends StateHolder<Fluid, FluidState> implements
+@@ -151,8 +160,40 @@ public final class FluidState extends StateHolder<Fluid, FluidState> implements
  
      @Override
      public Holder<Fluid> typeHolder() {

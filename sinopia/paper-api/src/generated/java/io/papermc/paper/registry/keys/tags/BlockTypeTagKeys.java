@@ -2125,6 +2125,111 @@ public final class BlockTypeTagKeys {
      */
     public static final TagKey<BlockType> WOOL_STAIRS = create(key("wool_stairs"));
 
+    /**
+     * {@code #minecraft:face_occluding_ice_blocks}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> FACE_OCCLUDING_ICE_BLOCKS = create(key("face_occluding_ice_blocks"));
+
+    /**
+     * {@code #minecraft:ice_cave_ore_replaceables}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> ICE_CAVE_ORE_REPLACEABLES = create(key("ice_cave_ore_replaceables"));
+
+    /**
+     * {@code #minecraft:ice_crevasse_replaceables}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> ICE_CREVASSE_REPLACEABLES = create(key("ice_crevasse_replaceables"));
+
+    /**
+     * {@code #minecraft:jukebox_containers}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> JUKEBOX_CONTAINERS = create(key("jukebox_containers"));
+
+    /**
+     * {@code #minecraft:large_icicle_replaceable}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> LARGE_ICICLE_REPLACEABLE = create(key("large_icicle_replaceable"));
+
+    /**
+     * {@code #minecraft:melts_icicle_above}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> MELTS_ICICLE_ABOVE = create(key("melts_icicle_above"));
+
+    /**
+     * {@code #minecraft:pathfinding/avoid_in_air}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_AVOID_IN_AIR = create(key("pathfinding/avoid_in_air"));
+
+    /**
+     * {@code #minecraft:pathfinding/damage_cautious}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_DAMAGE_CAUTIOUS = create(key("pathfinding/damage_cautious"));
+
+    /**
+     * {@code #minecraft:pathfinding/damaging}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_DAMAGING = create(key("pathfinding/damaging"));
+
+    /**
+     * {@code #minecraft:pathfinding/drop_down}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_DROP_DOWN = create(key("pathfinding/drop_down"));
+
+    /**
+     * {@code #minecraft:pathfinding/leaves}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_LEAVES = create(key("pathfinding/leaves"));
+
+    /**
+     * {@code #minecraft:pathfinding/open}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_OPEN = create(key("pathfinding/open"));
+
+    /**
+     * {@code #minecraft:pathfinding/powder_snow}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_POWDER_SNOW = create(key("pathfinding/powder_snow"));
+
+    /**
+     * {@code #minecraft:pathfinding/rails}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_RAILS = create(key("pathfinding/rails"));
+
+    /**
+     * {@code #minecraft:pathfinding/sticky}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> PATHFINDING_STICKY = create(key("pathfinding/sticky"));
+
     private BlockTypeTagKeys() {
     }
 

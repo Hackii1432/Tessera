@@ -109,6 +109,13 @@ public final class SulfurCubeArchetypeKeys {
      */
     public static final TypedKey<SulfurCube.Archetype> STICKY = create(key("sticky"));
 
+    /**
+     * {@code minecraft:cold}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<SulfurCube.Archetype> COLD = create(key("cold"));
+
     private SulfurCubeArchetypeKeys() {
     }
 

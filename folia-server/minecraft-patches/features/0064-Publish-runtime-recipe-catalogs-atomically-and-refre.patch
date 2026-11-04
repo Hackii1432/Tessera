@@ -6,10 +6,10 @@ Subject: [PATCH] Publish runtime recipe catalogs atomically and refresh on
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index ba1615f515a9945c2662c65e7e0d205ff9ceadab..5e2ec22caa530e8c850bea1d11ec4bafed0cb43a 100644
+index 7fae1d8af90fd2dd3d0e8902bc9ea33700ca2438..c7b40e244f5135f0a2b13e4bb10978d129663a79 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -250,6 +250,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -251,6 +251,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      private @Nullable GameProfile singleplayerProfile;
      private boolean isDemo;
      private volatile boolean isReady;
@@ -17,7 +17,7 @@ index ba1615f515a9945c2662c65e7e0d205ff9ceadab..5e2ec22caa530e8c850bea1d11ec4baf
      private long lastOverloadWarningNanos;
      protected final Services services;
      private final NotificationManager notificationManager;
-@@ -2431,6 +2432,18 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2446,6 +2447,18 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          return this.serverThread;
      }
  
@@ -37,10 +37,10 @@ index ba1615f515a9945c2662c65e7e0d205ff9ceadab..5e2ec22caa530e8c850bea1d11ec4baf
          return 256;
      }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index ec9b8b7d9229fa357d691f868980aa644e70569d..2a3b158bcc0bef9fc997ebd11cc33178e2c38f4b 100644
+index 206407af7ee3dc425a6d6f9089bfebffde4006c1..ffbf6043916495171ceaed5d94f663ce4ad76dad 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -594,7 +594,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -598,7 +598,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              this.tessera$restoring = false;
          }
          this.tessera$playerStoreGeneration = org.bukkit.craftbukkit.world.PlayerStoreFence.INSTANCE.generation();
@@ -50,10 +50,10 @@ index ec9b8b7d9229fa357d691f868980aa644e70569d..2a3b158bcc0bef9fc997ebd11cc33178
          this.server.getPlayerList().sendActivePlayerEffects(this);
          this.onUpdateAbilities();
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 552921317eec7b5267d868c748f23fa3eb615b88..6f5aa986c6a3a648bb74873f670a7a15e3915db3 100644
+index 80beed6a417d807e9dcdf5285aefa97b2146683a..b18338833f9122ed4a3dbeca3d6dda5f46703413 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -268,12 +268,9 @@ public abstract class PlayerList {
+@@ -267,12 +267,9 @@ public abstract class PlayerList {
          playerConnection.send(new ClientboundPlayerAbilitiesPacket(player.getAbilities()));
          playerConnection.send(new ClientboundSetHeldSlotPacket(player.getInventory().getSelectedSlot()));
          RecipeManager recipeManager = this.server.getRecipeManager();
@@ -67,7 +67,7 @@ index 552921317eec7b5267d868c748f23fa3eb615b88..6f5aa986c6a3a648bb74873f670a7a15
          // Tessera start - region-safe scoreboards
          // Subscription and the initial immutable snapshot are applied by the
          // player's entity scheduler once the player has a valid owner.
-@@ -1425,8 +1422,10 @@ public abstract class PlayerList {
+@@ -1424,8 +1421,10 @@ public abstract class PlayerList {
          //     playerAdvancements.reload(this.server.getAdvancements());
          // }
          for (ServerPlayer player : this.players) {
@@ -80,7 +80,7 @@ index 552921317eec7b5267d868c748f23fa3eb615b88..6f5aa986c6a3a648bb74873f670a7a15
          }
          // CraftBukkit end
  
-@@ -1441,14 +1440,20 @@ public abstract class PlayerList {
+@@ -1440,14 +1439,20 @@ public abstract class PlayerList {
  
      public void reloadRecipes() {
          // CraftBukkit end
@@ -109,10 +109,10 @@ index 552921317eec7b5267d868c748f23fa3eb615b88..6f5aa986c6a3a648bb74873f670a7a15
 +    }
  }
 diff --git a/net/minecraft/stats/ServerRecipeBook.java b/net/minecraft/stats/ServerRecipeBook.java
-index ac3fbaf20c3ed8ca981c9071f1bf95f2ad169f85..b81440676104e34247712f74f3a4c0a7ff1e1b53 100644
+index 701bd0207def15fafad1dfdb05dc0690c41b5f91..be0c5c0bbe3f66738ca27084fbf5abbc014ee180 100644
 --- a/net/minecraft/stats/ServerRecipeBook.java
 +++ b/net/minecraft/stats/ServerRecipeBook.java
-@@ -118,11 +118,16 @@ public class ServerRecipeBook extends RecipeBook {
+@@ -117,11 +117,16 @@ public class ServerRecipeBook extends RecipeBook {
      }
  
      public void sendInitialRecipeBook(final ServerPlayer player) {

@@ -4,6 +4,7 @@ import {mkdirSync, writeFileSync, copyFileSync, readFileSync, existsSync, readdi
 import net from 'node:net';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const [java, inputJar] = process.argv.slice(2);
@@ -27,15 +28,7 @@ for (const enabled of flight ? [true] : [false, true]) {
   writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\n`);
   writeFileSync(path.join(work, 'config/paper-global.yml'), `_version: 31\nunsupported-settings:\n  allow-unsafe-end-portal-teleportation: ${enabled}\n`);
   copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-  for (const candidate of readdirSync(path.join(repo, 'build'), {withFileTypes: true}).filter(d => d.isDirectory())) {
-    const cache = path.join(repo, 'build', candidate.name, 'cache');
-    if (!existsSync(cache)) continue;
-    const jars = readdirSync(cache).filter(n => n.endsWith('.jar'));
-    if (!jars.length) continue;
-    mkdirSync(path.join(work, 'cache'));
-    for (const file of jars) copyFileSync(path.join(cache, file), path.join(work, 'cache', file));
-    break;
-  }
+  copyBootstrapCache(repo, work);
   console.log('END_PORTAL_DUPLICATION_FIXTURE', work, enabled, sha256);
   const server = spawn(java, ['-Xms512M', '-Xmx2G', '-jar', jar, '--nogui'], {cwd: work, windowsHide: true,
     env: {...process.env, TESSERA_SMOKE_MODE: mode, TESSERA_DUPE_ENABLED: String(enabled)}, stdio: ['pipe', 'pipe', 'pipe']});

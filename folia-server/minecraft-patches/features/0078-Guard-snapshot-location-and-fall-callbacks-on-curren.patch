@@ -1,0 +1,393 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 13:26:33 +0100
+Subject: [PATCH] Guard snapshot location and fall callbacks on current owners
+
+
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index 73ca6f3e0651a3add982e77fa4bd2cf28c146b5f..1544c42edc93b59d311cc2c5e32010dbed45d501 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -807,7 +807,9 @@ public class ServerGamePacketListenerImpl
+                 Vec3 clientDeltaMovement = new Vec3(vehicle.getX() - oldX, vehicle.getY() - oldY, vehicle.getZ() - oldZ);
+                 this.handlePlayerKnownMovement(clientDeltaMovement);
+                 vehicle.setOnGroundWithMovement(packet.onGround(), clientDeltaMovement);
++                final net.minecraft.world.level.Level callbackLevel = vehicle.level();
+                 vehicle.updateFallDistanceAndCheckFallDamageForClientControlledEntity(clientDeltaMovement, packet.onGround());
++                if (!(Entity.tessera$isOwnedEntity(vehicle, callbackLevel) && Entity.tessera$isOwnedEntity(this.player, callbackLevel))) return; // Tessera - callback ownership before movement continuation
+                 this.player.checkMovementStatistics(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z);
+                 this.clientVehicleIsFloating = oyDist >= -0.03125
+                     && !vehicleRestsOnSomething
+@@ -1857,7 +1859,9 @@ public class ServerGamePacketListenerImpl
+                     this.player.level().getChunkSource().move(this.player);
+                     Vec3 clientDeltaMovement = this.player.position().subtract(start);
+                     this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
++                    final net.minecraft.world.level.Level callbackLevel = this.player.level();
+                     this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(clientDeltaMovement, isOnGround);
++                    if (!(Entity.tessera$isOwnedEntity(this.player, callbackLevel))) return; // Tessera - callback ownership before movement continuation
+                     this.handlePlayerKnownMovement(clientDeltaMovement);
+                     if (movedUpwards) {
+                         this.player.resetFallDistance();
+@@ -1878,7 +1882,9 @@ public class ServerGamePacketListenerImpl
+                     this.lastGoodZ = this.player.getZ();
+                 } else {
+                     this.internalTeleport(start.x, start.y, start.z, targetYRot, targetXRot);
++                    final net.minecraft.world.level.Level callbackLevel = this.player.level();
+                     this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(this.player.position().subtract(start), isOnGround);
++                    if (!(Entity.tessera$isOwnedEntity(this.player, callbackLevel))) return; // Tessera - callback ownership before movement continuation
+                     this.player.removeLatestMovementRecording();
+                 }
+             }
+diff --git a/net/minecraft/world/entity/AgeableMob.java b/net/minecraft/world/entity/AgeableMob.java
+index 25568c2302dbd94d2d4beae3d632bf91ff19bca9..9479c42ab76ca41726e8aafb957300c664563b79 100644
+--- a/net/minecraft/world/entity/AgeableMob.java
++++ b/net/minecraft/world/entity/AgeableMob.java
+@@ -214,7 +214,9 @@ public abstract class AgeableMob extends PathfinderMob {
+ 
+     @Override
+     public void aiStep() {
++        final Level callbackLevel = this.level();
+         super.aiStep();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - propagate location-effect retirement
+         Level level = this.level();
+         if (level instanceof ServerLevel serverLevel) {
+             if (this.forcedAgeTimer > 0) {
+diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
+index cdfe2a9f851e505ac07a566089e8469e67edc9d0..bff81f54aa1587ad254ec729c402c88173b94664 100644
+--- a/net/minecraft/world/entity/Entity.java
++++ b/net/minecraft/world/entity/Entity.java
+@@ -1455,18 +1455,22 @@ public abstract class Entity
+     }
+ 
+     private void applyEffectsFromBlocks(final List<Entity.Movement> movements) {
++        final Level callbackLevel = this.level();
+         if (this.isAffectedByBlocks()) {
+             BlockPos effectPos = this.getOnPosLegacy();
+             BlockState effectState = this.level().getBlockState(effectPos);
+             if (this.onGround()) {
+                 effectState.getBlock().stepOn(this.level(), effectPos, effectState, this);
++                if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - callback ownership
+             }
+ 
+             boolean wasOnFire = this.isOnFire();
+             boolean wasFreezing = this.isFreezing();
+             int previousRemainingFireTicks = this.getRemainingFireTicks();
+             this.checkInsideBlocks(movements, this.insideEffectCollector);
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - callback ownership
+             this.insideEffectCollector.applyAndClear(this);
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - callback ownership
+             if (this.isLocalInstanceAuthoritative()) {
+                 double y = 0.0;
+ 
+@@ -1475,6 +1479,7 @@ public abstract class Entity
+                 }
+ 
+                 this.updateFallDistanceAndCheckFallDamage(y, this.onGround(), effectState, effectPos);
++                if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - callback ownership
+             }
+ 
+             if (this.isInRain()) {
+@@ -2142,9 +2147,11 @@ public abstract class Entity
+     }
+ 
+     protected void checkFallDamage(final boolean onGround, final BlockState onState, final BlockPos pos) {
++        final Level callbackLevel = this.level();
+         if (onGround) {
+             if (this.fallDistance > 0.0) {
+                 onState.getBlock().fallOn(this.level(), onState, pos, this, this.fallDistance);
++                if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - fall damage callbacks may retire the mover
+                 this.level()
+                     .gameEvent(
+                         GameEvent.HIT_GROUND,
+@@ -2155,6 +2162,7 @@ public abstract class Entity
+                     );
+             }
+ 
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - ground game-event callbacks
+             this.resetFallDistance();
+         }
+     }
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab820fcdae 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -404,8 +404,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     @Override
+     protected void checkFallDamage(final boolean onGround, final BlockState onState, final BlockPos pos) {
++        final Level callbackLevel = this.level();
+         if (this.level() instanceof ServerLevel level && onGround && this.fallDistance > 0.0) {
+             this.onChangedBlock(level, pos);
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+             double power = Math.max(0, Mth.floor(this.calculateFallPower(this.fallDistance)));
+             if (power > 0.0 && !onState.isAir()) {
+                 double x = this.getX();
+@@ -433,6 +435,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         }
+ 
+         super.checkFallDamage(onGround, onState, pos);
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         if (onGround) {
+             this.lastClimbablePos = Optional.empty();
+         }
+@@ -452,6 +455,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     @Override
+     public void baseTick() {
++        final Level callbackLevel = this.level();
+         this.swingState.tick();
+         if (this.firstTick) {
+             this.getSleepingPos().ifPresent(bedPosition -> {
+@@ -463,9 +467,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+         if (this.level() instanceof ServerLevel serverLevel) {
+             EnchantmentHelper.tickEffects(serverLevel, this);
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         }
+ 
+         super.baseTick();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         ProfilerFiller profiler = Profiler.get();
+         profiler.push("livingEntityBaseTick");
+         if (this.isAlive() && this.level() instanceof ServerLevel level) {
+@@ -509,6 +515,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             if (!Objects.equal(this.lastPos, pos)) {
+                 this.lastPos = pos;
+                 this.onChangedBlock(level, pos);
++                if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) { profiler.pop(); return; }
+             }
+         }
+ 
+@@ -544,6 +551,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         }
+ 
+         this.tickEffects();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) { profiler.pop(); return; }
+         this.yHeadRotO = this.yHeadRot;
+         this.yBodyRotO = this.yBodyRot;
+         profiler.pop();
+@@ -3448,8 +3456,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     @Override
+     public void tick() {
++        final Level callbackLevel = this.level();
+         super.tick();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         this.updatingUsingItem();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         this.updateSwimAmount();
+         if (!this.level().isClientSide()) {
+             int arrowCount = this.getArrowCount();
+@@ -3477,6 +3488,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             }
+ 
+             this.detectEquipmentUpdates();
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+             if (this.tickCount % 20 == 0) {
+                 this.getCombatTracker().recheckStatus();
+             }
+@@ -3488,6 +3500,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+         if (!this.isRemoved()) {
+             this.aiStep();
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         }
+ 
+         double xd = this.getX() - this.xo;
+@@ -3613,7 +3626,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+     }
+ 
+     public void detectEquipmentUpdates() {
++        final Level callbackLevel = this.level();
+         Map<EquipmentSlot, ItemStack> changedItems = this.collectEquipmentChanges(this.lastEquipmentItems);
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return;
+         if (changedItems != null) {
+             this.handleHandSwap(changedItems);
+             if (!changedItems.isEmpty()) {
+@@ -3623,6 +3638,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+     }
+ 
+     protected @Nullable Map<EquipmentSlot, ItemStack> collectEquipmentChanges(final Map<EquipmentSlot, ItemStack> lastEquipmentItems) {
++        final Level callbackLevel = this.level();
+         Map<EquipmentSlot, ItemStack> changedItems = null;
+         // Paper start - EntityEquipmentChangedEvent
+         record EquipmentChangeImpl(org.bukkit.inventory.ItemStack oldItem, org.bukkit.inventory.ItemStack newItem) implements io.papermc.paper.event.entity.EntityEquipmentChangedEvent.EquipmentChange {
+@@ -3648,6 +3664,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 final org.bukkit.inventory.ItemStack newItem = CraftItemStack.asBukkitCopy(current);
+                 if (this instanceof ServerPlayer && slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
+                     new com.destroystokyo.paper.event.player.PlayerArmorChangeEvent((org.bukkit.entity.Player)this.getBukkitEntity(), com.destroystokyo.paper.event.player.PlayerArmorChangeEvent.SlotType.valueOf(slot.name()), oldItem, newItem).callEvent();
++                    if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return null;
+                 }
+                 // Paper end - EntityEquipmentChangedEvent, PlayerArmorChangeEvent
+                 if (changedItems == null) {
+@@ -3660,6 +3677,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 AttributeMap attributes = this.getAttributes();
+                 if (!previous.isEmpty()) {
+                     this.stopLocationBasedEffects(previous, slot, attributes);
++                    if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return null;
+                 }
+             }
+         }
+@@ -3678,11 +3696,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                     });
+                     if (this.level() instanceof ServerLevel serverLevel) {
+                         EnchantmentHelper.runLocationChangedEffects(serverLevel, current, this, slot);
++                        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return null;
+                     }
+                 }
+             }
+ 
+             new io.papermc.paper.event.entity.EntityEquipmentChangedEvent(this.getBukkitLivingEntity(), equipmentChanges).callEvent(); // Paper - EntityEquipmentChangedEvent
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return null;
+         }
+ 
+         return changedItems;
+@@ -3736,6 +3756,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+     }
+ 
+     public void aiStep() {
++        final Level callbackLevel = this.level();
+         if (this.noJumpDelay > 0) {
+             this.noJumpDelay--;
+         }
+@@ -3823,6 +3844,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+         if (!this.level().isClientSide() || this.isLocalInstanceAuthoritative()) {
+             this.applyEffectsFromBlocks();
++            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) { profiler.pop(); return; }
+         }
+ 
+         if (this.level().isClientSide()) {
+diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
+index 30b12211d3e91975eb08566a32847e1c232bb38e..e275d0c83dcfc208eb0acad1952ef6ac3e0775d0 100644
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -365,7 +365,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+ 
+     @Override
+     public void baseTick() {
++        final Level callbackLevel = this.level();
+         super.baseTick();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - propagate location-effect retirement
+         ProfilerFiller profiler = Profiler.get();
+         profiler.push("mobBaseTick");
+         if (this.isAlive() && this.random.nextInt(1000) < this.ambientSoundTime++) {
+@@ -425,7 +427,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+ 
+     @Override
+     public void tick() {
++        final Level callbackLevel = this.level();
+         super.tick();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - propagate location-effect retirement
+         if (!this.level().isClientSide() && this.tickCount % 5 == 0) {
+             this.updateControlFlags();
+         }
+@@ -553,7 +557,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+ 
+     @Override
+     public void aiStep() {
++        final Level callbackLevel = this.level();
+         super.aiStep();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - propagate location-effect retirement
+         if (this.is(EntityTypeTags.BURN_IN_DAYLIGHT)) {
+             this.burnUndead();
+         }
+diff --git a/net/minecraft/world/entity/monster/cubemob/AbstractCubeMob.java b/net/minecraft/world/entity/monster/cubemob/AbstractCubeMob.java
+index ba79a54be785090b3dca9fd33b9c795e5a026c69..80ac434b412d78d3ccd02a5a7d764a2bf12f4349 100644
+--- a/net/minecraft/world/entity/monster/cubemob/AbstractCubeMob.java
++++ b/net/minecraft/world/entity/monster/cubemob/AbstractCubeMob.java
+@@ -121,9 +121,11 @@ public abstract class AbstractCubeMob extends AgeableMob {
+ 
+     @Override
+     public void tick() {
++        final Level callbackLevel = this.level();
+         this.oSquish = this.squish;
+         this.squish = this.squish + (this.targetSquish - this.squish) * 0.5F;
+         super.tick();
++        if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - propagate location-effect retirement
+         if (this.onGround() && !this.wasOnGround) {
+             float size = this.getDimensions(this.getPose()).width() * 2.0F;
+             float radius = size / 2.0F;
+diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
+index eb1f34795f845eac9275eb5320038c66f1df0023..849da59936ebb6363b83adcd713b4d25cbbe36ee 100644
+--- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
++++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
+@@ -411,7 +411,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+ 
+     @Override
+     protected void onChangedBlock(final ServerLevel level, final BlockPos pos) {
++        if (!this.tessera$ownsSwallow(level)) return;
+         super.onChangedBlock(level, pos);
++        if (!this.tessera$ownsSwallow(level)) return; // Tessera - enchantment callbacks can transfer/remove the cube
+         ItemStack item = this.getItemBySlot(EquipmentSlot.BODY);
+         List<SulfurCubeArchetype> currentArchetypes = this.matchingArchetypes(item);
+         EnchantedItemInUse itemInUse = new EnchantedItemInUse(item, EquipmentSlot.BODY, this);
+@@ -422,6 +424,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+                 LootContext context = this.getContext(level, active);
+                 if (effect.matches(context)) {
+                     effect.effect().onChangedBlock(level, 1, itemInUse, this, this.position(), false);
++                    if (!this.tessera$ownsSwallow(level) || this.getItemBySlot(EquipmentSlot.BODY) != item) return;
+                     if (!active) {
+                         this.activeLocationDependentEffects.add(effect.effect());
+                     }
+@@ -446,6 +449,8 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+ 
+     @Override
+     protected @Nullable Map<EquipmentSlot, ItemStack> collectEquipmentChanges(final Map<EquipmentSlot, ItemStack> lastEquipmentItems) {
++        if (!Entity.tessera$isOwnedEntity(this)) return null;
++        final Level callbackLevel = this.level();
+         ItemStack previous = lastEquipmentItems.get(EquipmentSlot.BODY);
+         ItemStack current = this.getItemBySlot(EquipmentSlot.BODY);
+         if (this.equipmentHasChanged(previous, current)) {
+@@ -500,8 +505,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+ 
+             EnchantedItemInUse previousItemInUse = new EnchantedItemInUse(previous, EquipmentSlot.BODY, this);
+ 
+-            for (EnchantmentLocationBasedEffect effect : this.activeLocationDependentEffects) {
++            for (EnchantmentLocationBasedEffect effect : java.util.List.copyOf(this.activeLocationDependentEffects)) {
+                 effect.onDeactivated(previousItemInUse, this, this.position(), 1);
++                if (!this.tessera$ownsSwallow(callbackLevel) || this.getItemBySlot(EquipmentSlot.BODY) != current) return null;
+             }
+ 
+             this.activeLocationDependentEffects.clear();
+@@ -517,6 +523,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+                 for (ConditionalEffect<EnchantmentLocationBasedEffect> effect : newEffects) {
+                     if (effect.matches(context)) {
+                         effect.effect().onChangedBlock(serverLevel, 1, currentItemInUse, this, this.position(), true);
++                        if (!this.tessera$ownsSwallow(callbackLevel) || this.getItemBySlot(EquipmentSlot.BODY) != current) return null;
+                         this.activeLocationDependentEffects.add(effect.effect());
+                     }
+                 }
+diff --git a/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java b/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java
+index 142dd65b5e452ebd73401a757ce40a628bba1f49..0b2446b9f692c92b1bee3c686d8c7cc933ba0b88 100644
+--- a/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java
++++ b/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java
+@@ -39,17 +39,23 @@ public record ReplaceDisk(
+ 
+     @Override
+     public void apply(final ServerLevel serverLevel, final int enchantmentLevel, final EnchantedItemInUse item, final Entity entity, final Vec3 position) {
++        if (!Entity.tessera$isOwnedEntity(entity, serverLevel)) return;
+         BlockPos centerBlock = BlockPos.containing(position).offset(this.offset);
+         RandomSource random = entity.getRandom();
+         int dist = (int)this.radius.calculate(enchantmentLevel);
+         int height = (int)this.height.calculate(enchantmentLevel);
+ 
+         for (BlockPos pos : BlockPos.betweenClosed(centerBlock.offset(-dist, 0, -dist), centerBlock.offset(dist, Math.min(height - 1, 0), dist))) {
+-            if (pos.distToCenterSqr(position.x(), pos.getY() + 0.5, position.z()) < Mth.square(dist)
+-                && this.predicate.map(p -> p.test(serverLevel, pos)).orElse(true)
+-                && org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(serverLevel, pos, this.blockState.value().getState(serverLevel, random, pos), net.minecraft.world.level.block.Block.UPDATE_ALL, entity, true)) { // CraftBukkit - Call EntityBlockFormEvent for Frost Walker
+-                this.triggerGameEvent.ifPresent(event -> serverLevel.gameEvent(entity, (Holder<GameEvent>)event, pos));
+-            }
++            if (!Entity.tessera$isOwnedEntity(entity, serverLevel)) return;
++            // Tessera - admit the block before predicates, collision checks or providers read the world.
++            if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(serverLevel, pos, 1)) continue;
++            if (pos.distToCenterSqr(position.x(), pos.getY() + 0.5, position.z()) >= Mth.square(dist)
++                || !this.predicate.map(p -> p.test(serverLevel, pos)).orElse(true)) continue;
++            boolean formed = org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(serverLevel, pos,
++                this.blockState.value().getState(serverLevel, random, pos), net.minecraft.world.level.block.Block.UPDATE_ALL, entity, true);
++            if (!Entity.tessera$isOwnedEntity(entity, serverLevel)
++                || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(serverLevel, pos, 1)) return;
++            if (formed) this.triggerGameEvent.ifPresent(event -> serverLevel.gameEvent(entity, event, pos));
+         }
+     }
+ 

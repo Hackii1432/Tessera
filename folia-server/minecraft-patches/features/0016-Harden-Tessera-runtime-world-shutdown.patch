@@ -82,10 +82,10 @@ index e65818b6d3700f65222c68b23c2775ffa2acf1bf..75bbbf47c3d44df0ea559c39a55c1188
          LOGGER.info("Awaiting scheduler termination for 60s...");
          if (TickRegions.getScheduler().halt(true, TimeUnit.SECONDS.toNanos(60L))) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 65110a19fdd43d991499f9a93545253ba4d95bab..ea345aca39301877fcd7ac7440816a3af4332b9f 100644
+index d8934e67848ec62bf703513bc0f0532e232a9555..afe47d0ee89c1c70d93be6aa669f15d2a5163b9b 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1062,6 +1062,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1064,6 +1064,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
      public void stopServer() { // Folia - region threading - public
          // Folia start - region threading
@@ -99,7 +99,7 @@ index 65110a19fdd43d991499f9a93545253ba4d95bab..ea345aca39301877fcd7ac7440816a3a
          // halt scheduler
          // don't wait, we may be on a scheduler thread
          io.papermc.paper.threadedregions.TickRegions.getScheduler().halt(false, 0L);
-@@ -1169,6 +1176,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1171,6 +1178,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          LOGGER.info("Waiting for all RegionFile I/O tasks to complete...");
          ca.spottedleaf.moonrise.patches.chunk_system.io.MoonriseRegionFileIO.flush((MinecraftServer)(Object)this);
          LOGGER.info("All RegionFile I/O tasks to complete");
@@ -114,7 +114,7 @@ index 65110a19fdd43d991499f9a93545253ba4d95bab..ea345aca39301877fcd7ac7440816a3a
              ca.spottedleaf.moonrise.common.util.MoonriseCommon.haltExecutors();
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 4eedc8c2b412f203a6a140d05a2d5ffad5f49079..3c2df7cc692e03331cd3359c205be02fa4df85d1 100644
+index 118ec270b4495e4812acfd2712ab1c69539ff0db..740022c4ad680375dfb0c7ccccd3e8265c818aeb 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -770,6 +770,16 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -135,10 +135,10 @@ index 4eedc8c2b412f203a6a140d05a2d5ffad5f49079..3c2df7cc692e03331cd3359c205be02f
  
      public static final record PendingTeleport(Entity.EntityTreeNode rootVehicle, Vec3 to) {}
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 4690839200845aa29177fabf70aeba0e8defd6d8..e589e64f0603a1d03f694e1a835190383720b866 100644
+index 23570fffe200b8a308d4286457aa1b1c5fa7e29f..b7fe25645327c7052468d0d51b10e4699656a29f 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4575,6 +4575,14 @@ public abstract class Entity
+@@ -4589,6 +4589,14 @@ public abstract class Entity
                                         org.bukkit.event.player.PlayerTeleportEvent.TeleportCause cause, long teleportFlags,
                                         java.util.function.Consumer<Entity> teleportComplete) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot teleport entity async");

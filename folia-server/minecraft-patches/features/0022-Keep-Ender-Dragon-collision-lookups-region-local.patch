@@ -5,12 +5,12 @@ Subject: [PATCH] Keep Ender Dragon collision lookups region-local
 
 
 diff --git a/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java b/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
-index f852126b179dc0c5dab3dbd22d3bfb8b73a5dba8..2dc772b5a46c8408528342ee131b2b8173d06f2a 100644
+index 0bad5791786a490bba4dce06c42428bb8607a966..4f96bbb63973f00aa06ae5f1865e08fc50f2fb52 100644
 --- a/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
 +++ b/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
 @@ -3,6 +3,7 @@ package net.minecraft.world.entity.boss.enderdragon;
- import com.google.common.collect.Lists;
  import com.mojang.logging.LogUtils;
+ import java.util.ArrayList;
  import java.util.List;
 +import java.util.function.Predicate;
  import net.minecraft.core.BlockPos;

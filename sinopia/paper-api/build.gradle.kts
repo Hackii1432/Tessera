@@ -25,7 +25,7 @@ paperCheckstyle {
 val annotationsVersion = "26.1.0"
 val adventureVersion = "5.2.0"
 val bungeeCordChatVersion = "1.21-R0.2-deprecated+build.21"
-val slf4jVersion = "2.0.17"
+val slf4jVersion = "2.0.20"
 val log4jVersion = "2.26.0"
 
 val apiAndDocs: Configuration = configurations.create("apiAndDocs")

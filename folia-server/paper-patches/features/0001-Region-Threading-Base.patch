@@ -784,10 +784,10 @@ index cfa81dc7ad07b169be475b194ec955694d52ca05..db0a98f804b4c4be6392cbc5b67d480a
                  MinecraftServer.LOGGER.warn("Asynchronous " + reason + "!", new IllegalStateException());
              }
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab8462727f0d0013 100644
+index 6bc8acb9b942cc35af6d9b95a084d22aa84185e3..119395d28361285325c5192367e7f1341ac4e23e 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -289,7 +289,7 @@ public final class CraftServer implements Server {
+@@ -288,7 +288,7 @@ public final class CraftServer implements Server {
      private final ServerConfiguration serverConfig = new PaperServerConfiguration();
  
      // Paper start - Folia region threading API
@@ -796,7 +796,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
      private final io.papermc.paper.threadedregions.scheduler.FoliaAsyncScheduler asyncScheduler = new io.papermc.paper.threadedregions.scheduler.FoliaAsyncScheduler();
      private final io.papermc.paper.threadedregions.scheduler.FoliaGlobalRegionScheduler globalRegionScheduler = new io.papermc.paper.threadedregions.scheduler.FoliaGlobalRegionScheduler();
  
-@@ -366,7 +366,7 @@ public final class CraftServer implements Server {
+@@ -365,7 +365,7 @@ public final class CraftServer implements Server {
  
      @Override
      public final boolean isGlobalTickThread() {
@@ -805,7 +805,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
      }
      // Paper end - Folia reagion threading API
  
-@@ -895,11 +895,44 @@ public final class CraftServer implements Server {
+@@ -894,11 +894,44 @@ public final class CraftServer implements Server {
          return this.playerList;
      }
  
@@ -850,7 +850,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
          CommandSourceStack sourceStack = VanillaCommandWrapper.getListener(rawSender);
  
          String command = StringUtils.normalizeSpace(commandLine.trim());
-@@ -1147,6 +1180,7 @@ public final class CraftServer implements Server {
+@@ -1146,6 +1179,7 @@ public final class CraftServer implements Server {
  
      @Override
      public World createWorld(WorldCreator creator) {
@@ -858,7 +858,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
          Preconditions.checkState(this.console.getAllLevels().iterator().hasNext(), "Cannot create additional worlds on STARTUP");
          //Preconditions.checkState(!this.console.isIteratingOverLevels, "Cannot create a world while worlds are being ticked"); // Paper - Cat - Temp disable. We'll see how this goes.
          Preconditions.checkArgument(creator != null, "WorldCreator cannot be null");
-@@ -1304,6 +1338,7 @@ public final class CraftServer implements Server {
+@@ -1300,6 +1334,7 @@ public final class CraftServer implements Server {
  
      @Override
      public boolean unloadWorld(World world, boolean save) {
@@ -866,7 +866,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
          //Preconditions.checkState(!this.console.isIteratingOverLevels, "Cannot unload a world while worlds are being ticked"); // Paper - Cat - Temp disable. We'll see how this goes.
          if (world == null) {
              return false;
-@@ -2710,8 +2745,23 @@ public final class CraftServer implements Server {
+@@ -2706,8 +2741,23 @@ public final class CraftServer implements Server {
  
      @Override
      public double getAverageTickTime() {
@@ -892,7 +892,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
      }
  
      private final org.bukkit.Server.Spigot spigot = new org.bukkit.Server.Spigot() {
-@@ -2768,7 +2818,27 @@ public final class CraftServer implements Server {
+@@ -2764,7 +2814,27 @@ public final class CraftServer implements Server {
  
      @Override
      public double[] getTPS() {
@@ -921,7 +921,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
      }
  
      @Override
-@@ -2938,7 +3008,7 @@ public final class CraftServer implements Server {
+@@ -2934,7 +3004,7 @@ public final class CraftServer implements Server {
  
      @Override
      public int getCurrentTick() {
@@ -931,7 +931,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..a596b17af910f34c2719c423ab846272
  
      @Override
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 18f8ebd303164b999c7a244ec14b2ebd43a1335e..40e4efdb9e141c81c43c35d6e628d68c6fa53da8 100644
+index 6f223c9bf04577ba1b9e5284130b3ea8d107a326..4a6011b953d68680e0d84fb4d4443bacb4805e5d 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -240,7 +240,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
@@ -1258,7 +1258,7 @@ index 18f8ebd303164b999c7a244ec14b2ebd43a1335e..40e4efdb9e141c81c43c35d6e628d68c
      }
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java b/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java
-index c6b4bfaeda4c5cd76d1b70b0f315ff68b0eb1d89..5d051775df15a8b49dc7793e9f4d185d64606291 100644
+index 81e64b699ab5fb9b044009fc7aea4eb3c70238b2..ff5fcb14414e1aabd14411050b3c55c90c7542fa 100644
 --- a/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java
 +++ b/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java
 @@ -81,6 +81,11 @@ public class CraftBlock implements Block {
@@ -1430,7 +1430,7 @@ index c6b4bfaeda4c5cd76d1b70b0f315ff68b0eb1d89..5d051775df15a8b49dc7793e9f4d185d
          Preconditions.checkArgument(data != null, "BlockData cannot be null");
  
          BlockState state = ((CraftBlockData) data).getState();
-@@ -701,17 +762,32 @@ public class CraftBlock implements Block {
+@@ -696,17 +757,32 @@ public class CraftBlock implements Block {
  
      @Override
      public void tick() {
@@ -2654,10 +2654,10 @@ index 32e426513f3e710abeda3363a4e2a08fe902c703..2655d6c0c58c27bd532d13fab723863c
      }
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 881d99e517d0ff084c2cd91afcb006d0997d3f21..312eb46539d556d245bcf02b50865ac02b3df26f 100644
+index 3063a6edae94cd111f74fe6009e8610d748a20e2..6354c51738e6d23c73ea3131aeed638fe8f29c03 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-@@ -116,6 +116,7 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -117,6 +117,7 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      @Override
      public net.minecraft.world.entity.LivingEntity getHandle() {
@@ -4025,10 +4025,10 @@ index 1bdf10ee252ec2d5e6d620079ec53bf95a53a271..702d76efed42cc94cbe99c3663897e79
              // Older than supported
              throw new InvalidPluginException("Plugin API version " + descriptionFile.getAPIVersion() + " is lower than the minimum allowed version. Please update or replace it.");
 diff --git a/src/main/java/org/bukkit/craftbukkit/util/DelegatedLevelAccessor.java b/src/main/java/org/bukkit/craftbukkit/util/DelegatedLevelAccessor.java
-index 280b95047b645385f3fe792aea9d4156dbd8fd5e..4cabdd30000aedd9da3d1aeec0e224efffa0d4f4 100644
+index 258b8342e19c42902ccf3964d907a6cc3e1bd66a..0a503b38ea517c02206b5cfbf5b8ce8dee2720c7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/util/DelegatedLevelAccessor.java
 +++ b/src/main/java/org/bukkit/craftbukkit/util/DelegatedLevelAccessor.java
-@@ -66,6 +66,13 @@ public abstract class DelegatedLevelAccessor implements WorldGenLevel {
+@@ -65,6 +65,13 @@ public abstract class DelegatedLevelAccessor implements WorldGenLevel {
          this.delegate = delegate;
      }
  

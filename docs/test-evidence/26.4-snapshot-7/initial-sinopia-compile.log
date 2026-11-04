@@ -1,0 +1,248 @@
+Calculating task graph as no cached configuration is available for tasks: :paper-server:compileJava :paper-server:compileTestJava
+
+> Configure project :paper-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :paper-api:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-api\src\main\java\org\bukkit\World.java:2621: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public FallingBlock spawnFallingBlock(@NotNull Location location, @NotNull BlockData data) throws IllegalArgumentException;
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-api\src\main\java\org\bukkit\World.java:2870: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public boolean isBedWorks();
+                   ^
+
+> Task :paper-server:processResources
+
+> Task :paper-api:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-api\src\main\java\io\papermc\paper\event\player\PlayerBedFailEnterEvent.java:42: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public FailReason getFailReason() {
+                      ^
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-api\src\main\java\io\papermc\paper\event\player\PlayerBedFailEnterEvent.java:105: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public enum FailReason {
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-api\src\main\java\org\bukkit\event\player\PlayerBedEnterEvent.java:51: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public BedEnterResult getBedEnterResult() {
+                          ^
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-api\src\main\java\org\bukkit\event\player\PlayerBedEnterEvent.java:143: Warnung: [dep-ann] Veraltetes Element ist nicht mit @Deprecated-Annotation versehen
+    public enum BedEnterResult {
+           ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API, die zum Entfernen markiert ist.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:removal, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+6 Warnungen
+
+> Task :paper-server:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:1265: Fehler: Konstruktor ServerLevel in Klasse ServerLevel kann nicht auf die angegebenen Typen angewendet werden.
+        ServerLevel serverLevel = new ServerLevel(
+                                  ^
+  Erforderlich: MinecraftServer,Executor,LevelStorageSource.LevelStorageAccess,WorldGenSettings,ResourceKey<Level>,LevelStem,List<CustomSpawner>,boolean,ResourceKey<LevelStem>,Environment,ChunkGenerator,BiomeProvider,SavedDataStorage,LoadedWorldData
+  Ermittelt:    DedicatedServer,TracingExecutor,LevelStorageSource.LevelStorageAccess,WorldGenSettings,ResourceKey<Level>,LevelStem,boolean,creator.en[...].of(),boolean,ResourceKey<LevelStem>,Environment,ChunkGenerator,BiomeProvider,SavedDataStorage,LoadedWorldData
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:434: Fehler: Symbol nicht gefunden
+        return FeatureHooks.getChunkGenerationState(this.world, x, z);
+                           ^
+  Symbol: Methode getChunkGenerationState(ServerLevel,int,int)
+  Ort: Klasse FeatureHooks
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\CraftWorld.java:440: Fehler: Symbol nicht gefunden
+        return FeatureHooks.getChunkGenerationStateAsync(this.world, x, z);
+                           ^
+  Symbol: Methode getChunkGenerationStateAsync(ServerLevel,int,int)
+  Ort: Klasse FeatureHooks
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\minecraft\java\net\minecraft\world\level\chunk\LevelChunk.java:171: Fehler: Symbol nicht gefunden
+        this.debug = !empty && this.level.isDebug();
+                                         ^
+  Symbol: Methode isDebug()
+  Ort: Variable level von Typ ServerLevel
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\view\CraftStonecutterView.java:39: Fehler: Symbol nicht gefunden
+        return this.container.getNumberOfVisibleRecipes();
+                             ^
+  Symbol: Methode getNumberOfVisibleRecipes()
+  Ort: Variable container von Typ T
+  Dabei ist T eine Typvariable:
+    T erweitert AbstractContainerMenu, deklariert in Klasse CraftInventoryView
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\io\papermc\paper\log\LoggerShutdown.java:15: Fehler: runTasks() hat private-Zugriff in ShutdownHooks
+        ShutdownHooks.runTasks();
+                     ^
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\io\papermc\paper\PaperServerInternalAPIBridge.java:293: Fehler: Symbol nicht gefunden
+        EnchantmentMenu.fillEnchantmentOffers(randomSource, seed, bookshelfCount, CraftItemStack.unwrap(targetStack), CraftRegistry.getMinecraftRegistry(), costs, enchantClue, levelClue);
+                       ^
+  Symbol: Methode fillEnchantmentOffers(RandomSource,int,int,ItemStack,RegistryAccess,int[],int[],int[])
+  Ort: Klasse EnchantmentMenu
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\generator\CraftWorldInfo.java:86: Fehler: Symbol nicht gefunden
+            randomState = net.minecraft.world.level.levelgen.RandomState.create(
+                                                                        ^
+  Symbol: Methode create(Registry<NormalNoise>,long,NoiseGeneratorSettings)
+  Ort: Klasse RandomState
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\generator\CraftWorldInfo.java:93: Fehler: Symbol nicht gefunden
+            randomState = net.minecraft.world.level.levelgen.RandomState.create(
+                                                                        ^
+  Symbol: Methode create(Registry<NormalNoise>,long,boolean,int,NoiseRouter)
+  Ort: Klasse RandomState
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftRecipe.java:52: Fehler: Referenz zu of ist mehrdeutig
+            stack = Ingredient.of();
+                              ^
+  Sowohl Methode of(ItemLike...) in Ingredient als auch Methode of(Holder<Item>...) in Ingredient stimmen überein
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:239: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 0, 124, 35));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:246: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+                this.addSlot(new Slot(top, 1 + col + row * 3, 30 + col * 18, 17 + row * 18));
+                             ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:252: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+                this.addSlot(new Slot(bottom, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                             ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:257: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+            this.addSlot(new Slot(bottom, col, 8 + col * 18, 142));
+                         ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:264: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 0, 27, 47));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:265: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 1, 76, 47));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:266: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 2, 134, 47));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:273: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+                this.addSlot(new Slot(bottom, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                             ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:278: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+            this.addSlot(new Slot(bottom, row, 8 + row * 18, 142));
+                         ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:285: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 0, 8, 48));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:286: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 1, 26, 48));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:287: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 2, 44, 48));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:288: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 3, 98, 48));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:295: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+                this.addSlot(new Slot(bottom, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                             ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:300: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+            this.addSlot(new Slot(bottom, row, 8 + row * 18, 142));
+                         ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:307: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 0, 20, 33));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:308: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+        this.addSlot(new Slot(top, 1, 143, 33));
+                     ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:315: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+                this.addSlot(new Slot(bottom, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                             ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\inventory\CraftContainer.java:320: Fehler: Konstruktor Slot in Klasse Slot kann nicht auf die angegebenen Typen angewendet werden.
+            this.addSlot(new Slot(bottom, row, 8 + row * 18, 142));
+                         ^
+  Erforderlich: Container,int,int,int,Section
+  Ermittelt:    Container,int,int,int
+  Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\util\CraftChatMessage.java:349: Fehler: Symbol nicht gefunden
+            c.getContents().visit((x) -> {
+                           ^
+  Symbol: Methode visit((x)->{ out[...](); })
+  Ort: Schnittstelle ComponentContents
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\util\ServerShutdownThread.java:23: Fehler: Symbol nicht gefunden
+            while (!server.hasStopped() && !server.hasStarted && server.getRunningThread().isAlive()) {
+                                                  ^
+  Symbol: Variable hasStarted
+  Ort: Variable server von Typ MinecraftServer
+C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\minecraft\java\net\minecraft\world\entity\ai\behavior\TransportItemsBetweenContainers.java:393: Fehler: Symbol nicht gefunden
+        return target.blockEntity.equals(level.getBlockEntity(target.pos)) && !isContainerRemoved(target.container); // Paper - validate compound targets
+                                                                                                        ^
+  Symbol: Variable container
+  Ort: Variable target von Typ TransportItemTarget
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API, die zum Entfernen markiert ist.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:removal, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+32 Fehler
+
+> Task :paper-server:compileJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/hunte/IdeaProjects/Tessera/build/sinopia-workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':paper-server:compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  C:\Users\hunte\IdeaProjects\Tessera\build\sinopia-workspace\paper-server\src\main\java\org\bukkit\craftbukkit\CraftServer.java:1265: Fehler: Konstruktor ServerLevel in Klasse ServerLevel kann nicht auf die angegebenen Typen angewendet werden.
+          ServerLevel serverLevel = new ServerLevel(
+                                    ^
+    Erforderlich: MinecraftServer,Executor,LevelStorageSource.LevelStorageAccess,WorldGenSettings,ResourceKey<Level>,LevelStem,List<CustomSpawner>,boolean,ResourceKey<LevelStem>,Environment,ChunkGenerator,BiomeProvider,SavedDataStorage,LoadedWorldData
+3 actionable tasks: 3 executed
+Configuration cache entry stored.
+    Ermittelt:    DedicatedServer,TracingExecutor,LevelStorageSource.LevelStorageAccess,WorldGenSettings,ResourceKey<Level>,LevelStem,boolean,creator.en[...].of(),boolean,ResourceKey<LevelStem>,Environment,ChunkGenerator,BiomeProvider,SavedDataStorage,LoadedWorldData
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+  32 Fehler
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 2m 57s

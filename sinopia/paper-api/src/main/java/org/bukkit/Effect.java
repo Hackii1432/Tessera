@@ -14,6 +14,14 @@ import org.jetbrains.annotations.Nullable;
  * A list of effects that the server is able to send to players.
  */
 public enum Effect {
+    /** An icicle landing. */
+    ICICLE_LAND(1055, Type.SOUND),
+    /** A zombie converting to a frostbite. */
+    ZOMBIE_CONVERTED_TO_FROSTBITE(1056, Type.SOUND),
+    /** A frostbite converting to a zombie. */
+    FROSTBITE_CONVERTED_TO_ZOMBIE(1057, Type.SOUND),
+    /** A drowned converting to a zombie. */
+    DROWNED_CONVERTED_TO_ZOMBIE(1058, Type.SOUND),
     /**
      * Sound when a dispenser interaction succeeded.
      */

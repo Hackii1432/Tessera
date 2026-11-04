@@ -100,10 +100,10 @@ index ffa813ad111f05716c658e3a66a9eeb9b70c5e4c..67cae76e0f9a7a6a67f4af218435f396
 +    // Tessera end - fence the complete phase
  }
 diff --git a/net/minecraft/world/level/dimension/end/EnderDragonFight.java b/net/minecraft/world/level/dimension/end/EnderDragonFight.java
-index 321bf3f123ed47560f6a02f2047cc69a34206d45..725b8996d9303b2ce1685d6459d37f84b357c485 100644
+index 6a4883f60fdc8a641c9ec814be93c05177d14bdd..b8da101c7496ff024bdd9499481e6cea31dc5289 100644
 --- a/net/minecraft/world/level/dimension/end/EnderDragonFight.java
 +++ b/net/minecraft/world/level/dimension/end/EnderDragonFight.java
-@@ -105,6 +105,7 @@ public class EnderDragonFight extends SavedData {
+@@ -104,6 +104,7 @@ public class EnderDragonFight extends SavedData {
      private int respawnTime;
      public List<EntityReference<EndCrystal>> respawnCrystals;
      public boolean emptyCrystalRespawnAllowed = false; // Paper - explicit API respawn without crystals
@@ -111,7 +111,7 @@ index 321bf3f123ed47560f6a02f2047cc69a34206d45..725b8996d9303b2ce1685d6459d37f84
      public static final Codec<EnderDragonFight> CODEC = RecordCodecBuilder.create(
          i -> i.group(
                  ExtraCodecs.optionalAlwaysPresentFieldOf(Codec.BOOL, "needs_state_scanning", true).forGetter(fight -> fight.needsStateScanning),
-@@ -574,6 +575,22 @@ public class EnderDragonFight extends SavedData {
+@@ -573,6 +574,22 @@ public class EnderDragonFight extends SavedData {
          this.setDirty();
      }
  
@@ -134,7 +134,7 @@ index 321bf3f123ed47560f6a02f2047cc69a34206d45..725b8996d9303b2ce1685d6459d37f84
      public boolean hasPreviouslyKilledDragon() {
          return this.hasPreviouslyKilledDragon;
      }
-@@ -648,6 +665,7 @@ public class EnderDragonFight extends SavedData {
+@@ -647,6 +664,7 @@ public class EnderDragonFight extends SavedData {
              }
  
              this.respawnStage = DragonRespawnStage.START;

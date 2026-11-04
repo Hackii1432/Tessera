@@ -3,8 +3,8 @@ title: "Paper, Folia, Sinopia und Tessera unterscheiden"
 description: "Öffentliche Verträge, Plattformadapter und Grenzen von Binär- sowie Threadkompatibilität."
 navTitle: "Kompatibilität"
 order: 150
-updated: 2026-11-01
-minecraftVersion: "26.3"
+updated: 2026-11-04
+minecraftVersion: "26.4-snapshot-7"
 badge: "Hinweise"
 ---
 
@@ -28,7 +28,11 @@ ihren eigenen zulässigen Threadkontext. Die reine Existenz von Scheduler- oder
 
 ## Versionen und interne Zugriffe
 
-`api-version: '26.3'` ist die Metadatenversion, `26.3.build.024-beta` die aktuelle
+Für den Entwicklungszweig `ver/26.4.x` gelten die zusätzlichen
+[Snapshot-Anpassungen für 26.4](snapshot-26-4.md), insbesondere optionale
+Geräusche, die entfernte alte `BlockSoundGroup`-API und Blockbiome.
+
+`api-version: '26.4'` ist die Metadatenversion, `26.4-snapshot-7.build.002-alpha` die aktuelle
 Tessera-Maven-Version. Beides ersetzt keine Laufzeit-Capability. Sinopia ist in
 demselben Server enthalten; es gibt keinen separaten Sinopia-Plugin-Lader.
 

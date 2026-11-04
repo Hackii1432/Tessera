@@ -9,7 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.dimension.DimensionType;
@@ -36,7 +36,7 @@ class BiomeResolverBackportTest {
     @ValueSource(booleans = {false, true})
     void reusableVanillaProvidersUseNoMutableSamplerCache(boolean worldInfo) throws Exception {
         BiomeSource source = mock(BiomeSource.class);
-        BiomeResolver resolver = mock(BiomeResolver.class);
+        NoiseBiomeResolver resolver = mock(NoiseBiomeResolver.class);
         RandomState random = mock(RandomState.class);
         NoiseBasedChunkGenerator generator = mock(NoiseBasedChunkGenerator.class);
         when(generator.getBiomeSource()).thenReturn(source);
@@ -47,10 +47,14 @@ class BiomeResolverBackportTest {
         when(resolver.getNoiseBiome(anyInt(), anyInt(), anyInt())).thenReturn(plains);
         BiomeProvider provider;
         if (worldInfo) {
+            DimensionType dimension = mock(DimensionType.class);
+            when(dimension.minY()).thenReturn(-64);
+            when(dimension.height()).thenReturn(384);
             try (var factory = mockStatic(RandomState.class)) {
-                factory.when(() -> RandomState.create(any(), anyLong(), any())).thenReturn(random);
+                factory.when(() -> RandomState.createForGenerator(any(), eq(42L), same(generator),
+                    argThat(height -> height.getMinY() == -64 && height.getHeight() == 384))).thenReturn(random);
                 provider = new CraftWorldInfo("test", NamespacedKey.minecraft("overworld"), 42L,
-                    FeatureFlags.REGISTRY.allFlags(), World.Environment.NORMAL, mock(DimensionType.class),
+                    FeatureFlags.REGISTRY.allFlags(), World.Environment.NORMAL, dimension,
                     generator, RegistryHelper.registryAccess(), UUID.randomUUID()).vanillaBiomeProvider();
             }
         } else {

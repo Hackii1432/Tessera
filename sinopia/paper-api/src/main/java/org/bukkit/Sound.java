@@ -3634,8 +3634,6 @@ public interface Sound extends OldEnum<Sound>, Keyed, net.kyori.adventure.sound.
 
     Sound EVENT_RAID_HORN = getSound("event.raid.horn");
 
-    Sound INTENTIONALLY_EMPTY = getSound("intentionally_empty");
-
     Sound ITEM_ARMOR_EQUIP_CHAIN = getSound("item.armor.equip_chain");
 
     Sound ITEM_ARMOR_EQUIP_COPPER = getSound("item.armor.equip_copper");
@@ -4005,6 +4003,122 @@ public interface Sound extends OldEnum<Sound>, Keyed, net.kyori.adventure.sound.
     Sound WEATHER_RAIN = getSound("weather.rain");
 
     Sound WEATHER_RAIN_ABOVE = getSound("weather.rain.above");
+    Sound BLOCK_BLUE_ICE_BREAK = getSound("block.blue_ice.break");
+
+    Sound BLOCK_BLUE_ICE_FALL = getSound("block.blue_ice.fall");
+
+    Sound BLOCK_BLUE_ICE_HIT = getSound("block.blue_ice.hit");
+
+    Sound BLOCK_BLUE_ICE_PLACE = getSound("block.blue_ice.place");
+
+    Sound BLOCK_BLUE_ICE_STEP = getSound("block.blue_ice.step");
+
+    Sound BLOCK_BRITTLE_ICE_BREAK = getSound("block.brittle_ice.break");
+
+    Sound BLOCK_BRITTLE_ICE_CRACK = getSound("block.brittle_ice.crack");
+
+    Sound BLOCK_BRITTLE_ICE_FALL = getSound("block.brittle_ice.fall");
+
+    Sound BLOCK_BRITTLE_ICE_HIT = getSound("block.brittle_ice.hit");
+
+    Sound BLOCK_BRITTLE_ICE_PLACE = getSound("block.brittle_ice.place");
+
+    Sound BLOCK_BRITTLE_ICE_STEP = getSound("block.brittle_ice.step");
+
+    Sound BLOCK_FROSTED_ICE_BREAK = getSound("block.frosted_ice.break");
+
+    Sound BLOCK_FROSTED_ICE_FALL = getSound("block.frosted_ice.fall");
+
+    Sound BLOCK_FROSTED_ICE_HIT = getSound("block.frosted_ice.hit");
+
+    Sound BLOCK_FROSTED_ICE_PLACE = getSound("block.frosted_ice.place");
+
+    Sound BLOCK_FROSTED_ICE_STEP = getSound("block.frosted_ice.step");
+
+    Sound BLOCK_ICE_AMBIENT = getSound("block.ice.ambient");
+
+    Sound BLOCK_ICE_BREAK = getSound("block.ice.break");
+
+    Sound BLOCK_ICE_FALL = getSound("block.ice.fall");
+
+    Sound BLOCK_ICE_HIT = getSound("block.ice.hit");
+
+    Sound BLOCK_ICE_PLACE = getSound("block.ice.place");
+
+    Sound BLOCK_ICE_STEP = getSound("block.ice.step");
+
+    Sound BLOCK_ICE_CRYSTAL_BREAK = getSound("block.ice_crystal.break");
+
+    Sound BLOCK_ICE_CRYSTAL_FALL = getSound("block.ice_crystal.fall");
+
+    Sound BLOCK_ICE_CRYSTAL_HIT = getSound("block.ice_crystal.hit");
+
+    Sound BLOCK_ICE_CRYSTAL_PLACE = getSound("block.ice_crystal.place");
+
+    Sound BLOCK_ICE_CRYSTAL_STEP = getSound("block.ice_crystal.step");
+
+    Sound BLOCK_ICICLE_BREAK = getSound("block.icicle.break");
+
+    Sound BLOCK_ICICLE_FALL = getSound("block.icicle.fall");
+
+    Sound BLOCK_ICICLE_HIT = getSound("block.icicle.hit");
+
+    Sound BLOCK_ICICLE_LAND = getSound("block.icicle.land");
+
+    Sound BLOCK_ICICLE_PLACE = getSound("block.icicle.place");
+
+    Sound BLOCK_ICICLE_STEP = getSound("block.icicle.step");
+
+    Sound BLOCK_PACKED_ICE_BREAK = getSound("block.packed_ice.break");
+
+    Sound BLOCK_PACKED_ICE_FALL = getSound("block.packed_ice.fall");
+
+    Sound BLOCK_PACKED_ICE_HIT = getSound("block.packed_ice.hit");
+
+    Sound BLOCK_PACKED_ICE_PLACE = getSound("block.packed_ice.place");
+
+    Sound BLOCK_PACKED_ICE_STEP = getSound("block.packed_ice.step");
+
+    Sound ENTITY_CHICKEN_PICKY_STEP = getSound("entity.chicken_picky.step");
+
+    Sound ENTITY_DROWNED_CONVERTED_TO_ZOMBIE = getSound("entity.drowned.converted_to_zombie");
+
+    Sound ENTITY_FROSTBITE_AMBIENT = getSound("entity.frostbite.ambient");
+
+    Sound ENTITY_FROSTBITE_CONVERTED_TO_ZOMBIE = getSound("entity.frostbite.converted_to_zombie");
+
+    Sound ENTITY_FROSTBITE_DEATH = getSound("entity.frostbite.death");
+
+    Sound ENTITY_FROSTBITE_HURT = getSound("entity.frostbite.hurt");
+
+    Sound ENTITY_FROSTBITE_STEP = getSound("entity.frostbite.step");
+
+    Sound ENTITY_ICE_BALL_BREAK = getSound("entity.ice_ball.break");
+
+    Sound ENTITY_ICE_BALL_THROW = getSound("entity.ice_ball.throw");
+
+    Sound ENTITY_ZOMBIE_CONVERTED_TO_FROSTBITE = getSound("entity.zombie.converted_to_frostbite");
+
+    Sound ENTITY_ZOMBIE_NAUTILUS_RIDING = getSound("entity.zombie_nautilus.riding");
+
+    Sound EVENT_MOB_EFFECT_FREEZING = getSound("event.mob_effect.freezing");
+
+    Sound BLOCK_CHISELED_SOULSHALE_BREAK = getSound("block.chiseled_soulshale.break");
+
+    Sound BLOCK_CHISELED_SOULSHALE_FALL = getSound("block.chiseled_soulshale.fall");
+
+    Sound BLOCK_CHISELED_SOULSHALE_HIT = getSound("block.chiseled_soulshale.hit");
+
+    Sound BLOCK_CHISELED_SOULSHALE_PLACE = getSound("block.chiseled_soulshale.place");
+
+    Sound BLOCK_CHISELED_SOULSHALE_STEP = getSound("block.chiseled_soulshale.step");
+
+    Sound BLOCK_ICE_CRYSTAL_AMBIENT = getSound("block.ice_crystal.ambient");
+
+    Sound ENTITY_PARROT_IMITATE_FROSTBITE = getSound("entity.parrot.imitate.frostbite");
+
+    Sound MUSIC_DISC_FLURRY = getSound("music_disc.flurry");
+
     // End generate - Sound
 
     @NotNull

@@ -1,3 +1,4 @@
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -18,7 +19,7 @@ const reservation=net.createServer(); await new Promise(resolve=>reservation.lis
 const port=reservation.address().port; await new Promise(resolve=>reservation.close(resolve));
 const flat=JSON.stringify({biome:'minecraft:plains',lakes:false,features:false,structure_overrides:[],
  layers:[{block:'minecraft:bedrock',height:1},{block:'minecraft:dirt',height:2},{block:'minecraft:grass_block',height:1}]});
-writeFileSync(path.join(work,'server.properties'), 'server-ip=127.0.0.1\nserver-port='+port+'\nonline-mode=false\nenforce-secure-profile=false\nwhite-list=false\ngamemode=survival\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings='+flat+'\nallow-flight=true\n');
+writeFileSync(path.join(work,'server.properties'), 'server-ip=127.0.0.1\nserver-port='+port+'\nonline-mode=false\nenforce-secure-profile=false\nwhite-list=false\ngamemode=survival\nnetwork-compression-threshold=256\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings='+flat+'\nallow-flight=true\n');
 writeFileSync(path.join(work,'config/paper-global.yml'),'_version: 31\nthreaded-regions:\n  threads: 4\n');
 writeFileSync(path.join(work,'config/paper-world-defaults.yml'),'_version: 31\nchunks:\n  delay-chunk-unloads-by: 0s\n');
 function offlineUUID(name) {
@@ -27,10 +28,7 @@ function offlineUUID(name) {
 }
 writeFileSync(path.join(work,'ops.json'),JSON.stringify(['DebugAlpha','DebugBeta'].map(name=>({name,uuid:offlineUUID(name),level:4,bypassesPlayerLimit:false}))));
 copyFileSync(path.join(repo,'test-plugin/build/libs/tessera-runtime-world-smoke.jar'),path.join(work,'plugins/smoke.jar'));
-const vanilla=path.join(repo,'folia-server/.gradle/caches/paperweight/taskCache/downloadServerJar.jar');
-if (existsSync(vanilla) && createHash('sha256').update(readFileSync(vanilla)).digest('hex')==='d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64') {
- mkdirSync(path.join(work,'cache')); copyFileSync(vanilla,path.join(work,'cache/mojang_26.3.jar'));
-}
+copyBootstrapCache(repo, work);
 console.log('DEBUG_FIXTURE',work,'PORT',port,'SHA256',sha256);
 const child=spawn(java,['-XX:ActiveProcessorCount=4','-Xms512M','-Xmx3G','-jar',jar,'--nogui'],
  {cwd:work,windowsHide:true,env:{...process.env,TESSERA_SMOKE_MODE:'debug-ownership'},stdio:['pipe','pipe','pipe']});

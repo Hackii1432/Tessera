@@ -6,10 +6,10 @@ Subject: [PATCH] Keep distant block break aborts region owned
 Adapt Paper a8210fd to the Folia packet admission path. Keep the existing eight-chunk ownership margin, never load chunks, reject stale world/player ownership, and check the previous destruction position before touching it.
 
 diff --git a/net/minecraft/server/level/ServerPlayerGameMode.java b/net/minecraft/server/level/ServerPlayerGameMode.java
-index 136689a60336d4a39e1c6abc064147426820dcf1..d58dc498570d59e0789db2566e79346fd49c8f0c 100644
+index a7715a4eb9f8b29d23a1f549f23a0d73741e0dc6..9bb317f7580610dfdebdf303081ae92fdaa16da5 100644
 --- a/net/minecraft/server/level/ServerPlayerGameMode.java
 +++ b/net/minecraft/server/level/ServerPlayerGameMode.java
-@@ -189,9 +189,24 @@ public class ServerPlayerGameMode {
+@@ -191,9 +191,24 @@ public class ServerPlayerGameMode {
          }
      }
  
@@ -34,7 +34,7 @@ index 136689a60336d4a39e1c6abc064147426820dcf1..d58dc498570d59e0789db2566e79346f
          if (!this.player.isWithinBlockInteractionRange(pos, 1.0)) {
              if (this.player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()) >= Level.SHORT_PARTICLE_CLIP_RANGE * Level.SHORT_PARTICLE_CLIP_RANGE) return; // Paper - Don't notify if unreasonably far away
              if (this.isDestroyingBlock && action == ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK) {
-@@ -334,7 +349,8 @@ public class ServerPlayerGameMode {
+@@ -336,7 +351,8 @@ public class ServerPlayerGameMode {
          // Paper start - Don't allow digging into unloaded chunks
          if (!Objects.equals(this.destroyPos, pos) && !BlockPos.ZERO.equals(this.destroyPos)) { // Paper
              ServerPlayerGameMode.LOGGER.debug("Mismatch in destroy block pos: {} {}", this.destroyPos, pos); // CraftBukkit - SPIGOT-5457 sent by client when interact event cancelled
@@ -45,10 +45,10 @@ index 136689a60336d4a39e1c6abc064147426820dcf1..d58dc498570d59e0789db2566e79346f
              this.level.destroyBlockProgress(this.player.getId(), this.destroyPos, -1);
              this.debugLogging(pos, true, sequence, "aborted mismatched destroying");
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 1be76c03cb7390a0e8fa444ebe90e132d4a0c966..65f49beaf41b94aa37b88fda260c860eda5efc4d 100644
+index 58d9172ae13a7860845b1ed7572f912cb39fd0aa..e8a4f637fe74f195c9c32977a44bf9bd63d2bc77 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2114,7 +2114,7 @@ public class ServerGamePacketListenerImpl
+@@ -2115,7 +2115,7 @@ public class ServerGamePacketListenerImpl
                  case ABORT_DESTROY_BLOCK:
                  case STOP_DESTROY_BLOCK:
                      // Paper start - Don't allow digging into unloaded chunks

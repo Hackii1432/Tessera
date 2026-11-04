@@ -5,7 +5,7 @@ Subject: [PATCH] Drain and seal runtime snapshots on region owners
 
 
 diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
-index ef62b14b440a99f16a9d300c37e76958a036c0c8..1aedc6584aca920f49bd9c10dd6378bfb17b238b 100644
+index bb0a31be3b6ae48c63f0428cfb7af165026f15ae..76cfa9e7d3b2c73b7523e9d68a5291a7b577331d 100644
 --- a/io/papermc/paper/threadedregions/RegionizedServer.java
 +++ b/io/papermc/paper/threadedregions/RegionizedServer.java
 @@ -170,7 +170,7 @@ public final class RegionizedServer {
@@ -165,7 +165,7 @@ index e4e45fcea06f18fb6fac93cc96634efba86c1d6e..80208563fcf318869265924f31b77b9e
          }
      }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 77292a0aebf8def5c5f7d9c04ef6203898623381..7ff67e34f8e92ae3ad0f091af611cf7386d577e5 100644
+index 34a1e9ec0c4253ea818559a3f424ee096921ccae..e83ef671c1623a1e91297796918fc6068c254086 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -739,6 +739,9 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -191,10 +191,10 @@ index 77292a0aebf8def5c5f7d9c04ef6203898623381..7ff67e34f8e92ae3ad0f091af611cf73
              || state == RuntimeLifecycleState.INITIALIZING
              || state == RuntimeLifecycleState.QUIESCING;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 35ce89c6c9e98d0b8bc30ba32cf9af3e1586cbb7..af66fd0c9fe39063f6a02cab93efe327c56282b9 100644
+index d13011887a1cd9999db96fbbfc8bb55112de49a7..dc3ecc236c38add65a4617aa283927222bcae19b 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -510,7 +510,13 @@ public abstract class PlayerList {
+@@ -509,7 +509,13 @@ public abstract class PlayerList {
       */
      public void tessera$savePlayerSnapshot(final ServerPlayer player) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(player, "Cannot snapshot player data off the owning region");
@@ -210,7 +210,7 @@ index 35ce89c6c9e98d0b8bc30ba32cf9af3e1586cbb7..af66fd0c9fe39063f6a02cab93efe327
      // Tessera end - fresh runtime world group snapshots
  
 diff --git a/net/minecraft/stats/ServerStatsCounter.java b/net/minecraft/stats/ServerStatsCounter.java
-index f5beb001b938072e78c0ead7e0ad0499784ed1cf..d2348dd9372add094bbcf0f41d33006d33c86d33 100644
+index cb7161f532af532d2c0aafd6534b4b095891d609..a400b27736c0e81bb70c3cd911469cb379eb812e 100644
 --- a/net/minecraft/stats/ServerStatsCounter.java
 +++ b/net/minecraft/stats/ServerStatsCounter.java
 @@ -89,6 +89,10 @@ public class ServerStatsCounter extends StatsCounter {

@@ -19,7 +19,7 @@ index 2253e1e2b51c9f166f0bd5ac8212537b8e4f687f..e36639f38a33f5f6f713994265fef8db
              }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 507fa15a9b546504c1a820fa545bc60c775e11b0..f2ba7964e6aba9c720a36da89453ce875c8b550a 100644
+index f4edf490f5d9209e99b88e51100a93509c15d440..73ca6f3e0651a3add982e77fa4bd2cf28c146b5f 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -904,7 +904,11 @@ public class ServerGamePacketListenerImpl
@@ -35,10 +35,10 @@ index 507fa15a9b546504c1a820fa545bc60c775e11b0..f2ba7964e6aba9c720a36da89453ce87
      }
  
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 64aa8902694ba9b0969ebbda20ae791ba37d7d4b..17c96bd4e852aeae24393e4b306a510d369d1586 100644
+index a8985a1c6de3556f4332de04e6c79cef44a1035f..ca8dc920495006e6cabd0ebca596d653c291ff48 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -3913,11 +3913,12 @@ public abstract class Entity
+@@ -3921,11 +3921,12 @@ public abstract class Entity
          int newAmount = supply;
          // Suppress during worldgen
          if (this.valid && org.bukkit.event.entity.EntityAirChangeEvent.getHandlerList().hasListeners() && this.getAirSupply() != supply) {
@@ -53,10 +53,10 @@ index 64aa8902694ba9b0969ebbda20ae791ba37d7d4b..17c96bd4e852aeae24393e4b306a510d
          }
  
 diff --git a/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java b/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
-index 2cb4ad2199c4ab2f3243d738ccd69c10febc80d0..38796f1ef2e28c5eceb7bfb233a4bfa89656c34a 100644
+index f84906b329916cdfd5493c40c43dbeaa47f107bb..4bde68051f940bad12aba1af46d7cecdba5be199 100644
 --- a/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
 +++ b/net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers.java
-@@ -534,6 +534,7 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
+@@ -546,6 +546,7 @@ public class TransportItemsBetweenContainers extends Behavior<PathfinderMob> {
          final Level ownerLevel = body.level();
          sortEvent.callEvent();
          if (body.isRemoved() || body.level() != ownerLevel || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(body)) return false;

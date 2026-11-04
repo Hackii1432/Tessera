@@ -115,10 +115,10 @@ index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224a
          boolean result = false;
          AdvancementProgress progress = this.getOrStartProgress(holder);
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a8a449d1f 100644
+index 58da1516e415889651483b522b2eb29a3d7b4d18..499ce10f42a70beb07d04fe8abcb7d48e2800650 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -492,14 +492,20 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -496,14 +496,20 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      // Paper end - rewrite chunk system
  
      public ServerPlayer(final MinecraftServer server, final ServerLevel level, final GameProfile gameProfile, final ClientInformation clientInformation) {
@@ -141,7 +141,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
          this.updateOptionsNoEvents(clientInformation); // Paper - don't call options events on login
          this.object = null;
          // CraftBukkit start
-@@ -510,6 +516,59 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -514,6 +520,59 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          // CraftBukkit end
      }
  
@@ -201,7 +201,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
      // Folia start - region threading
      private static final int SPAWN_RADIUS_SELECTION_SEARCH = 5;
  
-@@ -687,6 +746,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -730,6 +789,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      // Paper start - Expand PlayerGameModeChangeEvent
      private void loadGameTypes(ValueInput input) {
@@ -213,7 +213,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
          if (this.server.getForcedGameType() != null && this.server.getForcedGameType() != readPlayerMode(input, "playerGameType")) {
              if (new org.bukkit.event.player.PlayerGameModeChangeEvent(this.getBukkitEntity(), org.bukkit.GameMode.getByValue(this.server.getDefaultGameType().getId()), org.bukkit.event.player.PlayerGameModeChangeEvent.Cause.DEFAULT_GAMEMODE, null).callEvent()) {
                  this.gameMode.setGameModeForPlayer(this.server.getForcedGameType(), GameType.DEFAULT_MODE);
-@@ -820,55 +884,115 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -863,55 +927,115 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      public void loadAndSpawnEnderPearls(final ValueInput playerInput) {
@@ -348,7 +348,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
          )) {
              return;
          }
-@@ -877,10 +1001,23 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -920,10 +1044,23 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          if (existing instanceof ThrownEnderpearl existingEnderPearl) {
              // The saved player copy raced an already-active world copy. Keep
              // exactly one entity and reconnect that copy to the current player.
@@ -375,7 +375,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
          }
      }
      // Tessera end - restore vanilla ender pearl ownership
-@@ -949,6 +1086,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -996,6 +1133,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      @Override
      public void tick() {
@@ -386,7 +386,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
          // CraftBukkit start
          if (this.joining) {
              this.joining = false;
-@@ -1044,6 +1185,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1091,6 +1232,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      public void doTick() {
@@ -395,7 +395,7 @@ index 74dceb17b5829affecb5feeb11687964bd170ba5..7c7e5ef429170ec9bc8218a8574e574a
              if (this.valid && (!this.isSpectator() || !this.touchingUnloadedChunk())) { // Paper - don't tick dead players that are not in the world currently (pending respawn)
                  super.tick();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index ec83bd835e22a08f4a9adfbcbe3ee365afa01616..5c30d09c0d075e401e753714b134ddffa55683fa 100644
+index c4edc9a9e0d124b7ba3ac3cf46782c03d85d9857..0f8b025af83e9ec83c58171185cabecca4d032a9 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -296,6 +296,27 @@ public class ServerGamePacketListenerImpl
@@ -467,7 +467,7 @@ index ec83bd835e22a08f4a9adfbcbe3ee365afa01616..5c30d09c0d075e401e753714b134ddff
          }
      }
  
-@@ -2024,6 +2063,8 @@ public class ServerGamePacketListenerImpl
+@@ -2025,6 +2064,8 @@ public class ServerGamePacketListenerImpl
          this.justTeleported = true;
          // CraftBukkit end
          this.awaitingTeleportTime = this.tickCount;
@@ -476,7 +476,7 @@ index ec83bd835e22a08f4a9adfbcbe3ee365afa01616..5c30d09c0d075e401e753714b134ddff
          if (++this.awaitingTeleport == Integer.MAX_VALUE) {
              this.awaitingTeleport = 0;
          }
-@@ -2038,6 +2079,7 @@ public class ServerGamePacketListenerImpl
+@@ -2039,6 +2080,7 @@ public class ServerGamePacketListenerImpl
          this.lastXRot = this.player.getXRot();
          // CraftBukkit end
          this.send(ClientboundPlayerPositionPacket.of(this.awaitingTeleport, destination, relatives));
@@ -484,7 +484,7 @@ index ec83bd835e22a08f4a9adfbcbe3ee365afa01616..5c30d09c0d075e401e753714b134ddff
      }
  
      @Override
-@@ -2376,6 +2418,7 @@ public class ServerGamePacketListenerImpl
+@@ -2377,6 +2419,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void onDisconnect(final DisconnectionDetails details) {
@@ -598,10 +598,10 @@ index 9fad06eda81b4c2c1889a9cfa7a6948e7ee01862..62b4c7c73c789f362e0f7d53daac82b1
                  });
                  return player;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index af66fd0c9fe39063f6a02cab93efe327c56282b9..d56af56703cad06220dc6438f0fd5df65199b18e 100644
+index dc3ecc236c38add65a4617aa283927222bcae19b..4ec6e4ac9769910fd14c68f2d254f80ef213ecd9 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -488,6 +488,15 @@ public abstract class PlayerList {
+@@ -487,6 +487,15 @@ public abstract class PlayerList {
      }
  
      protected void save(final ServerPlayer player) {
@@ -617,7 +617,7 @@ index af66fd0c9fe39063f6a02cab93efe327c56282b9..d56af56703cad06220dc6438f0fd5df6
          if (!player.getBukkitEntity().isPersistent()) return; // CraftBukkit
          player.lastSave = System.nanoTime(); // Folia - region threading - changed to nanoTime tracking
          this.playerIo.save(player);
-@@ -509,6 +518,15 @@ public abstract class PlayerList {
+@@ -508,6 +517,15 @@ public abstract class PlayerList {
       * transferred entity scheduler, which supplies the current live handle.
       */
      public void tessera$savePlayerSnapshot(final ServerPlayer player) {
@@ -633,7 +633,7 @@ index af66fd0c9fe39063f6a02cab93efe327c56282b9..d56af56703cad06220dc6438f0fd5df6
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(player, "Cannot snapshot player data off the owning region");
          if (!player.getBukkitEntity().isPersistent()) return;
          player.lastSave = System.nanoTime();
-@@ -1297,8 +1315,11 @@ public abstract class PlayerList {
+@@ -1296,8 +1314,11 @@ public abstract class PlayerList {
          }
      }
      public ServerStatsCounter getPlayerStats(final GameProfile gameProfile) {
@@ -646,7 +646,7 @@ index af66fd0c9fe39063f6a02cab93efe327c56282b9..d56af56703cad06220dc6438f0fd5df6
      // CraftBukkit end
  
 diff --git a/net/minecraft/stats/ServerStatsCounter.java b/net/minecraft/stats/ServerStatsCounter.java
-index d2348dd9372add094bbcf0f41d33006d33c86d33..4e353f89d05be262890f3944f160ccfacee234ab 100644
+index a400b27736c0e81bb70c3cd911469cb379eb812e..f7dced934ad1c98855b8390eae80675835090e0a 100644
 --- a/net/minecraft/stats/ServerStatsCounter.java
 +++ b/net/minecraft/stats/ServerStatsCounter.java
 @@ -50,6 +50,7 @@ public class ServerStatsCounter extends StatsCounter {
@@ -654,7 +654,7 @@ index d2348dd9372add094bbcf0f41d33006d33c86d33..4e353f89d05be262890f3944f160ccfa
          }, map -> map.entrySet().stream().collect(Collectors.groupingBy(entry -> entry.getKey().getType(), Util.toMap())));
      private final Path file;
 +    public long tessera$playerStoreGeneration;
-     private final Set<Stat<?>> dirty = Sets.newHashSet();
+     private final Set<Stat<?>> dirty = new HashSet<>();
  
      private static <T> Codec<Map<Stat<?>, Integer>> createTypedStatsCodec(final StatType<T> type) {
 @@ -65,6 +66,8 @@ public class ServerStatsCounter extends StatsCounter {
@@ -691,7 +691,7 @@ index d2348dd9372add094bbcf0f41d33006d33c86d33..4e353f89d05be262890f3944f160ccfa
          if (org.spigotmc.SpigotConfig.disableStatSaving) return; // Spigot
          try {
              FileUtil.createDirectoriesSafe(this.file.getParent());
-@@ -144,6 +158,23 @@ public class ServerStatsCounter extends StatsCounter {
+@@ -138,6 +152,23 @@ public class ServerStatsCounter extends StatsCounter {
          this.dirty.addAll(this.stats.keySet());
      }
  

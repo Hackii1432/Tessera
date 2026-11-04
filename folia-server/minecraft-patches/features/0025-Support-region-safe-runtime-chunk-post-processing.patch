@@ -5,10 +5,10 @@ Subject: [PATCH] Support region-safe runtime chunk post-processing
 
 
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index 8734c7705c4e62fd6e3cf4dc29b6b38325bcfecd..ae3abdd03909b0a82bcd142cb3e2cfb35f763c17 100644
+index 3532235c094d4c915729cbd30e90c62444bb9118..3eb67992bad2d2fb87d7741bc84922cfb0172b4e 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -11,6 +11,8 @@ import java.util.Collections;
+@@ -11,6 +11,8 @@ import java.util.HashMap;
  import java.util.List;
  import java.util.Map;
  import java.util.Map.Entry;
@@ -30,7 +30,7 @@ index 8734c7705c4e62fd6e3cf4dc29b6b38325bcfecd..ae3abdd03909b0a82bcd142cb3e2cfb3
      private ca.spottedleaf.moonrise.patches.chunk_system.scheduling.NewChunkHolder chunkAndHolder;
  
      @Override
-@@ -765,34 +773,156 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -751,34 +759,156 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
          return this.blockEntities;
      }
  

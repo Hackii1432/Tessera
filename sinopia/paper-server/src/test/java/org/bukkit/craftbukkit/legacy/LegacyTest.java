@@ -48,6 +48,8 @@ public class LegacyTest {
             Material.SMOOTH_QUARTZ_SLAB, Material.SMOOTH_QUARTZ_STAIRS, Material.SMOOTH_RED_SANDSTONE_SLAB, Material.SMOOTH_RED_SANDSTONE_STAIRS, Material.SMOOTH_SANDSTONE_SLAB, Material.SMOOTH_SANDSTONE_STAIRS, Material.STONE_SLAB, Material.SPRUCE_SIGN,
             Material.SPRUCE_WALL_SIGN, Material.STONECUTTER, Material.STONE_BRICK_WALL, Material.STONE_STAIRS, Material.SUSPICIOUS_STEW, Material.SWEET_BERRIES, Material.SWEET_BERRY_BUSH, Material.WHITE_DYE, Material.WITHER_ROSE, Material.YELLOW_DYE,
             Material.COMPOSTER, Material.TRADER_LLAMA_SPAWN_EGG, Material.WANDERING_TRADER_SPAWN_EGG, Material.FOX_SPAWN_EGG, Material.LEATHER_HORSE_ARMOR, Material.GLOBE_BANNER_PATTERN, Material.CUT_RED_SANDSTONE_SLAB, Material.CUT_SANDSTONE_SLAB,
+            // 26.4 snapshots 6 and 7: no legacy numeric IDs.
+            Material.CALCITE_PILLAR, Material.CALCITE_SLAB, Material.CALCITE_STAIRS, Material.CALCITE_WALL, Material.CHISELED_SOULSHALE, Material.MUSIC_DISC_FLURRY, Material.POLISHED_CALCITE, Material.POLISHED_CALCITE_BRICK_SLAB, Material.POLISHED_CALCITE_BRICK_STAIRS, Material.POLISHED_CALCITE_BRICK_WALL, Material.POLISHED_CALCITE_BRICKS, Material.POLISHED_CALCITE_SLAB, Material.POLISHED_CALCITE_STAIRS, Material.POLISHED_CALCITE_WALL, Material.SNOW_BRICK_SLAB, Material.SNOW_BRICK_STAIRS, Material.SNOW_BRICK_WALL, Material.SNOW_BRICKS,
             // 1.15
             Material.BEEHIVE, Material.BEE_NEST, Material.BEE_SPAWN_EGG, Material.HONEYCOMB, Material.HONEYCOMB_BLOCK, Material.HONEY_BLOCK, Material.HONEY_BOTTLE,
             // 1.16
@@ -177,6 +179,9 @@ public class LegacyTest {
             Material.PURPLE_CONCRETE_SLAB, Material.PURPLE_CONCRETE_STAIRS, Material.PURPLE_WOOL_SLAB, Material.PURPLE_WOOL_STAIRS, Material.RED_CONCRETE_SLAB, Material.RED_CONCRETE_STAIRS, Material.RED_POPLAR_LEAVES, Material.RED_SHRUB, Material.RED_WOOL_SLAB, Material.RED_WOOL_STAIRS,
             Material.SHELF_MUSHROOM, Material.STRAW_BED, Material.STRIPPED_POPLAR_LOG, Material.STRIPPED_POPLAR_WOOD, Material.WHITE_CONCRETE_SLAB, Material.WHITE_CONCRETE_STAIRS, Material.WHITE_WOOL_SLAB, Material.WHITE_WOOL_STAIRS, Material.YELLOW_CONCRETE_SLAB, Material.YELLOW_CONCRETE_STAIRS,
             Material.YELLOW_POPLAR_LEAVES, Material.YELLOW_WOOL_SLAB, Material.YELLOW_WOOL_STAIRS,
+            // 26.4: these materials have no representation in the pre-flattening registry.
+            Material.BRITTLE_ICE, Material.CHISELED_PACKED_ICE, Material.PACKED_ICE_BRICK_WALL, Material.PACKED_ICE_BRICK_SLAB, Material.PACKED_ICE_BRICKS, Material.PACKED_ICE_BRICK_STAIRS,
+            Material.ICICLE, Material.ICE_CRYSTAL, Material.FROSTBITE_SPAWN_EGG, Material.ICE_BALL,
             //
             Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
 
@@ -203,6 +208,14 @@ public class LegacyTest {
         }
 
         assertEquals(Material.LEGACY_AIR, CraftLegacy.toLegacy(Material.AIR), "Could not toLegacy Air");
+    }
+
+    @Test
+    public void snapshotMaterialsHaveNoLegacyRepresentation() {
+        for (Material material : new Material[]{Material.BRITTLE_ICE, Material.CHISELED_PACKED_ICE, Material.PACKED_ICE_BRICK_WALL, Material.PACKED_ICE_BRICK_SLAB, Material.PACKED_ICE_BRICKS, Material.PACKED_ICE_BRICK_STAIRS,
+                Material.ICICLE, Material.ICE_CRYSTAL, Material.FROSTBITE_SPAWN_EGG, Material.ICE_BALL}) {
+            assertEquals(Material.LEGACY_AIR, CraftLegacy.toLegacyData(material).getItemType(), "Unexpected legacy mapping for " + material);
+        }
     }
 
     @Test

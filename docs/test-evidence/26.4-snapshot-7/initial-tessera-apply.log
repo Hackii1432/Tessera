@@ -1,0 +1,216 @@
+Calculating task graph as configuration cache cannot be reused because an input to task ':buildSrc:compileJava' has changed.
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :prepareSinopia
+Sinopia snapshot: 24ab1de51e2263be51f71177ca5511d2d3e37413
+
+> Task :checkoutPaperRepo
+> Task :filterPaperCheckstyleConfigFromPaper
+
+> Task :applyPaperCheckstyleConfigFilePatches
+Applied 0 patches
+
+> Task :applyPaperCheckstyleConfigFeaturePatches
+> Task :applyPaperCheckstyleConfigPatches
+> Task :filterPaperCheckstyleFromPaper
+
+> Task :applyPaperCheckstyleFilePatches
+Applied 0 patches
+
+> Task :applyPaperCheckstyleFeaturePatches
+> Task :applyPaperCheckstylePatches
+> Task :applyPaperSingleFilePatches
+> Task :filterPaperApiFromPaper
+> Task :applyPaperApiFilePatches
+Applied 0 patches
+
+> Task :applyPaperApiFeaturePatches
+> Task :applyPaperApiPatches
+> Task :applyPaperPatches
+> Task :Tessera:buildSrc:compileJava UP-TO-DATE
+> Task :Tessera:buildSrc:compileGroovy NO-SOURCE
+> Task :Tessera:buildSrc:processResources NO-SOURCE
+> Task :Tessera:buildSrc:classes UP-TO-DATE
+> Task :Tessera:buildSrc:jar UP-TO-DATE
+
+> Configure project :Tessera
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :Tessera:folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :Tessera:prepareSinopia
+Sinopia snapshot: 24ab1de51e2263be51f71177ca5511d2d3e37413
+
+> Task :Tessera:checkoutPaperRepo
+> Task :Tessera:folia-server:downloadMcManifest
+> Task :Tessera:folia-server:downloadMcVersionManifest
+> Task :Tessera:folia-server:downloadServerJar
+> Task :Tessera:folia-server:extractFromBundler
+
+> Task :Tessera:folia-server:setupMacheResources
+Copy initial sources...
+
+> Task :applyAllPatches
+
+> Task :Tessera:folia-server:setupMacheResources
+Setup git repo...
+
+> Task :Tessera:folia-server:extractMacheResources
+> Task :Tessera:folia-server:applyPaperMinecraftResourcePatches
+Applied 3 patches
+
+> Task :Tessera:folia-server:applyMinecraftResourcePatches
+Applied 0 patches
+
+> Task :Tessera:folia-server:downloadMcLibrariesSources
+> Task :Tessera:folia-server:downloadRuntimeClasspathSources
+> Task :Tessera:folia-server:macheRemapJar
+> Task :Tessera:folia-server:indexLibraryFiles
+
+> Task :Tessera:folia-server:importPaperLibraryFiles
+Importing 15 classes from library sources...
+
+> Task :Tessera:folia-server:macheDecompileJar
+> Task :Tessera:folia-server:collectPaperATsFromPatches
+> Task :Tessera:folia-server:mergePaperATs UP-TO-DATE
+
+> Task :Tessera:folia-server:setupMacheSources
+Copy initial sources...
+Setup git repo...
+Applying mache patches...
+Applied 105 mache patches
+Applying access transformers...
+
+> Task :Tessera:folia-server:extractMacheSources
+> Task :Tessera:folia-server:applyPaperMinecraftSourcePatches
+Applied 931 patches
+
+> Task :Tessera:folia-server:applyPaperMinecraftFilePatches
+> Task :Tessera:folia-server:applyPaperMinecraftFeaturePatches
+
+> Task :Tessera:folia-server:importFoliaLibraryFiles
+Importing 2 classes from library sources...
+
+> Task :Tessera:folia-server:collectFoliaATsFromPatches UP-TO-DATE
+> Task :Tessera:folia-server:mergeFoliaATs UP-TO-DATE
+> Task :Tessera:folia-server:runFoliaSetup
+> Task :Tessera:folia-server:applyMinecraftSourcePatches
+Applied 2 patches
+
+> Task :Tessera:folia-server:applyMinecraftFilePatches
+
+> Task :Tessera:folia-server:applyMinecraftFeaturePatches FAILED
+Applying: Region Threading Base
+Using index info to reconstruct a base tree...
+M	ca/spottedleaf/moonrise/patches/chunk_system/scheduling/ChunkTaskScheduler.java
+M	net/minecraft/gametest/framework/GameTestHelper.java
+M	net/minecraft/server/MinecraftServer.java
+M	net/minecraft/server/commands/EffectCommands.java
+M	net/minecraft/server/commands/FillCommand.java
+M	net/minecraft/server/commands/SetBlockCommand.java
+M	net/minecraft/server/level/ChunkMap.java
+M	net/minecraft/server/level/PlayerSpawnFinder.java
+M	net/minecraft/server/level/ServerChunkCache.java
+M	net/minecraft/server/level/ServerLevel.java
+M	net/minecraft/server/level/ServerPlayer.java
+M	net/minecraft/server/level/ServerPlayerGameMode.java
+M	net/minecraft/server/network/ServerGamePacketListenerImpl.java
+M	net/minecraft/util/SpawnUtil.java
+M	net/minecraft/world/entity/Entity.java
+M	net/minecraft/world/entity/LivingEntity.java
+M	net/minecraft/world/entity/Mob.java
+M	net/minecraft/world/entity/TamableAnimal.java
+M	net/minecraft/world/entity/ai/village/poi/PoiManager.java
+M	net/minecraft/world/entity/animal/bee/Bee.java
+M	net/minecraft/world/entity/animal/happyghast/HappyGhast.java
+M	net/minecraft/world/entity/player/Player.java
+M	net/minecraft/world/entity/projectile/FishingHook.java
+M	net/minecraft/world/entity/projectile/Projectile.java
+M	net/minecraft/world/entity/projectile/ThrowableProjectile.java
+M	net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+M	net/minecraft/world/entity/projectile/hurtingprojectile/AbstractHurtingProjectile.java
+M	net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+M	net/minecraft/world/inventory/AbstractContainerMenu.java
+M	net/minecraft/world/item/ItemStack.java
+M	net/minecraft/world/level/Level.java
+M	net/minecraft/world/level/block/grower/TreeGrower.java
+M	net/minecraft/world/level/chunk/LevelChunk.java
+Falling back to patching base and 3-way merge...
+Auto-merging net/minecraft/world/level/chunk/LevelChunk.java
+Auto-merging net/minecraft/world/level/block/grower/TreeGrower.java
+Auto-merging net/minecraft/world/level/Level.java
+CONFLICT (content): Merge conflict in net/minecraft/world/level/Level.java
+Auto-merging net/minecraft/world/item/ItemStack.java
+Auto-merging net/minecraft/world/inventory/AbstractContainerMenu.java
+Auto-merging net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+Auto-merging net/minecraft/world/entity/projectile/hurtingprojectile/AbstractHurtingProjectile.java
+Auto-merging net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+Auto-merging net/minecraft/world/entity/projectile/ThrowableProjectile.java
+Auto-merging net/minecraft/world/entity/projectile/Projectile.java
+Auto-merging net/minecraft/world/entity/projectile/FishingHook.java
+Auto-merging net/minecraft/world/entity/player/Player.java
+Auto-merging net/minecraft/world/entity/animal/happyghast/HappyGhast.java
+Auto-merging net/minecraft/world/entity/animal/bee/Bee.java
+Auto-merging net/minecraft/world/entity/ai/village/poi/PoiManager.java
+Auto-merging net/minecraft/world/entity/TamableAnimal.java
+Auto-merging net/minecraft/world/entity/Mob.java
+Auto-merging net/minecraft/world/entity/LivingEntity.java
+Auto-merging net/minecraft/world/entity/Entity.java
+Auto-merging net/minecraft/util/SpawnUtil.java
+Auto-merging net/minecraft/server/network/ServerGamePacketListenerImpl.java
+Auto-merging net/minecraft/server/level/ServerPlayerGameMode.java
+Auto-merging net/minecraft/server/level/ServerPlayer.java
+Auto-merging net/minecraft/server/level/ServerLevel.java
+CONFLICT (content): Merge conflict in net/minecraft/server/level/ServerLevel.java
+Auto-merging net/minecraft/server/level/ServerChunkCache.java
+Auto-merging net/minecraft/server/level/PlayerSpawnFinder.java
+Auto-merging net/minecraft/server/level/ChunkMap.java
+CONFLICT (content): Merge conflict in net/minecraft/server/level/ChunkMap.java
+Auto-merging net/minecraft/server/commands/SetBlockCommand.java
+CONFLICT (content): Merge conflict in net/minecraft/server/commands/SetBlockCommand.java
+Auto-merging net/minecraft/server/commands/FillCommand.java
+CONFLICT (content): Merge conflict in net/minecraft/server/commands/FillCommand.java
+Auto-merging net/minecraft/server/commands/EffectCommands.java
+CONFLICT (content): Merge conflict in net/minecraft/server/commands/EffectCommands.java
+Auto-merging net/minecraft/server/MinecraftServer.java
+Auto-merging net/minecraft/gametest/framework/GameTestHelper.java
+Auto-merging ca/spottedleaf/moonrise/patches/chunk_system/scheduling/ChunkTaskScheduler.java
+error: Failed to merge in the changes.
+Patch failed at 0001 Region Threading Base
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+
+***   Please review above details and finish the apply then
+***   save the changes with `./gradlew rebuildPatches`
+
+> Task :applyAllPatches FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':Tessera:folia-server:applyMinecraftFeaturePatches' (registered by plugin 'io.papermc.paperweight.core').
+> io.papermc.paperweight.PaperweightException: Failed to apply patches
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 25m 15s
+15 actionable tasks: 13 executed, 2 up-to-date
+Configuration cache entry stored.

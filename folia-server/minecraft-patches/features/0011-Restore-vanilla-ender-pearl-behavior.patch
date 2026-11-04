@@ -5,7 +5,7 @@ Subject: [PATCH] Restore vanilla ender pearl behavior
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9f47c7e54 100644
+index 1e36f66a8ebc3f8eb4f3f3a35a81a972767b07dc..19baf464e5d2df2c1cc644fcd9ab603c6bd01cf5 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -14,7 +14,6 @@ import com.mojang.serialization.MapCodec;
@@ -21,10 +21,10 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
  import java.util.UUID;
  import java.util.concurrent.CompletableFuture;
 +import java.util.concurrent.ConcurrentHashMap;
+ import java.util.function.BooleanSupplier;
  import java.util.stream.Collectors;
  import net.minecraft.ChatFormatting;
- import net.minecraft.CrashReport;
-@@ -195,6 +195,7 @@ import net.minecraft.world.level.saveddata.maps.MapId;
+@@ -199,6 +199,7 @@ import net.minecraft.world.level.saveddata.maps.MapId;
  import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
  import net.minecraft.world.level.storage.LevelData;
  import net.minecraft.world.level.storage.TagValueInput;
@@ -32,7 +32,7 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
  import net.minecraft.world.level.storage.ValueInput;
  import net.minecraft.world.level.storage.ValueOutput;
  import net.minecraft.world.phys.AABB;
-@@ -279,7 +280,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -283,7 +284,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      private @Nullable BlockPos raidOmenPosition;
      private Vec3 lastKnownClientMovement = Vec3.ZERO;
      private Input lastClientInput = Input.EMPTY;
@@ -46,7 +46,7 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
      private boolean postEffectsDirty = true;
      private long timeEntitySatOnShoulder;
      private CompoundTag shoulderEntityLeft = new CompoundTag();
-@@ -779,14 +785,26 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -822,14 +828,26 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              ValueOutput.ValueOutputList pearlsOutput = playerOutput.childrenList("ender_pearls");
  
              for (ThrownEnderpearl enderPearl : this.enderPearls) {
@@ -79,7 +79,7 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
              }
          }
      }
-@@ -802,15 +820,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -845,15 +863,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              if (pearlLevel != null) {
                  Entity pearl = EntityType.loadEntityRecursive(
                      pearlInput, pearlLevel, EntitySpawnReason.LOAD, net.minecraft.world.entity.EntityProcessor.NOP); // Folia - region threading - delay world add
@@ -99,7 +99,7 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
                  } else {
                      LOGGER.warn("Failed to spawn player ender pearl in level ({}), skipping", pearlLevelKey.get());
                  }
-@@ -820,6 +835,46 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -863,6 +878,46 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          }
      }
  
@@ -146,7 +146,7 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
      public void setExperiencePoints(final int amount) {
          float limit = this.getXpNeededForNextLevel();
          float max = (limit - 1.0F) / limit;
-@@ -3471,11 +3526,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -3521,11 +3576,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      public void registerEnderPearl(final ThrownEnderpearl enderPearl) {
@@ -161,10 +161,10 @@ index 846ca7d20bcf204d50117049adf2aa59a652884b..91771de04caff6bb5922bca2680407a9
  
      public Set<ThrownEnderpearl> getEnderPearls() {
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 012b5f5bd2f988c54518d27b3f18c4d45789a46b..060912ba781d179134512b0ff7c849ceacf8d332 100644
+index e71c4da56bd812b305c017073162672ab5beba12..edc1196126165f38f9e1ab4820e285ca225a929b 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -558,11 +558,11 @@ public abstract class PlayerList {
+@@ -557,11 +557,11 @@ public abstract class PlayerList {
          player.unRide();
  
          for (ThrownEnderpearl enderpearl : player.getEnderPearls()) {
@@ -182,15 +182,16 @@ index 012b5f5bd2f988c54518d27b3f18c4d45789a46b..060912ba781d179134512b0ff7c849ce
  
          level.removePlayerImmediately(player, Entity.RemovalReason.UNLOADED_WITH_PLAYER);
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762e18a7030 100644
+index 4bd0152d2d76886e676f89ae122db959c2668aaa..3bad13f350e214ffc2e825a0529251ed1a9e3b68 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -1,9 +1,12 @@
+@@ -1,10 +1,13 @@
  package net.minecraft.world.entity.projectile.throwableitemprojectile;
  
  import java.util.UUID;
 +import java.util.concurrent.CompletableFuture;
 +import java.util.concurrent.ConcurrentHashMap;
+ import java.util.function.BooleanSupplier;
  import net.minecraft.core.BlockPos;
  import net.minecraft.core.SectionPos;
  import net.minecraft.core.particles.ParticleTypes;
@@ -198,7 +199,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
  import net.minecraft.server.level.ServerLevel;
  import net.minecraft.server.level.ServerPlayer;
  import net.minecraft.sounds.SoundEvents;
-@@ -25,13 +28,26 @@ import net.minecraft.world.level.block.Blocks;
+@@ -26,13 +29,26 @@ import net.minecraft.world.level.block.Blocks;
  import net.minecraft.world.level.block.state.BlockState;
  import net.minecraft.world.level.gamerules.GameRules;
  import net.minecraft.world.level.portal.TeleportTransition;
@@ -225,7 +226,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
  
      public ThrownEnderpearl(final EntityType<? extends ThrownEnderpearl> type, final Level level) {
          super(type, level);
-@@ -54,11 +70,22 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -55,11 +71,22 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
      }
  
      private void deregisterFromCurrentOwner() {
@@ -250,7 +251,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
      }
  
      @Override
-@@ -71,6 +98,122 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -72,6 +99,122 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
          return owner != null ? owner : serverLevel.getServer().getPlayerList().getPlayer(uuid);
      }
  
@@ -373,7 +374,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
      @Override
      protected void onHitEntity(final EntityHitResult hitResult) {
          super.onHitEntity(hitResult);
-@@ -176,9 +319,9 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -177,9 +320,9 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)) {
                      throw new IllegalStateException("Must be on tick thread for ticking entity: " + this);
                  }
@@ -385,7 +386,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
                  }
                  this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);
                  return;
-@@ -262,7 +405,11 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -263,7 +406,11 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
              int previousChunkZ = SectionPos.blockToSectionCoord(this.position().z());
              Entity owner = this.owner != null ? findOwnerIncludingDeadPlayer(serverLevel, this.owner.getUUID()) : null;
              if (owner instanceof ServerPlayer serverPlayer
@@ -398,7 +399,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
                  && !serverPlayer.wonGame
                  && serverPlayer.level().getGameRules().get(GameRules.ENDER_PEARLS_VANISH_ON_DEATH)) {
                  this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.DESPAWN); // CraftBukkit - add Bukkit remove cause
-@@ -280,6 +427,8 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -281,6 +428,8 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                      && owner instanceof ServerPlayer serverPlayer) {
                      this.ticketTimer = serverPlayer.registerAndUpdateEnderPearlTicket(this);
                  }
@@ -407,7 +408,7 @@ index 4516bfad2d1907c6161fbf0bf2105efb5ce5228c..c9bb1d4d3303ae6dbf0b7a41be489762
              }
          } else {
              super.tick();
-@@ -327,6 +476,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -328,6 +477,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
      public void onRemoval(final Entity.RemovalReason reason) {
          if (reason != Entity.RemovalReason.UNLOADED_WITH_PLAYER) {
              this.deregisterFromCurrentOwner();

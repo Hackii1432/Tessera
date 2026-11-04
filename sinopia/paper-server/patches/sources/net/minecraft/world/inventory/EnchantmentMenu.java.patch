@@ -46,7 +46,7 @@
 +        };
 +        // Paper end - Add missing InventoryHolders
          this.access = access;
-         this.addSlot(new Slot(this.enchantSlots, 0, 15, 47) {
+         this.addSlot(new Slot(this.enchantSlots, 0, 15, 47, Slot.Section.INPUT) {
              @Override
 @@ -80,13 +_,14 @@
          this.addDataSlot(DataSlot.shared(this.levelClue, 0));

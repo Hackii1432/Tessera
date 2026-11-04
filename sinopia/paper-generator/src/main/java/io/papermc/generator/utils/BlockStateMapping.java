@@ -68,6 +68,7 @@ import org.bukkit.Instrument;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.Orientation;
 import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.Attachable;
 import org.bukkit.block.data.AnaloguePowerable;
 import org.bukkit.block.data.Bisected;
 import org.bukkit.block.data.Brushable;
@@ -259,6 +260,7 @@ public final class BlockStateMapping {
         .put(BlockStateProperties.FACING, Directional.class)
         .put(BlockStateProperties.HORIZONTAL_FACING, Directional.class)
         .put(BlockStateProperties.ATTACH_FACE, FaceAttachable.class)
+        .put(BlockStateProperties.ATTACHED, Attachable.class)
         .put(BlockStateProperties.HANGING, Hangable.class)
         .put(BlockStateProperties.HATCH, Hatchable.class)
         .put(BlockStateProperties.LIT, Lightable.class)

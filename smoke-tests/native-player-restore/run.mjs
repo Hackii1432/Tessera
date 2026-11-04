@@ -1,3 +1,4 @@
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 import {spawn} from 'node:child_process';
 import net from 'node:net';
 import {createHash} from 'node:crypto';
@@ -8,8 +9,8 @@ import {connectPlayer} from '../runtime-snapshot/client.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const java = process.argv[2];
-const jar = path.resolve(process.argv[3] ?? path.join(repo, 'build/libs/tessera-server-26.3.build.010-alpha.jar'));
-if (!java || !existsSync(jar)) throw Error('Usage: node run.mjs <Java 25 executable> <server.jar>');
+const jar = process.argv[3] && path.resolve(process.argv[3]);
+if (!java || !jar || !existsSync(jar)) throw Error('Usage: node run.mjs <Java 25 executable> <server.jar>');
 const jarSha256 = createHash('sha256').update(readFileSync(jar)).digest('hex');
 const mode = process.env.NATIVE_RESTORE_MODE ?? 'native-restore-transaction';
 // Reserve an OS-selected loopback port; never stop another server to obtain it.
@@ -39,15 +40,7 @@ if (mve) {
   // No production configuration copied, no HTTP listener or external integrations.
   writeFileSync(path.join(config, 'config.yml'), 'player-stats-api:\n  enabled: false\n  accumulation-mode: LIFETIME\n  refresh-interval-seconds: 60\ndiscord:\n  enabled: false\n');
 }
-for (const candidate of readdirSync(path.join(repo, 'build'), {withFileTypes: true}).filter(d => d.isDirectory())) {
-  const cache = path.join(repo, 'build', candidate.name, 'cache');
-  if (path.join(repo, 'build', candidate.name) === work || !existsSync(cache)) continue;
-  const jars = readdirSync(cache).filter(n => n.endsWith('.jar'));
-  if (!jars.length) continue;
-  mkdirSync(path.join(work, 'cache'), {recursive: true});
-  for (const name of jars) copyFileSync(path.join(cache, name), path.join(work, 'cache', name));
-  break;
-}
+copyBootstrapCache(repo, work);
 console.log('NATIVE_RESTORE_WORK', work, 'PORT', port, 'JAR', jar);
 const child = spawn(java, ['-Xms512M', '-Xmx2G', '-jar', jar, '--nogui'], {
   cwd: work, windowsHide: true, env: {...process.env, TESSERA_SMOKE_MODE: mode}, stdio: ['pipe', 'pipe', 'pipe']

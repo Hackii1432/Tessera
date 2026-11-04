@@ -5,10 +5,10 @@ Subject: [PATCH] Optional per player mob spawns
 
 
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index 188aa89f9bf0d30f394f0e80719d7c50c27e5381..470cff6aa801df14a28a787ce679c46d103b1fe9 100644
+index c245c93423693a5f823050bb5fadba323ea97890..70e54ed553df163151b89426343ca8357f8e9059 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
-@@ -237,11 +237,29 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -225,11 +225,29 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
          // Paper - rewrite chunk system
      }
  
@@ -42,10 +42,10 @@ index 188aa89f9bf0d30f394f0e80719d7c50c27e5381..470cff6aa801df14a28a787ce679c46d
      protected ChunkGenerator generator() {
          return this.worldGenContext.generator();
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index 2dec44b08e6932da87c88233743e7ace51f7af6f..c975af388d515e57d2d94ea1f5f8fc58a4da0e4b 100644
+index 10c20ac4c2b89d1657b2afeca34b4125ab4d2737..10893523fad8f22c6481590e281600e089753073 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -529,7 +529,17 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -528,7 +528,17 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
      private void tickChunks(final ProfilerFiller profiler) {
          profiler.push("naturalSpawnCount");
          int chunkCount = this.distanceManager.getNaturalSpawnChunkCount();
@@ -64,7 +64,7 @@ index 2dec44b08e6932da87c88233743e7ace51f7af6f..c975af388d515e57d2d94ea1f5f8fc58
          this.lastSpawnState = spawnCookie;
          boolean doMobSpawning = this.level.getGameRules().get(GameRules.SPAWN_MOBS) && !this.level.players().isEmpty(); // CraftBukkit
          int tickSpeed = this.level.getGameRules().get(GameRules.RANDOM_TICK_SPEED);
-@@ -557,7 +567,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -556,7 +566,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
              profiler.popPush("shuffleSpawningChunks");
              // Paper start - chunk tick iteration optimisation
              this.shuffleRandom.setSeed(this.level.getRandom().nextLong());
@@ -74,10 +74,10 @@ index 2dec44b08e6932da87c88233743e7ace51f7af6f..c975af388d515e57d2d94ea1f5f8fc58
              profiler.popPush("tickSpawningChunks");
  
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 28d8cf155ebe54c87808a5c50217a607d62e0627..8c3f1af1d84232303330a799e6ca3b0307444d96 100644
+index 900fe00fd4ed1cdb9381f391c6ba26ae183a9fa8..0b051eda483b7b1d309a4b77f7808aa6b22bb2da 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -422,6 +422,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -426,6 +426,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public boolean queueHealthUpdatePacket;
      public net.minecraft.network.protocol.game.@Nullable ClientboundSetHealthPacket queuedHealthUpdatePacket;
      // Paper end - cancellable death event
@@ -89,7 +89,7 @@ index 28d8cf155ebe54c87808a5c50217a607d62e0627..8c3f1af1d84232303330a799e6ca3b03
      public @Nullable String lastKnownName; // Better rename detection
      public String displayName;
 diff --git a/net/minecraft/world/level/NaturalSpawner.java b/net/minecraft/world/level/NaturalSpawner.java
-index 95db9725d1326b538e816780fc44468837ce2fc2..3f78a831642e2d2ebe169976871a793cbd0319a0 100644
+index 68cabd5c16b99f6c99e0078a94199e2369b9b1dc..e5b4444c1078d6e9ebf38df2f265e482d3749af8 100644
 --- a/net/minecraft/world/level/NaturalSpawner.java
 +++ b/net/minecraft/world/level/NaturalSpawner.java
 @@ -68,6 +68,15 @@ public final class NaturalSpawner {

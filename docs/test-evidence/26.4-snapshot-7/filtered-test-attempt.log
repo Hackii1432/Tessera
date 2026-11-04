@@ -1,0 +1,449 @@
+Calculating task graph as no cached configuration is available for tasks: :folia-server:test --tests *Snapshot7* --tests *CustomSnapshotTerrainTest --tests *BiomeResolverBackportTest --tests *RecipeAutofillPlacementTest --tests *MinecraftReleaseVersionTest :test-plugin:jar
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :folia-api:processResources NO-SOURCE
+> Task :folia-api:generateApiVersioningFile
+> Task :folia-api:compileJava UP-TO-DATE
+> Task :folia-api:classes UP-TO-DATE
+> Task :folia-server:processResources UP-TO-DATE
+> Task :folia-server:compileJava UP-TO-DATE
+> Task :folia-server:classes UP-TO-DATE
+> Task :folia-api:jar
+
+> Task :folia-server:compileLog4jPluginsJava
+Hinweis: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/dev.folia/folia-server/reflect-config.json`.
+Hinweis: PluginProcessor: writing plugin descriptor for 1 Log4j Plugins to `META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat`.
+
+> Task :folia-server:processLog4jPluginsResources NO-SOURCE
+> Task :folia-server:log4jPluginsClasses
+> Task :folia-server:processTestResources UP-TO-DATE
+
+> Task :test-plugin:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:386: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                this.template.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:507: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+            first.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, true);
+                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:509: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+            second.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:511: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                Boolean.TRUE.equals(first.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE))
+                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:512: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                    && Boolean.FALSE.equals(second.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE)),
+                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:514: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                "first=" + first.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE)
+                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:515: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                    + ", second=" + second.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE)
+                                                                    ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+7 Warnungen
+
+> Task :test-plugin:processResources UP-TO-DATE
+> Task :test-plugin:classes
+
+> Task :folia-server:compileTestJava
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\io\papermc\paper\attribute\EntityTypeAttributesTest.java:37: Warnung: [removal] AttributeModifier(@org.jetbrains.annotations.NotNull String,double,@org.jetbrains.annotations.NotNull Operation) in AttributeModifier ist veraltet und wurde zum Entfernen markiert
+        assertThrows(UnsupportedOperationException.class, () -> instance.addModifier(new AttributeModifier("test", 3, AttributeModifier.Operation.ADD_NUMBER)));
+                                                                                     ^
+
+> Task :test-plugin:jar
+
+> Task :folia-server:compileTestJava
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\io\papermc\paper\plugin\PaperTestPlugin.java:85: Warnung: [removal] getPluginLoader() in Plugin ist veraltet und wurde zum Entfernen markiert
+    public PluginLoader getPluginLoader() {
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\io\papermc\paper\plugin\PaperTestPlugin.java:85: Warnung: [removal] PluginLoader in org.bukkit.plugin ist veraltet und wurde zum Entfernen markiert
+    public PluginLoader getPluginLoader() {
+           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\io\papermc\paper\porting\PaperBackportRegressionTest.java:77: Warnung: [removal] extra(double) in ParticleBuilder ist veraltet und wurde zum Entfernen markiert
+        builder.extra(0.25);
+               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\entity\EntityTypesTest.java:108: Warnung: [removal] Flying in org.bukkit.entity ist veraltet und wurde zum Entfernen markiert
+            Flying.class,
+            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\CompositeSerializationTest.java:54: Warnung: [removal] setLocalizedName(@org.jetbrains.annotations.Nullable String) in ItemMeta ist veraltet und wurde zum Entfernen markiert
+        meta9.setLocalizedName(ChatColor.AQUA + "LocalizedName");
+             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:48: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.INTEGER, 1); // We gotta set this so we at least try to compare it
+                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:58: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.INTEGER, 1); //We gotta set this so we at least try to compare it
+                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:65: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.INTEGER, 1);
+                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:66: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertThrows(IllegalArgumentException.class, () -> itemMeta.getCustomTagContainer().getCustomTag(VALID_KEY, ItemTagType.STRING));
+                                                                                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:75: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        meta.getCustomTagContainer().setCustomTag(namespacedKeyA, ItemTagType.LONG, 15L);
+                                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:76: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        meta.getCustomTagContainer().setCustomTag(namespacedKeyB, ItemTagType.LONG, 160L);
+                                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:78: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertEquals(15L, (long) meta.getCustomTagContainer().getCustomTag(namespacedKeyA, ItemTagType.LONG));
+                                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:79: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertEquals(160L, (long) meta.getCustomTagContainer().getCustomTag(namespacedKeyB, ItemTagType.LONG));
+                                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:132: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        meta.getCustomTagContainer().setCustomTag(this.requestKey("int"), ItemTagType.STRING, "1");
+                                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:133: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        meta.getCustomTagContainer().setCustomTag(this.requestKey("double"), ItemTagType.STRING, "1.33");
+                                                                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:143: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertTrue(newStack.getItemMeta().getCustomTagContainer().hasCustomTag(this.requestKey("int"), ItemTagType.STRING));
+                                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:144: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertEquals(newStack.getItemMeta().getCustomTagContainer().getCustomTag(this.requestKey("int"), ItemTagType.STRING), "1");
+                                                                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:146: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertTrue(newStack.getItemMeta().getCustomTagContainer().hasCustomTag(this.requestKey("double"), ItemTagType.STRING));
+                                                                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:147: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        assertEquals(newStack.getItemMeta().getCustomTagContainer().getCustomTag(this.requestKey("double"), ItemTagType.STRING), "1.33");
+                                                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:154: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(this.requestKey("custom-long"), ItemTagType.LONG, 4L); //Add random primitive values
+                                                                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:155: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(this.requestKey("custom-byte-array"), ItemTagType.BYTE_ARRAY, new byte[]{
+                                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:158: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(this.requestKey("custom-string"), ItemTagType.STRING, "Hello there world");
+                                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:159: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(this.requestKey("custom-int"), ItemTagType.INTEGER, 3);
+                                                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:160: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(this.requestKey("custom-double"), ItemTagType.DOUBLE, 3.123);
+                                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:162: Warnung: [removal] CustomItemTagContainer in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        CustomItemTagContainer innerContainer = itemMeta.getCustomTagContainer().getAdapterContext().newTagContainer(); //Add a inner container
+        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:163: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        innerContainer.setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG, 5L);
+                                                                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:164: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        itemMeta.getCustomTagContainer().setCustomTag(this.requestKey("custom-inner-compound"), ItemTagType.TAG_CONTAINER, innerContainer);
+                                                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:187: Warnung: [removal] ItemTagAdapterContext in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        ItemTagAdapterContext context = meta.getCustomTagContainer().getAdapterContext();
+        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:189: Warnung: [removal] CustomItemTagContainer in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        CustomItemTagContainer thirdContainer = context.newTagContainer();
+        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:190: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        thirdContainer.setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG, 3L);
+                                                                                 ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:192: Warnung: [removal] CustomItemTagContainer in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        CustomItemTagContainer secondContainer = context.newTagContainer();
+        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:193: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        secondContainer.setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG, 2L);
+                                                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:194: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        secondContainer.setCustomTag(innerKey, ItemTagType.TAG_CONTAINER, thirdContainer);
+                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:196: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        meta.getCustomTagContainer().setCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG, 1L);
+                                                                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:197: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        meta.getCustomTagContainer().setCustomTag(innerKey, ItemTagType.TAG_CONTAINER, secondContainer);
+                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:202: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+                .getCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG).longValue());
+                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:201: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+                .getCustomTag(innerKey, ItemTagType.TAG_CONTAINER)
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:200: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+                .getCustomTag(innerKey, ItemTagType.TAG_CONTAINER)
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:206: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+                .getCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG).longValue());
+                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:205: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+                .getCustomTag(innerKey, ItemTagType.TAG_CONTAINER)
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:209: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+                .getCustomTag(DeprecatedItemMetaCustomValueTest.VALID_KEY, ItemTagType.LONG).longValue());
+                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:212: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+    class UUIDItemTagType implements ItemTagType<byte[], UUID> {
+                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:212: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+    class UUIDItemTagType implements ItemTagType<byte[], UUID> {
+                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:225: Warnung: [removal] ItemTagAdapterContext in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        public byte[] toPrimitive(UUID complex, ItemTagAdapterContext context) {
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:233: Warnung: [removal] ItemTagAdapterContext in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        public UUID fromPrimitive(byte[] primitive, ItemTagAdapterContext context) {
+                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:245: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.BYTE, (byte) 1);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:246: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.SHORT, (short) 1);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:247: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.INTEGER, 1);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:248: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.LONG, 1L);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:249: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.FLOAT, 1.34F);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:250: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.DOUBLE, 151.123);
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:252: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.STRING, "test");
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:254: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.BYTE_ARRAY, new byte[]{
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:257: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.INTEGER_ARRAY, new int[]{
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:260: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        this.testPrimitiveCustomTag(itemMeta, ItemTagType.LONG_ARRAY, new long[]{
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:265: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+    private <T, Z> void testPrimitiveCustomTag(ItemMeta meta, ItemTagType<T, Z> type, Z value) {
+                                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:286: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+    class PrimitiveTagType<T> implements ItemTagType<T, T> {
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:286: Warnung: [removal] ItemTagType in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+    class PrimitiveTagType<T> implements ItemTagType<T, T> {
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:305: Warnung: [removal] ItemTagAdapterContext in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        public T toPrimitive(T complex, ItemTagAdapterContext context) {
+                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\DeprecatedItemMetaCustomValueTest.java:310: Warnung: [removal] ItemTagAdapterContext in org.bukkit.inventory.meta.tags ist veraltet und wurde zum Entfernen markiert
+        public T fromPrimitive(T primitive, ItemTagAdapterContext context) {
+                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\NMSCraftItemStackTest.java:24: Warnung: [removal] getData() in ItemStack ist veraltet und wurde zum Entfernen markiert
+        assertThat(clone.getData(), is(itemStack.getData()));
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\inventory\NMSCraftItemStackTest.java:24: Warnung: [removal] getData() in ItemStack ist veraltet und wurde zum Entfernen markiert
+        assertThat(clone.getData(), is(itemStack.getData()));
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\EvilTest.java:13: Warnung: [removal] LEGACY_STONE in Material ist veraltet und wurde zum Entfernen markiert
+        assertEquals(Material.LEGACY_STONE, CraftEvil.getMaterial(1));
+                             ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\EvilTest.java:18: Warnung: [removal] LEGACY_STONE in Material ist veraltet und wurde zum Entfernen markiert
+        assertEquals(1, CraftEvil.getId(Material.LEGACY_STONE));
+                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_AIR in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_DEAD_BUSH in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_BURNING_FURNACE in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_WALL_SIGN in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_REDSTONE_TORCH_OFF in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_SKULL in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                                                                                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_REDSTONE_COMPARATOR_ON in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                                                                                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_WALL_BANNER in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                                                                                                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:186: Warnung: [removal] LEGACY_MONSTER_EGG in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
+                                                                                                                                                                                                                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:188: Warnung: [removal] LEGACY_DOUBLE_STEP in Material ist veraltet und wurde zum Entfernen markiert
+    private final Set<Material> INVERSION_FAILS = new HashSet<>(Arrays.asList(Material.LEGACY_DOUBLE_STEP, Material.LEGACY_GLOWING_REDSTONE_ORE, Material.LEGACY_DIODE_BLOCK_ON, Material.LEGACY_REDSTONE_LAMP_ON, Material.LEGACY_WOOD_DOUBLE_STEP,
+                                                                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:188: Warnung: [removal] LEGACY_GLOWING_REDSTONE_ORE in Material ist veraltet und wurde zum Entfernen markiert
+    private final Set<Material> INVERSION_FAILS = new HashSet<>(Arrays.asList(Material.LEGACY_DOUBLE_STEP, Material.LEGACY_GLOWING_REDSTONE_ORE, Material.LEGACY_DIODE_BLOCK_ON, Material.LEGACY_REDSTONE_LAMP_ON, Material.LEGACY_WOOD_DOUBLE_STEP,
+                                                                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:188: Warnung: [removal] LEGACY_DIODE_BLOCK_ON in Material ist veraltet und wurde zum Entfernen markiert
+    private final Set<Material> INVERSION_FAILS = new HashSet<>(Arrays.asList(Material.LEGACY_DOUBLE_STEP, Material.LEGACY_GLOWING_REDSTONE_ORE, Material.LEGACY_DIODE_BLOCK_ON, Material.LEGACY_REDSTONE_LAMP_ON, Material.LEGACY_WOOD_DOUBLE_STEP,
+                                                                                                                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:188: Warnung: [removal] LEGACY_REDSTONE_LAMP_ON in Material ist veraltet und wurde zum Entfernen markiert
+    private final Set<Material> INVERSION_FAILS = new HashSet<>(Arrays.asList(Material.LEGACY_DOUBLE_STEP, Material.LEGACY_GLOWING_REDSTONE_ORE, Material.LEGACY_DIODE_BLOCK_ON, Material.LEGACY_REDSTONE_LAMP_ON, Material.LEGACY_WOOD_DOUBLE_STEP,
+                                                                                                                                                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:188: Warnung: [removal] LEGACY_WOOD_DOUBLE_STEP in Material ist veraltet und wurde zum Entfernen markiert
+    private final Set<Material> INVERSION_FAILS = new HashSet<>(Arrays.asList(Material.LEGACY_DOUBLE_STEP, Material.LEGACY_GLOWING_REDSTONE_ORE, Material.LEGACY_DIODE_BLOCK_ON, Material.LEGACY_REDSTONE_LAMP_ON, Material.LEGACY_WOOD_DOUBLE_STEP,
+                                                                                                                                                                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_DAYLIGHT_DETECTOR_INVERTED in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_DOUBLE_STONE_SLAB2 in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_PURPUR_DOUBLE_SLAB in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_WHEAT in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_SIGN in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                                                                                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_WOOD_DOOR in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                                                                                                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_IRON_DOOR in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                                                                                                                                                                ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:189: Warnung: [removal] LEGACY_SUGAR_CANE in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_DAYLIGHT_DETECTOR_INVERTED, Material.LEGACY_DOUBLE_STONE_SLAB2, Material.LEGACY_PURPUR_DOUBLE_SLAB, Material.LEGACY_WHEAT, Material.LEGACY_SIGN, Material.LEGACY_WOOD_DOOR, Material.LEGACY_IRON_DOOR, Material.LEGACY_SUGAR_CANE,
+                                                                                                                                                                                                                                           ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_CAKE in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_BED in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_DIODE in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                                               ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_NETHER_STALK in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                                                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_BREWING_STAND_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                                                                                                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_CAULDRON_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                                                                                                                                        ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_REDSTONE_COMPARATOR in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                                                                                                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:190: Warnung: [removal] LEGACY_SPRUCE_DOOR_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_CAKE, Material.LEGACY_BED, Material.LEGACY_DIODE, Material.LEGACY_NETHER_STALK, Material.LEGACY_BREWING_STAND_ITEM, Material.LEGACY_CAULDRON_ITEM, Material.LEGACY_REDSTONE_COMPARATOR, Material.LEGACY_SPRUCE_DOOR_ITEM,
+                                                                                                                                                                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:191: Warnung: [removal] LEGACY_BIRCH_DOOR_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_BIRCH_DOOR_ITEM, Material.LEGACY_JUNGLE_DOOR_ITEM, Material.LEGACY_ACACIA_DOOR_ITEM, Material.LEGACY_DARK_OAK_DOOR_ITEM, Material.LEGACY_STATIONARY_LAVA, Material.LEGACY_STATIONARY_WATER));
+                    ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:191: Warnung: [removal] LEGACY_JUNGLE_DOOR_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_BIRCH_DOOR_ITEM, Material.LEGACY_JUNGLE_DOOR_ITEM, Material.LEGACY_ACACIA_DOOR_ITEM, Material.LEGACY_DARK_OAK_DOOR_ITEM, Material.LEGACY_STATIONARY_LAVA, Material.LEGACY_STATIONARY_WATER));
+                                                     ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:191: Warnung: [removal] LEGACY_ACACIA_DOOR_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_BIRCH_DOOR_ITEM, Material.LEGACY_JUNGLE_DOOR_ITEM, Material.LEGACY_ACACIA_DOOR_ITEM, Material.LEGACY_DARK_OAK_DOOR_ITEM, Material.LEGACY_STATIONARY_LAVA, Material.LEGACY_STATIONARY_WATER));
+                                                                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:191: Warnung: [removal] LEGACY_DARK_OAK_DOOR_ITEM in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_BIRCH_DOOR_ITEM, Material.LEGACY_JUNGLE_DOOR_ITEM, Material.LEGACY_ACACIA_DOOR_ITEM, Material.LEGACY_DARK_OAK_DOOR_ITEM, Material.LEGACY_STATIONARY_LAVA, Material.LEGACY_STATIONARY_WATER));
+                                                                                                                         ^
+C:\Users\hunte\IdeaProjects\Tessera\paper-server\src\test\java\org\bukkit\craftbukkit\legacy\LegacyTest.java:191: Warnung: [removal] LEGACY_STATIONARY_LAVA in Material ist veraltet und wurde zum Entfernen markiert
+            Material.LEGACY_BIRCH_DOOR_ITEM, Material.LEGACY_JUNGLE_DOOR_ITEM, Material.LEGACY_ACACIA_DOOR_ITEM, Material.LEGACY_DARK_OAK_DOOR_ITEM, Material.LEGACY_STATIONARY_LAVA, Material.LEGACY_STATIONARY_WATER));
+                                                                                                                                                             ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden oder überschreiben zusätzlich eine veraltete API, die zum Entfernen markiert ist.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+100 Warnungen
+
+> Task :folia-server:testClasses
+
+> Task :folia-server:test
+
+PregenerationTestSuite > initializationError FAILED
+    org.junit.platform.suite.engine.NoTestsDiscoveredException: Suite [io.papermc.paper.pregeneration.PregenerationTestSuite] did not discover any tests
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+        at java.base@25.0.3/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+        at java.base@25.0.3/java.util.Iterator.forEachRemaining(Iterator.java:133)
+        at java.base@25.0.3/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+        at java.base@25.0.3/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+
+SparkRegionTestSuite > initializationError FAILED
+    org.junit.platform.suite.engine.NoTestsDiscoveredException: Suite [io.papermc.paper.spark.SparkRegionTestSuite] did not discover any tests
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+        at java.base@25.0.3/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+        at java.base@25.0.3/java.util.Iterator.forEachRemaining(Iterator.java:133)
+        at java.base@25.0.3/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+        at java.base@25.0.3/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+
+SnapshotBallOwnershipTestSuite > initializationError FAILED
+    org.junit.platform.suite.engine.NoTestsDiscoveredException: Suite [net.minecraft.world.entity.projectile.throwableitemprojectile.SnapshotBallOwnershipTestSuite] did not discover any tests
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+        at java.base@25.0.3/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+        at java.base@25.0.3/java.util.Iterator.forEachRemaining(Iterator.java:133)
+        at java.base@25.0.3/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+        at java.base@25.0.3/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+        at java.base@25.0.3/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+        at java.base@25.0.3/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+
+[13:39:47 INFO]: Found new data pack paper, loading it automatically
+[13:39:50 INFO]: Loaded 1919 advancements
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[13:39:51 INFO]: [MoonriseCommon] Paper is using 5 worker threads, 1 I/O threads
+[13:39:52 INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 2 target thread(s)
+[13:40:13 INFO]: Found new data pack paper, loading it automatically
+[13:40:16 INFO]: Loaded 1919 advancements
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[13:40:17 INFO]: [MoonriseCommon] Paper is using 5 worker threads, 1 I/O threads
+[13:40:17 INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 2 target thread(s)
+[13:40:18 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[13:40:19 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 956,0ms
+
+> Task :folia-server:test
+
+78 tests completed, 3 failed, 47 skipped
+
+> Task :folia-server:test FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/hunte/IdeaProjects/Tessera/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':folia-server:test'.
+> There were failing tests. See the report at: file:///C:/Users/hunte/IdeaProjects/Tessera/folia-server/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 21s
+14 actionable tasks: 7 executed, 7 up-to-date
+Configuration cache entry stored.

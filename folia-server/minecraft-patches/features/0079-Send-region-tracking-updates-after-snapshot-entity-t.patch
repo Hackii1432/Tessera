@@ -1,0 +1,70 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 13:31:43 +0100
+Subject: [PATCH] Send region tracking updates after snapshot entity ticks
+
+
+diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
+index ea77751a7ec71e78b9ecf3c3913cfe91ac740692..ea1c22e934bd0308b3f7f71ddebe3b0619e74d91 100644
+--- a/net/minecraft/server/level/ChunkMap.java
++++ b/net/minecraft/server/level/ChunkMap.java
+@@ -1086,15 +1086,13 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+             final Entity[] trackerEntitiesRaw = trackerEntities.getRawDataUnchecked();
+             for (int i = 0, len = totalEntities = trackerEntities.size(); i < len; ++i) { // Folia - profiler
+                 final Entity entity = trackerEntitiesRaw[i];
++                if (!Entity.tessera$isOwnedEntity(entity, this.level)) continue; // Tessera - previous visibility callbacks may transfer another entity
+                 final ChunkMap.TrackedEntity tracker = ((ca.spottedleaf.moonrise.patches.entity_tracker.EntityTrackerEntity)entity).moonrise$getTrackedEntity();
+                 if (tracker == null) {
+                     continue;
+                 }
+                 ((ca.spottedleaf.moonrise.patches.entity_tracker.EntityTrackerTrackedEntity)tracker).moonrise$tick(nearbyPlayers.getChunk(entity.chunkPosition())); // Folia - region threading
+-                if (((ca.spottedleaf.moonrise.patches.entity_tracker.EntityTrackerTrackedEntity)tracker).moonrise$hasPlayers()
+-                    || ((ca.spottedleaf.moonrise.patches.chunk_system.entity.ChunkSystemEntity)entity).moonrise$getChunkStatus().isOrAfter(FullChunkStatus.ENTITY_TICKING)) {
+-                    tracker.serverEntity.sendChanges();
+-                }
++                // Tessera - Snapshot 7 sends movement/data after entity ticks, in sendEntityChanges().
+             }
+         } finally {
+             worldData.iteratingTrackerEntities = false; // Folia - region threading
+@@ -1117,8 +1115,26 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+     }
+ 
+     protected void sendEntityChanges() {
+-        for (ChunkMap.TrackedEntity trackedEntity : this.entityMap.values()) {
+-            trackedEntity.sendChanges();
++        // Tessera - retain Snapshot 7's post-entity-tick flush using Folia's local tracker list.
++        final io.papermc.paper.threadedregions.RegionizedWorldData worldData = this.level.getCurrentWorldData();
++        final ca.spottedleaf.leafprofiler.RegionizedProfiler.Handle profiler = io.papermc.paper.threadedregions.TickRegionScheduler.getProfiler();
++        profiler.startTimer(ca.spottedleaf.leafprofiler.LProfilerRegistry.ENTITY_TRACKER_TICK);
++        worldData.iteratingTrackerEntities = true;
++        try {
++            final ca.spottedleaf.moonrise.common.list.ReferenceList<Entity> entities = worldData.trackerEntities;
++            final Entity[] raw = entities.getRawDataUnchecked();
++            for (int i = 0, size = entities.size(); i < size; ++i) {
++                final Entity entity = raw[i];
++                if (!Entity.tessera$isOwnedEntity(entity, this.level)) continue;
++                final ChunkMap.TrackedEntity tracker = entity.moonrise$getTrackedEntity();
++                if (tracker == null) continue;
++                if (tracker.moonrise$hasPlayers() || entity.moonrise$getChunkStatus().isOrAfter(FullChunkStatus.ENTITY_TICKING)) {
++                    tracker.serverEntity.sendChanges();
++                }
++            }
++        } finally {
++            worldData.iteratingTrackerEntities = false;
++            profiler.stopTimer(ca.spottedleaf.leafprofiler.LProfilerRegistry.ENTITY_TRACKER_TICK);
+         }
+     }
+ 
+diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
+index 74b18c17fae5e74f729febe06bd9ec99eaaa8bba..e190b52e640c4d180fb757762dbcadfface8ce47 100644
+--- a/net/minecraft/server/level/ServerLevel.java
++++ b/net/minecraft/server/level/ServerLevel.java
+@@ -1045,6 +1045,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+ 
+         profiler.push("entityManagement");
+         // Paper - rewrite chunk system
++        profiler.popPush("entityTracking");
++        this.getChunkSource().chunkMap.sendEntityChanges(); // Tessera - Snapshot 7: flush the current region after entity and block-entity ticks
+         profiler.pop();
+         profiler.push("debugSynchronizers");
+         if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {

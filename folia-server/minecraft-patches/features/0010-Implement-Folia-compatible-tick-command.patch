@@ -5,7 +5,7 @@ Subject: [PATCH] Implement Folia-compatible tick command
 
 
 diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
-index aa575f3b76ef70ffb9f0410e7e5cfe7af384bfbd..8211b2cd97e5f61ac69c62a074e3b8b676019c96 100644
+index 51b97c6097f5dc401a17bb5be59f3c664561e807..d8311b69c6d751f2137df61fbeece687205eb1fd 100644
 --- a/io/papermc/paper/threadedregions/RegionizedServer.java
 +++ b/io/papermc/paper/threadedregions/RegionizedServer.java
 @@ -68,7 +68,7 @@ public final class RegionizedServer {
@@ -284,10 +284,10 @@ index 8f940ca39da8b3fe4ca925698adb520ae389cd47..29127f21057eb83b8f08c84063ee31eb
              final List<String> out = new ArrayList<>();
              out.add("Total time: " + THREE_DECIMAL_PLACES.get().format(1.0E-9 * (regionTimings.endTime() - regionTimings.startTime())) + "s");
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 21f966b3c048372b37dd8164c283e6f9041101e7..3fcfdf9d04178f0aa311d72ea735afa426858a1a 100644
+index 96aacd817b3e7e8118030f6fcec50443419ef3aa..3e68a03b6f4ccf7d53cf0b25d7082a5d86ae6e00 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -261,7 +261,7 @@ public class Commands {
+@@ -262,7 +262,7 @@ public class Commands {
          TeleportCommand.register(this.dispatcher);
          TellRawCommand.register(this.dispatcher, context);
          //TestCommand.register(this.dispatcher, context); // Folia - region threading
@@ -297,10 +297,10 @@ index 21f966b3c048372b37dd8164c283e6f9041101e7..3fcfdf9d04178f0aa311d72ea735afa4
          TitleCommand.register(this.dispatcher, context);
          //TriggerCommand.register(this.dispatcher); // Folia - region threading - TODO later
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index c763baab8651fd372b412990d6f4e48fc9bf622a..ed8dd1caa3e3cd289ac94f40c120e031f8099ee3 100644
+index ac3c9f7e87bacdf2d8e308919b807ea99a430cb8..5eba8de04c9fb49a29c274f20fc50b95e049a97d 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1797,7 +1797,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1799,7 +1799,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      // Folia - region threading - use absolute time instead of this
  
      public void onTickRateChanged() {

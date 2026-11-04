@@ -1,0 +1,30 @@
+Calculating task graph as no cached configuration is available for tasks: :folia-server:rebuildPaperServerFeaturePatches
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :prepareSinopia
+Sinopia snapshot: 0959013f6f353ec2fe0d6d67533ed680a6e95e56
+
+> Task :checkoutPaperRepo
+> Task :folia-server:filterPaperServerFromPaper
+
+> Task :folia-server:rebuildPaperServerFilePatches
+[ERROR] Failed to read file: src/main/resources/logo.png
+Rebuilt 0 patches
+
+> Task :folia-server:rebuildPaperServerFeaturePatches
+Formatting patches for paper-server...
+Saved 73 patches for paper-server to paper-patches\features/
+
+BUILD SUCCESSFUL in 23s
+7 actionable tasks: 5 executed, 2 up-to-date
+Configuration cache entry stored.

@@ -8,15 +8,16 @@ A Minecraft server with parallel region ticking, runtime worlds, and region-awar
 plugin APIs. Tessera is intended for SMP servers, independent arenas and
 multi-world game modes whose plugins support Folia's threading model.
 
-**Current branch:** `ver/26.3.x` · **Minecraft/API:** `26.3` ·
-**Tessera:** `024-beta` · **Java:** `25`
+**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4-snapshot-7` · **API:** `26.4` ·
+**Tessera:** `002-alpha` · **Java:** `25`
 
-Tessera uses the **beta** channel; this is not a blanket production guarantee.
-The [current changelog](docs/builds/26.3/0.0.24.md) and
-[Build 024 debug ownership report](docs/BUILD-26.3-024.md) distinguish implemented
-features from completed tests and outstanding integration checks. Older 26.2
-and 26.3 RC entries in the [release history](docs/builds/) are historical,
-not a promise that this branch builds or supports all those versions.
+This branch ports the maintained Sinopia/Paper base to Mojang's Snapshot 7
+using Mache 26.4-snapshot-7+build.1 and the **alpha** channel. Paper's pinned
+dev/26.4 source still targets Snapshot 5. See the
+[snapshot port report](docs/PORTIERUNG-26.4-snapshot-7.md) for the artifact checksum,
+test evidence and remaining integration limits. The [Build 024 report](docs/BUILD-26.3-024.md) records
+the previous 26.3 baseline. Entries in the [release history](docs/builds/) describe
+their own versions and test results.
 
 ## Sinopia, Folia, and Tessera
 
@@ -53,8 +54,9 @@ import; changing that hash alone does not update the local base. See the
 | Bundled spark | Native region-safe profiling without another plugin, all-thread/Netty captures, owner-routed replies during freeze, and published region timing metadata. See [usage and limits](docs/spark-profiling.md). |
 | Gameplay and API corrections | Region-safe runtime structure post-processing, portal/respawn handling, Ender pearl/stasis and locator-bar adaptations, plus documented Vanilla and plugin fixes. |
 
-The native restore backend was tested with connected protocol clients, including
-repeat load/save, rollback, dimensions and error recovery. The complete
+Native restore acceptance includes connected protocol clients, repeat load/save,
+rollback, dimensions and error recovery. The port report records which checks
+passed on the final Snapshot 7 JAR. The complete
 **MCC/MVE/TAB/LuckPerms integration remains a separate acceptance test**; native
 tests are not a claim that this plugin stack or every Vanilla interaction passed.
 See [restore contracts and test boundaries](docs/mcc-player-restore-status.md).
@@ -78,15 +80,15 @@ See [the region architecture](REGION_LOGIC.md) and
 ## Install and update
 
 1. Obtain a Tessera JAR built from the intended source revision, or build it below.
-   This branch produces `tessera-server-26.3.build.024-beta.jar` for Minecraft
-   **26.3** clients, not RC2/RC3 clients. Use Java **25** to run it.
+   This branch's target artifact is `tessera-server-26.4-snapshot-7.build.002-alpha.jar`
+   for Minecraft **26.4 Snapshot 7** clients. Use Java **25** to run it.
 2. Use a dedicated server directory. Before migrating an existing server, stop it
    cleanly and make a separate backup of **all** worlds, player stores, level-root
    data, plugin data and configuration. First try the update on a copy.
 3. Copy the runnable JAR into that directory. Start it from that directory, for example:
 
    ```text
-   java -Xms2G -Xmx4G -jar tessera-server-26.3.build.024-beta.jar --nogui
+   java -Xms2G -Xmx4G -jar tessera-server-26.4-snapshot-7.build.002-alpha.jar --nogui
    ```
 
    The heap values are examples, not sizing guarantees. Leave memory and CPU
@@ -94,6 +96,8 @@ See [the region architecture](REGION_LOGIC.md) and
 4. Read the generated `eula.txt`; set `eula=true` only if you accept its terms.
    Review the generated configuration and restart. Install only plugins verified
    for this Minecraft/API version **and** region-based execution.
+   New snapshot configurations enable the whitelist by default; add your players
+   before testing their connections.
 5. Before opening the server to players, test joins, world changes, saves, shutdown
    and restart with the actual plugin set. For an update, replace the JAR while
    stopped and perform a full restart; do not rely on plugin reloads.
@@ -125,8 +129,8 @@ Run from the **Tessera repository root**, not from `sinopia/`:
 ```
 
 This prepares Sinopia, reapplies all patch layers, runs the tests/checks and
-creates the runnable JAR in `build/libs/`. The Build 024 source base,
-SHA-256 and actual test results are in [its ownership report](docs/BUILD-26.3-024.md).
+creates the runnable JAR in `build/libs/`. The pinned source base and actual
+validation status are in [the snapshot port report](docs/PORTIERUNG-26.4-snapshot-7.md).
 For offline identity metadata affected by the old restore preview, follow the
 [backup and field-level repair guide](docs/restore-player-metadata-repair.md).
 
@@ -147,7 +151,7 @@ Plugins must declare Folia support **and actually obey its threading rules**.
 Adding the metadata flag to an incompatible plugin does not fix it:
 
 ```yaml
-api-version: '26.3'
+api-version: '26.4'
 folia-supported: true
 ```
 

@@ -81,28 +81,16 @@ public class CraftWorldInfo implements WorldInfo {
 
     @Override
     public org.bukkit.generator.BiomeProvider vanillaBiomeProvider() {
-        final net.minecraft.world.level.levelgen.RandomState randomState;
-        if (this.vanillaChunkGenerator instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator noiseBasedChunkGenerator) {
-            randomState = net.minecraft.world.level.levelgen.RandomState.create(
-                this.registryAccess.lookupOrThrow(net.minecraft.core.registries.Registries.NOISE),
-                this.getSeed(),
-                noiseBasedChunkGenerator.generatorSettings().value()
-            );
-        } else {
-            // Values copied from net.minecraft.server.level.ChunkMap constructor
-            randomState = net.minecraft.world.level.levelgen.RandomState.create(
-                this.registryAccess.lookupOrThrow(net.minecraft.core.registries.Registries.NOISE),
-                this.getSeed(),
-                false,
-                net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),
-                63,
-                net.minecraft.world.level.levelgen.NoiseRouterData.none()
-            );
-        }
+        final net.minecraft.world.level.levelgen.RandomState randomState = net.minecraft.world.level.levelgen.RandomState.createForGenerator(
+            this.registryAccess.lookupOrThrow(net.minecraft.core.registries.Registries.NOISE),
+            this.getSeed(),
+            this.vanillaChunkGenerator,
+            net.minecraft.world.level.LevelHeightAccessor.create(this.minHeight, this.maxHeight - this.minHeight)
+        );
 
         final net.minecraft.world.level.biome.BiomeSource biomeSource = this.vanillaChunkGenerator.getBiomeSource();
         // A plugin may share this provider across concurrent generation callbacks.
-        final net.minecraft.world.level.biome.BiomeResolver resolver = biomeSource.createUncachedResolver(randomState);
+        final net.minecraft.world.level.biome.NoiseBiomeResolver resolver = biomeSource.createUncachedResolver(randomState);
 
         final java.util.List<org.bukkit.block.Biome> possibleBiomes = biomeSource.possibleBiomes().stream()
             .map(CraftBiome::minecraftHolderToBukkit)

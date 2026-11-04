@@ -305,6 +305,13 @@ public final class MobEffectKeys {
      */
     public static final TypedKey<PotionEffectType> WITHER = create(key("wither"));
 
+    /**
+     * {@code minecraft:freezing}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<PotionEffectType> FREEZING = create(key("freezing"));
+
     private MobEffectKeys() {
     }
 

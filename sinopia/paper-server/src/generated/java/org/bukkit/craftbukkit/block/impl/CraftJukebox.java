@@ -13,6 +13,14 @@ import org.jspecify.annotations.NullMarked;
 public class CraftJukebox extends CraftBlockData implements Jukebox {
     private static final BooleanProperty HAS_RECORD = JukeboxBlock.HAS_RECORD;
 
+    private static final BooleanProperty PLAYLIST_MODE = JukeboxBlock.PLAYLIST_MODE;
+
+    @Override
+    public boolean isPlaylistMode() { return this.get(PLAYLIST_MODE); }
+
+    @Override
+    public void setPlaylistMode(boolean playlistMode) { this.set(PLAYLIST_MODE, playlistMode); }
+
     public CraftJukebox(BlockState state) {
         super(state);
     }

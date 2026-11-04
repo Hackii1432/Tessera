@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:06:49 +0100
+Subject: [PATCH] Scope custom terrain cleanup around the allocated surface
+ builder
+
+
+diff --git a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+index feb3e44ac3de2ad1f55a36b64c87ff3a5f0a1131..3a5d5b7cbe27cdecfae72c6b2fb0d0e3ac1198c4 100644
+--- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
++++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
+@@ -254,9 +254,6 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+                 customGenerator.buildSurface(chunk);
+                 customGenerator.applyCarvers(chunk);
+                 return chunk;
+-                } finally {
+-                    if (customTerrain != null) customTerrain.close();
+-                }
+             }, io.papermc.paper.FeatureHooks.getWorldgenExecutor());
+         }
+         // Paper end - Bukkit chunk generator callbacks
+@@ -315,6 +312,9 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+                 }
+                 customGenerator.applyCarvers(chunk);
+                 return chunk;
++                } finally {
++                    if (customTerrain != null) customTerrain.close();
++                }
+             }
+ 
+             CarvingMask carvingMask;

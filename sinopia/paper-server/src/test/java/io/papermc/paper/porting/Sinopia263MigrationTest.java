@@ -51,13 +51,15 @@ class Sinopia263MigrationTest {
         CompoundTag input = TagParser.parseCompoundFully("{Status:'minecraft:" + status + "',xPos:0,zPos:0,sections:[{Y:0b,block_states:{palette:[{Name:'minecraft:stone'}]},biomes:{palette:['minecraft:plains']}}],Heightmaps:{test:[L;1]},plugin_data:7}");
         CompoundTag actual = MCDataConverter.convertTag(MCTypeRegistry.CHUNK, input.copy(), OLD, current());
         assertEquals(vanilla(References.CHUNK, input, OLD), actual);
-        assertEquals("minecraft:" + switch (status) {
-            case "noise", "surface" -> "biomes";
-            case "carvers" -> "terrain";
-            default -> status;
-        }, actual.getStringOr("Status", ""));
+        assertFalse(actual.contains("Status"));
+        assertEquals("minecraft:noise_biomes", actual.getStringOr("status", ""));
         boolean discarded = status.equals("noise") || status.equals("surface");
         assertEquals(!discarded, actual.getListOrEmpty("sections").getCompoundOrEmpty(0).contains("block_states"));
+        assertEquals(!discarded, actual.contains("retrogen"));
+        if (!discarded) {
+            assertEquals("minecraft:" + (status.equals("carvers") ? "terrain" : status),
+                actual.getCompoundOrEmpty("retrogen").getStringOr("target_status", ""));
+        }
     }
 
     @Test

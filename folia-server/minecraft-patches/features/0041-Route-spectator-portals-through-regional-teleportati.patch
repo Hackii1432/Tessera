@@ -5,15 +5,13 @@ Subject: [PATCH] Route spectator portals through regional teleportation
 
 
 diff --git a/net/minecraft/server/level/ServerPlayerGameMode.java b/net/minecraft/server/level/ServerPlayerGameMode.java
-index d58dc498570d59e0789db2566e79346fd49c8f0c..2d91cfa862d7671c6083a089ced5b88d829123d0 100644
+index 9bb317f7580610dfdebdf303081ae92fdaa16da5..375a78ab50c627b14ab2a63faa9abb4267901302 100644
 --- a/net/minecraft/server/level/ServerPlayerGameMode.java
 +++ b/net/minecraft/server/level/ServerPlayerGameMode.java
-@@ -594,17 +594,27 @@ public class ServerPlayerGameMode {
-             }
+@@ -597,16 +597,26 @@ public class ServerPlayerGameMode {
  
+             ServerLevel serverLevel = player.level();
              if (state.getBlock() instanceof Portal portal) {
-+                // Tessera start - spectator interactions must use the regional portal pipeline
-                 ServerLevel serverLevel = player.level();
 -                TeleportTransition teleportTransition = portal.getPortalDestination(serverLevel, player, pos);
 -                if (teleportTransition != null) {
 -                    if (player.getCamera() != player) {
@@ -22,6 +20,7 @@ index d58dc498570d59e0789db2566e79346fd49c8f0c..2d91cfa862d7671c6083a089ced5b88d
 -
 -                    player.teleportToPortalDestination(serverLevel, teleportTransition);
 -                } else {
++                // Tessera start - spectator interactions must use the regional portal pipeline
 +                if (serverLevel != level || player.isRemoved()
 +                    || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(player)
 +                    || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(serverLevel, pos)) {

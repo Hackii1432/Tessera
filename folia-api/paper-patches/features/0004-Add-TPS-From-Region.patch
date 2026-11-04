@@ -5,10 +5,10 @@ Subject: [PATCH] Add TPS From Region
 
 
 diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index bfd2bff51d95706d913d00e271c8b0a24ce4083a..899a2a1809899a132b95327c5464bc8e17cdb2d5 100644
+index 5dd31dad22c258156d67c96a08f3146478a7d746..fcf234a8c831922f7382cce75c50dcd3254edccb 100644
 --- a/src/main/java/org/bukkit/Bukkit.java
 +++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -3038,6 +3038,42 @@ public final class Bukkit {
+@@ -3075,6 +3075,42 @@ public final class Bukkit {
          return server.isGlobalTickThread();
      }
      // Paper end - Folia region threading API
@@ -52,10 +52,10 @@ index bfd2bff51d95706d913d00e271c8b0a24ce4083a..899a2a1809899a132b95327c5464bc8e
      /**
       * @deprecated All methods on this class have been deprecated, see the individual methods for replacements.
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index 9a485bbdca6a8b95c789b8c549201a057e4d8ebe..0cf07eec15db5c3a5c71ab22acbcd1493d62d390 100644
+index dd34a2a955248d40088bc6bd1dd8adf2f2fb4f1c..e4112a51cf42ee2c44c896afadd268e90de50fdd 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2811,4 +2811,34 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2846,4 +2846,34 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       */
      void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
      // Paper end - API to check if the server is sleeping

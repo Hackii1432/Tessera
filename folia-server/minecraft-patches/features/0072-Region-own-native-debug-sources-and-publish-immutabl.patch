@@ -6,7 +6,7 @@ Subject: [PATCH] Region-own native debug sources and publish immutable
 
 
 diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
-index 57fa8e4946b2c7b93b86b71ee2ec447f08d32876..b31b340822fff4befcc41ebf62926e1e4f5b0513 100644
+index ac6093e20a59030301b5f6aef172a7ffef58c74d..2c3280a9bd4f3c749a3671b4b452e98cadb071dc 100644
 --- a/io/papermc/paper/threadedregions/RegionizedServer.java
 +++ b/io/papermc/paper/threadedregions/RegionizedServer.java
 @@ -366,6 +366,7 @@ public final class RegionizedServer {
@@ -73,10 +73,10 @@ index 135d900879acb8d0a23dffef54a9e3a2afb7e760..d3430f541d40519ae1ab15a58f817c1e
              profiler.addTickTime(time);
              profiler.checkStop();
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index b9e010651b6cebc528ca4d8c05fa34de41e6e0a5..3ead7fb96f1710b00a43a265a4ecebfbfafc6379 100644
+index 6ea2f520338fc2c334be9ffa46e179dfa1e4c08c..da31f1bcc671c41b671b48a92302de3c9c10ed95 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -2004,7 +2004,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2007,7 +2007,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          profiler.popPush("players");
          //this.playerList.tick(); // Folia - region threading
          profiler.popPush("debugSubscribers");
@@ -86,10 +86,10 @@ index b9e010651b6cebc528ca4d8c05fa34de41e6e0a5..3ead7fb96f1710b00a43a265a4ecebfb
              profiler.popPush("gameTests");
              GameTestTicker.SINGLETON.tick();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index c80769048eadbc19bcb24607c9b7df8cc2fd4872..ae23ee3c20b08a1d80687886c0705a8cb468c488 100644
+index 8c0bab90ff4ada48e130c9bcfd76d8299ac683d1..33e24032cc6e95d1955450b3f13de712ee996b6f 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -4041,6 +4041,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -4091,6 +4091,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      public void requestDebugSubscriptions(final Set<DebugSubscription<?>> subscriptions) {
          this.requestedDebugSubscriptions = Set.copyOf(subscriptions);
@@ -517,10 +517,10 @@ index f03cc96eb8d385e948debbdd0186e881ceb7e500..96c022c9af0e774a270a1a118f0177d1
      }
  }
 diff --git a/net/minecraft/util/debug/ServerDebugSubscribers.java b/net/minecraft/util/debug/ServerDebugSubscribers.java
-index ffbc6e6b88336e692c94586de8181a8c33b002f3..25aac91a6061dd06396fc463aa7bdced4b51b288 100644
+index f646786e84c71cc3a53bb8ef5b9c36ed81b5d85e..d188cf5770de900e1c1b33ad4df8fb86b09cc806 100644
 --- a/net/minecraft/util/debug/ServerDebugSubscribers.java
 +++ b/net/minecraft/util/debug/ServerDebugSubscribers.java
-@@ -13,7 +13,22 @@ import net.minecraft.server.players.NameAndId;
+@@ -13,7 +13,22 @@ import net.minecraft.util.DevUtil;
  
  public class ServerDebugSubscribers {
      private final MinecraftServer server;
@@ -898,10 +898,10 @@ index 9a6c044ec6a01da6fa6e6fa19096aa1403e28a0e..19fa96c5dd397c718de625f80911edbe
                              consumer.accept(sectionPos, true);
                          } else {
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index 27dcfd9368ba614b5c1915f8ce6ba5401e4311bf..e545078d9da78b6b6e68dd3e1eaccd475c1f422e 100644
+index ca4fea78d96f6421aa42863a8015b750337743fe..cd24d82e50dbc17c2118a217def9da2fbb0ac006 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -999,7 +999,9 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -985,7 +985,9 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
              });
          }
  

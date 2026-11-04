@@ -5,10 +5,10 @@ Subject: [PATCH] Register bundled spark fallback in the correct startup phase
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 5e2ec22caa530e8c850bea1d11ec4bafed0cb43a..f19a9ad293a65e224165054365f14e3506c728c4 100644
+index c7b40e244f5135f0a2b13e4bb10978d129663a79..827a26265fba2d02fd5537dd5447328f2e3e51bf 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -666,7 +666,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -667,7 +667,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          }
          // Paper end - Configurable player collision; Handle collideRule team for player collision toggle
          this.server.enablePlugins(org.bukkit.plugin.PluginLoadOrder.POSTWORLD);

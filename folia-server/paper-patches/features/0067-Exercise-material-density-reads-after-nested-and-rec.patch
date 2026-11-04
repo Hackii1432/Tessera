@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 02:10:33 +0100
+Subject: [PATCH] Exercise material density reads after nested and recycled
+ builders
+
+
+diff --git a/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java b/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+index 2d2426f828d50505e72fe40b0de6a9410ceb3e76..e23f2dcb366a6d5143b542786627c7c35eeac674 100644
+--- a/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
++++ b/src/test/java/io/papermc/paper/porting/CustomSnapshotTerrainTest.java
+@@ -104,8 +104,10 @@ class CustomSnapshotTerrainTest {
+                 second.buildCustomSurface(nested.chunk, nested.noise);
+                 first.buildCustomSurface(outer.chunk, outer.noise);
+             }
++            outer.sections[0].setBlockState(3, 15, 5, Blocks.STONE.defaultBlockState());
+             first.buildCustomSurface(outer.chunk, outer.noise);
+         }
++        outer.sections[0].setBlockState(3, 15, 5, Blocks.STONE.defaultBlockState());
+         try (var subsequent = densitySurface(outer, 3.0F, false)) {
+             subsequent.buildCustomSurface(outer.chunk, outer.noise);
+         }

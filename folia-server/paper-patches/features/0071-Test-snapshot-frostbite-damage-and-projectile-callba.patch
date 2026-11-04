@@ -1,0 +1,107 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 03:10:26 +0100
+Subject: [PATCH] Test snapshot frostbite damage and projectile callback
+ ownership
+
+
+diff --git a/src/test/java/io/papermc/paper/porting/SnapshotFrostbiteOwnershipTest.java b/src/test/java/io/papermc/paper/porting/SnapshotFrostbiteOwnershipTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..6a20378eb1b0aae06850801694174084eb0adc15
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/SnapshotFrostbiteOwnershipTest.java
+@@ -0,0 +1,94 @@
++package io.papermc.paper.porting;
++
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import java.util.concurrent.atomic.AtomicBoolean;
++import net.minecraft.core.BlockPos;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.sounds.SoundEvent;
++import net.minecraft.util.RandomSource;
++import net.minecraft.world.DifficultyInstance;
++import net.minecraft.world.InteractionHand;
++import net.minecraft.world.damagesource.DamageSource;
++import net.minecraft.world.effect.MobEffectInstance;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.entity.monster.zombie.Frostbite;
++import net.minecraft.world.entity.projectile.Projectile;
++import net.minecraft.world.item.ItemStack;
++import net.minecraft.world.item.Items;
++import net.minecraft.world.item.enchantment.EnchantmentHelper;
++import net.minecraft.world.phys.Vec3;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++
++import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.mockito.ArgumentMatchers.*;
++import static org.mockito.Mockito.*;
++
++@AllFeatures
++class SnapshotFrostbiteOwnershipTest {
++    @ParameterizedTest
++    @ValueSource(strings = {"local", "attacker", "removed", "world"})
++    void rangedSwingAndSoundStopAfterProjectileCallbackTransfer(String change) {
++        ServerLevel level = mock(ServerLevel.class);
++        ServerLevel otherLevel = mock(ServerLevel.class);
++        Projectile projectile = mock(Projectile.class);
++        Frostbite attacker = mock(Frostbite.class, call -> call.getMethod().getName().equals("getProjectile") ? projectile : RETURNS_DEFAULTS.answer(call));
++        LivingEntity victim = mock(LivingEntity.class);
++        AtomicBoolean afterSpawn = new AtomicBoolean();
++        ItemStack weapon = new ItemStack(Items.ICE_BALL);
++        when(attacker.level()).thenAnswer(call -> afterSpawn.get() && change.equals("world") ? otherLevel : level);
++        when(attacker.isRemoved()).thenAnswer(call -> afterSpawn.get() && change.equals("removed"));
++        when(victim.level()).thenReturn(level);
++        when(attacker.getMainHandItem()).thenReturn(weapon);
++        when(attacker.getRangedWeaponType()).thenReturn(Items.ICE_BALL);
++        when(attacker.getRandom()).thenReturn(mock(RandomSource.class));
++        doCallRealMethod().when(attacker).performRangedAttack(victim, 1.0F);
++        try (var threads = mockStatic(TickThread.class); var projectiles = mockStatic(Projectile.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(any(Entity.class))).thenAnswer(call ->
++                !afterSpawn.get() || !change.equals("attacker") || call.getArgument(0) != attacker);
++            projectiles.when(() -> Projectile.spawnProjectileUsingShoot(eq(projectile), eq(level), eq(weapon), anyDouble(), anyDouble(), anyDouble(), anyFloat(), anyFloat()))
++                .thenAnswer(call -> { afterSpawn.set(true); return projectile; });
++            attacker.performRangedAttack(victim, 1.0F);
++            assertTrue(afterSpawn.get(), "Actual projectile-spawn callback must be reached");
++            verify(attacker, change.equals("local") ? times(1) : never()).swingForAttack(InteractionHand.MAIN_HAND);
++            verify(attacker, change.equals("local") ? times(1) : never()).playSound(nullable(SoundEvent.class), anyFloat(), anyFloat());
++        }
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {"local", "victim", "attacker", "victim-removed", "attacker-removed", "victim-world", "attacker-world"})
++    void freezingEffectRevalidatesOwnershipAfterDamage(String change) {
++        ServerLevel level = mock(ServerLevel.class);
++        ServerLevel otherLevel = mock(ServerLevel.class);
++        Frostbite attacker = mock(Frostbite.class);
++        LivingEntity victim = mock(LivingEntity.class);
++        DamageSource damage = mock(DamageSource.class);
++        ItemStack weapon = mock(ItemStack.class);
++        AtomicBoolean afterDamage = new AtomicBoolean();
++        when(attacker.level()).thenAnswer(call -> afterDamage.get() && change.equals("attacker-world") ? otherLevel : level);
++        when(victim.level()).thenAnswer(call -> afterDamage.get() && change.equals("victim-world") ? otherLevel : level);
++        when(attacker.isRemoved()).thenAnswer(call -> afterDamage.get() && change.equals("attacker-removed"));
++        when(victim.isRemoved()).thenAnswer(call -> afterDamage.get() && change.equals("victim-removed"));
++        when(attacker.getWeaponItem()).thenReturn(weapon);
++        when(attacker.getMainHandItem()).thenReturn(weapon);
++        when(attacker.blockPosition()).thenReturn(BlockPos.ZERO);
++        when(level.getCurrentDifficultyAt(BlockPos.ZERO)).thenReturn(mock(DifficultyInstance.class));
++        when(weapon.getDamageSource(attacker)).thenReturn(damage);
++        when(weapon.getItem()).thenReturn(Items.ICE_BALL);
++        when(victim.getDeltaMovement()).thenReturn(Vec3.ZERO);
++        when(victim.hurtServer(eq(level), eq(damage), anyFloat())).thenAnswer(call -> { afterDamage.set(true); return true; });
++        doCallRealMethod().when(attacker).doHurtTarget(level, victim);
++        try (var threads = mockStatic(TickThread.class); var enchantments = mockStatic(EnchantmentHelper.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(any(Entity.class))).thenAnswer(call ->
++                !afterDamage.get() || !(change.equals("victim") && call.getArgument(0) == victim
++                    || change.equals("attacker") && call.getArgument(0) == attacker));
++            assertTrue(attacker.doHurtTarget(level, victim));
++            verify(victim).hurtServer(eq(level), eq(damage), anyFloat());
++            verify(weapon, change.equals("local") ? times(1) : never()).hurtEnemy(victim, attacker);
++            verify(level, change.equals("local") ? times(1) : never()).getCurrentDifficultyAt(BlockPos.ZERO);
++            verify(victim, change.equals("local") ? times(1) : never()).addEffect(any(MobEffectInstance.class), eq(attacker));
++        }
++    }
++}

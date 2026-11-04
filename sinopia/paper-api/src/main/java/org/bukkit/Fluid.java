@@ -16,9 +16,13 @@ public interface Fluid extends OldEnum<Fluid>, Keyed {
     // Start generate - Fluid
     Fluid EMPTY = getFluid("empty");
 
-    Fluid FLOWING_LAVA = getFluid("flowing_lava");
+    /** @deprecated Flowing and source lava now share {@link #LAVA}; use the block state for the level. */
+    @Deprecated(since = "26.4")
+    Fluid FLOWING_LAVA = getFluid("lava");
 
-    Fluid FLOWING_WATER = getFluid("flowing_water");
+    /** @deprecated Flowing and source water now share {@link #WATER}; use the block state for the level. */
+    @Deprecated(since = "26.4")
+    Fluid FLOWING_WATER = getFluid("water");
 
     Fluid LAVA = getFluid("lava");
 

@@ -1299,10 +1299,10 @@ index d1a045d47dcd12f246d95ecdfc202da357897cbf..2b8c04fca75a964587d89b277b222dd2
 \ No newline at end of file
 +}
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index c111922b651a8b886d82b6eddeb13ef46a71d816..ba1615f515a9945c2662c65e7e0d205ff9ceadab 100644
+index a8811cf3c6e013035014c602722d8b78961e4f82..7fae1d8af90fd2dd3d0e8902bc9ea33700ca2438 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1099,6 +1099,12 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1101,6 +1101,12 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              this.server.tessera$beginRuntimeWorldManagerShutdown();
          }
          // Tessera end - runtime world lifecycle
@@ -1316,10 +1316,10 @@ index c111922b651a8b886d82b6eddeb13ef46a71d816..ba1615f515a9945c2662c65e7e0d205f
          // don't wait, we may be on a scheduler thread
          io.papermc.paper.threadedregions.TickRegions.getScheduler().halt(false, 0L);
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index c6d00f0652240a049ff0c13b77469112fbb56265..02647897d70d73aa71061099ad5f22c1e4a32c33 100644
+index d5c13b1852e18a34aa05967c31fe097c858726e8..9672377b80e60d971d846d424baf85771a11f0da 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -505,6 +505,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -506,6 +506,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
          final ca.spottedleaf.leafprofiler.RegionizedProfiler.Handle foliaProfiler = io.papermc.paper.threadedregions.TickRegionScheduler.getProfiler(); // Folia - profiler
          ProfilerFiller profiler = Profiler.get();
          profiler.push("purge");

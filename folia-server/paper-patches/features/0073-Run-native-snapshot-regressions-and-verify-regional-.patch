@@ -1,0 +1,131 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 4 Nov 2026 13:35:06 +0100
+Subject: [PATCH] Run native snapshot regressions and verify regional tracking
+ ownership
+
+
+diff --git a/src/test/java/io/papermc/paper/porting/Snapshot7NativeTestSuite.java b/src/test/java/io/papermc/paper/porting/Snapshot7NativeTestSuite.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..ac61cce5e80689f3bd0d35004e16d706d0698474
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/Snapshot7NativeTestSuite.java
+@@ -0,0 +1,14 @@
++package io.papermc.paper.porting;
++
++import org.junit.platform.suite.api.ConfigurationParameter;
++import org.junit.platform.suite.api.IncludeClassNamePatterns;
++import org.junit.platform.suite.api.SelectPackages;
++import org.junit.platform.suite.api.Suite;
++
++/** Native-package regressions need the same registry environment as the public adapter tests. */
++@Suite
++@SelectPackages("net.minecraft")
++@IncludeClassNamePatterns(".*Snapshot7.*Test")
++@ConfigurationParameter(key = "TestSuite", value = "AllFeatures")
++public class Snapshot7NativeTestSuite {
++}
+diff --git a/src/test/java/net/minecraft/server/level/Snapshot7TrackingPhaseTest.java b/src/test/java/net/minecraft/server/level/Snapshot7TrackingPhaseTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec81102c149d977debf0f901a279be5aac32106c
+--- /dev/null
++++ b/src/test/java/net/minecraft/server/level/Snapshot7TrackingPhaseTest.java
+@@ -0,0 +1,98 @@
++package net.minecraft.server.level;
++
++import ca.spottedleaf.leafprofiler.RegionizedProfiler;
++import ca.spottedleaf.moonrise.common.list.ReferenceList;
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import io.papermc.paper.threadedregions.RegionizedWorldData;
++import io.papermc.paper.threadedregions.TickRegionScheduler;
++import java.util.concurrent.atomic.AtomicBoolean;
++import net.minecraft.world.entity.Entity;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.CsvSource;
++import org.junit.jupiter.params.provider.ValueSource;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.ArgumentMatchers.*;
++import static org.mockito.Mockito.*;
++
++@AllFeatures
++class Snapshot7TrackingPhaseTest {
++    private static void field(Object target, Class<?> type, String name, Object value) throws Exception {
++        var field = type.getDeclaredField(name);
++        field.setAccessible(true);
++        field.set(target, value);
++    }
++
++    @ParameterizedTest
++    @CsvSource({"false,false", "false,true", "true,false", "true,true"})
++    void postTickFlushRetainsBothVisibilityAndEntityTickingAdmission(boolean visible, boolean ticking) throws Exception {
++        ServerLevel level = mock(ServerLevel.class);
++        RegionizedWorldData region = mock(RegionizedWorldData.class);
++        region.trackerEntities = new ReferenceList<>(new Entity[0]);
++        when(level.getCurrentWorldData()).thenReturn(region);
++        ChunkMap map = mock(ChunkMap.class);
++        field(map, ChunkMap.class, "level", level);
++        doCallRealMethod().when(map).sendEntityChanges();
++        Entity entity = mock(Entity.class);
++        when(entity.level()).thenReturn(level);
++        when(entity.moonrise$getChunkStatus()).thenReturn(ticking ? FullChunkStatus.ENTITY_TICKING : FullChunkStatus.FULL);
++        ChunkMap.TrackedEntity tracker = mock(ChunkMap.TrackedEntity.class);
++        ServerEntity sender = mock(ServerEntity.class);
++        field(tracker, ChunkMap.TrackedEntity.class, "serverEntity", sender);
++        when(tracker.moonrise$hasPlayers()).thenReturn(visible);
++        when(entity.moonrise$getTrackedEntity()).thenReturn(tracker);
++        region.trackerEntities.add(entity);
++        try (var threads = mockStatic(TickThread.class); var scheduler = mockStatic(TickRegionScheduler.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(entity)).thenReturn(true);
++            scheduler.when(TickRegionScheduler::getProfiler).thenReturn(mock(RegionizedProfiler.Handle.class));
++            map.sendEntityChanges();
++            verify(sender, times(visible || ticking ? 1 : 0)).sendChanges();
++            assertFalse(region.iteratingTrackerEntities);
++        }
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {"owner", "removed", "world", "failure"})
++    void sendingStopsForRetiredFollowersAndAlwaysReleasesTheIteration(String change) throws Exception {
++        ServerLevel level = mock(ServerLevel.class);
++        ServerLevel destination = mock(ServerLevel.class);
++        RegionizedWorldData region = mock(RegionizedWorldData.class);
++        region.trackerEntities = new ReferenceList<>(new Entity[0]);
++        when(level.getCurrentWorldData()).thenReturn(region);
++        ChunkMap map = mock(ChunkMap.class);
++        field(map, ChunkMap.class, "level", level);
++        doCallRealMethod().when(map).sendEntityChanges();
++        AtomicBoolean sent = new AtomicBoolean();
++        Entity first = mock(Entity.class);
++        Entity second = mock(Entity.class);
++        when(first.level()).thenReturn(level);
++        when(second.level()).thenAnswer(call -> sent.get() && change.equals("world") ? destination : level);
++        when(second.isRemoved()).thenAnswer(call -> sent.get() && change.equals("removed"));
++        ChunkMap.TrackedEntity tracker = mock(ChunkMap.TrackedEntity.class);
++        ServerEntity sender = mock(ServerEntity.class);
++        field(tracker, ChunkMap.TrackedEntity.class, "serverEntity", sender);
++        when(tracker.moonrise$hasPlayers()).thenReturn(true);
++        when(first.moonrise$getTrackedEntity()).thenReturn(tracker);
++        region.trackerEntities.add(first);
++        region.trackerEntities.add(second);
++        doAnswer(call -> {
++            assertTrue(region.iteratingTrackerEntities);
++            sent.set(true);
++            if (change.equals("failure")) throw new IllegalStateException("send failed");
++            return null;
++        }).when(sender).sendChanges();
++        RegionizedProfiler.Handle profiler = mock(RegionizedProfiler.Handle.class);
++        try (var threads = mockStatic(TickThread.class); var scheduler = mockStatic(TickRegionScheduler.class)) {
++            threads.when(() -> TickThread.isTickThreadFor(first)).thenReturn(true);
++            threads.when(() -> TickThread.isTickThreadFor(second)).thenAnswer(call -> !sent.get() || !change.equals("owner"));
++            scheduler.when(TickRegionScheduler::getProfiler).thenReturn(profiler);
++            if (change.equals("failure")) assertThrows(IllegalStateException.class, map::sendEntityChanges);
++            else map.sendEntityChanges();
++            assertTrue(sent.get());
++            verify(second, never()).moonrise$getTrackedEntity();
++            assertFalse(region.iteratingTrackerEntities);
++            verify(profiler).stopTimer(ca.spottedleaf.leafprofiler.LProfilerRegistry.ENTITY_TRACKER_TICK);
++        }
++    }
++}

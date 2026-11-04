@@ -6,7 +6,7 @@ Subject: [PATCH] Queue snapshot barriers after releasing region enumeration
 
 
 diff --git a/io/papermc/paper/threadedregions/RegionizedServer.java b/io/papermc/paper/threadedregions/RegionizedServer.java
-index 01977bfaaa6456e07e1437699f3fc96cab334e4d..57fa8e4946b2c7b93b86b71ee2ec447f08d32876 100644
+index 4f251b3e6ae9ffcfba9eaac620530ce870ecb255..ac6093e20a59030301b5f6aef172a7ffef58c74d 100644
 --- a/io/papermc/paper/threadedregions/RegionizedServer.java
 +++ b/io/papermc/paper/threadedregions/RegionizedServer.java
 @@ -100,12 +100,16 @@ public final class RegionizedServer {

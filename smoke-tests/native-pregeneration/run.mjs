@@ -5,6 +5,7 @@ import net from 'node:net';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {connectPlayer} from '../runtime-snapshot/client.mjs';
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const [java, inputJar] = process.argv.slice(2);
@@ -25,17 +26,7 @@ const flat = JSON.stringify({biome: 'minecraft:plains', lakes: false, features: 
 writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nenforce-secure-profile=false\nwhite-list=false\nenforce-whitelist=false\ngamemode=creative\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\nallow-flight=true\n`);
 writeFileSync(path.join(work, 'config/paper-global.yml'), '_version: 31\nthreaded-regions:\n  threads: 4\n');
 copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-// Reuse only launcher download caches, never worlds/player stores from other fixtures.
-for (const entry of readdirSync(path.join(repo, 'build'), {withFileTypes: true})) {
-  if (!entry.isDirectory() || entry.name === path.basename(work)) continue;
-  const cache = path.join(repo, 'build', entry.name, 'cache');
-  if (!existsSync(cache)) continue;
-  const files = readdirSync(cache).filter(file => file.endsWith('.jar'));
-  if (!files.length) continue;
-  mkdirSync(path.join(work, 'cache'));
-  for (const file of files) copyFileSync(path.join(cache, file), path.join(work, 'cache', file));
-  break;
-}
+copyBootstrapCache(repo, work);
 console.log('PREGEN_FIXTURE', work, 'PORT', port, 'SHA256', sha256);
 const results = [];
 for (const mode of ['native-pregeneration', 'native-pregeneration-recovery']) {

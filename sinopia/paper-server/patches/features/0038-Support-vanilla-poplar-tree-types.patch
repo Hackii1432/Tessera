@@ -5,10 +5,10 @@ Subject: [PATCH] Support vanilla poplar tree types
 
 
 diff --git a/net/minecraft/world/level/block/grower/TreeGrower.java b/net/minecraft/world/level/block/grower/TreeGrower.java
-index c07fc1b46cba11f43e92f008790483e11b6a1148..4bae78d20f492079c87a0541c9f63346687b1f47 100644
+index 8c1d8365694e1474acbc9eb1b0809b246eccef2a..de48274f771ab3b983e5ce7698d3247af31050d4 100644
 --- a/net/minecraft/world/level/block/grower/TreeGrower.java
 +++ b/net/minecraft/world/level/block/grower/TreeGrower.java
-@@ -280,6 +280,12 @@ public final class TreeGrower {
+@@ -259,6 +259,12 @@ public final class TreeGrower {
              net.minecraft.world.level.block.SaplingBlock.treeType = org.bukkit.TreeType.PALE_OAK;
          } else if (feature.is(TreeFeatures.PALE_OAK_CREAKING)) {
              net.minecraft.world.level.block.SaplingBlock.treeType = org.bukkit.TreeType.PALE_OAK_CREAKING;

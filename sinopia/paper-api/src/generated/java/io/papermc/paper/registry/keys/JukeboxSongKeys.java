@@ -179,6 +179,13 @@ public final class JukeboxSongKeys {
      */
     public static final TypedKey<JukeboxSong> WARD = create(key("ward"));
 
+    /**
+     * {@code minecraft:flurry}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<JukeboxSong> FLURRY = create(key("flurry"));
+
     private JukeboxSongKeys() {
     }
 
