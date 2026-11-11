@@ -909,8 +909,8 @@
          Optional<ParticleOptions> explosionParticle = Optional.ofNullable(explosion.isSmall() ? smallExplosionParticles : largeExplosionParticles);
          Optional<Holder<SoundEvent>> effectiveExplosionSound = source != null && source.isSilent() ? Optional.empty() : Optional.ofNullable(explosionSound);
  
-@@ -1251,6 +_,8 @@
-                     .send(new ClientboundExplodePacket(center, r, blockCount, playerKnockback, explosionParticle, effectiveExplosionSound, blockParticles));
+@@ -1249,6 +_,8 @@
+                 player.connection.send(new ClientboundExplodePacket(center, r, blockCount, explosionParticle, effectiveExplosionSound, blockParticles));
              }
          }
 +
@@ -918,7 +918,7 @@
      }
  
      private Explosion.BlockInteraction getDestroyType(final GameRule<Boolean> gameRule) {
-@@ -1328,73 +_,167 @@
+@@ -1326,73 +_,167 @@
          final double zDist,
          final double speed
      ) {
@@ -1152,7 +1152,7 @@
              particle,
              overrideLimiter,
              alwaysShow,
-@@ -1426,7 +_,27 @@
+@@ -1424,7 +_,27 @@
          final double speed,
          final ClientboundLevelParticlesPacket.RandomizationType randomizationType
      ) {
@@ -1181,7 +1181,7 @@
      }
  
      public <T extends ParticleOptions> int sendParticles(
-@@ -1445,6 +_,68 @@
+@@ -1443,6 +_,68 @@
          final double zSpeed,
          final ClientboundLevelParticlesPacket.RandomizationType randomizationType
      ) {
@@ -1250,7 +1250,7 @@
          ClientboundLevelParticlesPacket packet = new ClientboundLevelParticlesPacket(
              particle,
              overrideLimiter,
-@@ -1463,8 +_,9 @@
+@@ -1461,8 +_,9 @@
          );
          int result = 0;
  
@@ -1262,7 +1262,7 @@
              if (this.sendParticles(player, overrideLimiter, x, y, z, packet)) {
                  result++;
              }
-@@ -1608,10 +_,36 @@
+@@ -1606,10 +_,36 @@
  
      @Override
      public @Nullable MapItemSavedData getMapData(final MapId id) {
@@ -1300,7 +1300,7 @@
          this.getServer().getDataStorage().set(MapItemSavedData.type(id), data);
      }
  
-@@ -1621,7 +_,20 @@
+@@ -1619,7 +_,20 @@
  
      @Override
      public void setRespawnData(final LevelData.RespawnData respawnData) {
@@ -1322,7 +1322,7 @@
      }
  
      @Override
-@@ -1658,6 +_,11 @@
+@@ -1656,6 +_,11 @@
                  this.debugSynchronizers.dropPoi(immutable);
              }));
              newType.ifPresent(poiType -> this.getServer().execute(() -> {
@@ -1334,7 +1334,7 @@
                  PoiRecord record = this.getPoiManager().add(immutable, (Holder<PoiType>)poiType);
                  if (record != null) {
                      this.debugSynchronizers.registerPoi(record);
-@@ -1806,12 +_,12 @@
+@@ -1804,12 +_,12 @@
      }
  
      public boolean isFlat() {
@@ -1349,7 +1349,7 @@
      }
  
      public @Nullable EnderDragonFight getDragonFight() {
-@@ -1819,7 +_,7 @@
+@@ -1817,7 +_,7 @@
      }
  
      public WeatherData getWeatherData() {
@@ -1358,7 +1358,7 @@
      }
  
      @Override
-@@ -1866,6 +_,7 @@
+@@ -1864,6 +_,7 @@
  
      @Override
      public LevelEntityGetter<Entity> getEntities() {
@@ -1366,7 +1366,7 @@
          return this.entityManager.getEntityGetter();
      }
  
-@@ -1962,8 +_,30 @@
+@@ -1960,8 +_,30 @@
      }
  
      public GameRules getGameRules() {
@@ -1399,7 +1399,7 @@
  
      @Override
      public CrashReportCategory fillReportDetails(final CrashReport report) {
-@@ -2021,6 +_,7 @@
+@@ -2019,6 +_,7 @@
              if (entity instanceof WaypointTransmitter waypoint && waypoint.isTransmittingWaypoint()) {
                  ServerLevel.this.getWaypointManager().trackWaypoint(waypoint);
              }
@@ -1407,7 +1407,7 @@
          }
  
          @Override
-@@ -2034,17 +_,24 @@
+@@ -2032,17 +_,24 @@
  
          @Override
          public void onTickingStart(final Entity entity) {
@@ -1433,7 +1433,7 @@
              if (entity instanceof ServerPlayer player) {
                  ServerLevel.this.players.add(player);
                  if (player.isReceivingWaypoints()) {
-@@ -2059,7 +_,7 @@
+@@ -2057,7 +_,7 @@
              }
  
              if (entity instanceof Mob mob) {
@@ -1442,7 +1442,7 @@
                      String message = "onTrackingStart called during navigation iteration";
                      DevUtil.logAndPauseIfInIde(
                          "onTrackingStart called during navigation iteration", new IllegalStateException("onTrackingStart called during navigation iteration")
-@@ -2076,10 +_,52 @@
+@@ -2074,10 +_,52 @@
              }
  
              entity.updateDynamicGameEventListener(DynamicGameEventListener::add);
@@ -1495,7 +1495,7 @@
              ServerLevel.this.getChunkSource().removeEntity(entity);
              if (entity instanceof ServerPlayer player) {
                  ServerLevel.this.players.remove(player);
-@@ -2088,7 +_,7 @@
+@@ -2086,7 +_,7 @@
              }
  
              if (entity instanceof Mob mob) {
@@ -1504,7 +1504,7 @@
                      String message = "onTrackingStart called during navigation iteration";
                      DevUtil.logAndPauseIfInIde(
                          "onTrackingStart called during navigation iteration", new IllegalStateException("onTrackingStart called during navigation iteration")
-@@ -2106,6 +_,15 @@
+@@ -2104,6 +_,15 @@
  
              entity.updateDynamicGameEventListener(DynamicGameEventListener::remove);
              ServerLevel.this.debugSynchronizers.dropEntity(entity);
@@ -1520,7 +1520,7 @@
          }
  
          @Override
-@@ -2113,4 +_,24 @@
+@@ -2111,4 +_,24 @@
              entity.updateDynamicGameEventListener(DynamicGameEventListener::move);
          }
      }

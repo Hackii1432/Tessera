@@ -584,6 +584,10 @@ public interface Tag<T extends Keyed> extends Keyed {
 
     Tag<Material> TRIGGERS_AMBIENT_DRIED_GHAST_BLOCK_SOUNDS = Bukkit.getTag(REGISTRY_BLOCKS, NamespacedKey.minecraft("triggers_ambient_dried_ghast_block_sounds"), Material.class);
 
+    Tag<Material> TRIGGERS_AMBIENT_ICE_BLOCK_SOUNDS = Bukkit.getTag(REGISTRY_BLOCKS, NamespacedKey.minecraft("triggers_ambient_ice_block_sounds"), Material.class);
+
+    Tag<Material> TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS = Bukkit.getTag(REGISTRY_BLOCKS, NamespacedKey.minecraft("triggers_ambient_ice_crystal_sounds"), Material.class);
+
     Tag<Material> TURNS_INTO_DIRT_PATH = Bukkit.getTag(REGISTRY_BLOCKS, NamespacedKey.minecraft("turns_into_dirt_path"), Material.class);
 
     Tag<Material> TURNS_INTO_FARMLAND = Bukkit.getTag(REGISTRY_BLOCKS, NamespacedKey.minecraft("turns_into_farmland"), Material.class);

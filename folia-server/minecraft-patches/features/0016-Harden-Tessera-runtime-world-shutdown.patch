@@ -114,7 +114,7 @@ index d8934e67848ec62bf703513bc0f0532e232a9555..afe47d0ee89c1c70d93be6aa669f15d2
              ca.spottedleaf.moonrise.common.util.MoonriseCommon.haltExecutors();
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 118ec270b4495e4812acfd2712ab1c69539ff0db..740022c4ad680375dfb0c7ccccd3e8265c818aeb 100644
+index 6d7e17dbf51e1c10fb878277c5c3823eee9809eb..e90374a2fe67dd289938c32bbc10a3644360ebb1 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -770,6 +770,16 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -135,10 +135,10 @@ index 118ec270b4495e4812acfd2712ab1c69539ff0db..740022c4ad680375dfb0c7ccccd3e826
  
      public static final record PendingTeleport(Entity.EntityTreeNode rootVehicle, Vec3 to) {}
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 23570fffe200b8a308d4286457aa1b1c5fa7e29f..b7fe25645327c7052468d0d51b10e4699656a29f 100644
+index bbf105726458d1fdffb584306d7a92b18144863b..31fd90271b1097c3f4a752c7509520a4b86fd896 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4589,6 +4589,14 @@ public abstract class Entity
+@@ -4585,6 +4585,14 @@ public abstract class Entity
                                         org.bukkit.event.player.PlayerTeleportEvent.TeleportCause cause, long teleportFlags,
                                         java.util.function.Consumer<Entity> teleportComplete) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot teleport entity async");

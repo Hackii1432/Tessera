@@ -5,7 +5,7 @@ Subject: [PATCH] Guard snapshot location and fall callbacks on current owners
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 73ca6f3e0651a3add982e77fa4bd2cf28c146b5f..1544c42edc93b59d311cc2c5e32010dbed45d501 100644
+index ad371f2e64d994142fee2a8c6c43543f8bff1dc4..2ed838574b0e9b5b45048dc0b1cfcd5019652fee 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -807,7 +807,9 @@ public class ServerGamePacketListenerImpl
@@ -53,7 +53,7 @@ index 25568c2302dbd94d2d4beae3d632bf91ff19bca9..9479c42ab76ca41726e8aafb957300c6
          if (level instanceof ServerLevel serverLevel) {
              if (this.forcedAgeTimer > 0) {
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index cdfe2a9f851e505ac07a566089e8469e67edc9d0..bff81f54aa1587ad254ec729c402c88173b94664 100644
+index 93c5de556fa60a57437857f7394d0b11217c4bf6..e45b46f6b3ea3f521c2b6bc828880acaa1fb8123 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -1455,18 +1455,22 @@ public abstract class Entity
@@ -108,10 +108,10 @@ index cdfe2a9f851e505ac07a566089e8469e67edc9d0..bff81f54aa1587ad254ec729c402c881
          }
      }
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab820fcdae 100644
+index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6b8d9abb8 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -404,8 +404,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -405,8 +405,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      @Override
      protected void checkFallDamage(final boolean onGround, final BlockState onState, final BlockPos pos) {
@@ -122,7 +122,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
              double power = Math.max(0, Mth.floor(this.calculateFallPower(this.fallDistance)));
              if (power > 0.0 && !onState.isAir()) {
                  double x = this.getX();
-@@ -433,6 +435,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -434,6 +436,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
  
          super.checkFallDamage(onGround, onState, pos);
@@ -130,7 +130,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          if (onGround) {
              this.lastClimbablePos = Optional.empty();
          }
-@@ -452,6 +455,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -453,6 +456,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      @Override
      public void baseTick() {
@@ -138,7 +138,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          this.swingState.tick();
          if (this.firstTick) {
              this.getSleepingPos().ifPresent(bedPosition -> {
-@@ -463,9 +467,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -464,9 +468,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
          if (this.level() instanceof ServerLevel serverLevel) {
              EnchantmentHelper.tickEffects(serverLevel, this);
@@ -150,7 +150,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          ProfilerFiller profiler = Profiler.get();
          profiler.push("livingEntityBaseTick");
          if (this.isAlive() && this.level() instanceof ServerLevel level) {
-@@ -509,6 +515,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -510,6 +516,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!Objects.equal(this.lastPos, pos)) {
                  this.lastPos = pos;
                  this.onChangedBlock(level, pos);
@@ -158,7 +158,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
              }
          }
  
-@@ -544,6 +551,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -545,6 +552,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
  
          this.tickEffects();
@@ -166,7 +166,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          this.yHeadRotO = this.yHeadRot;
          this.yBodyRotO = this.yBodyRot;
          profiler.pop();
-@@ -3448,8 +3456,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3449,8 +3457,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      @Override
      public void tick() {
@@ -178,7 +178,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          this.updateSwimAmount();
          if (!this.level().isClientSide()) {
              int arrowCount = this.getArrowCount();
-@@ -3477,6 +3488,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3478,6 +3489,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
  
              this.detectEquipmentUpdates();
@@ -186,7 +186,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
              if (this.tickCount % 20 == 0) {
                  this.getCombatTracker().recheckStatus();
              }
-@@ -3488,6 +3500,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3489,6 +3501,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
          if (!this.isRemoved()) {
              this.aiStep();
@@ -194,7 +194,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          }
  
          double xd = this.getX() - this.xo;
-@@ -3613,7 +3626,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3614,7 +3627,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void detectEquipmentUpdates() {
@@ -204,7 +204,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          if (changedItems != null) {
              this.handleHandSwap(changedItems);
              if (!changedItems.isEmpty()) {
-@@ -3623,6 +3638,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3624,6 +3639,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      protected @Nullable Map<EquipmentSlot, ItemStack> collectEquipmentChanges(final Map<EquipmentSlot, ItemStack> lastEquipmentItems) {
@@ -212,7 +212,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          Map<EquipmentSlot, ItemStack> changedItems = null;
          // Paper start - EntityEquipmentChangedEvent
          record EquipmentChangeImpl(org.bukkit.inventory.ItemStack oldItem, org.bukkit.inventory.ItemStack newItem) implements io.papermc.paper.event.entity.EntityEquipmentChangedEvent.EquipmentChange {
-@@ -3648,6 +3664,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3649,6 +3665,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  final org.bukkit.inventory.ItemStack newItem = CraftItemStack.asBukkitCopy(current);
                  if (this instanceof ServerPlayer && slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
                      new com.destroystokyo.paper.event.player.PlayerArmorChangeEvent((org.bukkit.entity.Player)this.getBukkitEntity(), com.destroystokyo.paper.event.player.PlayerArmorChangeEvent.SlotType.valueOf(slot.name()), oldItem, newItem).callEvent();
@@ -220,7 +220,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
                  }
                  // Paper end - EntityEquipmentChangedEvent, PlayerArmorChangeEvent
                  if (changedItems == null) {
-@@ -3660,6 +3677,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3661,6 +3678,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  AttributeMap attributes = this.getAttributes();
                  if (!previous.isEmpty()) {
                      this.stopLocationBasedEffects(previous, slot, attributes);
@@ -228,7 +228,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
                  }
              }
          }
-@@ -3678,11 +3696,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3679,11 +3697,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                      });
                      if (this.level() instanceof ServerLevel serverLevel) {
                          EnchantmentHelper.runLocationChangedEffects(serverLevel, current, this, slot);
@@ -242,7 +242,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          }
  
          return changedItems;
-@@ -3736,6 +3756,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3737,6 +3757,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void aiStep() {
@@ -250,7 +250,7 @@ index 95f0c3a60511e46dbe7fa423c77e4d09edd9e62b..6b7bf288608e9aa873d60c01c144caab
          if (this.noJumpDelay > 0) {
              this.noJumpDelay--;
          }
-@@ -3823,6 +3844,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3824,6 +3845,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
          if (!this.level().isClientSide() || this.isLocalInstanceAuthoritative()) {
              this.applyEffectsFromBlocks();

@@ -1,0 +1,19 @@
+++++ REJECTED HUNK: 3
+@@ -36,6 +36,16 @@
+ 
+         return selected;
+     }
++
++    // CraftBukkit start
++    public static void reload(MinecraftServer server) {
++        PackRepository packRepository = server.getPackRepository();
++        WorldData worldData = server.getWorldData();
++        Collection<String> selectedIds = packRepository.getSelectedIds();
++        Collection<String> collection = discoverNewPacks(packRepository, worldData, selectedIds);
++        server.reloadResources(collection, io.papermc.paper.event.server.ServerResourcesReloadedEvent.Cause.PLUGIN); // Paper - Add ServerResourcesReloadedEvent
++    }
++    // CraftBukkit end
+ 
+     public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
+         dispatcher.register(Commands.literal("reload").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(s -> {
+++++ END HUNK

@@ -355,7 +355,7 @@ index 0000000000000000000000000000000000000000..829f7685904fd741e00403647ae76d32
 +    }
 +}
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 85b51837e019babed38f61fe64e12af0ab826be2..a97d010facfc7370bf239afd40b3eebee92de452 100644
+index cb189ac02d3971438d00898e243420b139169d6a..e76811a2d257c90f2dbb8c002c32e08acf9054c1 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -881,6 +881,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -462,7 +462,7 @@ index e94e884a31a78a4393a8d60f092004257be25618..c542537f920aa05cc3dd6c8853e72a6b
      public void tick() {
          super.tick();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index dfbe36fbe0214acd318d6f53f0b1cd69d19979be..39fad94a474b2efaa879680f36e8a1b0a770b84d 100644
+index ac21e0747ec080cccaa96b54f935ee2733317f99..c02642f26d64cfb299c1c90c0692a913fed8d52c 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -383,6 +383,15 @@ public abstract class Entity
@@ -521,10 +521,10 @@ index dfbe36fbe0214acd318d6f53f0b1cd69d19979be..39fad94a474b2efaa879680f36e8a1b0
              delta = this.maybeBackOffFromEdge(delta, moverType);
              Vec3 movement = this.collide(delta);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 896074771188b220057d55c2e46902fc2d52cbe3..109534a5fe6fce65fb3cdad25e4bafba32700697 100644
+index 041432bb262241f83eee8dd8a854ba72f0e9248a..f2429b98d59dd53f792e07025990fd2350d1959c 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -3405,6 +3405,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3406,6 +3406,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      protected void playAttackSound() {
      }
  
@@ -827,7 +827,7 @@ index e8d264695e795c324a5ff3e523f884457c418cca..906c3f8e0f5ca368574f26e037ec41b9
      public final org.spigotmc.SpigotWorldConfig spigotConfig; // Spigot
      // Paper start - add paper world config
 diff --git a/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java b/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
-index 1ef7de2214889ebe0236dccef758530af62528c3..ebce66b9138ed68e64bad0eb40e0ac1bebd678a1 100644
+index 6706c0f1949cc77a4499744829c9e8513b26ed7d..96969c5e2a56f4656f450cb91792bd52533369ca 100644
 --- a/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
 +++ b/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
 @@ -145,6 +145,10 @@ public class PistonMovingBlockEntity extends BlockEntity {

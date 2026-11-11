@@ -585,10 +585,10 @@ index aac00d6e8a921df33f4016055f2f09aa329a8ca0..52e7c467e5c1e53391088946447fb636
  
      private static <T> int[] reencodeContents(final BitStorage storage, final Palette<T> oldPalette, final Palette<T> newPalette) {
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index 2aa7cd817a8b311974d0a33076fb3eb4664b3aab..0557afb03e035e0e69a683711d17445f22532426 100644
+index 0beb4d820ae53e3177dc5c46b7fa9e5e61a22585..04d0518be7f5f39ce3135980454f46a7e3c3c555 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -464,6 +464,18 @@ public record SerializableChunkData(
+@@ -465,6 +465,18 @@ public record SerializableChunkData(
      }
  
      public static SerializableChunkData copyOf(final ServerLevel level, final ChunkAccess chunk) {
@@ -607,7 +607,7 @@ index 2aa7cd817a8b311974d0a33076fb3eb4664b3aab..0557afb03e035e0e69a683711d17445f
          if (!chunk.canBeSerialized()) {
              throw new IllegalArgumentException("Chunk can't be serialized: " + chunk);
          }
-@@ -483,7 +495,7 @@ public record SerializableChunkData(
+@@ -484,7 +496,7 @@ public record SerializableChunkData(
              final int lightSectionIdx = lightSection - minLightSection;
              final int blockSectionIdx = lightSection - minBlockSection;
  

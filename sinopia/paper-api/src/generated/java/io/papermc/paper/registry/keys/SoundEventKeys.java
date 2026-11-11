@@ -14361,6 +14361,13 @@ public final class SoundEventKeys {
      */
     public static final TypedKey<Sound> MUSIC_DISC_FLURRY = create(key("music_disc.flurry"));
 
+    /**
+     * {@code minecraft:entity.frostbite.throw}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TypedKey<Sound> ENTITY_FROSTBITE_THROW = create(key("entity.frostbite.throw"));
+
     private SoundEventKeys() {
     }
 

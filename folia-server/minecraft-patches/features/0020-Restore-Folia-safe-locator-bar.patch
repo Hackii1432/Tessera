@@ -5,17 +5,17 @@ Subject: [PATCH] Restore Folia-safe locator bar
 
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index d50146ab06f2ad3136d643148b629207f195f242..d439afdd0aa4879fcd4a05bbb4e853a7a2638580 100644
+index 513ad0cdb40c4ac232cc8ade75dfeb50f61d2210..e27b26bd5013e574477aeebba8c2ff6a03da49b0 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -267,7 +267,7 @@ public class Commands {
-         TimeCommand.register(this.dispatcher, context);
-         TitleCommand.register(this.dispatcher, context);
-         //TriggerCommand.register(this.dispatcher); // Folia - region threading - TODO later
--        //WaypointCommand.register(this.dispatcher, context); // Folia - region threading - TODO later
-+        WaypointCommand.register(this.dispatcher, context); // Tessera - region-safe locator bar
-         WeatherCommand.register(this.dispatcher);
-         WorldBorderCommand.register(this.dispatcher);
+@@ -289,7 +289,7 @@ public class Commands {
+         TimeCommand.register(dispatcher);
+         TitleCommand.register(dispatcher);
+         //TriggerCommand.register(dispatcher); // Folia - region threading
+-        //WaypointCommand.register(dispatcher); // Folia - region threading
++        WaypointCommand.register(dispatcher); // Folia - region threading
+         WeatherCommand.register(dispatcher);
+         WorldBorderCommand.register(dispatcher);
          if (JvmProfiler.INSTANCE.isAvailable()) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
 index afe47d0ee89c1c70d93be6aa669f15d2a5163b9b..34dc42ba4be7f6e89e7d6ccd844607f0e487d605 100644
@@ -36,7 +36,7 @@ index afe47d0ee89c1c70d93be6aa669f15d2a5163b9b..34dc42ba4be7f6e89e7d6ccd844607f0
          } else if (rule == GameRules.SPAWN_MONSTERS) {
              level.setSpawnSettings(level.isSpawningMonsters()); // Paper - per-world game rules
 diff --git a/net/minecraft/server/commands/WaypointCommand.java b/net/minecraft/server/commands/WaypointCommand.java
-index 1a826c3d697ab01a84a4b182d4185b1001b8d0fa..28c652edfc2a6323d4fe2c88da78d2bd1a9ff5f6 100644
+index 1df79cd1f0738996abe682137434cfe335f1879d..8b30d9558ea84dd7d625f86dc44a8e93c2e90818 100644
 --- a/net/minecraft/server/commands/WaypointCommand.java
 +++ b/net/minecraft/server/commands/WaypointCommand.java
 @@ -3,7 +3,6 @@ package net.minecraft.server.commands;
@@ -46,7 +46,7 @@ index 1a826c3d697ab01a84a4b182d4185b1001b8d0fa..28c652edfc2a6323d4fe2c88da78d2bd
 -import java.util.Set;
  import java.util.function.Consumer;
  import java.util.function.Function;
- import net.minecraft.commands.CommandBuildContext;
+ import net.minecraft.commands.CommandPermissionLevels;
 @@ -21,6 +20,7 @@ import net.minecraft.network.chat.ComponentUtils;
  import net.minecraft.network.chat.HoverEvent;
  import net.minecraft.resources.ResourceKey;

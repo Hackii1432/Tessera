@@ -1,0 +1,14 @@
+++++ REJECTED HUNK: 6
+@@ -106,6 +119,11 @@
+     }
+ 
+     protected void saveAdditional(final ValueOutput output) {
++        // CraftBukkit start - store container
++        if (!this.persistentDataContainer.isEmpty()) {
++            output.store("PublicBukkitValues", CompoundTag.CODEC, this.persistentDataContainer.toTagCompound());
++        }
++        // CraftBukkit end
+     }
+ 
+     public final CompoundTag saveWithFullMetadata(final HolderLookup.Provider registries) {
+++++ END HUNK

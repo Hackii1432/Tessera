@@ -9,28 +9,32 @@ Importiert aus PaperMC/Paper, Commit
 Ursprüngliche Lizenzen und Autorenhinweise bleiben erhalten. Dekompilierter
 Minecraft-Code ist nicht enthalten; Änderungen daran bleiben Patches.
 
-## Aktueller Portierungsstand: 26.4 Snapshot 7
+## Aktueller Portierungsstand: 26.4 Snapshot 8
 
-Auf dem Branch ver/26.4.x wird die bereits lokal portierte Snapshot-5-Basis
-auf Minecraft 26.4-snapshot-7 mit Mache 26.4-snapshot-7+build.1 und API 26.4
-weitergeführt. Tessera verwendet Build 002-alpha. Mache-Herkunft ist
-0a8522bb9fbc8773facbe85e6f5b74682e91cc91; die Mojang-Basis hat Datenversion
-5127/main und Protokoll 1073742169, Paketformate 102.0 und 126.0.
+Der Branch `ver/26.4.x` führt die lokale Snapshot-7-Basis einschließlich der
+danach lokal committeten Korrekturen auf Minecraft `26.4-snapshot-8` weiter.
+Tessera verwendet Build `003-alpha`, Plugin-API `26.4` und Java 25.
+Die Mojang-Basis hat Datenversion `5128/main`, Protokoll `1073742170`
+und Paketformate `103.0` / `127.0`.
 
-Paper dev/26.4 steht beim erneuten Quellenabgleich vom 04.11.2026 weiterhin
-auf 806b0db07c2c625f80cf47a1f6cab4d1735d1b8e und Minecraft Snapshot 5.
-Es wurde kein Paper-Snapshot-7-Commit importiert. Die direkten Anpassungen
-an Mache/Mojang erhalten unsere neueren main-Backports bis
-e415f5e030435d3108d7b623b41b9e47901e9d12, Leafpile 1.3.2, Moonrise,
-DataConverter und die aktiven Sinopia-/Tessera-Feature-Schichten.
-paperRef bleibt Importprovenienz; die historische oldPaperCommit-Hilfe
-bleibt deaktiviert.
+Paper `dev/26.4` steht beim Quellenabgleich vom 11.11.2026 weiterhin auf
+`806b0db07c2c625f80cf47a1f6cab4d1735d1b8e` und Snapshot 5. Es wurde kein
+Paper-Snapshot-8-Commit importiert. Mache bei
+`d7a39d8078f26e001bdf7c20083842ddf8ef6ff5` scheitert upstream bereits an
+seiner Patchanwendung; ein veröffentlichtes Snapshot-8-Artefakt fehlt.
+Deshalb enthält [build-data/mache](build-data/mache/README.md) den nachvollziehbar
+gepinnten lokalen Compiler-Fork
+`dev.tessera.mache:mache:26.4-snapshot-8+build.tessera.1` samt Lizenz,
+Quellpatch und Reproduktionsanleitung. Er ist keine PaperMC-Veröffentlichung.
 
-Den aktuellen, tatsächlich ausgeführten Abnahmestand enthält der
-[Snapshot-7-Portierungsbericht](../docs/PORTIERUNG-26.4-snapshot-7.md).
-Der [Snapshot-5-Bericht](../docs/PORTIERUNG-26.4-snapshot-5.md) und seine
-Nachweise bleiben als datierte Ausgangsbasis erhalten. Die nachfolgenden
-Abschnitte beschreiben die historische 26.3-Integration.
+Die bisherige Paper-main-/Moonrise-Integration bis
+`e415f5e030435d3108d7b623b41b9e47901e9d12`, Leafpile 1.3.2, DataConverter
+und alle bisherigen Feature-Schichten bleiben erhalten. `paperRef` dokumentiert
+weiterhin die ursprüngliche Herkunft; `oldPaperCommit` bleibt deaktiviert.
+Den Prüfstand dokumentiert der [Snapshot-8-Portierungsbericht](../docs/PORTIERUNG-26.4-snapshot-8.md).
+Die Berichte für [Snapshot 7](../docs/PORTIERUNG-26.4-snapshot-7.md) und
+[Snapshot 5](../docs/PORTIERUNG-26.4-snapshot-5.md) bleiben historische Nachweise.
+Die folgenden Abschnitte beschreiben die frühere 26.3-Integration.
 
 Lokale Integrationsänderungen:
 

@@ -2230,6 +2230,20 @@ public final class BlockTypeTagKeys {
      */
     public static final TagKey<BlockType> PATHFINDING_STICKY = create(key("pathfinding/sticky"));
 
+    /**
+     * {@code #minecraft:triggers_ambient_ice_block_sounds}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> TRIGGERS_AMBIENT_ICE_BLOCK_SOUNDS = create(key("triggers_ambient_ice_block_sounds"));
+
+    /**
+     * {@code #minecraft:triggers_ambient_ice_crystal_sounds}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS = create(key("triggers_ambient_ice_crystal_sounds"));
+
     private BlockTypeTagKeys() {
     }
 

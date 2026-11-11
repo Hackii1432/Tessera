@@ -1,15 +1,36 @@
 --- a/net/minecraft/commands/CommandSourceStack.java
 +++ b/net/minecraft/commands/CommandSourceStack.java
-@@ -48,7 +_,7 @@
+@@ -5,6 +_,20 @@
+ import com.mojang.brigadier.exceptions.CommandSyntaxException;
+ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+ import java.util.Objects;
++import java.util.Collection;
++import java.util.List;
++import java.util.Optional;
++import java.util.concurrent.CompletableFuture;
++import java.util.function.Predicate;
++import java.util.stream.Stream;
++import com.mojang.brigadier.context.CommandContext;
++import com.mojang.brigadier.suggestion.Suggestions;
++import com.mojang.brigadier.suggestion.SuggestionsBuilder;
++import net.minecraft.core.Holder;
++import net.minecraft.core.Registry;
++import net.minecraft.core.registries.BuiltInRegistries;
++import net.minecraft.resources.Identifier;
++import net.minecraft.sounds.SoundEvent;
+ import java.util.Set;
+ import java.util.function.BinaryOperator;
+ import java.util.function.Supplier;
+@@ -35,7 +_,7 @@
  import net.minecraft.world.phys.Vec3;
  import org.jspecify.annotations.Nullable;
  
--public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCommandSource<CommandSourceStack> {
-+public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCommandSource<CommandSourceStack>, io.papermc.paper.command.brigadier.PaperCommandSourceStack { // Paper - Brigadier API
+-public class CommandSourceStack implements ExecutionCommandSource<CommandSourceStack>, PermissionSetSupplier {
++public class CommandSourceStack implements ExecutionCommandSource<CommandSourceStack>, net.minecraft.commands.suggestions.SuggestionContext, io.papermc.paper.command.brigadier.PaperCommandSourceStack {
      public static final SimpleCommandExceptionType ERROR_NOT_PLAYER = new SimpleCommandExceptionType(Component.translatable("permissions.requires.player"));
      public static final SimpleCommandExceptionType ERROR_NOT_ENTITY = new SimpleCommandExceptionType(Component.translatable("permissions.requires.entity"));
      public final CommandSource source;
-@@ -64,6 +_,7 @@
+@@ -51,6 +_,7 @@
      private final Vec2 rotation;
      private final CommandSigningContext signingContext;
      private final TaskChainer chatMessageChainer;
@@ -17,7 +38,7 @@
  
      public CommandSourceStack(
          final CommandSource source,
-@@ -206,6 +_,29 @@
+@@ -193,6 +_,29 @@
              );
      }
  
@@ -47,7 +68,7 @@
      public CommandSourceStack withRotation(final Vec2 rotation) {
          return this.rotation.equals(rotation)
              ? this
-@@ -388,6 +_,32 @@
+@@ -375,6 +_,32 @@
          return this.permissions;
      }
  
@@ -80,7 +101,7 @@
      public Vec3 getPosition() {
          return this.worldPosition;
      }
-@@ -491,20 +_,25 @@
+@@ -478,20 +_,25 @@
          GameRules gameRules = this.level.getGameRules();
          if (gameRules.get(GameRules.SEND_COMMAND_FEEDBACK)) {
              for (ServerPlayer player : this.server.getPlayerList().getPlayers()) {
@@ -109,16 +130,78 @@
          }
      }
  
-@@ -515,7 +_,7 @@
- 
-     @Override
-     public Collection<String> getOnlinePlayerNames() {
--        return List.of(this.server.getPlayerNames());
-+        return this.entity instanceof ServerPlayer sourcePlayer && !sourcePlayer.getBukkitEntity().hasPermission("paper.bypass-visibility.tab-completion") ? this.getServer().getPlayerList().getPlayers().stream().filter(serverPlayer -> sourcePlayer.getBukkitEntity().canSee(serverPlayer.getBukkitEntity())).map(serverPlayer -> serverPlayer.getGameProfile().name()).toList() : List.of(this.server.getPlayerNames()); // Paper - Make CommandSourceStack respect hidden players
+@@ -500,6 +_,70 @@
+         return this.resultCallback;
      }
  
-     @Override
-@@ -624,4 +_,16 @@
++    @Override
++    public Collection<String> onlinePlayerNames() {
++        return this.entity instanceof ServerPlayer sourcePlayer && !sourcePlayer.getBukkitEntity().hasPermission("paper.bypass-visibility.tab-completion") ? this.getServer().getPlayerList().getPlayers().stream().filter(serverPlayer -> sourcePlayer.getBukkitEntity().canSee(serverPlayer.getBukkitEntity())).map(serverPlayer -> serverPlayer.getGameProfile().name()).toList() : List.of(this.server.getPlayerNames()); // Paper - Make CommandSourceStack respect hidden players
++    }
++
++    @Override
++    public Collection<String> allTeams() {
++        return this.server.getScoreboard().getTeamNames();
++    }
++
++    @Override
++    public Stream<Identifier> availableSounds() {
++        return BuiltInRegistries.SOUND_EVENT.stream().map(SoundEvent::location);
++    }
++
++    @Override
++    public Stream<Identifier> availablePostEffects() {
++        return Stream.empty();
++    }
++
++    @Override
++    public CompletableFuture<Suggestions> customSuggestion(final CommandContext<?> context) {
++        return Suggestions.empty();
++    }
++
++    @Override
++    public <E> CompletableFuture<Suggestions> suggestRegistryElements(
++        final CommandContext<?> context,
++        final ResourceKey<? extends Registry<? extends E>> key,
++        final net.minecraft.commands.suggestions.SuggestionContext.ElementSuggestionType elements,
++        final SuggestionsBuilder builder,
++        final Predicate<E> filter
++    ) {
++        return this.getLookup(key).map(registry -> {
++            this.suggestRegistryElements((HolderLookup<E>)registry, elements, builder, filter);
++            return builder.buildFuture();
++        }).orElseGet(Suggestions::empty);
++    }
++
++    private <E> Optional<? extends HolderLookup<E>> getLookup(final ResourceKey<? extends Registry<? extends E>> key) {
++        Optional<? extends HolderLookup<E>> lookup = this.holderLookups().lookup(key);
++        return lookup.isPresent() ? lookup : this.server.reloadableRegistries().lookup().lookup(key);
++    }
++
++    @Override
++    public Vec3 position() { return this.getPosition(); }
++    public Entity entity() { return this.getEntity(); }
++    public ServerLevel level() { return this.getLevel(); }
++    public MinecraftServer server() { return this.getServer(); }
++    @Override
++    public boolean allowsSelectors() {
++        return this.bypassSelectorPermissions || this.hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_ENTITY_SELECTORS, "minecraft.command.selector");
++    }
++    @Override
++    public CompletableFuture<Suggestions> suggestObjectiveNames(final CommandContext<?> context, final SuggestionsBuilder builder) {
++        return net.minecraft.commands.suggestions.SuggestionContext.suggest(this.server.getScoreboard().getObjectiveNames(), builder);
++    }
++    @Override
++    public <T extends net.minecraft.world.level.storage.loot.Validatable> net.minecraft.commands.arguments.ValidationWrapper<T> getOrCreateValidationWrapper(
++        final Holder<T> element, final net.minecraft.util.context.ContextKeySet keys
++    ) throws CommandSyntaxException {
++        return net.minecraft.commands.arguments.ValidationWrapper.Provider.IMMEDIATE.getOrCreate(element, keys);
++    }
++    @Override
+     public Set<ResourceKey<Level>> levels() {
+         return this.server.levelKeys();
+     }
+@@ -563,4 +_,16 @@
              };
          }
      }

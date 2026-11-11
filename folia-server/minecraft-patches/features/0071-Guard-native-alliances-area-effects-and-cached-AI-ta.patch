@@ -61,10 +61,10 @@ index f1c57bc4310784999784d77678ea88912d6e41db..d4226080e876294c83a5c8d6bb5ad526
      }
  }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index ca8dc920495006e6cabd0ebca596d653c291ff48..cdfe2a9f851e505ac07a566089e8469e67edc9d0 100644
+index 1ffed301c39a4a84c5cc52810350d049f44eb52a..93c5de556fa60a57437857f7394d0b11217c4bf6 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -2525,11 +2525,14 @@ public abstract class Entity
+@@ -2521,11 +2521,14 @@ public abstract class Entity
              // Paper start - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
              org.bukkit.util.Vector delta = new org.bukkit.util.Vector(xa, ya, za);
              if (pushingEntity != null) {
@@ -79,7 +79,7 @@ index ca8dc920495006e6cabd0ebca596d653c291ff48..cdfe2a9f851e505ac07a566089e8469e
              }
              this.addDeltaMovement(delta.getX(), delta.getY(), delta.getZ());
              // Paper end - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
-@@ -3876,10 +3879,30 @@ public abstract class Entity
+@@ -3872,10 +3875,30 @@ public abstract class Entity
      }
  
      public final boolean isAlliedTo(final @Nullable Entity other) {
@@ -137,10 +137,10 @@ index 55a80fbb0a57ce6b930effcf421e48191f233309..11c57e5a00177b8360b13b2221579987
          return get(reference, level, Player.class);
      }
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 2b22dae32ce4c649035a2abb91ee21a600d4297a..95f0c3a60511e46dbe7fa423c77e4d09edd9e62b 100644
+index 3aa8c8eedbab11fbee0b5b2c670541ca856f6383..b684306362345f166a00a5029a3861c35c6173df 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1191,6 +1191,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1192,6 +1192,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              addAsHiddenEffect = effect.getAmplifier() > newEffect.getAmplifier() && effect.isShorterDurationThan(newEffect);
          }
  
@@ -150,7 +150,7 @@ index 2b22dae32ce4c649035a2abb91ee21a600d4297a..95f0c3a60511e46dbe7fa423c77e4d09
          if (fireEvent) {
              EntityPotionEffectEvent event = CraftEventFactory.callEntityPotionEffectChangeEvent(this, effect, newEffect, source, cause, null, override);
              override = event.isOverride();
-@@ -1198,6 +1201,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1199,6 +1202,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  return false;
              }
          }
@@ -160,7 +160,7 @@ index 2b22dae32ce4c649035a2abb91ee21a600d4297a..95f0c3a60511e46dbe7fa423c77e4d09
          // Paper end
          if (effect == null) {
              this.activeEffects.put(newEffect.getEffect(), newEffect);
-@@ -2142,11 +2148,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2143,11 +2149,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              );
              // Paper start - knockback events
              Vec3 knockback = targetMovement.subtract(deltaMovement);
@@ -577,10 +577,10 @@ index de57b8e4524ee456f545f9b225dabbc42dc4e34b..1745ebfd6e1910c176e9b67077d89405
  
      private void playAngerSound() {
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 470bbf2410ff846bd48634dbce743acd7f2d4d27..38b39c7e2e69365dd282c7470b494a7400e05311 100644
+index 75ff170dc805d4e558a5f9b5362ebb5437c0a703..cdf29071241c233f216eb75784c58c5dc283408e 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1271,29 +1271,35 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1273,29 +1273,35 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      private void doSweepAttack(final Entity entity, final float baseDamage, final DamageSource damageSource, final float attackStrengthScale) {

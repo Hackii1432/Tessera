@@ -5,10 +5,10 @@ Subject: [PATCH] Keep October Paper damage attribution on the owning region
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 60005516a8641f812ff1588917637cac34369f3c..2b22dae32ce4c649035a2abb91ee21a600d4297a 100644
+index fef1d4d008eab2aef65a861b773c35a21dc2b74c..3aa8c8eedbab11fbee0b5b2c670541ca856f6383 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -276,7 +276,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -277,7 +277,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      private BlockPos lastPos;
      private Optional<BlockPos> lastClimbablePos = Optional.empty();
      protected @Nullable DamageSource lastDamageSource; // Paper - Backport MC-311924 fix

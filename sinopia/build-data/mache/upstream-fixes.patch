@@ -1,0 +1,277 @@
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/advancements/predicates/MinMaxBounds.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/advancements/predicates/MinMaxBounds.java.patch
+index ed8faab..85bab80 100644
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/advancements/predicates/MinMaxBounds.java.patch
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/advancements/predicates/MinMaxBounds.java.patch
+@@ -1,11 +1,11 @@
+ --- a/net/minecraft/advancements/predicates/MinMaxBounds.java
+ +++ b/net/minecraft/advancements/predicates/MinMaxBounds.java
+-@@ -76,7 +_,7 @@
++@@ -77,7 +_,7 @@
+          }
+  
+-         public static <T extends Number & Comparable<T>> MinMaxBounds.Bounds<T> any() {
++         public static <T extends Comparable<T>> MinMaxBounds.Bounds<T> any() {
+ -            return new MinMaxBounds.Bounds<>(Optional.empty(), Optional.empty());
+ +            return new MinMaxBounds.Bounds<T>(Optional.empty(), Optional.empty());
+          }
+  
+-         public static <T extends Number & Comparable<T>> MinMaxBounds.Bounds<T> exactly(final T value) {
++         public static <T extends Comparable<T>> MinMaxBounds.Bounds<T> exactly(final T value) {
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/commands/ParseBox.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/commands/ParseBox.java.patch
+new file mode 100644
+index 0000000..4b32015
+--- /dev/null
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/commands/ParseBox.java.patch
+@@ -0,0 +1,11 @@
++--- a/net/minecraft/commands/ParseBox.java
+++++ b/net/minecraft/commands/ParseBox.java
++@@ -91,7 +91,7 @@ public class ParseBox extends CommandBox<ParseContext> {
++         public ContextChain<CommandSourceStack> unpack() throws CommandSyntaxException {
++             Commands.validateParseResults(this.parseResults);
++             CommandContext<ParseContext> parsedContext = this.parseResults.getContext().build(this.commandString);
++-            CommandContext<CommandSourceStack> originalTypeContext = parsedContext;
+++            CommandContext<CommandSourceStack> originalTypeContext = (CommandContext)parsedContext;
++             return ContextChain.tryFlatten(originalTypeContext)
++                 .orElseThrow(() -> CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().createWithContext(this.parseResults.getReader()));
++         }
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/commands/arguments/SerializableArgument.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/commands/arguments/SerializableArgument.java.patch
+new file mode 100644
+index 0000000..4f0ad21
+--- /dev/null
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/commands/arguments/SerializableArgument.java.patch
+@@ -0,0 +1,11 @@
++--- a/net/minecraft/commands/arguments/SerializableArgument.java
+++++ b/net/minecraft/commands/arguments/SerializableArgument.java
++@@ -57,7 +57,7 @@ public interface SerializableArgument<T> {
++         default <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
++             if (context.getSource() instanceof SuggestionContext) {
++                 try {
++-                    return this.argument().listSuggestions(context, builder);
+++                    return this.argument().listSuggestions((CommandContext)context, builder);
++                 } catch (CommandSyntaxException e) {
++                     return Suggestions.empty();
++                 }
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/commands/suggestions/CustomSuggestion.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/commands/suggestions/CustomSuggestion.java.patch
+new file mode 100644
+index 0000000..45d15b8
+--- /dev/null
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/commands/suggestions/CustomSuggestion.java.patch
+@@ -0,0 +1,19 @@
++--- a/net/minecraft/commands/suggestions/CustomSuggestion.java
+++++ b/net/minecraft/commands/suggestions/CustomSuggestion.java
++@@ -28,14 +28,14 @@ public sealed interface CustomSuggestion permits SerializableCustomSuggestion, S
++         @Override
++         public CompletableFuture<Suggestions> getSuggestions(final CommandContext<T> context, final SuggestionsBuilder builder) throws CommandSyntaxException {
++             if (context.getSource() instanceof SuggestionContext) {
++-                return this.suggestion.generate(context, builder);
+++                return this.suggestion.generate((CommandContext)context, builder);
++             } else {
++                 throw new UnsupportedOperationException("Invalid context: " + context.getSource());
++             }
++         }
++ 
++         public <S extends SuggestionContext> CustomSuggestion.BrigadierWrapper<S> cast() {
++-            return this;
+++            return (CustomSuggestion.BrigadierWrapper<S>)(CustomSuggestion.BrigadierWrapper<?>)this;
++         }
++     }
++ }
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/commands/synchronization/ArgumentTypeInfos.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/commands/synchronization/ArgumentTypeInfos.java.patch
+deleted file mode 100644
+index 7b10429..0000000
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/commands/synchronization/ArgumentTypeInfos.java.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/net/minecraft/commands/synchronization/ArgumentTypeInfos.java
+-+++ b/net/minecraft/commands/synchronization/ArgumentTypeInfos.java
+-@@ -121,11 +_,11 @@
+-         register(registry, "dimension", DimensionArgument.class, SingletonArgumentInfo.contextFree(DimensionArgument::dimension));
+-         register(registry, "gamemode", GameModeArgument.class, SingletonArgumentInfo.contextFree(GameModeArgument::gameMode));
+-         register(registry, "time", TimeArgument.class, new TimeArgument.Info());
+--        register(registry, "resource_or_tag", fixClassType(ResourceOrTagArgument.class), new ResourceOrTagArgument.Info());
+--        register(registry, "resource_or_tag_key", fixClassType(ResourceOrTagKeyArgument.class), new ResourceOrTagKeyArgument.Info());
+--        register(registry, "resource", fixClassType(ResourceArgument.class), new ResourceArgument.Info());
+--        register(registry, "resource_key", fixClassType(ResourceKeyArgument.class), new ResourceKeyArgument.Info());
+--        register(registry, "resource_selector", fixClassType(ResourceSelectorArgument.class), new ResourceSelectorArgument.Info());
+-+        register(registry, "resource_or_tag", fixClassType(ResourceOrTagArgument.class), new ResourceOrTagArgument.Info<>());
+-+        register(registry, "resource_or_tag_key", fixClassType(ResourceOrTagKeyArgument.class), new ResourceOrTagKeyArgument.Info<>());
+-+        register(registry, "resource", fixClassType(ResourceArgument.class), new ResourceArgument.Info<>());
+-+        register(registry, "resource_key", fixClassType(ResourceKeyArgument.class), new ResourceKeyArgument.Info<>());
+-+        register(registry, "resource_selector", fixClassType(ResourceSelectorArgument.class), new ResourceSelectorArgument.Info<>());
+-         register(registry, "template_mirror", TemplateMirrorArgument.class, SingletonArgumentInfo.contextFree(TemplateMirrorArgument::templateMirror));
+-         register(registry, "template_rotation", TemplateRotationArgument.class, SingletonArgumentInfo.contextFree(TemplateRotationArgument::templateRotation));
+-         register(registry, "heightmap", HeightmapTypeArgument.class, SingletonArgumentInfo.contextFree(HeightmapTypeArgument::heightmap));
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/commands/synchronization/SuggestionProviders.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/commands/synchronization/SuggestionProviders.java.patch
+deleted file mode 100644
+index 3793450..0000000
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/commands/synchronization/SuggestionProviders.java.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/net/minecraft/commands/synchronization/SuggestionProviders.java
+-+++ b/net/minecraft/commands/synchronization/SuggestionProviders.java
+-@@ -40,7 +_,7 @@
+-         if (previous != null) {
+-             throw new IllegalArgumentException("A command suggestion provider is already registered with the name '" + name + "'");
+-         } else {
+--            return new SuggestionProviders.RegisteredSuggestion(name, provider);
+-+            return (SuggestionProvider<S>)new SuggestionProviders.RegisteredSuggestion(name, provider);
+-         }
+-     }
+- 
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/core/HolderGetter.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/core/HolderGetter.java.patch
+new file mode 100644
+index 0000000..d29ba1e
+--- /dev/null
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/core/HolderGetter.java.patch
+@@ -0,0 +1,11 @@
++--- a/net/minecraft/core/HolderGetter.java
+++++ b/net/minecraft/core/HolderGetter.java
++@@ -27,7 +27,7 @@ public interface HolderGetter<T> extends HolderOwner<T> {
++     }
++ 
++     default Iterable<Holder<T>> getTagOrEmpty(final TagKey<T> id) {
++-        return DataFixUtils.orElse(this.get(id), List.<T>of());
+++        return DataFixUtils.orElse(this.get(id), List.<Holder<T>>of());
++     }
++ 
++     interface Provider {
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/core/Registry.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/core/Registry.java.patch
+deleted file mode 100644
+index f240c80..0000000
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/core/Registry.java.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/net/minecraft/core/Registry.java
+-+++ b/net/minecraft/core/Registry.java
+-@@ -136,7 +_,7 @@
+-     Holder<T> wrapAsHolder(T value);
+- 
+-     default Iterable<Holder<T>> getTagOrEmpty(final TagKey<T> id) {
+--        return DataFixUtils.orElse(this.get(id), List.<T>of());
+-+        return DataFixUtils.orElse(this.get(id), List.of());
+-     }
+- 
+-     Stream<HolderSet.Named<T>> getTags();
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/core/registries/BuiltinRegistryBuilder.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/core/registries/BuiltinRegistryBuilder.java.patch
+index 69d1169..9fba387 100644
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/core/registries/BuiltinRegistryBuilder.java.patch
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/core/registries/BuiltinRegistryBuilder.java.patch
+@@ -1,9 +1,9 @@
+ --- a/net/minecraft/core/registries/BuiltinRegistryBuilder.java
+ +++ b/net/minecraft/core/registries/BuiltinRegistryBuilder.java
+-@@ -55,7 +_,7 @@
++@@ -50,7 +_,7 @@
++     ) {
+          Bootstrap.checkBootstrapCalled(() -> "registry " + name.identifier());
+-         Identifier key = name.identifier();
+-         this.loaders.put(key, () -> loader.run(registry));
++         this.loaders.add(() -> loader.run(registry));
+ -        this.registry.register((ResourceKey<WritableRegistry<?>>)name, registry, RegistrationInfo.BUILT_IN);
+ +        this.registry.register((ResourceKey)name, registry, RegistrationInfo.BUILT_IN);
+          return registry;
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/resources/RegistryDataLoader.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/resources/RegistryDataLoader.java.patch
+index bb7ce53..2b004d4 100644
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/resources/RegistryDataLoader.java.patch
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/resources/RegistryDataLoader.java.patch
+@@ -1,6 +1,6 @@
+ --- a/net/minecraft/resources/RegistryDataLoader.java
+ +++ b/net/minecraft/resources/RegistryDataLoader.java
+-@@ -95,7 +_,7 @@
++@@ -98,7 +_,7 @@
+  
+  public class RegistryDataLoader {
+      private static final Logger LOGGER = LogUtils.getLogger();
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/server/commands/PlaceCommand.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/server/commands/PlaceCommand.java.patch
+deleted file mode 100644
+index 3be67e2..0000000
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/server/commands/PlaceCommand.java.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/net/minecraft/server/commands/PlaceCommand.java
+-+++ b/net/minecraft/server/commands/PlaceCommand.java
+-@@ -73,14 +_,14 @@
+-                 .then(
+-                     Commands.literal("feature")
+-                         .then(
+--                            ((RequiredArgumentBuilder)Commands.argument("feature", ResourceOrIdArgument.feature(context))
+-+                            Commands.argument("feature", ResourceOrIdArgument.feature(context))
+-                                     .executes(
+-                                         c -> placeFeature(
+-                                             (CommandSourceStack)c.getSource(),
+-                                             ResourceOrIdArgument.getFeature(c, "feature"),
+-                                             BlockPos.containing(((CommandSourceStack)c.getSource()).getPosition())
+-                                         )
+--                                    ))
+-+                                    )
+-                                 .then(
+-                                     Commands.argument("pos", BlockPosArgument.blockPos())
+-                                         .executes(
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/server/permissions/PermissionProviderCheck.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/server/permissions/PermissionProviderCheck.java.patch
+new file mode 100644
+index 0000000..6c57cbe
+--- /dev/null
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/server/permissions/PermissionProviderCheck.java.patch
+@@ -0,0 +1,10 @@
++--- a/net/minecraft/server/permissions/PermissionProviderCheck.java
+++++ b/net/minecraft/server/permissions/PermissionProviderCheck.java
++@@ -11,6 +11,6 @@ public record PermissionProviderCheck<T extends PermissionSetSupplier>(Permissio
++     }
++ 
++     public <S extends PermissionSetSupplier> PermissionProviderCheck<S> cast() {
++-        return this;
+++        return (PermissionProviderCheck<S>)(PermissionProviderCheck<?>)this;
++     }
++ }
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/util/ExtraCodecs.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/util/ExtraCodecs.java.patch
+index 6fa34bf..fec03cc 100644
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/util/ExtraCodecs.java.patch
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/util/ExtraCodecs.java.patch
+@@ -1,6 +1,6 @@
+ --- a/net/minecraft/util/ExtraCodecs.java
+ +++ b/net/minecraft/util/ExtraCodecs.java
+-@@ -292,7 +_,7 @@
++@@ -293,7 +_,7 @@
+              P max = l.get(1);
+              return makeInterval.apply(min, max);
+          }), p -> ImmutableList.of(getMin.apply((I)p), getMax.apply((I)p)));
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/util/PlaceholderLookupProvider.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/util/PlaceholderLookupProvider.java.patch
+index 8ecb92b..928c575 100644
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/util/PlaceholderLookupProvider.java.patch
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/util/PlaceholderLookupProvider.java.patch
+@@ -1,6 +1,6 @@
+ --- a/net/minecraft/util/PlaceholderLookupProvider.java
+ +++ b/net/minecraft/util/PlaceholderLookupProvider.java
+-@@ -85,7 +_,7 @@
++@@ -74,7 +_,7 @@
+          }
+  
+          public <T> HolderGetter<T> castAsLookup() {
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/world/item/crafting/RecipeHolder.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/world/item/crafting/RecipeHolder.java.patch
+new file mode 100644
+index 0000000..f2469a6
+--- /dev/null
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/world/item/crafting/RecipeHolder.java.patch
+@@ -0,0 +1,11 @@
++--- a/net/minecraft/world/item/crafting/RecipeHolder.java
+++++ b/net/minecraft/world/item/crafting/RecipeHolder.java
++@@ -12,7 +12,7 @@ public record RecipeHolder<T extends Recipe<?>>(ResourceKey<Recipe<?>> id, T val
++     );
++ 
++     public static <T extends Recipe<?>> RecipeHolder<T> wrap(final Holder.Reference<T> holder) {
++-        ResourceKey<Recipe<?>> key = holder.key();
+++        ResourceKey<Recipe<?>> key = (ResourceKey)holder.key();
++         return new RecipeHolder<>(key, holder.value());
++     }
++ 
+diff --git a/versions/26.4-snapshot-8/patches/net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.java.patch b/versions/26.4-snapshot-8/patches/net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.java.patch
+index 4c38490..4fa838c 100644
+--- a/versions/26.4-snapshot-8/patches/net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.java.patch
++++ b/versions/26.4-snapshot-8/patches/net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.java.patch
+@@ -1,6 +1,6 @@
+ --- a/net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.java
+ +++ b/net/minecraft/world/level/storage/loot/predicates/EnvironmentAttributeCheck.java
+-@@ -19,8 +_,8 @@
++@@ -20,8 +_,8 @@
+      }
+  
+      @Override

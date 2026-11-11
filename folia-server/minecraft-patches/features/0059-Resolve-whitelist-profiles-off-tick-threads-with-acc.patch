@@ -194,10 +194,10 @@ index 0000000000000000000000000000000000000000..a39782e6eb3a5c74e407a9f87abf38f8
 +    }
 +}
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 2ca33220f2f386d0eb4280bb860c2237c60f3428..0f828e173d71f1a1198ddab96da6038094dcd548 100644
+index e09e1331ca231c75ca751b553f595a84fb297c50..1be2a1b9a6c7a5756eb1b912beab722a0d0e66c1 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -403,6 +403,12 @@ public class Commands {
+@@ -431,6 +431,12 @@ public class Commands {
  
          try {
              if (commandChain != null) {
@@ -210,7 +210,7 @@ index 2ca33220f2f386d0eb4280bb860c2237c60f3428..0f828e173d71f1a1198ddab96da60380
                  // New NBT branches must not expose an unsafe selector in an earlier
                  // execute modifier, before the accessor can check its target's owner.
                  if (!tessera$validateNbtSelectors(commandChain, sender)) {
-@@ -455,6 +461,85 @@ public class Commands {
+@@ -483,6 +489,85 @@ public class Commands {
          }
      }
  
@@ -297,10 +297,10 @@ index 2ca33220f2f386d0eb4280bb860c2237c60f3428..0f828e173d71f1a1198ddab96da60380
          final ParseResults<CommandSourceStack> command,
          final String commandString,
 diff --git a/net/minecraft/commands/arguments/GameProfileArgument.java b/net/minecraft/commands/arguments/GameProfileArgument.java
-index 447bd7fa8e61d8db7539baf05eb7f65b6dcd030c..597579c5c0a197bb6f7fa464f5b33d90638f1e27 100644
+index abb69073b193e98285a919766db0357f8614c97f..95b243c48728448ff983f78dadafa02be7e175a4 100644
 --- a/net/minecraft/commands/arguments/GameProfileArgument.java
 +++ b/net/minecraft/commands/arguments/GameProfileArgument.java
-@@ -62,10 +62,7 @@ public class GameProfileArgument implements ArgumentType<GameProfileArgument.Res
+@@ -67,10 +67,7 @@ public class GameProfileArgument implements SerializableArgument<GameProfileArgu
              }
  
              String name = reader.getString().substring(start, reader.getCursor());
@@ -312,7 +312,7 @@ index 447bd7fa8e61d8db7539baf05eb7f65b6dcd030c..597579c5c0a197bb6f7fa464f5b33d90
          }
      }
  
-@@ -97,6 +94,57 @@ public class GameProfileArgument implements ArgumentType<GameProfileArgument.Res
+@@ -99,6 +96,57 @@ public class GameProfileArgument implements SerializableArgument<GameProfileArgu
          Collection<NameAndId> getNames(final CommandSourceStack sender) throws CommandSyntaxException;
      }
  
@@ -371,24 +371,24 @@ index 447bd7fa8e61d8db7539baf05eb7f65b6dcd030c..597579c5c0a197bb6f7fa464f5b33d90
          private final EntitySelector selector;
  
 diff --git a/net/minecraft/server/commands/WhitelistCommand.java b/net/minecraft/server/commands/WhitelistCommand.java
-index 3bc559b636288d38192c64a2aba15c062898182f..591e25d7223c8846a38f9f6f62beb5a2630cea89 100644
+index 1311dec0f1b5968e0b2b12cdbd4412f4945d5d6a..5a798cf7e1cbae1f5b4e65c9f8f56dc640274a31 100644
 --- a/net/minecraft/server/commands/WhitelistCommand.java
 +++ b/net/minecraft/server/commands/WhitelistCommand.java
-@@ -54,7 +54,7 @@ public class WhitelistCommand {
-                                         );
-                                     }
-                                 )
+@@ -57,7 +57,7 @@ public class WhitelistCommand {
+                         .then(
+                             Commands.argument("targets", GameProfileArgument.gameProfile())
+                                 .suggests(SUGGEST_NOT_WHITELISTED_PLAYERS)
 -                                .executes(c -> addPlayers(c.getSource(), GameProfileArgument.getGameProfiles(c, "targets")))
-+                                .executes(c -> addPlayers(c.getSource(), tessera$getProfiles(c, false))) // Tessera - nonblocking profiles
++                                .executes(c -> addPlayers(c.getSource(), tessera$getProfiles(c, false)))
                          )
                  )
                  .then(
-@@ -62,13 +62,23 @@ public class WhitelistCommand {
+@@ -65,13 +65,23 @@ public class WhitelistCommand {
                          .then(
                              Commands.argument("targets", GameProfileArgument.gameProfile())
-                                 .suggests((c, p) -> SharedSuggestionProvider.suggest(c.getSource().getServer().getPlayerList().getWhiteListNames(), p))
+                                 .suggests(SUGGEST_WHITELISTED_PLAYERS)
 -                                .executes(c -> removePlayers(c.getSource(), GameProfileArgument.getGameProfiles(c, "targets")))
-+                                .executes(c -> removePlayers(c.getSource(), tessera$getProfiles(c, true))) // Tessera - nonblocking profiles
++                                .executes(c -> removePlayers(c.getSource(), tessera$getProfiles(c, true)))
                          )
                  )
                  .then(Commands.literal("reload").executes(c -> reload(c.getSource())))
@@ -408,7 +408,7 @@ index 3bc559b636288d38192c64a2aba15c062898182f..591e25d7223c8846a38f9f6f62beb5a2
      private static int reload(final CommandSourceStack source) {
          source.getServer().getPlayerList().reloadWhiteList();
          source.sendSuccess(() -> Component.translatable("commands.whitelist.reloaded"), true);
-@@ -83,7 +93,9 @@ public class WhitelistCommand {
+@@ -86,7 +96,9 @@ public class WhitelistCommand {
          for (NameAndId target : targets) {
              if (!list.isWhiteListed(target)) {
                  UserWhiteListEntry entry = new UserWhiteListEntry(target);
@@ -419,7 +419,7 @@ index 3bc559b636288d38192c64a2aba15c062898182f..591e25d7223c8846a38f9f6f62beb5a2
                  source.sendSuccess(() -> Component.translatable("commands.whitelist.add.success", Component.literal(target.name())), true);
                  success++;
              }
-@@ -103,7 +115,9 @@ public class WhitelistCommand {
+@@ -106,7 +118,9 @@ public class WhitelistCommand {
          for (NameAndId target : targets) {
              if (list.isWhiteListed(target)) {
                  UserWhiteListEntry entry = new UserWhiteListEntry(target);

@@ -5,7 +5,7 @@ Subject: [PATCH] Send region tracking updates after snapshot entity ticks
 
 
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index ea77751a7ec71e78b9ecf3c3913cfe91ac740692..ea1c22e934bd0308b3f7f71ddebe3b0619e74d91 100644
+index dfa8bb7a5a96531c0cb5deca5b765e0b9c1996bc..27f0cdcf0ddda5d0dd12d6796aa17b492b1a84b6 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -1086,15 +1086,13 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -56,7 +56,7 @@ index ea77751a7ec71e78b9ecf3c3913cfe91ac740692..ea1c22e934bd0308b3f7f71ddebe3b06
      }
  
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 74b18c17fae5e74f729febe06bd9ec99eaaa8bba..e190b52e640c4d180fb757762dbcadfface8ce47 100644
+index 75921d4c6f32379b87ea744f43279320be289fd0..7e3fc0695e86f36e614ac5991b6bb9915956c3a1 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -1045,6 +1045,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet

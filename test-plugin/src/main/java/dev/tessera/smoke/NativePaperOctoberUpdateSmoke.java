@@ -155,13 +155,13 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
 
     private void snapshotApis(Player player) {
         var version = net.minecraft.SharedConstants.getCurrentVersion();
-        require(version.id().equals("26.4-snapshot-7") && version.protocolVersion() == 1073742169
-            && version.dataVersion().version() == 5127 && version.dataVersion().series().equals("main") && !version.stable()
+        require(version.id().equals("26.4-snapshot-8") && version.protocolVersion() == 1073742170
+            && version.dataVersion().version() == 5128 && version.dataVersion().series().equals("main") && !version.stable()
             && version.packVersion(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
-                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(102, 0))
+                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(103, 0))
             && version.packVersion(net.minecraft.server.packs.PackType.SERVER_DATA)
-                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(126, 0)),
-            "snapshot runtime metadata 26.4-snapshot-7 protocol=1073742169 data=5127 resource=102.0 datapack=126.0 stable=false");
+                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(127, 0)),
+            "snapshot runtime metadata 26.4-snapshot-8 protocol=1073742170 data=5128 resource=103.0 datapack=127.0 stable=false");
         World world = player.getWorld();
         Location location = player.getLocation().add(1, 0, 1);
         org.bukkit.entity.Frostbite frostbite = world.spawn(location, org.bukkit.entity.Frostbite.class, entity -> entity.setAI(false));
@@ -227,19 +227,26 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
             world.playSound(location, org.bukkit.Sound.ENTITY_PARROT_IMITATE_FROSTBITE, 1, 1);
             world.playSound(location, org.bukkit.Sound.MUSIC_DISC_FLURRY, 0, 1);
             require(true, "snapshot 7 native sound mappings accepted");
+            world.playSound(location, org.bukkit.Sound.ENTITY_FROSTBITE_THROW, 1, 1);
+            require(true, "snapshot 8 frostbite throw native sound accepted");
         } finally { block.setBlockData(original, false); }
     }
 
     private void testColdCube() throws Exception {
         global(() -> { server().tickRateManager().setFrozen(true); return null; }).get(10, TimeUnit.SECONDS);
         try {
-            for (String action : List.of("local", "cancel", "remove", "transfer")) {
+            for (String action : List.of("local", "flowing", "cancel", "remove", "transfer")) {
                 onRegion(this.normal, 0, () -> {
                     this.coldAction = action;
                     this.coldEvents.set(0);
                     for (int x = 4; x <= 12; x++) for (int z = 4; z <= 12; z++) {
                         this.normal.getBlockAt(x, 198, z).setType(Material.STONE, false);
                         this.normal.getBlockAt(x, 199, z).setType(Material.WATER, false);
+                        if (action.equals("flowing")) {
+                            var water = (org.bukkit.block.data.Levelled) Material.WATER.createBlockData();
+                            water.setLevel(1);
+                            this.normal.getBlockAt(x, 199, z).setBlockData(water, false);
+                        }
                         this.normal.getBlockAt(x, 200, z).setType(Material.AIR, false);
                     }
                     this.coldCube = this.normal.spawn(new Location(this.normal, 8.5, 200, 8.5), SulfurCube.class, entity -> {
@@ -256,15 +263,19 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
                     for (int x = 4; x <= 12; x++) for (int z = 4; z <= 12; z++) {
                         if (this.normal.getBlockAt(x, 199, z).getType() == Material.FROSTED_ICE) frozen++;
                     }
-                    require(this.coldEvents.get() > 0, "cold cube native location effect reached block event " + action);
-                    if (action.equals("local")) {
+                    if (action.equals("flowing")) {
+                        require(this.coldEvents.get() == 0 && frozen == 0,
+                            "cold cube leaves flowing water unchanged without block callbacks");
+                    } else if (action.equals("local")) {
+                        require(this.coldEvents.get() > 0, "cold cube native location effect reached block event " + action);
                         require(frozen > 0, "cold cube native location effect freezes water");
                     } else {
+                        require(this.coldEvents.get() > 0, "cold cube native location effect reached block event " + action);
                         require(frozen == 0, "cold cube callback preserves water " + action);
                         if (!action.equals("cancel")) require(this.coldEvents.get() == 1,
                             "cold cube callback stops remaining effects " + action);
                     }
-                    if (action.equals("local") || action.equals("cancel")) this.coldCube.remove();
+                    if (!action.equals("remove") && !action.equals("transfer")) this.coldCube.remove();
                     return null;
                 }).get(15, TimeUnit.SECONDS);
                 if (action.equals("transfer")) {

@@ -6,19 +6,19 @@ Subject: [PATCH] Restore region-owned data commands and atomic command storage
 Register owner-only entity reads and loaded block mutations while keeping Entity.load and cross-region copies unsupported. Resolve console/RCON identities before predicates, guard bounded player and foreign self filters, and await ownership reroutes. Serialize namespace mutations and detached saved-data snapshots under the same container lock; do not expose live tags.
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237c60f3428 100644
+index d278521b68aacc4097761c73d8f7f6cadb7cc635..e09e1331ca231c75ca751b553f595a84fb297c50 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -213,7 +213,7 @@ public class Commands {
-         //CloneCommands.register(this.dispatcher, context); // Folia - region threading - TODO
-         ComputeCommand.register(this.dispatcher, context);
-         DamageCommand.register(this.dispatcher, context);
--        DataCommands.registerRegionSafeBlockReads(this.dispatcher); // Tessera - region-safe console block reads
-+        DataCommands.registerRegionSafeCommands(this.dispatcher, context); // Tessera - owned NBT access and atomic shared storage
-         //DataPackCommand.register(this.dispatcher, context); // Folia - region threading - TODO
-         //DebugCommand.register(this.dispatcher); // Folia - region threading - TODO
-         DefaultGameModeCommands.register(this.dispatcher);
-@@ -403,6 +403,12 @@ public class Commands {
+@@ -231,7 +231,7 @@ public class Commands {
+         //CloneCommands.register(dispatcher); // Folia - region threading
+         ComputeCommand.register(dispatcher);
+         DamageCommand.register(dispatcher);
+-        DataCommands.registerRegionSafeBlockReads(dispatcher); // Tessera - region-safe console block reads
++        DataCommands.registerRegionSafeCommands(dispatcher); // Tessera - region-safe console block reads
+         //DataPackCommand.register(dispatcher); // Folia - region threading
+         //DebugCommand.register(dispatcher); // Folia - region threading
+         DefaultGameModeCommands.register(dispatcher);
+@@ -431,6 +431,12 @@ public class Commands {
  
          try {
              if (commandChain != null) {
@@ -31,7 +31,7 @@ index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237
                  final CommandSourceStack regionTarget = tessera$findRegionTarget(commandChain, sender);
                  if (regionTarget != null
                      && !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(
-@@ -475,8 +481,13 @@ public class Commands {
+@@ -503,8 +509,13 @@ public class Commands {
                  chunkZ,
                  () -> {
                      try {
@@ -47,7 +47,7 @@ index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237
                      } catch (final Throwable throwable) {
                          completion.completeExceptionally(throwable);
                      }
-@@ -515,10 +526,6 @@ public class Commands {
+@@ -543,10 +554,6 @@ public class Commands {
                      target = target.withPosition(Vec3Argument.getVec3(context.copyFor(target), "pos"));
                  }
  
@@ -58,7 +58,7 @@ index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237
                  final String blockPositionArgument = tessera$findLocalBlockReadPosition(context);
                  if (blockPositionArgument != null) {
                      final net.minecraft.core.BlockPos blockPosition = BlockPosArgument.getBlockPos(
-@@ -527,6 +534,32 @@ public class Commands {
+@@ -555,6 +562,32 @@ public class Commands {
                      return target.withPosition(Vec3.atCenterOf(blockPosition));
                  }
  
@@ -91,7 +91,7 @@ index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237
                  if (stage.getStage() == ContextChain.Stage.EXECUTE) {
                      return null;
                  }
-@@ -542,10 +575,9 @@ public class Commands {
+@@ -570,10 +603,9 @@ public class Commands {
          final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context
      ) {
          final boolean blockConditional = tessera$hasArgumentType(context, BlockPredicateArgument.class);
@@ -105,7 +105,7 @@ index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237
              return null;
          }
  
-@@ -561,7 +593,38 @@ public class Commands {
+@@ -589,7 +621,38 @@ public class Commands {
          final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context,
          final String name
      ) {
@@ -146,10 +146,10 @@ index f082474b6f1a10a3761c1b1356ded96a4d3dd4bb..2ca33220f2f386d0eb4280bb860c2237
  
      private static boolean tessera$hasArgumentType(
 diff --git a/net/minecraft/commands/arguments/selector/EntitySelector.java b/net/minecraft/commands/arguments/selector/EntitySelector.java
-index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504eefac75d49 100644
+index e376e3b5eb9241ebe1643a8ed1332e2b32da4371..32ede2f4e7dcc3c578d4766a3da7d5e6cca3ba66 100644
 --- a/net/minecraft/commands/arguments/selector/EntitySelector.java
 +++ b/net/minecraft/commands/arguments/selector/EntitySelector.java
-@@ -35,6 +35,9 @@ public class EntitySelector {
+@@ -40,6 +40,9 @@ public class EntitySelector {
      private static final SimpleCommandExceptionType ERROR_CROSS_REGION_QUERY = new SimpleCommandExceptionType(
          Component.literal("The entity selector search area crosses region boundaries and is not supported")
      );
@@ -159,7 +159,7 @@ index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504ee
      // Tessera end - reject unsafe cross-region entity selectors cleanly
      private static final EntityTypeTest<Entity, ?> ANY_TYPE = new EntityTypeTest<Entity, Entity>() {
          @Override
-@@ -142,6 +145,55 @@ public class EntitySelector {
+@@ -199,6 +202,55 @@ public class EntitySelector {
          }
      }
  
@@ -215,7 +215,7 @@ index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504ee
      public List<? extends Entity> findEntities(final CommandSourceStack sender) throws CommandSyntaxException {
          this.checkPermissions(sender);
          if (!this.includesEntities) {
-@@ -169,6 +221,7 @@ public class EntitySelector {
+@@ -227,6 +279,7 @@ public class EntitySelector {
              Vec3 pos = this.position.apply(sender.getPosition());
              AABB absoluteAabb = this.getAbsoluteAabb(pos);
              if (this.currentEntity) {
@@ -223,7 +223,7 @@ index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504ee
                  Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, null);
                  return sender.getEntity() != null && predicate.test(sender.getEntity()) ? List.of(sender.getEntity()) : List.of();
              }
-@@ -250,13 +303,31 @@ public class EntitySelector {
+@@ -309,13 +362,31 @@ public class EntitySelector {
          AABB absoluteAabb = this.getAbsoluteAabb(pos);
          Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, null);
          if (this.currentEntity) {
@@ -256,7 +256,7 @@ index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504ee
          } else {
              result = new ObjectArrayList<>();
  
-@@ -273,6 +344,16 @@ public class EntitySelector {
+@@ -332,6 +403,16 @@ public class EntitySelector {
          return this.sortAndLimit(pos, result);
      }
  
@@ -274,10 +274,10 @@ index a5890223c91c274bf95df4ff099d5756bd768da5..dc4f351fca08f972ce06c07bfed504ee
          return this.aabb != null ? this.aabb.move(pos) : null;
      }
 diff --git a/net/minecraft/server/commands/ExecuteCommand.java b/net/minecraft/server/commands/ExecuteCommand.java
-index 9770c6f7433c811acaea1b04262d978f07cb31f1..b882447c21fa3184463d0521c389ccd00bc6a8c9 100644
+index 83277a93f69937ac83004b992978222fd7ee4001..c03ccc68268398cf78bf25ac0174879ef18aacf0 100644
 --- a/net/minecraft/server/commands/ExecuteCommand.java
 +++ b/net/minecraft/server/commands/ExecuteCommand.java
-@@ -302,7 +302,7 @@ public class ExecuteCommand {
+@@ -304,7 +304,7 @@ public class ExecuteCommand {
                  )
          );
  
@@ -286,7 +286,7 @@ index 9770c6f7433c811acaea1b04262d978f07cb31f1..b882447c21fa3184463d0521c389ccd0
              provider.wrap(
                  literal,
                  p -> p.then(
-@@ -445,11 +445,10 @@ public class ExecuteCommand {
+@@ -447,11 +447,10 @@ public class ExecuteCommand {
      ) {
          return source.withCallback((success, result) -> {
              try {
@@ -369,10 +369,10 @@ index 8eed353e878d3c2bede58ed526c4bc065fe7db90..5139b41e4c1475290885bcf8fd9b0c1b
  
      Component getPrintSuccess(Tag data);
 diff --git a/net/minecraft/server/commands/data/DataCommands.java b/net/minecraft/server/commands/data/DataCommands.java
-index 7868a4a4cc17bdeec3370eda666950190b3e3c7c..0cfa7bd240bcd053b6c98c9596749870dbf604b1 100644
+index 533f260bf4efecb92a1916cb80174412d9f92ad2..b7a1ad4280b1107a61677fd7157a0143a22c4c90 100644
 --- a/net/minecraft/server/commands/data/DataCommands.java
 +++ b/net/minecraft/server/commands/data/DataCommands.java
-@@ -66,11 +66,28 @@ public class DataCommands {
+@@ -67,11 +67,28 @@ public class DataCommands {
      );
      public static final List<ArgProvider<DataAccessor>> TARGET_PROVIDERS = ArgProvider.buildList("target", ALL_PROVIDERS);
      public static final List<ArgProvider<DataAccessor>> SOURCE_PROVIDERS = ArgProvider.buildList("source", ALL_PROVIDERS);
@@ -381,21 +381,21 @@ index 7868a4a4cc17bdeec3370eda666950190b3e3c7c..0cfa7bd240bcd053b6c98c9596749870
 +        "target", List.of(BlockDataAccessor.PROVIDER, StorageDataAccessor.PROVIDER)
 +    );
  
-     public static void register(final CommandDispatcher<CommandSourceStack> dispatcher, final CommandBuildContext buildContext) {
-+        register(dispatcher, buildContext, TARGET_PROVIDERS);
+     public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
++        register(dispatcher, TARGET_PROVIDERS);
 +    }
 +
 +    // Tessera - retain Vanilla grammar, but register writes only for blocks and shared storage.
-+    public static void registerRegionSafeCommands(final CommandDispatcher<CommandSourceStack> dispatcher, final CommandBuildContext buildContext) {
-+        register(dispatcher, buildContext, REGION_SAFE_WRITE_PROVIDERS);
++    public static void registerRegionSafeCommands(final CommandDispatcher<CommandSourceStack> dispatcher) {
++        register(dispatcher, REGION_SAFE_WRITE_PROVIDERS);
 +        registerReads(dispatcher, EntityDataAccessor.PROVIDER.create("target"));
 +    }
 +
 +    private static void register(
-+        final CommandDispatcher<CommandSourceStack> dispatcher, final CommandBuildContext buildContext,
++        final CommandDispatcher<CommandSourceStack> dispatcher,
 +        final List<ArgProvider<DataAccessor>> writeProviders
 +    ) {
-         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("data").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("data").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
  
 -        for (ArgProvider<DataAccessor> targetProvider : TARGET_PROVIDERS) {
 +        for (ArgProvider<DataAccessor> targetProvider : writeProviders) {
@@ -403,9 +403,9 @@ index 7868a4a4cc17bdeec3370eda666950190b3e3c7c..0cfa7bd240bcd053b6c98c9596749870
                      targetProvider.wrap(
                          Commands.literal("merge"),
 @@ -113,6 +130,7 @@ public class DataCommands {
+                 )
                  .then(
                      decorateModification(
-                         buildContext,
 +                        writeProviders,
                          (parent, rest) -> parent.then(
                                  Commands.literal("insert")
@@ -457,9 +457,8 @@ index 7868a4a4cc17bdeec3370eda666950190b3e3c7c..0cfa7bd240bcd053b6c98c9596749870
      }
  
      private static ArgumentBuilder<CommandSourceStack, ?> decorateModification(
--        final CommandBuildContext buildContext, final BiConsumer<ArgumentBuilder<CommandSourceStack, ?>, DataCommands.DataManipulatorDecorator> nodeSupplier
-+        final CommandBuildContext buildContext, final List<ArgProvider<DataAccessor>> targets,
-+        final BiConsumer<ArgumentBuilder<CommandSourceStack, ?>, DataCommands.DataManipulatorDecorator> nodeSupplier
++        final List<ArgProvider<DataAccessor>> targets,
+         final BiConsumer<ArgumentBuilder<CommandSourceStack, ?>, DataCommands.DataManipulatorDecorator> nodeSupplier
      ) {
          LiteralArgumentBuilder<CommandSourceStack> modify = Commands.literal("modify");
  
@@ -468,7 +467,7 @@ index 7868a4a4cc17bdeec3370eda666950190b3e3c7c..0cfa7bd240bcd053b6c98c9596749870
              targetProvider.wrap(
                  modify,
                  t -> {
-@@ -381,25 +397,21 @@ public class DataCommands {
+@@ -379,25 +395,21 @@ public class DataCommands {
      ) throws CommandSyntaxException {
          DataAccessor target = targetProvider.access(context);
          NbtPathArgument.NbtPath targetPath = NbtPathArgument.getPath(context, "targetPath");
@@ -504,7 +503,7 @@ index 7868a4a4cc17bdeec3370eda666950190b3e3c7c..0cfa7bd240bcd053b6c98c9596749870
          source.sendSuccess(() -> accessor.getModifiedSuccess(), true);
          return count;
      }
-@@ -447,17 +459,16 @@ public class DataCommands {
+@@ -445,17 +457,16 @@ public class DataCommands {
      }
  
      private static int mergeData(final CommandSourceStack source, final DataAccessor accessor, final CompoundTag nbt) throws CommandSyntaxException {
@@ -574,10 +573,10 @@ index d8cacf975c2c35e5fe7370bd5b007fbe0d4bd031..0f3767057ee5511f74a9cec30ec8d10d
      public Component getModifiedSuccess() {
          return Component.translatable("commands.data.entity.modified", this.entity.getDisplayName());
 diff --git a/net/minecraft/server/commands/data/StorageDataAccessor.java b/net/minecraft/server/commands/data/StorageDataAccessor.java
-index 1b71babeabae2cc8efad898294014a5effd00750..0a25191171ab78207a685ececaeb7745f0e73b4d 100644
+index fdd13fcee7abd0c0dec4bfd99cb758eae0d28a4a..2ded7b02810664b6b1e4c574cee01333266e747e 100644
 --- a/net/minecraft/server/commands/data/StorageDataAccessor.java
 +++ b/net/minecraft/server/commands/data/StorageDataAccessor.java
-@@ -45,6 +45,12 @@ public class StorageDataAccessor implements DataAccessor {
+@@ -48,6 +48,12 @@ public class StorageDataAccessor implements DataAccessor {
          return this.storage.get(this.id);
      }
  

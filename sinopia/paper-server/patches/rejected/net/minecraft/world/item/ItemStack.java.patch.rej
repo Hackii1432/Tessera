@@ -1,0 +1,11 @@
+++++ REJECTED HUNK: 2
+@@ -207,7 +215,7 @@
+             public ItemStack decode(final RegistryFriendlyByteBuf input) {
+                 ItemStack itemStack = codec.decode(input);
+                 if (!itemStack.isEmpty()) {
+-                    RegistryOps<Unit> ops = input.registryAccess().createSerializationContext(NullOps.INSTANCE);
++                    RegistryOps<io.papermc.paper.util.CountingOps.Value> ops = input.registryAccess().createSerializationContext(io.papermc.paper.util.CountingOps.INSTANCE); // Paper - Track codec depth
+                     ItemStack.CODEC.encodeStart(ops, itemStack).getOrThrow(DecoderException::new);
+                 }
+ 
+++++ END HUNK

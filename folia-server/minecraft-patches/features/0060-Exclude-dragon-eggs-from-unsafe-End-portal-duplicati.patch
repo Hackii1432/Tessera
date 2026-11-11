@@ -6,7 +6,7 @@ Subject: [PATCH] Exclude dragon eggs from unsafe End portal duplication
 Keep the ordinary Folia transfer/physics path for dragon eggs, reject source snapshots on capture and completion, and disable the legacy force-tick duplication flag. Leave all other falling blocks and End arrival geometry unchanged.
 
 diff --git a/net/minecraft/world/entity/item/FallingBlockEntity.java b/net/minecraft/world/entity/item/FallingBlockEntity.java
-index 020e18664aedf0b51b99883be224ace20b4106a5..1e22bc174bed2fa062d5b4c340d96890c7385d60 100644
+index 95c0dafc6d7939fea7e3c8e9024aaba4c11e58bc..e098978d38ecf25ce931a88076729c2a422f68ab 100644
 --- a/net/minecraft/world/entity/item/FallingBlockEntity.java
 +++ b/net/minecraft/world/entity/item/FallingBlockEntity.java
 @@ -303,6 +303,12 @@ public class FallingBlockEntity extends Entity {

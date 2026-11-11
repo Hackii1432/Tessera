@@ -1,0 +1,310 @@
+{
+  "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.4-snapshot-8.build.003-alpha.jar",
+  "sha256": "23ac9e62f5096f353a03241e54033366c053d63643aa46106d01204668a98842",
+  "work": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\data-command-1794408578307",
+  "results": [
+    {
+      "mode": "data-command",
+      "passed": true,
+      "port": 53971,
+      "rconPort": 53972,
+      "code": 0,
+      "timedOut": false,
+      "clientFailure": null,
+      "joins": 2,
+      "kicks": 0,
+      "disconnects": 0,
+      "checks": "parallel-regions: two distinct owners, chunks 0 and 128\nrcon: actual socket block/entity/storage replies verified by runner\nblock-commands: 128 merge/get/path/scale/set/remove/from under freeze\nblock-commands: 0 merge/get/path/scale/set/remove/from under freeze\nentity-reads: 128 bounded selector and UUID owner routing under freeze\nentity-reads: 0 bounded selector and UUID owner routing under freeze\nstorage-grammar: get/merge/remove/modify, list variants, from/string/compute, execute store/if\nstorage-parallel: 300 actual command writes, both final values 150\nownership-rejections: foreign/unloaded/cross-region/NBT-filter/entity-write/stale-accessor all rejected without target changes\nplayer-reads: name/UUID owner routing, @s, actual Nether transfer, numeric callback, foreign player rejection\nglobal-snapshot: actual root CommandStorage snapshot completed\nblock-reload: both command block NBT values persisted after actual unload/reload\nclients: two connected protocol clients, no restore/reconnect requested",
+      "rconChecks": [
+        {
+          "command": "execute in tessera_smoke:data run data get block 8 70 8 id",
+          "response": "8, 70, 8 has the following block data: \"minecraft:command_block\""
+        },
+        {
+          "command": "data get entity DataAlpha Health",
+          "response": "DataAlpha has the following entity data: 20.0f"
+        },
+        {
+          "command": "data merge storage tessera_smoke:rcon {value:17}",
+          "response": "Modified storage tessera_smoke:rcon"
+        },
+        {
+          "command": "data get storage tessera_smoke:rcon value 2",
+          "response": "value in storage tessera_smoke:rcon after scale factor of 2.00 is 34"
+        },
+        {
+          "command": "execute in tessera_smoke:data run data merge block 2056 70 8 {SuccessCount:3}",
+          "response": "Modified block data of 2056, 70, 8"
+        },
+        {
+          "command": "execute in tessera_smoke:data run data get block 2056 70 8 SuccessCount",
+          "response": "2056, 70, 8 has the following block data: 3"
+        },
+        {
+          "command": "execute in tessera_smoke:data run minecraft:data get block 2056 70 8 id",
+          "response": "2056, 70, 8 has the following block data: \"minecraft:command_block\""
+        },
+        {
+          "command": "minecraft:data get entity DataBeta Health",
+          "response": "DataBeta has the following entity data: 20.0f"
+        }
+      ],
+      "observations": [
+        {
+          "type": "status",
+          "username": "DataBeta",
+          "version": {
+            "name": "Tessera 26.4 Snapshot 8",
+            "protocol": 1073742170
+          }
+        },
+        {
+          "type": "status",
+          "username": "DataAlpha",
+          "version": {
+            "name": "Tessera 26.4 Snapshot 8",
+            "protocol": 1073742170
+          }
+        },
+        {
+          "type": "login",
+          "username": "DataAlpha"
+        },
+        {
+          "type": "login",
+          "username": "DataBeta"
+        },
+        {
+          "type": "teleport",
+          "username": "DataAlpha",
+          "id": 1,
+          "position": [
+            -7.5,
+            -60,
+            -11.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "DataAlpha",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 1,
+          "position": [
+            6.5,
+            -60,
+            -6.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 2,
+          "position": [
+            6.5,
+            -60,
+            -6.5
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "DataBeta",
+          "reset": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 3,
+          "position": [
+            2056,
+            74,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataAlpha",
+          "id": 2,
+          "position": [
+            8,
+            74,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 4,
+          "position": [
+            8,
+            80,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "DataBeta",
+          "reset": false
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 5,
+          "position": [
+            12,
+            75,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataAlpha",
+          "id": 3,
+          "position": [
+            8,
+            75,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        }
+      ]
+    },
+    {
+      "mode": "data-command-restart",
+      "passed": true,
+      "port": 53971,
+      "rconPort": 53972,
+      "code": 0,
+      "timedOut": false,
+      "clientFailure": null,
+      "joins": 2,
+      "kicks": 0,
+      "disconnects": 0,
+      "checks": "storage-restart: durable marker, removed value absent, parallel final values retained\nclients: two connected protocol clients, no restore/reconnect requested",
+      "rconChecks": [],
+      "observations": [
+        {
+          "type": "status",
+          "username": "DataAlpha",
+          "version": {
+            "name": "Tessera 26.4 Snapshot 8",
+            "protocol": 1073742170
+          }
+        },
+        {
+          "type": "status",
+          "username": "DataBeta",
+          "version": {
+            "name": "Tessera 26.4 Snapshot 8",
+            "protocol": 1073742170
+          }
+        },
+        {
+          "type": "login",
+          "username": "DataBeta"
+        },
+        {
+          "type": "login",
+          "username": "DataAlpha"
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 1,
+          "position": [
+            12,
+            75,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataBeta",
+          "id": 2,
+          "position": [
+            12,
+            75,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "teleport",
+          "username": "DataAlpha",
+          "id": 1,
+          "position": [
+            8,
+            75,
+            8
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "acknowledged": true
+        },
+        {
+          "type": "advancements",
+          "username": "DataAlpha",
+          "reset": true
+        },
+        {
+          "type": "advancements",
+          "username": "DataBeta",
+          "reset": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "passed": true,
+  "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.4-snapshot-8.build.003-alpha.jar",
+  "sha256": "23ac9e62f5096f353a03241e54033366c053d63643aa46106d01204668a98842",
+  "work": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\disconnect-lifecycle-1794408636400",
+  "port": 54034,
+  "code": 0,
+  "timedOut": false,
+  "clientFailure": null,
+  "configRejected": true,
+  "testKeepaliveSeconds": 3,
+  "heldDisconnectMilliseconds": 2200,
+  "counters": [
+    {
+      "username": "DisconnectOne",
+      "logins": 1,
+      "kicks": 1,
+      "disconnects": 1,
+      "keepalives": 3
+    },
+    {
+      "username": "DisconnectTwo",
+      "logins": 1,
+      "kicks": 1,
+      "disconnects": 1,
+      "keepalives": 9
+    },
+    {
+      "username": "NormalQuit",
+      "logins": 1,
+      "kicks": 0,
+      "disconnects": 1,
+      "keepalives": 18
+    },
+    {
+      "username": "ConfigDrop",
+      "logins": 1,
+      "kicks": 1,
+      "disconnects": 1,
+      "keepalives": 3
+    }
+  ],
+  "timeoutLogs": [
+    "DisconnectTwo",
+    "ConfigDrop"
+  ],
+  "checks": "player work executed on current native owner\r\nplayer work executed on current native owner\r\nsecond player transferred to a distant region\r\nplayer work executed on current native owner\r\nplayer work executed on current native owner\r\ntwo distinct native region owners\r\ngameplay freeze enabled for all disconnect cases\r\nplayer work executed on current native owner\r\nkick event belongs to player owner\r\nplayer work executed on current native owner\r\ncancelled kick kept connection active and readable\r\nplayer work executed on current native owner\r\nplayer work executed on current native owner\r\nkick event belongs to player owner\r\naccepted kick sealed before write completion\r\nnative disconnect reached Netty hold\r\nplayer work executed on current native owner\r\nglobal ticks continued while disconnect write was delayed at freeze\r\nonly original accepted packet written\r\none cancelled and one accepted kick event, no timeout retries\r\nnative quit completed once for DisconnectOne\r\naccepted reason preserved through close\r\nplayer work executed on current native owner\r\nkick event belongs to player owner\r\nreal unanswered keepalive reached native timeout\r\nexactly one native timeout event\r\nregion timeout packet pending without repeated disconnects\r\nnative quit completed once for DisconnectTwo\r\nconfiguration-stage connection owned by global tick\r\nconfiguration keepalive timeout reached Netty\r\nglobal configuration timeout written exactly once\r\nglobal maintenance continues during configuration disconnect\r\nconfiguration connection removed by global cleanup\r\nnative quit completed once for NormalQuit\r\nnormal client close did not trigger any kick event\r\nall gameplay quit events exactly once\r\nall native gameplay connections removed\r\n",
+  "observations": [
+    {
+      "type": "status",
+      "username": "NormalQuit",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 8",
+        "protocol": 1073742170
+      },
+      "observedAt": "2026-11-11T14:50:59.918Z"
+    },
+    {
+      "type": "status",
+      "username": "DisconnectOne",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 8",
+        "protocol": 1073742170
+      },
+      "observedAt": "2026-11-11T14:50:59.931Z"
+    },
+    {
+      "type": "status",
+      "username": "DisconnectTwo",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 8",
+        "protocol": 1073742170
+      },
+      "observedAt": "2026-11-11T14:50:59.940Z"
+    },
+    {
+      "type": "login",
+      "username": "NormalQuit",
+      "observedAt": "2026-11-11T14:51:00.047Z"
+    },
+    {
+      "type": "login",
+      "username": "DisconnectOne",
+      "observedAt": "2026-11-11T14:51:00.048Z"
+    },
+    {
+      "type": "login",
+      "username": "DisconnectTwo",
+      "observedAt": "2026-11-11T14:51:00.048Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:01.143Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:01.143Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectOne",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:01.143Z"
+    },
+    {
+      "type": "teleport",
+      "username": "DisconnectTwo",
+      "id": 1,
+      "position": [
+        -4.5,
+        -60,
+        1.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true,
+      "observedAt": "2026-11-11T14:51:03.187Z"
+    },
+    {
+      "type": "advancements",
+      "username": "DisconnectTwo",
+      "reset": true,
+      "observedAt": "2026-11-11T14:51:03.245Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:03.251Z"
+    },
+    {
+      "type": "teleport",
+      "username": "DisconnectOne",
+      "id": 1,
+      "position": [
+        4.5,
+        -60,
+        -2.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true,
+      "observedAt": "2026-11-11T14:51:03.282Z"
+    },
+    {
+      "type": "teleport",
+      "username": "NormalQuit",
+      "id": 1,
+      "position": [
+        -6.5,
+        -60,
+        -10.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true,
+      "observedAt": "2026-11-11T14:51:03.291Z"
+    },
+    {
+      "type": "teleport",
+      "username": "DisconnectOne",
+      "id": 2,
+      "position": [
+        4.5,
+        -60,
+        -2.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true,
+      "observedAt": "2026-11-11T14:51:03.293Z"
+    },
+    {
+      "type": "teleport",
+      "username": "NormalQuit",
+      "id": 2,
+      "position": [
+        -6.5,
+        -60,
+        -10.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true,
+      "observedAt": "2026-11-11T14:51:03.294Z"
+    },
+    {
+      "type": "advancements",
+      "username": "DisconnectOne",
+      "reset": true,
+      "observedAt": "2026-11-11T14:51:03.311Z"
+    },
+    {
+      "type": "advancements",
+      "username": "NormalQuit",
+      "reset": true,
+      "observedAt": "2026-11-11T14:51:03.318Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:03.320Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectOne",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:03.321Z"
+    },
+    {
+      "type": "teleport",
+      "username": "DisconnectTwo",
+      "id": 2,
+      "position": [
+        4096.5,
+        6,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true,
+      "observedAt": "2026-11-11T14:51:03.820Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:04.265Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:04.347Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectOne",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:04.348Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:05.392Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:05.393Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:06.392Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:06.412Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:07.412Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:07.442Z"
+    },
+    {
+      "type": "kicked",
+      "username": "DisconnectOne",
+      "observedAt": "2026-11-11T14:51:07.642Z"
+    },
+    {
+      "type": "end",
+      "username": "DisconnectOne",
+      "observedAt": "2026-11-11T14:51:07.643Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:08.462Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:08.492Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:09.462Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:09.543Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "DisconnectTwo",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:10.512Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:10.593Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:11.642Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:12.642Z"
+    },
+    {
+      "type": "kicked",
+      "username": "DisconnectTwo",
+      "observedAt": "2026-11-11T14:51:13.665Z"
+    },
+    {
+      "type": "end",
+      "username": "DisconnectTwo",
+      "observedAt": "2026-11-11T14:51:13.665Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:13.693Z"
+    },
+    {
+      "type": "status",
+      "username": "ConfigDrop",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 8",
+        "protocol": 1073742170
+      },
+      "observedAt": "2026-11-11T14:51:13.732Z"
+    },
+    {
+      "type": "login",
+      "username": "ConfigDrop",
+      "observedAt": "2026-11-11T14:51:13.744Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:14.742Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "ConfigDrop",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:14.842Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:15.743Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "ConfigDrop",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:15.894Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:16.793Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "ConfigDrop",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:16.942Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:17.842Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:18.892Z"
+    },
+    {
+      "type": "keepalive",
+      "username": "NormalQuit",
+      "state": "play",
+      "observedAt": "2026-11-11T14:51:19.942Z"
+    },
+    {
+      "type": "kicked",
+      "username": "ConfigDrop",
+      "state": "config",
+      "observedAt": "2026-11-11T14:51:20.094Z"
+    },
+    {
+      "type": "end",
+      "username": "ConfigDrop",
+      "observedAt": "2026-11-11T14:51:20.095Z"
+    },
+    {
+      "type": "end",
+      "username": "NormalQuit",
+      "observedAt": "2026-11-11T14:51:20.194Z"
+    }
+  ]
+}

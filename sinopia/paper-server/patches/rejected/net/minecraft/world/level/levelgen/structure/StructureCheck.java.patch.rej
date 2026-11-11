@@ -1,0 +1,15 @@
+++++ REJECTED HUNK: 1
+@@ -47,8 +47,12 @@
+     private final Long2ObjectMap<Object2IntMap<Structure>> loadedChunks = new Long2ObjectOpenHashMap<>();
+     private final Map<Structure, Long2BooleanMap> featureChecks = new HashMap<>();
+     private final LongSet chunksWithoutStartsInStorage = new LongOpenHashSet();
++    // Paper start - also store level stem
++    private final ResourceKey<net.minecraft.world.level.dimension.LevelStem> levelStem;
+ 
+     public StructureCheck(
++        final ResourceKey<net.minecraft.world.level.dimension.LevelStem> levelStem,
++    // Paper end - also store level stem
+         final ChunkScanAccess storageAccess,
+         final RegistryAccess registryAccess,
+         final StructureTemplateManager structureTemplateManager,
+++++ END HUNK

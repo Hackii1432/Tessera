@@ -66,10 +66,10 @@ index cc069b7e701c123e06748882efe8643922c0435d..dffeb37152595e2560992cbccc9b302e
          io.papermc.paper.adventure.providers.ClickCallbackProviderImpl.ADVENTURE_CLICK_MANAGER.handleQueue(this.tickCount); // Paper
          io.papermc.paper.adventure.providers.ClickCallbackProviderImpl.DIALOG_CLICK_MANAGER.handleQueue(this.tickCount); // Paper
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 39fad94a474b2efaa879680f36e8a1b0a770b84d..b0d91689c798b3fcd1b42548021429bcb3b96426 100644
+index c02642f26d64cfb299c1c90c0692a913fed8d52c..94d9f5ca03622127da753494d17fd16526e81057 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5396,6 +5396,11 @@ public abstract class Entity
+@@ -5401,6 +5401,11 @@ public abstract class Entity
          this.getBukkitEntity().taskScheduler.retire();
      }
      // Paper end - Folia schedulers

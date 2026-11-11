@@ -1682,7 +1682,7 @@ index b63d24683f7b3b1f11e927cf4261ff2d05cdbd38..4f2bd2e89f683bbc148e49cc8262c9b1
      public @Nullable Tag readNbt(final NbtAccounter accounter) {
          return readNbt(this, accounter);
 diff --git a/net/minecraft/network/chat/ComponentSerialization.java b/net/minecraft/network/chat/ComponentSerialization.java
-index f8e637abc12ffb4814276514f0c9a36c0993c547..a6878a5ad120d1fe322fd8c8f0a7bf1c1f8b3585 100644
+index 0d3c1ec5cb15447444fc91e79f1f457aa91ca71f..a6878a5ad120d1fe322fd8c8f0a7bf1c1f8b3585 100644
 --- a/net/minecraft/network/chat/ComponentSerialization.java
 +++ b/net/minecraft/network/chat/ComponentSerialization.java
 @@ -35,35 +35,14 @@ import net.minecraft.util.GsonHelper;
@@ -1701,13 +1701,13 @@ index f8e637abc12ffb4814276514f0c9a36c0993c547..a6878a5ad120d1fe322fd8c8f0a7bf1c
 -            @Override
 -            public Component decode(RegistryFriendlyByteBuf registryFriendlyByteBuf) {
 -                net.minecraft.nbt.Tag tag = this.streamCodec.decode(registryFriendlyByteBuf);
--                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+-                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registries().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
 -                return CODEC.parse(registryOps, tag).getOrThrow(error -> new io.netty.handler.codec.DecoderException("Failed to decode: " + error + " " + tag));
 -            }
 -
 -            @Override
 -            public void encode(RegistryFriendlyByteBuf registryFriendlyByteBuf, Component object) {
--                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+-                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registries().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
 -                net.minecraft.nbt.Tag tag = (DONT_RENDER_TRANSLATABLES.get() ? CODEC : ComponentSerialization.localizedCodec(registryFriendlyByteBuf.adventure$locale))
 -                    .encodeStart(registryOps, object).getOrThrow(error -> new io.netty.handler.codec.EncoderException("Failed to encode: " + error + " " + object));
 -                this.streamCodec.encode(registryFriendlyByteBuf, tag);
@@ -1781,10 +1781,10 @@ index f8e637abc12ffb4814276514f0c9a36c0993c547..a6878a5ad120d1fe322fd8c8f0a7bf1c
              .xmap(
                  specialOrComponent -> specialOrComponent.map(
 diff --git a/net/minecraft/network/codec/ByteBufCodecs.java b/net/minecraft/network/codec/ByteBufCodecs.java
-index b0ddf57afc312a6917d8430c8542c8a0f2986a19..c4b5ea3e264bd53370be9a9ecc2ca82bcdfc86a6 100644
+index d669560f7519d4d338796ec337c0a77992aa6745..ce24a8e6fa6679c444307aa03ac0972daafbf145 100644
 --- a/net/minecraft/network/codec/ByteBufCodecs.java
 +++ b/net/minecraft/network/codec/ByteBufCodecs.java
-@@ -431,7 +431,7 @@ public interface ByteBufCodecs {
+@@ -441,7 +441,7 @@ public interface ByteBufCodecs {
  
              @Override
              public void encode(final B output, final V value) {
@@ -1793,12 +1793,12 @@ index b0ddf57afc312a6917d8430c8542c8a0f2986a19..c4b5ea3e264bd53370be9a9ecc2ca82b
                  original.encode(output, payload);
              }
          };
-@@ -461,7 +461,7 @@ public interface ByteBufCodecs {
+@@ -471,7 +471,7 @@ public interface ByteBufCodecs {
  
              @Override
              public void encode(final RegistryFriendlyByteBuf output, final T value) {
--                RegistryOps<Tag> ops = output.registryAccess().createSerializationContext(NbtOps.INSTANCE);
-+                RegistryOps<Tag> ops = new io.papermc.paper.adventure.LocaleAwareOps.Registry<>(NbtOps.INSTANCE, output.registryAccess(), output.adventure$locale); // Paper - adventure
+-                RegistryOps<Tag> ops = output.registries().createSerializationContext(NbtOps.INSTANCE);
++                RegistryOps<Tag> ops = new io.papermc.paper.adventure.LocaleAwareOps.Registry<>(NbtOps.INSTANCE, output.registries(), output.adventure$locale); // Paper - adventure
                  Tag tag = codec.encodeStart(ops, value).getOrThrow(msg -> new EncoderException("Failed to encode: " + msg + " " + value));
                  tagCodec.encode(output, tag);
              }
@@ -1835,23 +1835,23 @@ index 0c0228b7e6b50f43cc546e5cb30a48141988a6b4..239b7fa504652d2644cff35b521191fe
          ClientboundLoginDisconnectPacket::new
      );
 diff --git a/net/minecraft/resources/RegistryOps.java b/net/minecraft/resources/RegistryOps.java
-index d015246e980eb8a4ffd3ec8c27e2c0d80f3f4d3f..f56c2a54dd2db890def0804c792babd9367fbcdd 100644
+index b0e7c84807ab427d9b5d5af00a12aa74b16ef1a1..8e89abaa9ca9aee41cdf74ee6aefcc68401d5356 100644
 --- a/net/minecraft/resources/RegistryOps.java
 +++ b/net/minecraft/resources/RegistryOps.java
-@@ -29,7 +29,7 @@ public class RegistryOps<T> extends DelegatingOps<T> {
+@@ -23,7 +23,7 @@ public class RegistryOps<T> extends DelegatingOps<T> {
          return new Dynamic<>(lookupProvider.createSerializationContext(dynamic.getOps()), dynamic.getValue());
      }
  
--    private RegistryOps(final DynamicOps<T> parent, final RegistryOps.RegistryInfoLookup lookupProvider) {
-+    public RegistryOps(final DynamicOps<T> parent, final RegistryOps.RegistryInfoLookup lookupProvider) {
+-    private RegistryOps(final DynamicOps<T> parent, final HolderGetter.Provider getterProvider) {
++    public RegistryOps(final DynamicOps<T> parent, final HolderGetter.Provider getterProvider) {
          super(parent);
-         this.lookupProvider = lookupProvider;
+         this.getterProvider = getterProvider;
      }
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index f4753db0892bcc57ce687eb70c426e24f11db460..423580a46ef444b4a2baa79ebb6ce8334072b819 100644
+index 61d9ef8c8a803b1b5ec7cb9e4316a8c41f46acc0..6f93dc15fa0f97f5c9448c873a7a912e5be6a15f 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -262,7 +262,16 @@ public class Main {
+@@ -263,7 +263,16 @@ public class Main {
                                      }
                                      // Paper end - migrate startup world
                                      LevelDataAndDimensions worldData = LevelStorageSource.getLevelDataAndDimensions(
@@ -1890,23 +1890,23 @@ index 827a26265fba2d02fd5537dd5447328f2e3e51bf..6ea2f520338fc2c334be9ffa46e179df
              // Paper end
              org.spigotmc.WatchdogThread.hasStarted = true; // Paper
 diff --git a/net/minecraft/server/commands/RandomCommand.java b/net/minecraft/server/commands/RandomCommand.java
-index 87480c30476c4aa163b27152e61797009d821460..54538b8f5a2081db482b891f8a732e4331c531dc 100644
+index 0f0ef75e07e64a3a83822133c47a29e9ae1481fc..b2b80ce4d66eec4f7bc17d3bf59af0ed3f457629 100644
 --- a/net/minecraft/server/commands/RandomCommand.java
 +++ b/net/minecraft/server/commands/RandomCommand.java
-@@ -42,7 +42,7 @@ public class RandomCommand {
+@@ -48,7 +48,7 @@ public class RandomCommand {
                  .then(drawRandomValueTree("roll", true))
                  .then(
                      Commands.literal("reset")
--                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+-                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 +                        .requires(stack -> stack.getBukkitSender().hasPermission("minecraft.command.random.reset")) // Paper - specific permissions for sub command
                          .then(
                              Commands.literal("*")
                                  .executes(c -> resetAllSequences(c.getSource()))
-@@ -122,7 +122,7 @@ public class RandomCommand {
+@@ -128,7 +128,7 @@ public class RandomCommand {
                      .then(
                          Commands.argument("sequence", IdentifierArgument.id())
-                             .suggests(RandomCommand::suggestRandomSequence)
--                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                             .suggests(SUGGEST_RANDOM_SEQUENCE)
+-                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 +                            .requires(stack -> stack.getBukkitSender().hasPermission("minecraft.command.random.sequence." + (announce ? "roll" : "value"))) // Paper - specific permissions for sub command
                              .executes(
                                  c -> randomSample(c.getSource(), RangeArgument.Ints.getRange(c, "range"), IdentifierArgument.getId(c, "sequence"), announce)
@@ -1925,7 +1925,7 @@ index 9672377b80e60d971d846d424baf85771a11f0da..4d11735b9f84c1035b73fee75902ee73
          return this.fullChunks.size();
      }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 0373bb9a272b33fec1b8f654d6c917897de77f48..74b18c17fae5e74f729febe06bd9ec99eaaa8bba 100644
+index 0e4acfc58ac79db7d41e32d540add88852a7634d..75921d4c6f32379b87ea744f43279320be289fd0 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -750,11 +750,25 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -1956,7 +1956,7 @@ index 0373bb9a272b33fec1b8f654d6c917897de77f48..74b18c17fae5e74f729febe06bd9ec99
      }
  
      public boolean tessera$isRuntimeWorldActive() {
-@@ -3383,21 +3397,20 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -3381,21 +3395,20 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          public void onTrackingEnd(final Entity entity) {
              org.spigotmc.AsyncCatcher.catchOp("entity unregister"); // Spigot
              ServerLevel.this.getCurrentWorldData().removeLoadedEntity(entity); // Folia - region threading
@@ -2052,7 +2052,7 @@ index ea1b89e3a2bbd30d01f24ac8e988e285734a7adb..107d824e34ef920fe9e2608987625f9a
                              new ChannelInitializer<Channel>() {
                                  @Override
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 3ae51f6f1c89e158a3c3be5c89ce77a4ea0ab2ce..f4edf490f5d9209e99b88e51100a93509c15d440 100644
+index 16efb81e649a4b1dd95ccf9671caccc240079e49..ac8bf519d90d83a193c66542c2a54d72e9cc3119 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -904,6 +904,7 @@ public class ServerGamePacketListenerImpl
@@ -2089,7 +2089,7 @@ index d3a4b5f3f981a4e5f06a4975fe30e33da2c7c862..7166d7064e7f323d0c7cd52cfa5af4ef
      public DelegateDataOutput(final DataOutput parent) {
          this.parent = parent;
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index e90c4de53cc785ebcea6df84e09483ef2b64cbad..a8985a1c6de3556f4332de04e6c79cef44a1035f 100644
+index a5ce6b3040460270f8eafca43d07464f66b91dfc..c3bc9d88852cb620e08ac58b85d6498de6af97d1 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -707,6 +707,7 @@ public abstract class Entity
@@ -2100,7 +2100,7 @@ index e90c4de53cc785ebcea6df84e09483ef2b64cbad..a8985a1c6de3556f4332de04e6c79cef
          List<SynchedEntityData.DataValue<?>> values = this.entityData.packAll(); // Paper - Update EVERYTHING not just not default
  
          if (to.getBukkitEntity().canSee(this.getBukkitEntity())) { // Paper
-@@ -3879,7 +3880,7 @@ public abstract class Entity
+@@ -3875,7 +3876,7 @@ public abstract class Entity
      }
  
      protected boolean considersEntityAsAlly(final Entity other) {
@@ -2109,7 +2109,7 @@ index e90c4de53cc785ebcea6df84e09483ef2b64cbad..a8985a1c6de3556f4332de04e6c79cef
      }
  
      public boolean isAlliedTo(final @Nullable Team other) {
-@@ -3916,20 +3917,20 @@ public abstract class Entity
+@@ -3912,20 +3913,20 @@ public abstract class Entity
      }
  
      public void setAirSupply(final int supply) {
@@ -2141,7 +2141,7 @@ index e90c4de53cc785ebcea6df84e09483ef2b64cbad..a8985a1c6de3556f4332de04e6c79cef
      }
  
      public void clearFreeze() {
-@@ -3994,10 +3995,6 @@ public abstract class Entity
+@@ -3990,10 +3991,6 @@ public abstract class Entity
              }
          }
  
@@ -2223,7 +2223,7 @@ index c7299c5339c0161c393ac252d15fbb8ebbe5f9aa..cd4e752e92d12508273324782791d58a
          }
          super.tick();
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 5680173e32f647c3e931af29c2d21e53e2d387c7..470bbf2410ff846bd48634dbce743acd7f2d4d27 100644
+index 1fc1a4cf5e0c28a49f696226d7bde17efdf013de..75ff170dc805d4e558a5f9b5362ebb5437c0a703 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1126,7 +1126,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -2261,7 +2261,7 @@ index eab7ab8a272b97b8073825875c6e1e8030db0bb7..8f7806ec00520d2c7f4ee9c076726bce
          }
      }
 diff --git a/net/minecraft/world/inventory/EnchantmentMenu.java b/net/minecraft/world/inventory/EnchantmentMenu.java
-index e975c194936bdcd1cbf90c12a36f9a52bfaf71e8..c2c2337719e8c603a6a2abd52d010b5980d265a8 100644
+index d2518c358ee6fd87db931645b526b1b7305e3585..0eb03116525f75d05da01e93b3bbe1a8ae8efdae 100644
 --- a/net/minecraft/world/inventory/EnchantmentMenu.java
 +++ b/net/minecraft/world/inventory/EnchantmentMenu.java
 @@ -112,28 +112,7 @@ public class EnchantmentMenu extends AbstractContainerMenu {
@@ -2331,15 +2331,19 @@ index e975c194936bdcd1cbf90c12a36f9a52bfaf71e8..c2c2337719e8c603a6a2abd52d010b59
      @Override
      public boolean clickMenuButton(final Player player, final int buttonId) {
          if (buttonId >= 0 && buttonId < this.costs.length) {
-@@ -269,15 +278,20 @@ public class EnchantmentMenu extends AbstractContainerMenu {
+@@ -268,18 +277,21 @@ public class EnchantmentMenu extends AbstractContainerMenu {
+         }
      }
  
-     private List<EnchantmentInstance> getEnchantmentList(final RegistryAccess access, final ItemStack itemStack, final int slot, final int enchantmentCost) {
+-    private List<EnchantmentInstance> getEnchantmentList(
+-        final HolderGetter.Provider access, final ItemStack itemStack, final int slot, final int enchantmentCost
+-    ) {
 -        this.random.setSeed(this.enchantmentSeed.get() + slot);
++    private List<EnchantmentInstance> getEnchantmentList(final HolderGetter.Provider access, final ItemStack itemStack, final int slot, final int enchantmentCost) {
 +        // Paper start - make static and public
 +        return getEnchantmentList(access, itemStack, slot, enchantmentCost, this.random, this.enchantmentSeed.get());
 +    }
-+    public static List<EnchantmentInstance> getEnchantmentList(final RegistryAccess access, final ItemStack itemStack, final int slot, final int enchantmentCost, final RandomSource random, final int seed) {
++    public static List<EnchantmentInstance> getEnchantmentList(final HolderGetter.Provider access, final ItemStack itemStack, final int slot, final int enchantmentCost, final RandomSource random, final int seed) {
 +        random.setSeed(seed + slot);
 +        // Paper end - make static and public
          Optional<HolderSet.Named<Enchantment>> tag = access.lookupOrThrow(Registries.ENCHANTMENT).get(EnchantmentTags.IN_ENCHANTING_TABLE);
@@ -2406,10 +2410,10 @@ index 73ebbb4e5403db903a9153a7852b3bfcea118fc0..5a7357c65f62c85003acc51743b02e49
              return super.emptyContents(user, level, pos, hitResult, direction, clicked, itemStack, hand); // Paper
          }
 diff --git a/net/minecraft/world/item/crafting/RecipeHolder.java b/net/minecraft/world/item/crafting/RecipeHolder.java
-index 3649aa75fcd666f57e7b8e4b0bd0faf946b4fcd1..db36f1f213ff296ca4fb8cd1960831b7fd0d65e5 100644
+index 4b662d01f80f39c450e2b049e05c03a3745fb70c..fc7ee044cd7936b60327411d90a39cb899c437ec 100644
 --- a/net/minecraft/world/item/crafting/RecipeHolder.java
 +++ b/net/minecraft/world/item/crafting/RecipeHolder.java
-@@ -5,7 +5,20 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
+@@ -6,7 +6,20 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
  import net.minecraft.network.codec.StreamCodec;
  import net.minecraft.resources.ResourceKey;
  
@@ -2591,7 +2595,7 @@ index 52737172ccfa0c7c977e4f2fe1db242e0bb92d25..6aed471bbf59330d58677bb0334e14ca
      }
  }
 diff --git a/net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.java b/net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.java
-index 2d743278ea3bba6844599e89c005ec016715432b..fdf9dbfa76dad6720b62e82ce5628fa0de33cb1d 100644
+index 577893cf2749c185486ba4044c31c6f880d3bf3c..afa9bfcff6a008cc6e1c4e2495c91ad1453a3e14 100644
 --- a/net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.java
 @@ -116,7 +116,7 @@ public class DecoratedPotBlockEntity extends BlockEntity implements ContainerSin
@@ -4183,10 +4187,10 @@ index 4e0c9fa1eecfa9f21285b7911e25830bbcbc8d86..590bd1ca60956e5c5be58481f97401e5
          return new RegionStorageInfo(this.level, this.dimension, this.type + suffix);
      }
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index ccc533c5ca91750fa458d0b1479df084587077ef..72d8e94314178c9fc2be94ce322cbac868e157c6 100644
+index 4157681f5edfc7d0d7c878f44d88f7ff4a99e7a5..59c2793fe8f74d0c439e888f91babd719cc3f029 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -137,18 +137,6 @@ public record SerializableChunkData(
+@@ -138,18 +138,6 @@ public record SerializableChunkData(
          }
      }
      // Paper end - guard against serializing mismatching coordinates
@@ -4205,7 +4209,7 @@ index ccc533c5ca91750fa458d0b1479df084587077ef..72d8e94314178c9fc2be94ce322cbac8
  
      // Paper start - Do not let the server load chunks from newer versions
      private static final int CURRENT_DATA_VERSION = net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version();
-@@ -584,7 +572,7 @@ public record SerializableChunkData(
+@@ -585,7 +573,7 @@ public record SerializableChunkData(
          tag.putInt("xPos", this.chunkPos.x());
          tag.putInt("yPos", this.minSectionY);
          tag.putInt("zPos", this.chunkPos.z());
@@ -4262,7 +4266,7 @@ index 9481cd8194d6fe53868c6351d75b6cd0b9c7756e..370673d455386b7db5da8f71713fee30
  
          StrongholdPieces.StartPiece startRoom;
 diff --git a/net/minecraft/world/level/storage/LevelStorageSource.java b/net/minecraft/world/level/storage/LevelStorageSource.java
-index 3a66556164d9b5334888522ee8962685829bd718..207b74ff6424af11f9eb2c36b36596cff5fb878e 100644
+index 4125d730f801c325b281dfee42e2ad7ed0f7ecd5..e8e142d8320605e23ef8b982ca5f07ff4a51f65a 100644
 --- a/net/minecraft/world/level/storage/LevelStorageSource.java
 +++ b/net/minecraft/world/level/storage/LevelStorageSource.java
 @@ -146,6 +146,26 @@ public class LevelStorageSource {
@@ -4315,7 +4319,7 @@ index 3a66556164d9b5334888522ee8962685829bd718..207b74ff6424af11f9eb2c36b36596cf
              );
          LevelSettings settings = LevelSettings.parse(dataTag, dataConfiguration);
 diff --git a/net/minecraft/world/level/storage/SavedDataStorage.java b/net/minecraft/world/level/storage/SavedDataStorage.java
-index ee6a5b058ddf4fe2dc16a00573612ca0c9112c63..c9d1e23596903b5346b487a4659737f5cddf0a86 100644
+index f19dc200b484118ce97f69182f688179850d59c0..e19d763cc3ae5633f390416c1835a01e82eaf321 100644
 --- a/net/minecraft/world/level/storage/SavedDataStorage.java
 +++ b/net/minecraft/world/level/storage/SavedDataStorage.java
 @@ -156,7 +156,7 @@ public class SavedDataStorage implements AutoCloseable {

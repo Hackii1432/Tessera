@@ -1,0 +1,193 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 11 Nov 2026 15:28:23 +0100
+Subject: [PATCH] Adapt restore validation and native regression fixtures to
+ Snapshot 8
+
+
+diff --git a/src/main/java/org/bukkit/craftbukkit/world/NativePlayerRestoreState.java b/src/main/java/org/bukkit/craftbukkit/world/NativePlayerRestoreState.java
+index bd70d01e0ba54d9e0b42b9a9898d8e7ad60e55e1..3c1ca59e6d0edece452100e7b6907aaeb0465c46 100644
+--- a/src/main/java/org/bukkit/craftbukkit/world/NativePlayerRestoreState.java
++++ b/src/main/java/org/bukkit/craftbukkit/world/NativePlayerRestoreState.java
+@@ -97,7 +97,7 @@ public final class NativePlayerRestoreState {
+             fresh.saveWithoutId(output);
+             canonical = output.buildResult();
+         }
+-        if (!problems.isEmpty()) throw new IllegalArgumentException("Invalid player state: " + problems.getReport());
++        if (problems.hasAnyProblems()) throw new IllegalArgumentException("Invalid player state: " + problems.getReport());
+         NbtUtils.addCurrentDataVersion(canonical);
+         NativeRestoreAttachments.validateLocal(canonical, world);
+         return new NativePlayerRestoreState(fresh, canonical, decodedStats, stats, advancements, target);
+diff --git a/src/main/java/org/bukkit/craftbukkit/world/NativeRestoreAttachments.java b/src/main/java/org/bukkit/craftbukkit/world/NativeRestoreAttachments.java
+index bc7a09b68bd5e6729f3593f65a5f3f4870f6d425..357d3598ffbba58e6c55410b895a86898edd87c9 100644
+--- a/src/main/java/org/bukkit/craftbukkit/world/NativeRestoreAttachments.java
++++ b/src/main/java/org/bukkit/craftbukkit/world/NativeRestoreAttachments.java
+@@ -73,7 +73,7 @@ final class NativeRestoreAttachments {
+         detached.remove("Passengers"); // Validate descendants without firing mount events on preview entities.
+         ProblemReporter.Collector problems = new ProblemReporter.Collector();
+         Entity entity = EntityType.loadEntityRecursive(TagValueInput.create(problems, world.registryAccess(), detached), world, EntitySpawnReason.LOAD, EntityProcessor.NOP);
+-        if (entity == null || !problems.isEmpty()) throw new IllegalArgumentException("Invalid saved attachment: " + problems.getReport());
++        if (entity == null || problems.hasAnyProblems()) throw new IllegalArgumentException("Invalid saved attachment: " + problems.getReport());
+         for (var child : saved.getListOrEmpty("Passengers")) decode((CompoundTag)child, world);
+         return entity;
+     }
+diff --git a/src/main/java/org/bukkit/craftbukkit/world/PlayerRestoreImage.java b/src/main/java/org/bukkit/craftbukkit/world/PlayerRestoreImage.java
+index 03b99f599c5b0563cd394b15e73f47d7da3d4ae6..b8175cac4e273090cb67e2cba3304e92a8afab02 100644
+--- a/src/main/java/org/bukkit/craftbukkit/world/PlayerRestoreImage.java
++++ b/src/main/java/org/bukkit/craftbukkit/world/PlayerRestoreImage.java
+@@ -21,7 +21,7 @@ record PlayerRestoreImage(UUID id, CompoundTag data, JsonElement stats, JsonElem
+         ProblemReporter.Collector problems = new ProblemReporter.Collector();
+         TagValueOutput output = TagValueOutput.createWithContext(problems, player.registryAccess());
+         player.saveWithoutId(output);
+-        if (!problems.isEmpty()) throw new IllegalStateException("Invalid rollback player: " + problems.getReport());
++        if (problems.hasAnyProblems()) throw new IllegalStateException("Invalid rollback player: " + problems.getReport());
+         CompoundTag tag = output.buildResult();
+         NbtUtils.addCurrentDataVersion(tag);
+         return new PlayerRestoreImage(player.getUUID(), tag, player.getStats().tessera$restoreImage(), player.getAdvancements().tessera$restoreImage());
+diff --git a/src/test/java/io/papermc/paper/permissions/TickCommandOperatorTest.java b/src/test/java/io/papermc/paper/permissions/TickCommandOperatorTest.java
+index 835435c230ff99462d6b77790180c0927218ea76..a5b396cdc4d648896b6baa34ba11fcbf18f03a91 100644
+--- a/src/test/java/io/papermc/paper/permissions/TickCommandOperatorTest.java
++++ b/src/test/java/io/papermc/paper/permissions/TickCommandOperatorTest.java
+@@ -40,7 +40,7 @@ class TickCommandOperatorTest {
+ 
+     @BeforeAll
+     static void registerCommands() {
+-        CommandBuildContext context = CommandBuildContext.simple(RegistryHelper.registryAccess(), FeatureFlags.VANILLA_SET);
++        CommandBuildContext context = CommandBuildContext.simple(FeatureFlags.VANILLA_SET);
+         registrations = List.of(
+             new Commands(Commands.CommandSelection.DEDICATED, context, true),
+             new Commands(Commands.CommandSelection.DEDICATED, context, false)
+diff --git a/src/test/java/io/papermc/paper/porting/Snapshot8NativeTestSuite.java b/src/test/java/io/papermc/paper/porting/Snapshot8NativeTestSuite.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..8ff4db9cd478d8261b27f4dc97bd3b796c750a71
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/Snapshot8NativeTestSuite.java
+@@ -0,0 +1,13 @@
++package io.papermc.paper.porting;
++
++import org.junit.platform.suite.api.ConfigurationParameter;
++import org.junit.platform.suite.api.IncludeClassNamePatterns;
++import org.junit.platform.suite.api.SelectPackages;
++import org.junit.platform.suite.api.Suite;
++
++@Suite
++@SelectPackages("net.minecraft")
++@IncludeClassNamePatterns(".*Snapshot8.*Test")
++@ConfigurationParameter(key = "TestSuite", value = "AllFeatures")
++public class Snapshot8NativeTestSuite {
++}
+diff --git a/src/test/java/io/papermc/paper/porting/Snapshot8SignatureTest.java b/src/test/java/io/papermc/paper/porting/Snapshot8SignatureTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..af1e020d3d0d5406c2e2edbfd7e243a27a7ac4fd
+--- /dev/null
++++ b/src/test/java/io/papermc/paper/porting/Snapshot8SignatureTest.java
+@@ -0,0 +1,32 @@
++package io.papermc.paper.porting;
++
++import com.mojang.brigadier.arguments.StringArgumentType;
++import net.minecraft.commands.Commands;
++import net.minecraft.commands.arguments.MessageArgument;
++import net.minecraft.server.permissions.PermissionSet;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++@AllFeatures
++class Snapshot8SignatureTest {
++    @Test
++    void messageArgumentsRemainSignableThroughTheNewVanillaWrapper() {
++        Commands commands = new Commands(dispatcher -> dispatcher.register(Commands.literal("snapshot8signed")
++            .then(Commands.argument("message", MessageArgument.message()).executes(context -> 1))));
++        var parsed = commands.parseBox().parse("snapshot8signed hello world", Commands.createCompilationContext(PermissionSet.ALL_PERMISSIONS));
++        var signables = parsed.signables();
++        assertTrue(signables.requiresSignature());
++        assertEquals(1, signables.arguments().size());
++        assertEquals("hello world", signables.getArgument("message").value());
++    }
++
++    @Test
++    void plainStringsDoNotAcquireMessageSigningSemantics() {
++        Commands commands = new Commands(dispatcher -> dispatcher.register(Commands.literal("snapshot8plain")
++            .then(Commands.argument("message", StringArgumentType.greedyString()).executes(context -> 1))));
++        assertFalse(commands.parseBox().parse("snapshot8plain hello world", Commands.createCompilationContext(PermissionSet.ALL_PERMISSIONS))
++            .signables().requiresSignature());
++    }
++}
+diff --git a/src/test/java/io/papermc/paper/porting/SuggestionOwnershipRegressionTest.java b/src/test/java/io/papermc/paper/porting/SuggestionOwnershipRegressionTest.java
+index fb023e410ece9d15ca659c1754f5af179f640890..e75d40b1c43014c715f796006813cc8daa872c31 100644
+--- a/src/test/java/io/papermc/paper/porting/SuggestionOwnershipRegressionTest.java
++++ b/src/test/java/io/papermc/paper/porting/SuggestionOwnershipRegressionTest.java
+@@ -68,6 +68,9 @@ class SuggestionOwnershipRegressionTest {
+             when(this.level.getServer()).thenReturn(this.server);
+             when(this.server.getCommands()).thenReturn(this.commands);
+             when(this.commands.getDispatcher()).thenReturn(this.dispatcher);
++            when(this.commands.suggestionBox()).thenReturn(net.minecraft.commands.SuggestionBox.fromPaperTree(this.dispatcher));
++            when(this.server.reloadableRegistries()).thenReturn(org.bukkit.support.RegistryHelper.context().datapack().fullRegistries());
++            when(this.level.enabledFeatures()).thenReturn(net.minecraft.world.flag.FeatureFlags.REGISTRY.allFlags());
+             set(this.craft, CraftEntity.class, "taskScheduler", this.scheduler);
+             this.dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("inspect")
+                 .then(RequiredArgumentBuilder.argument("tag", CompoundTagArgument.compoundTag())));
+@@ -170,6 +173,7 @@ class SuggestionOwnershipRegressionTest {
+         replacement.connection = f.listener;
+         when(replacement.level()).thenReturn(otherLevel);
+         when(otherLevel.getServer()).thenReturn(f.server);
++        when(otherLevel.enabledFeatures()).thenReturn(net.minecraft.world.flag.FeatureFlags.REGISTRY.allFlags());
+         when(replacement.createCommandSourceStack()).thenReturn(otherSource);
+         f.tick(); // replenish budget without a request
+         var result = f.provider.request("/inspect {}", false);
+diff --git a/src/test/java/io/papermc/paper/threadedregions/commands/RegionDataCommandTest.java b/src/test/java/io/papermc/paper/threadedregions/commands/RegionDataCommandTest.java
+index cad4aad1667caf9c618a34157eca2960ff6cba53..a3894a0f26c812576fd2d4d376f18be2b252c23d 100644
+--- a/src/test/java/io/papermc/paper/threadedregions/commands/RegionDataCommandTest.java
++++ b/src/test/java/io/papermc/paper/threadedregions/commands/RegionDataCommandTest.java
+@@ -47,7 +47,7 @@ class RegionDataCommandTest {
+     @Test
+     void registersVanillaReadsButOnlyBlockAndStorageMutations() {
+         var dispatcher = new CommandDispatcher<CommandSourceStack>();
+-        DataCommands.registerRegionSafeCommands(dispatcher, mock(CommandBuildContext.class));
++        DataCommands.registerRegionSafeCommands(dispatcher);
+         var root = dispatcher.getRoot().getChild("data");
+         assertEquals(List.of("block", "entity", "storage"), root.getChild("get").getChildren().stream().map(node -> node.getName()).sorted().toList());
+         for (String action : List.of("merge", "remove", "modify")) {
+diff --git a/src/test/java/net/minecraft/world/attribute/Snapshot8AttributeCopyTest.java b/src/test/java/net/minecraft/world/attribute/Snapshot8AttributeCopyTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..712999952be5fc2742b96f9bac232d84837ca7e2
+--- /dev/null
++++ b/src/test/java/net/minecraft/world/attribute/Snapshot8AttributeCopyTest.java
+@@ -0,0 +1,36 @@
++package net.minecraft.world.attribute;
++
++import java.util.List;
++import org.bukkit.support.environment.AllFeatures;
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++@AllFeatures
++class Snapshot8AttributeCopyTest {
++    @Test
++    @SuppressWarnings("unchecked")
++    void copiedSamplersKeepLayerIndicesAndIndependentDisableState() throws Exception {
++        var attribute = EnvironmentAttribute.builder(AttributeTypes.FLOAT).defaultValue(10.0F).notPositional().build();
++        var constructor = EnvironmentAttributeSystem.ValueSampler.class.getDeclaredConstructor(
++            EnvironmentAttribute.class, Object.class, List.class, boolean.class);
++        constructor.setAccessible(true);
++        var original = (EnvironmentAttributeSystem.ValueSampler<Float>) constructor.newInstance(attribute, 10.0F,
++            List.<EnvironmentAttributeLayer<Float>>of((EnvironmentAttributeLayer.Constant<Float>) value -> value + 1.0F,
++                (EnvironmentAttributeLayer.Constant<Float>) value -> value + 20.0F), false);
++        var disable = EnvironmentAttributeSystem.ValueSampler.class.getDeclaredMethod("setLayerDisabled", int.class, boolean.class);
++        disable.setAccessible(true);
++
++        assertEquals(31.0F, original.getDimensionValue());
++        disable.invoke(original, 0, true);
++        assertEquals(30.0F, original.getDimensionValue());
++        var copy = original.copy();
++        assertEquals(30.0F, copy.getDimensionValue());
++        disable.invoke(copy, 0, false);
++        assertEquals(31.0F, copy.getDimensionValue(), "The disabled original layer must still be available in a copy");
++        assertEquals(30.0F, original.getDimensionValue());
++        disable.invoke(copy, 1, true);
++        assertEquals(11.0F, copy.getDimensionValue());
++        assertEquals(30.0F, original.getDimensionValue(), "Regions must not share their mutable disabled-layer set");
++    }
++}

@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-11-11T14:38:28.794Z",
+  "passed": true,
+  "coordinate": "dev.tessera.mache:mache:26.4-snapshot-8+build.tessera.1",
+  "verifiedFiles": 23,
+  "textRestoredToDeclaredLF": [
+    "license.txt",
+    "repository/dev/tessera/mache/mache/26.4-snapshot-8+build.tessera.1/mache-26.4-snapshot-8+build.tessera.1.pom"
+  ],
+  "component": {
+    "group": "dev.tessera.mache",
+    "module": "mache",
+    "version": "26.4-snapshot-8+build.tessera.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "variants": [
+    {
+      "name": "macheZip",
+      "dependencies": 0,
+      "attributes": {
+        "io.papermc.mache.output": "zip"
+      }
+    },
+    {
+      "name": "serverCompileClasspath",
+      "dependencies": 43,
+      "attributes": {
+        "io.papermc.mache.output": "serverDependencies",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.usage": "java-api"
+      }
+    },
+    {
+      "name": "serverRuntimeClasspath",
+      "dependencies": 40,
+      "attributes": {
+        "io.papermc.mache.output": "serverDependencies",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.usage": "java-runtime"
+      }
+    }
+  ]
+}

@@ -8,13 +8,14 @@ A Minecraft server with parallel region ticking, runtime worlds, and region-awar
 plugin APIs. Tessera is intended for SMP servers, independent arenas and
 multi-world game modes whose plugins support Folia's threading model.
 
-**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4-snapshot-7` · **API:** `26.4` ·
-**Tessera:** `002-alpha` · **Java:** `25`
+**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4-snapshot-8` · **API:** `26.4` ·
+**Tessera:** `003-alpha` · **Java:** `25`
 
-This branch ports the maintained Sinopia/Paper base to Mojang's Snapshot 7
-using Mache 26.4-snapshot-7+build.1 and the **alpha** channel. Paper's pinned
+This branch ports the maintained Sinopia/Paper base to Mojang's Snapshot 8
+using the pinned local Mache fork documented in
+[Sinopia build data](sinopia/build-data/mache/README.md) and the **alpha** channel. Paper's pinned
 dev/26.4 source still targets Snapshot 5. See the
-[snapshot port report](docs/PORTIERUNG-26.4-snapshot-7.md) for the artifact checksum,
+[snapshot port report](docs/PORTIERUNG-26.4-snapshot-8.md) for the artifact checksum,
 test evidence and remaining integration limits. The [Build 024 report](docs/BUILD-26.3-024.md) records
 the previous 26.3 baseline. Entries in the [release history](docs/builds/) describe
 their own versions and test results.
@@ -56,7 +57,7 @@ import; changing that hash alone does not update the local base. See the
 
 Native restore acceptance includes connected protocol clients, repeat load/save,
 rollback, dimensions and error recovery. The port report records which checks
-passed on the final Snapshot 7 JAR. The complete
+passed on the final Snapshot 8 JAR. The complete
 **MCC/MVE/TAB/LuckPerms integration remains a separate acceptance test**; native
 tests are not a claim that this plugin stack or every Vanilla interaction passed.
 See [restore contracts and test boundaries](docs/mcc-player-restore-status.md).
@@ -80,15 +81,15 @@ See [the region architecture](REGION_LOGIC.md) and
 ## Install and update
 
 1. Obtain a Tessera JAR built from the intended source revision, or build it below.
-   This branch's target artifact is `tessera-server-26.4-snapshot-7.build.002-alpha.jar`
-   for Minecraft **26.4 Snapshot 7** clients. Use Java **25** to run it.
+   This branch's target artifact is `tessera-server-26.4-snapshot-8.build.003-alpha.jar`
+   for Minecraft **26.4 Snapshot 8** clients. Use Java **25** to run it.
 2. Use a dedicated server directory. Before migrating an existing server, stop it
    cleanly and make a separate backup of **all** worlds, player stores, level-root
    data, plugin data and configuration. First try the update on a copy.
 3. Copy the runnable JAR into that directory. Start it from that directory, for example:
 
    ```text
-   java -Xms2G -Xmx4G -jar tessera-server-26.4-snapshot-7.build.002-alpha.jar --nogui
+   java -Xms2G -Xmx4G -jar tessera-server-26.4-snapshot-8.build.003-alpha.jar --nogui
    ```
 
    The heap values are examples, not sizing guarantees. Leave memory and CPU
@@ -130,7 +131,7 @@ Run from the **Tessera repository root**, not from `sinopia/`:
 
 This prepares Sinopia, reapplies all patch layers, runs the tests/checks and
 creates the runnable JAR in `build/libs/`. The pinned source base and actual
-validation status are in [the snapshot port report](docs/PORTIERUNG-26.4-snapshot-7.md).
+validation status are in [the snapshot port report](docs/PORTIERUNG-26.4-snapshot-8.md).
 For offline identity metadata affected by the old restore preview, follow the
 [backup and field-level repair guide](docs/restore-player-metadata-repair.md).
 

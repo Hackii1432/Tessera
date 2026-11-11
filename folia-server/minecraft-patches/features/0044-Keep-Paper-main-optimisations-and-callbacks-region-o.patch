@@ -19,7 +19,7 @@ index 11557c439e0d705a6cd8232dc3d2034a6e9ddd27..d5c13b1852e18a34aa05967c31fe097c
  
      private ChunkAccess syncLoad(final int chunkX, final int chunkZ, final ChunkStatus toStatus) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 188c953e5c1e2dacc8ea0e6b63ecd731e5e15840..c4edc9a9e0d124b7ba3ac3cf46782c03d85d9857 100644
+index c645db36da3d27dbfabaa5095e099279c751d4f1..4c79dbcfb94a13893028f96d70aea776309aa145 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -958,19 +958,35 @@ public class ServerGamePacketListenerImpl
@@ -135,10 +135,10 @@ index 6abea6f795832b9d40c8d485edf14899613a37de..6ace3b5f108cdb5b0912266ec09702ca
              } else {
                  return blockEntity instanceof Container container ? container : null;
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index db17ad6cc058ade2378ace5123999a8a5fea7053..ccc533c5ca91750fa458d0b1479df084587077ef 100644
+index c0ca43b027f801e59af5ad4a38f0f71f5d091cd0..4157681f5edfc7d0d7c878f44d88f7ff4a99e7a5 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -469,6 +469,7 @@ public record SerializableChunkData(
+@@ -470,6 +470,7 @@ public record SerializableChunkData(
  
      // Sinopia - only the chunk-system unload path may transfer detached section ownership.
      public static SerializableChunkData copyOfForUnload(final ServerLevel level, final ChunkAccess chunk) {

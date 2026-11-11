@@ -35,7 +35,7 @@ index f9111654dd0fba78c119c6c9ebc5c6f72096b3c2..2c4cc929984e03ddd509bea4ad5643a9
                  }
  
 diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
-index a8856d0ce8a0bbcfa303eb3f46f0a763d7999ce4..7d0da939c6d58b7aa4ab8775f3826866885ecb02 100644
+index fa975f8c8efeeaf36713cfc3cd10821a9c3875f1..317abcad000fc1cdc99e89663ce0c4c628c1605a 100644
 --- a/net/minecraft/util/datafix/DataFixers.java
 +++ b/net/minecraft/util/datafix/DataFixers.java
 @@ -1653,11 +1653,14 @@ public class DataFixers {
@@ -48,7 +48,7 @@ index a8856d0ce8a0bbcfa303eb3f46f0a763d7999ce4..7d0da939c6d58b7aa4ab8775f3826866
 +        fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaHiddenComponentsFix(v5007, "minecraft:swing_animation", "minecraft:attack_animation", "minecraft:interact_animation"));
          Schema v5008 = fixerUpper.addSchema(5008, SAME_NAMESPACED);
          fixerUpper.addFixer(new ExplorerMapItemFix(v5008));
-         fixerUpper.addFixer(new MapColorComponentRemovalFix(v5008));
+         fixerUpper.addFixer(new RemoveDataComponentFix(v5008, "MapColorComponentRemovalFix", "minecraft:map_color"));
 +        fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaHiddenComponentsFix(v5008, "minecraft:map_color"));
          Schema v5009 = fixerUpper.addSchema(5009, SAME_NAMESPACED);
          fixerUpper.addFixer(new BlendingDataNoValueHeightFix(v5009));

@@ -24986,7 +24986,7 @@ index 45c253088cc636a55e6bf0b309336ee6fb0938ef..08a958afee170691f24f0045ec8e8ee4
  
      @FunctionalInterface
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index 55c031af234db8c20f44b1db35e01af371bf859d..56e049b28b50ee4954e40608a386a924797f1b0b 100644
+index 6f5d7845b2a19e256a08038b4a4635bfd3327787..44c1b78306b29604d9e29fed3eabdb7436012ab3 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -120,10 +120,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -27383,7 +27383,7 @@ index 9787bf34a49401dc83644ede4ab3b0b188a87751..10c20ac4c2b89d1657b2afeca34b4125
      }
  }
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index 077dd31c328a66470e58210a12d9cb448317121a..75cff846d2e1552aac8fb945e941e3bf0baf7cff 100644
+index 7bb7dffd253b0c14f7a45f0b9e4a09826d5af1b2..6b4f70c88feecc55d4ed2c1c21bdeb64f3e7f125 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
 @@ -102,6 +102,11 @@ public class ServerEntity {
@@ -27399,7 +27399,7 @@ index 077dd31c328a66470e58210a12d9cb448317121a..75cff846d2e1552aac8fb945e941e3bf
          List<Entity> passengers = this.entity.getPassengers();
          if (!passengers.equals(this.lastPassengers)) {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0ab826be2 100644
+index 2bf533b4f91f050520f96524b078e23fcc0e70c7..cb189ac02d3971438d00898e243420b139169d6a 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -181,7 +181,7 @@ import net.minecraft.world.waypoints.WaypointTransmitter;
@@ -28046,7 +28046,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
              return false;
          }
  
-@@ -2382,7 +2691,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2380,7 +2689,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
                  }
              }
  
@@ -28055,7 +28055,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
              output.write(String.format(Locale.ROOT, "block_entity_tickers: %d\n", this.blockEntityTickers.size()));
              output.write(String.format(Locale.ROOT, "block_ticks: %d\n", this.getBlockTicks().count()));
              output.write(String.format(Locale.ROOT, "fluid_ticks: %d\n", this.getFluidTicks().count()));
-@@ -2400,13 +2709,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2398,13 +2707,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          Path chunks = rootDir.resolve("chunks.csv");
  
          try (Writer output = Files.newBufferedWriter(chunks)) {
@@ -28071,7 +28071,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
          }
  
          Path entities = rootDir.resolve("entities.csv");
-@@ -2501,8 +2810,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2499,8 +2808,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              Locale.ROOT,
              "players: %s, entities: %s [%s], block_entities: %d [%s], block_ticks: %d, fluid_ticks: %d, chunk_source: %s",
              this.players.size(),
@@ -28082,7 +28082,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
              this.blockEntityTickers.size(),
              getTypeCount(this.blockEntityTickers, TickingBlockEntity::getType),
              this.getBlockTicks().count(),
-@@ -2535,15 +2844,25 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2533,15 +2842,25 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      @Override
      public LevelEntityGetter<Entity> getEntities() {
          org.spigotmc.AsyncCatcher.catchOp("Chunk getEntities call"); // Spigot
@@ -28111,7 +28111,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
      }
  
      public void startTickingChunk(final LevelChunk levelChunk) {
-@@ -2560,8 +2879,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2558,8 +2877,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      public void waitForEntities(final ChunkPos centerChunk, final int radius) {
          List<ChunkPos> chunks = ChunkPos.rangeClosed(centerChunk, radius).toList();
@@ -28122,7 +28122,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
  
              for (ChunkPos chunk : chunks) {
                  if (!this.areEntitiesLoaded(chunk.pack())) {
-@@ -2580,11 +2899,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2578,11 +2897,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      @Override
      public void close() throws IOException {
          super.close();
@@ -28136,7 +28136,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
      }
  
      @VisibleForTesting
-@@ -2593,19 +2912,29 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2591,19 +2910,29 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public boolean areEntitiesLoaded(final long chunkKey) {
@@ -28170,7 +28170,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
      }
  
      public boolean anyPlayerCloseEnoughForSpawning(final BlockPos pos) {
-@@ -2622,7 +2951,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2620,7 +2949,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public boolean canSpawnEntitiesInChunk(final ChunkPos pos) {
@@ -28182,7 +28182,7 @@ index aab9064417a68f6f189a6555ddb5867ec2a93ff9..85b51837e019babed38f61fe64e12af0
      }
  
      @Override
-@@ -2660,7 +2992,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2658,7 +2990,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      public CrashReportCategory fillReportDetails(final CrashReport report) {
          CrashReportCategory category = super.fillReportDetails(report);
          WeatherData weatherData = this.getWeatherData();
@@ -29303,7 +29303,7 @@ index e3644ac93ffc2cfdc5e788456e9d54a9975272f3..a6b5e56465a867a830a920cb4745ee85
 +    // Paper end - block counting
  }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 8346c26ee14b3dfb658b417c28cd14750b1c69d3..dfbe36fbe0214acd318d6f53f0b1cd69d19979be 100644
+index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee2733317f99 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -166,7 +166,7 @@ public abstract class Entity
@@ -29654,7 +29654,7 @@ index 8346c26ee14b3dfb658b417c28cd14750b1c69d3..dfbe36fbe0214acd318d6f53f0b1cd69
      }
  
      private static float[] collectCandidateStepUpHeights(
-@@ -2903,17 +3051,106 @@ public abstract class Entity
+@@ -2899,17 +3047,106 @@ public abstract class Entity
              return false;
          }
  
@@ -29797,7 +29797,7 @@ index 8346c26ee14b3dfb658b417c28cd14750b1c69d3..dfbe36fbe0214acd318d6f53f0b1cd69
      }
  
      public int countPlayerPassengers() {
-@@ -4914,6 +5153,15 @@ public abstract class Entity
+@@ -4919,6 +5158,15 @@ public abstract class Entity
      }
  
      public final void setPosRaw(double x, double y, double z, boolean forceBoundingBoxUpdate) {
@@ -29813,7 +29813,7 @@ index 8346c26ee14b3dfb658b417c28cd14750b1c69d3..dfbe36fbe0214acd318d6f53f0b1cd69
          if (!checkPosition(this, x, y, z)) {
              return;
          }
-@@ -5076,6 +5324,12 @@ public abstract class Entity
+@@ -5081,6 +5329,12 @@ public abstract class Entity
  
      @Override
      public final void setRemoved(final Entity.RemovalReason reason, org.bukkit.event.entity.EntityRemoveEvent.@Nullable Cause cause) { // CraftBukkit - add Bukkit remove cause
@@ -29826,7 +29826,7 @@ index 8346c26ee14b3dfb658b417c28cd14750b1c69d3..dfbe36fbe0214acd318d6f53f0b1cd69
          org.bukkit.craftbukkit.event.CraftEventFactory.callEntityRemoveEvent(this, cause); // CraftBukkit
          final boolean alreadyRemoved = this.removalReason != null; // Paper - Folia schedulers
          if (this.removalReason == null) {
-@@ -5087,7 +5341,7 @@ public abstract class Entity
+@@ -5092,7 +5346,7 @@ public abstract class Entity
              this.stopRiding();
          }
  
@@ -29835,7 +29835,7 @@ index 8346c26ee14b3dfb658b417c28cd14750b1c69d3..dfbe36fbe0214acd318d6f53f0b1cd69
          this.levelCallback.onRemove(reason);
          this.onRemoval(reason);
          // Paper start - Folia schedulers
-@@ -5125,7 +5379,7 @@ public abstract class Entity
+@@ -5130,7 +5384,7 @@ public abstract class Entity
      public boolean shouldBeSaved() {
          return (this.removalReason == null || this.removalReason.shouldSave())
              && !this.isPassenger()
@@ -29872,7 +29872,7 @@ index 81ad9099d2325a07b0b853b99e1d67b0caebd951..e2eb02d8a0a9481be2308c9052582591
                          if (path != null && path.canReach()) {
                              BlockPos targetPos = path.getTarget();
 diff --git a/net/minecraft/world/entity/ai/village/poi/PoiManager.java b/net/minecraft/world/entity/ai/village/poi/PoiManager.java
-index ac30f7795eb649b0c4a888582c2bb83c2fb398ef..a32aaca629c0bd8546c3ea4154b75d2f77aa7eaa 100644
+index a05ce7d2d2f2804c1d7a4c52c2c8c7706e703fe8..050504198e833fde640459482f3205bc196b0c29 100644
 --- a/net/minecraft/world/entity/ai/village/poi/PoiManager.java
 +++ b/net/minecraft/world/entity/ai/village/poi/PoiManager.java
 @@ -40,12 +40,137 @@ import net.minecraft.world.level.chunk.storage.SectionStorage;
@@ -31378,10 +31378,10 @@ index 818d4b20cecb54cf165ca8b71c9a5cc2cede5514..24c602d53921d8d552eddd1200b64c55
  
      @Nullable ChunkAccess getChunkIfLoadedImmediately(int x, int z); // Paper - ifLoaded api (we need this since current impl blocks if the chunk is loading)
 diff --git a/net/minecraft/world/level/ServerExplosion.java b/net/minecraft/world/level/ServerExplosion.java
-index d141912f170ed89c770db1ce1e986b55fe2a3fe5..7b2bad4c01a57bf53859adbb5134f5193a0bc4c2 100644
+index fc593b1c83316832ad56fce7f50aa5baa25ead31..498b75e061fc16b6186ff2fd5ec1008622e82be4 100644
 --- a/net/minecraft/world/level/ServerExplosion.java
 +++ b/net/minecraft/world/level/ServerExplosion.java
-@@ -54,6 +54,249 @@ public class ServerExplosion implements Explosion {
+@@ -53,6 +53,249 @@ public class ServerExplosion implements Explosion {
      public float yield;
      // CraftBukkit end
      public boolean excludeSourceFromDamage = true; // Paper - Allow explosions to damage source
@@ -31631,7 +31631,7 @@ index d141912f170ed89c770db1ce1e986b55fe2a3fe5..7b2bad4c01a57bf53859adbb5134f519
  
      public ServerExplosion(
          final ServerLevel level,
-@@ -128,63 +371,102 @@ public class ServerExplosion implements Explosion {
+@@ -127,63 +370,102 @@ public class ServerExplosion implements Explosion {
      }
  
      private List<BlockPos> calculateExplodedPositions() {
@@ -31781,7 +31781,7 @@ index d141912f170ed89c770db1ce1e986b55fe2a3fe5..7b2bad4c01a57bf53859adbb5134f519
      }
  
      private void hurtEntities() {
-@@ -341,6 +623,14 @@ public class ServerExplosion implements Explosion {
+@@ -348,6 +630,14 @@ public class ServerExplosion implements Explosion {
      }
  
      public int explode() {
@@ -31796,7 +31796,7 @@ index d141912f170ed89c770db1ce1e986b55fe2a3fe5..7b2bad4c01a57bf53859adbb5134f519
          this.level.gameEvent(this.source, GameEvent.EXPLODE, this.center);
          List<BlockPos> toBlow = this.calculateExplodedPositions();
          this.hurtEntities();
-@@ -355,6 +645,13 @@ public class ServerExplosion implements Explosion {
+@@ -362,6 +652,13 @@ public class ServerExplosion implements Explosion {
              this.createFire(toBlow);
          }
  
@@ -31810,7 +31810,7 @@ index d141912f170ed89c770db1ce1e986b55fe2a3fe5..7b2bad4c01a57bf53859adbb5134f519
          return toBlow.size();
      }
  
-@@ -437,12 +734,12 @@ public class ServerExplosion implements Explosion {
+@@ -440,12 +737,12 @@ public class ServerExplosion implements Explosion {
      // Paper start - Optimize explosions
      private float getBlockDensity(Vec3 vec3d, Entity entity) {
          if (!this.level.paperConfig().environment.optimizeExplosions) {
@@ -32926,7 +32926,7 @@ index dfa493e1bcbf89385789cc98148d202dd9a480f6..01520841be53a8d5333488862a1067fa
  
      public static ProblemReporter.PathElement problemPath(final ChunkPos pos) {
 diff --git a/net/minecraft/world/level/chunk/ChunkGenerator.java b/net/minecraft/world/level/chunk/ChunkGenerator.java
-index 4d74cb7430458a2bbf630e0337c092dcea52de47..8202806cd41a23f276b6edf16d0ebbc59fe1a794 100644
+index a8c5d19f7ec34600beca93c47b58ce20cf933727..847bf3a7cd7a80b501fc117a56d2e6f437e809db 100644
 --- a/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/net/minecraft/world/level/chunk/ChunkGenerator.java
 @@ -131,7 +131,7 @@ public abstract class ChunkGenerator {
@@ -34429,7 +34429,7 @@ index 88c3c4ea242d7dbc38e62c3b406b9955b07dae4d..27b895e95f213ab59ef1e2c710330d77
  
      public RegionStorageInfo info() {
 diff --git a/net/minecraft/world/level/chunk/storage/SectionStorage.java b/net/minecraft/world/level/chunk/storage/SectionStorage.java
-index 579ee5c7cd9d33e72b36cb2443dbce68d93ebcc0..62d681c35785998acc094f6191fcde04b51b3560 100644
+index 9d7e0cf9ee86a8ee42ed4a087090ef290e843dda..ba08af81fbb81e38a0dd37e9f72dcc0a455fafc5 100644
 --- a/net/minecraft/world/level/chunk/storage/SectionStorage.java
 +++ b/net/minecraft/world/level/chunk/storage/SectionStorage.java
 @@ -41,10 +41,10 @@ import net.minecraft.world.level.LevelHeightAccessor;
@@ -34447,7 +34447,7 @@ index 579ee5c7cd9d33e72b36cb2443dbce68d93ebcc0..62d681c35785998acc094f6191fcde04
      private final Codec<P> codec;
 @@ -53,11 +53,23 @@ public class SectionStorage<R, P> implements AutoCloseable {
      private final Function<Runnable, R> factory;
-     private final RegistryAccess registryAccess;
+     private final HolderGetter.Provider registryAccess;
      private final ChunkIOErrorReporter errorReporter;
 -    protected final LevelHeightAccessor levelHeightAccessor;
 +    public final LevelHeightAccessor levelHeightAccessor; // Paper - public
@@ -34587,10 +34587,10 @@ index 579ee5c7cd9d33e72b36cb2443dbce68d93ebcc0..62d681c35785998acc094f6191fcde04
  
      private record PackedChunk<T>(Int2ObjectMap<T> sectionsByY, boolean versionChanged) {
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f5143e24f 100644
+index 6c004e2b41db4ba63a71de5e40ec4db941c1bdac..9041790f6f5e867d5d9bb66387dda87ba098632b 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -163,7 +163,7 @@ public record SerializableChunkData(
+@@ -164,7 +164,7 @@ public record SerializableChunkData(
          long inhabitedTime = chunkData.getLongOr("InhabitedTime", 0L);
          ChunkStatus status = chunkData.read("status", ChunkStatus.CODEC).orElse(ChunkStatus.EMPTY);
          UpgradeData upgradeData = chunkData.getCompound("UpgradeData").map(tag -> new UpgradeData(tag, levelHeight)).orElse(UpgradeData.EMPTY);
@@ -34599,7 +34599,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
          BlendingData.Packed blendingData = chunkData.read("blending_data", BlendingData.Packed.CODEC).orElse(null);
          RetroGen retroGen = chunkData.read("retrogen", RetroGen.CODEC).orElse(null);
          Map<Heightmap.Types, long[]> heightmaps = new EnumMap<>(Heightmap.Types.class);
-@@ -236,7 +236,17 @@ public record SerializableChunkData(
+@@ -237,7 +237,17 @@ public record SerializableChunkData(
  
                  DataLayer blockLight = sectionTag.getByteArray("BlockLight").map(DataLayer::new).orElse(null);
                  DataLayer skyLight = sectionTag.getByteArray("SkyLight").map(DataLayer::new).orElse(null);
@@ -34618,7 +34618,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
              }
          }
  
-@@ -264,6 +274,59 @@ public record SerializableChunkData(
+@@ -265,6 +275,59 @@ public record SerializableChunkData(
          );
      }
  
@@ -34678,7 +34678,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
      public ProtoChunk read(final ServerLevel level, final PoiManager poiManager, final RegionStorageInfo regionInfo, final ChunkPos pos) {
          if (!Objects.equals(pos, this.chunkPos)) {
              LOGGER.error("Chunk file at {} is in the wrong location; relocating. (Expected {}, got {})", pos, pos, this.chunkPos);
-@@ -282,7 +345,7 @@ public record SerializableChunkData(
+@@ -283,7 +346,7 @@ public record SerializableChunkData(
              SectionPos sectionPos = SectionPos.of(pos, section.y);
              if (section.chunkSection != null) {
                  sections[level.getSectionIndexFromSectionY(section.y)] = section.chunkSection;
@@ -34687,7 +34687,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
              }
  
              boolean hasBlockLight = section.blockLight != null;
-@@ -365,7 +428,7 @@ public record SerializableChunkData(
+@@ -366,7 +429,7 @@ public record SerializableChunkData(
          }
  
          if (chunkType == ChunkType.LEVELCHUNK) {
@@ -34696,7 +34696,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
          }
  
          ProtoChunk protoChunk = (ProtoChunk)chunk;
-@@ -378,7 +441,7 @@ public record SerializableChunkData(
+@@ -379,7 +442,7 @@ public record SerializableChunkData(
              protoChunk.setBlockEntityNbt(blockEntity);
          }
  
@@ -34705,7 +34705,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
      }
  
      private static void logErrors(final ChunkPos pos, final int sectionY, final String message) {
-@@ -392,21 +455,44 @@ public record SerializableChunkData(
+@@ -393,21 +456,44 @@ public record SerializableChunkData(
  
          ChunkPos pos = chunk.getPos();
          List<SerializableChunkData.SectionData> sectionData = new ArrayList<>();
@@ -34763,7 +34763,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
  
          List<CompoundTag> blockEntities = new ArrayList<>(chunk.getBlockEntitiesPos().size());
  
-@@ -507,6 +593,19 @@ public record SerializableChunkData(
+@@ -508,6 +594,19 @@ public record SerializableChunkData(
                  sectionTag.putByteArray("SkyLight", section.skyLight.getData());
              }
  
@@ -34783,7 +34783,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
              if (!sectionTag.isEmpty()) {
                  sectionTag.putByte("Y", (byte)section.y);
                  sectionTags.add(sectionTag);
-@@ -538,6 +637,14 @@ public record SerializableChunkData(
+@@ -539,6 +638,14 @@ public record SerializableChunkData(
              tag.put("ChunkBukkitValues", this.persistentDataContainer);
          }
          // CraftBukkit end
@@ -34798,7 +34798,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
          return tag;
      }
  
-@@ -717,7 +824,61 @@ public record SerializableChunkData(
+@@ -722,7 +829,61 @@ public record SerializableChunkData(
          }
      }
  
@@ -34860,7 +34860,7 @@ index c9a0094fa6d8102b52ea67749b37b2df27985ea1..bfa085bc30a28d25eddf66364929cb0f
 +        // Paper end - starlight - convert from record
      }
  
-     public record StructureData(RegistryAccess registryAccess, CompoundTag structuresTag) {
+     public record StructureData(HolderGetter.Provider registryAccess, CompoundTag structuresTag) {
 diff --git a/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java b/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java
 index ebb94d87e3b659e9049cbe5a3d5375274773fe57..4346f3bace176e09d9ffb02e9af29a1281071e2a 100644
 --- a/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java
@@ -35057,10 +35057,10 @@ index c31f66710036cb68500ed936b8a4b89a2cf57574..4d5e3cf76b64e57c22e2717ca395e23a
  
      public void move(final ServerLevel level) {
 diff --git a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-index a52d67d27fe740d99c7b642b98fbf76a9a3ae93a..0e01a102d76287d8d16f5fc2181469205d2e61e6 100644
+index 005c40d0278536992eef6c9bc6691c203e38864d..b93a787a62ef6cc2ea9b4bd9d0692b4964720021 100644
 --- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-@@ -260,7 +260,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -261,7 +261,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
          return noiseSettings.height() > 0 && !SharedConstants.debugVoidTerrain(chunk.getPos())
              ? CompletableFuture.supplyAsync(
                  () -> this.buildTerrain(chunk, blender, randomState, structureManager, carverBiomeRegion, possibleBiomes, noiseSettings, customGenerator), // Paper - Bukkit chunk generator callbacks
@@ -35070,7 +35070,7 @@ index a52d67d27fe740d99c7b642b98fbf76a9a3ae93a..0e01a102d76287d8d16f5fc218146920
              : CompletableFuture.completedFuture(chunk);
      }
 diff --git a/net/minecraft/world/level/levelgen/structure/StructureCheck.java b/net/minecraft/world/level/levelgen/structure/StructureCheck.java
-index af58a74185224434a7dd8cf41657ced841469107..f93274eab57a7e36de884b1850ae3a70c7a7f1fd 100644
+index dbbedf04e990436892ba90a139ed229e5c8837e0..c32373d9482de7beefbaac31384ad1d8eccebc7a 100644
 --- a/net/minecraft/world/level/levelgen/structure/StructureCheck.java
 +++ b/net/minecraft/world/level/levelgen/structure/StructureCheck.java
 @@ -41,12 +41,16 @@ public class StructureCheck {
@@ -35691,7 +35691,7 @@ index 95ec1c3e1052460c4ccf9d3b5436d40971fa2858..d93092f717076ccea535a11b18d2d63c
  
      public Optional<BlockUtil.FoundRectangle> createPortal(final BlockPos origin, final Direction.Axis portalAxis) {
 diff --git a/net/minecraft/world/phys/AABB.java b/net/minecraft/world/phys/AABB.java
-index c56bfa380581181460f1fcb769da7ee4ef37f7fc..3705796c037ee57dfcce5454af60081cfe766f53 100644
+index 85c4cf07a0bf503987a7629ed60e310f8ea70a5b..cf81f8d81ba7f83536c408a7ae7d4911e50e41f6 100644
 --- a/net/minecraft/world/phys/AABB.java
 +++ b/net/minecraft/world/phys/AABB.java
 @@ -319,7 +319,7 @@ public class AABB {

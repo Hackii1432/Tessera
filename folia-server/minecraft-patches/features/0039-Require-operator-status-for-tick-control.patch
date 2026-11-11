@@ -7,34 +7,35 @@ A granted minecraft.command.tick permission must not allow a non-operator
 to control the server tick loop. Preserve console and function permission checks.
 
 diff --git a/net/minecraft/server/commands/TickCommand.java b/net/minecraft/server/commands/TickCommand.java
-index b3c0e0ab280a0715ee21237e1bbf99742a89437d..ba315e6e318c45bc360b40e402abe0686a6eb1cc 100644
+index 29560147e383fca74eb088061239ea41ae3a354a..9e6b3ddc781fba176390d720aeb313563236a038 100644
 --- a/net/minecraft/server/commands/TickCommand.java
 +++ b/net/minecraft/server/commands/TickCommand.java
-@@ -10,12 +10,14 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
- import io.papermc.paper.threadedregions.RegionizedServer;
+@@ -9,6 +9,7 @@ import io.papermc.paper.threadedregions.RegionizedServer;
  import io.papermc.paper.threadedregions.TickRegionScheduler;
  import java.util.Locale;
+ import net.minecraft.commands.CommandPermissionLevels;
 +import net.minecraft.commands.CommandSource;
  import net.minecraft.commands.CommandSourceStack;
  import net.minecraft.commands.Commands;
- import net.minecraft.commands.SharedSuggestionProvider;
- import net.minecraft.commands.arguments.TimeArgument;
+ import net.minecraft.commands.arguments.FloatArgument;
+@@ -17,6 +18,7 @@ import net.minecraft.commands.arguments.TimeArgument;
+ import net.minecraft.commands.suggestions.SuggestLiteralString;
  import net.minecraft.network.chat.Component;
  import net.minecraft.server.ServerTickRateManager;
 +import net.minecraft.server.permissions.Permissions;
  import net.minecraft.util.TimeUtil;
  
  public class TickCommand {
-@@ -34,7 +36,7 @@ public class TickCommand {
+@@ -35,7 +37,7 @@ public class TickCommand {
      public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
          dispatcher.register(
              Commands.literal("tick")
--                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+-                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
 +                .requires(TickCommand::canUse) // Tessera - require operator status as well as command permission
                  .then(Commands.literal("query").executes(c -> tickQuery(c.getSource())))
                  .then(
                      Commands.literal("rate")
-@@ -68,6 +70,14 @@ public class TickCommand {
+@@ -69,6 +71,14 @@ public class TickCommand {
          );
      }
  

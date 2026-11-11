@@ -5,7 +5,7 @@ Subject: [PATCH] Harden Tessera runtime world failure paths
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 328f0302983cf1b8baf35d78c7a7c7d0a98cec1e..3c2dada80ce059e5e8f230c47fdbfe951eefe0c4 100644
+index d3d0e1242f4dd5f668f7e1116afb52db1acf5e18..150ee78a4f9433b9b121d6e8d1a0967c73a1e2e1 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 @@ -1216,8 +1216,13 @@ public final class CraftServer implements Server {

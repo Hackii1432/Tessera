@@ -14,13 +14,13 @@
 +
 +    public static TagValueOutput createWrappingWithContext(
 +        final ProblemReporter problemReporter,
-+        final HolderLookup.Provider lookup,
++        final HolderGetter.Provider lookup,
 +        final CompoundTag output
 +    ) {
 +        return new TagValueOutput(problemReporter, lookup.createSerializationContext(NbtOps.INSTANCE), output);
 +    }
 +    // Paper end - utility methods
 +
-     public static TagValueOutput createWithContext(final ProblemReporter problemReporter, final HolderLookup.Provider provider) {
+     public static TagValueOutput createWithContext(final ProblemReporter problemReporter, final HolderGetter.Provider provider) {
          return new TagValueOutput(problemReporter, provider.createSerializationContext(NbtOps.INSTANCE), new CompoundTag());
      }

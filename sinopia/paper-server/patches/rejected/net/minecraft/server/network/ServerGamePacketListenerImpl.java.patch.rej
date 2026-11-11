@@ -1,0 +1,146 @@
+++++ REJECTED HUNK: 52
+@@ -1580,25 +2317,45 @@
+                     return;
+                 }
+ 
+-                CompletableFuture<FilteredText> filteredFuture = this.filterTextPacket(signedMessage.signedContent());
+-                Component decorated = this.server.getChatDecorator().decorate(this.player, signedMessage.decoratedContent());
+-                this.chatMessageChain.append(filteredFuture, filtered -> {
+-                    PlayerChatMessage filteredMessage = signedMessage.withUnsignedContent(decorated).filter(filtered.mask());
++                CompletableFuture<FilteredText> filteredFuture = this.filterTextPacket(signedMessage.signedContent()).thenApplyAsync(java.util.function.Function.identity(), this.server.chatExecutor); // CraftBukkit - async chat
++                CompletableFuture<Component> decoratedFuture = this.server.getChatDecorator().decorate(this.player, null, signedMessage.decoratedContent()); // Paper - Adventure
++
++                this.chatMessageChain.append(CompletableFuture.allOf(filteredFuture, decoratedFuture), ($) -> { // Paper - Adventure
++                    PlayerChatMessage filteredMessage = signedMessage.withUnsignedContent(decoratedFuture.join()).filter(filteredFuture.join().mask()); // Paper - Adventure
+                     this.broadcastChatMessage(filteredMessage);
+                 });
+-            });
++            }, false); // CraftBukkit - async chat
+         }
+     }
+ 
+     @Override
+     public void handleChatCommand(final ServerboundChatCommandPacket packet) {
+         this.tryHandleChat(packet.command(), true, () -> {
++            // CraftBukkit start - SPIGOT-7346: Prevent disconnected players from executing commands
++            if (this.player.hasDisconnected()) {
++                return;
++            }
++            // CraftBukkit end
+             this.performUnsignedChatCommand(packet.command());
+-            this.detectCommandRateSpam();
+-        });
++            this.detectCommandRateSpam(packet.command()); // Spigot - spam exclusions
++        }, true); // CraftBukkit - sync commands
+     }
+ 
+-    private void performUnsignedChatCommand(final String command) {
++    // CraftBukkit start
++    private void performUnsignedChatCommand(String command) {
++        String prefixedCommand = "/" + command;
++        if (org.spigotmc.SpigotConfig.logCommands) { // Paper - Add missing SpigotConfig logCommands check
++            LOGGER.info("{} issued server command: {}", this.player.getScoreboardName(), prefixedCommand);
++        }
++
++        PlayerCommandPreprocessEvent event = new PlayerCommandPreprocessEvent(this.getCraftPlayer(), prefixedCommand, new org.bukkit.craftbukkit.util.LazyPlayerSet(this.server));
++        this.cserver.getPluginManager().callEvent(event);
++
++        if (event.isCancelled()) {
++            return;
++        }
++        command = event.getMessage().substring(1);
++        // CraftBukkit end
+         ParseResults<CommandSourceStack> parsed = this.parseCommand(command);
+         if (this.server.enforceSecureProfile() && SignableCommand.hasSignableArguments(parsed)) {
+             LOGGER.error(
+++++ END HUNK
+
+++++ REJECTED HUNK: 53
+@@ -1615,26 +2372,55 @@
+         Optional<LastSeenMessages> unpackedLastSeen = this.unpackAndApplyLastSeen(packet.lastSeenMessages());
+         if (!unpackedLastSeen.isEmpty()) {
+             this.tryHandleChat(packet.command(), true, () -> {
++                // CraftBukkit start - SPIGOT-7346: Prevent disconnected players from executing commands
++                if (this.player.hasDisconnected()) {
++                    return;
++                }
++                // CraftBukkit end
+                 this.performSignedChatCommand(packet, unpackedLastSeen.get());
+-                this.detectCommandRateSpam();
+-            });
++                this.detectCommandRateSpam(packet.command()); // Spigot - spam exclusions
++            }, true); // CraftBukkit - sync commands
+         }
+     }
+ 
+     private void performSignedChatCommand(final ServerboundChatCommandSignedPacket packet, final LastSeenMessages lastSeenMessages) {
++        // CraftBukkit start
++        String commandString = "/" + packet.command();
++        if (org.spigotmc.SpigotConfig.logCommands) { // Paper - Add missing SpigotConfig logCommands check
++            LOGGER.info("{} issued server command: {}", this.player.getScoreboardName(), commandString);
++        } // Paper - Add missing SpigotConfig logCommands check
++
++        PlayerCommandPreprocessEvent event = new PlayerCommandPreprocessEvent(this.getCraftPlayer(), commandString, new org.bukkit.craftbukkit.util.LazyPlayerSet(this.server));
++        this.cserver.getPluginManager().callEvent(event);
++        commandString = event.getMessage().substring(1);
++
+         ParseResults<CommandSourceStack> command = this.parseCommand(packet.command());
+ 
+         Map<String, PlayerChatMessage> signedArguments;
+         try {
++            // Paper - Always parse the original command to add to the chat chain
+             signedArguments = this.collectSignedArguments(packet, SignableCommand.of(command), lastSeenMessages);
+         } catch (SignedMessageChain.DecodeException e) {
+             this.handleMessageDecodeFailure(e);
+             return;
+         }
+ 
++        // Paper start - Fix cancellation and message changing
++        if (event.isCancelled()) {
++            // Only now are we actually good to return
++            return;
++        }
++
++        // Remove signed parts if the command was changed
++        if (!commandString.equals(packet.command())) {
++            command = this.parseCommand(commandString);
++            signedArguments = Collections.emptyMap();
++        }
++        // Paper end - Fix cancellation and message changing
++
+         CommandSigningContext signingContext = new CommandSigningContext.SignedArguments(signedArguments);
+         command = Commands.mapSource(command, source -> source.withSigningContext(signingContext, this.chatMessageChain));
+-        this.server.getCommands().performCommand(command, packet.command());
++        this.server.getCommands().performCommand(command, commandString); // CraftBukkit
+     }
+ 
+     private void handleMessageDecodeFailure(final SignedMessageChain.DecodeException e) {
+++++ END HUNK
+
+++++ REJECTED HUNK: 54
+@@ -1698,14 +2484,20 @@
+         return commands.parse(command, this.player.createCommandSourceStack());
+     }
+ 
+-    private void tryHandleChat(final String message, final boolean isCommand, final Runnable chatHandler) {
++    private void tryHandleChat(final String message, final boolean isCommand, final Runnable chatHandler, final boolean sync) { // CraftBukkit
+         if (isChatMessageIllegal(message)) {
+-            this.disconnect(Component.translatable("multiplayer.disconnect.illegal_characters"));
+-        } else if (!isCommand && this.player.getChatVisibility() == ChatVisiblity.HIDDEN) {
++            this.disconnectAsync(Component.translatable("multiplayer.disconnect.illegal_characters"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_CHARACTERS); // Paper - add proper async disconnect
++        } else if (this.player.isRemoved() || (!isCommand && this.player.getChatVisibility() == ChatVisiblity.HIDDEN)) { // CraftBukkit - dead men tell no tales
+             this.send(new ClientboundSystemChatPacket(Component.translatable("chat.disabled.options").withStyle(ChatFormatting.RED), false));
+         } else {
+             this.player.resetLastActionTime();
+-            this.server.execute(chatHandler);
++            // CraftBukkit start
++            if (sync) {
++                this.server.execute(chatHandler);
++            } else {
++                chatHandler.run();
++            }
++            // CraftBukkit end
+         }
+     }
+ 
+++++ END HUNK

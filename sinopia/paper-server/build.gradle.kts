@@ -13,8 +13,16 @@ plugins {
 
 val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
 
+// Tessera - pinned local Mache fork; provenance and rebuild instructions are included.
+repositories {
+    maven(rootProject.layout.projectDirectory.dir("build-data/mache/repository")) {
+        name = "TesseraMache"
+        content { includeModule("dev.tessera.mache", "mache") }
+    }
+}
+
 dependencies {
-    mache("io.papermc:mache:26.4-snapshot-7+build.1")
+    mache("dev.tessera.mache:mache:26.4-snapshot-8+build.tessera.1")
     paperclip("io.papermc:paperclip:3.0.4")
 }
 

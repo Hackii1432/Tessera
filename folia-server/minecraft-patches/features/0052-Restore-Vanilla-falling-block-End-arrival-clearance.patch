@@ -5,10 +5,10 @@ Subject: [PATCH] Restore Vanilla falling-block End arrival clearance
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 0ed992f07a61bb209229b832fd894d601b29d882..e90c4de53cc785ebcea6df84e09483ef2b64cbad 100644
+index 40e47757e8445df4b8dec4852107d44f46dc1857..a5ce6b3040460270f8eafca43d07464f66b91dfc 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4712,6 +4712,16 @@ public abstract class Entity
+@@ -4708,6 +4708,16 @@ public abstract class Entity
  
      private boolean tessera$portalTransferPending;
  
@@ -25,7 +25,7 @@ index 0ed992f07a61bb209229b832fd894d601b29d882..e90c4de53cc785ebcea6df84e09483ef
      public boolean endPortalLogicAsync(BlockPos portalPos) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot portal entity async");
  
-@@ -4724,7 +4734,7 @@ public abstract class Entity
+@@ -4720,7 +4730,7 @@ public abstract class Entity
  
          final Vec3 defaultPosition = fromEnd
              ? Vec3.atBottomCenterOf(respawnData.pos())
@@ -34,7 +34,7 @@ index 0ed992f07a61bb209229b832fd894d601b29d882..e90c4de53cc785ebcea6df84e09483ef
          final float defaultYaw = fromEnd ? this.getYRot() + respawnData.yaw() : Direction.WEST.toYRot();
          final float defaultPitch = fromEnd ? this.getXRot() + respawnData.pitch() : 0.0F;
          final org.bukkit.craftbukkit.event.PortalEventResult eventResult =
-@@ -4859,14 +4869,17 @@ public abstract class Entity
+@@ -4855,14 +4865,17 @@ public abstract class Entity
              case END: {
                  if (destination.getTypeKey() == net.minecraft.world.level.dimension.LevelStem.END) {
                      BlockPos targetPos = BlockPos.containing(target.position());
@@ -55,7 +55,7 @@ index 0ed992f07a61bb209229b832fd894d601b29d882..e90c4de53cc785ebcea6df84e09483ef
                                  new net.minecraft.world.level.portal.TeleportTransition(
                                      destination, target.position(), Vec3.ZERO, target.yaw(), target.pitch(),
 diff --git a/net/minecraft/world/entity/item/FallingBlockEntity.java b/net/minecraft/world/entity/item/FallingBlockEntity.java
-index ad5341d456bb2e6a8829e6e7d593d4ab12006551..020e18664aedf0b51b99883be224ace20b4106a5 100644
+index 4cba3585f06c07573b7c62be8339c5961fc61c71..95c0dafc6d7939fea7e3c8e9024aaba4c11e58bc 100644
 --- a/net/minecraft/world/entity/item/FallingBlockEntity.java
 +++ b/net/minecraft/world/entity/item/FallingBlockEntity.java
 @@ -284,6 +284,25 @@ public class FallingBlockEntity extends Entity {

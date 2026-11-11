@@ -1,0 +1,14 @@
+--- a/net/minecraft/core/HolderGetter.java
++++ b/net/minecraft/core/HolderGetter.java
+@@ -31,6 +_,11 @@
+     }
+ 
+     interface Provider {
++        default net.minecraft.core.HolderLookup.Provider lookupForValueCopyViaBuilders() {
++            if (this instanceof net.minecraft.core.HolderLookup.Provider lookup) return lookup;
++            throw new IllegalStateException("Registry provider cannot supply values for API builders");
++        }
++
+         <T> Optional<? extends HolderGetter<T>> lookup(final ResourceKey<? extends Registry<? extends T>> key);
+ 
+         default <T> HolderGetter<T> lookupOrThrow(final ResourceKey<? extends Registry<? extends T>> key) {

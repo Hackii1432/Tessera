@@ -1,0 +1,18 @@
+++++ REJECTED HUNK: 1
+@@ -37,6 +37,15 @@
+         this.input = input;
+     }
+ 
++    // Paper start - utility methods
++    public static ValueInput createGlobal(
++        final ProblemReporter problemReporter,
++        final CompoundTag compoundTag
++    ) {
++        return create(problemReporter, net.minecraft.server.MinecraftServer.getServer().registryAccess(), compoundTag);
++    }
++    // Paper end - utility methods
++
+     public static ValueInput create(final ProblemReporter problemReporter, final HolderLookup.Provider holders, final CompoundTag tag) {
+         return new TagValueInput(problemReporter, new ValueInputContextHelper(holders, NbtOps.INSTANCE), tag);
+     }
+++++ END HUNK

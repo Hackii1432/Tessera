@@ -1,0 +1,21 @@
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.api.tasks.bundling.Zip
+
+// Isolated local publication, never a PaperMC upload or a user Maven-cache mutation.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        if (p.plugins.hasPlugin('io.papermc.sculptor.version')) {
+            def forkVersion = '26.4-snapshot-8+build.tessera.1'
+            p.tasks.named('generateMacheMetadata').configure { t -> t.macheVersion.set(forkVersion) }
+            p.tasks.named('createMacheArtifact', Zip).configure { t -> t.archiveFileName.set("mache-${forkVersion}.zip") }
+            p.publishing.publications.named('mache', MavenPublication).configure { pub ->
+                pub.groupId = 'dev.tessera.mache'
+                pub.version = forkVersion
+            }
+            p.publishing.repositories.maven {
+                name = 'TesseraPort'
+                url = p.rootProject.file('../mache-repository').toURI()
+            }
+        }
+    }
+}

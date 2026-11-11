@@ -1,0 +1,18 @@
+--- /dev/null
++++ b/net/minecraft/commands/PaperParseContext.java
+@@ -1,0 +_,15 @@
++package net.minecraft.commands;
++
++/** Execution-shaped bridge for parsing the live plugin tree. Validation remains in the scoped ParseContext. */
++final class PaperParseContext {
++    private PaperParseContext() { }
++
++    static CommandSourceStack executionSource(final ParseContext context) {
++        if (context instanceof CommandSourceStack source) return source;
++        if (context instanceof ServerPlayerSuggestionContext player) return player.paperCommandSourceStack();
++        // Function compilation intentionally has no player/entity/world. Only its permissions are
++        // needed by Brigadier predicates; native arguments use the original scoped validation context.
++        return new CommandSourceStack(CommandSource.NULL, net.minecraft.world.phys.Vec3.ZERO,
++            net.minecraft.world.phys.Vec2.ZERO, null, context.permissions(), net.minecraft.network.chat.CommonComponents.EMPTY, null);
++    }
++}

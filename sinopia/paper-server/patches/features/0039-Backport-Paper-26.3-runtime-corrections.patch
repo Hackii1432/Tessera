@@ -37,7 +37,7 @@ index fe75d82cb43364ff58a531306bac934cbca4f729..d3082edafa1e80d68e10c48d16cdfee8
              long[] data = new long[length];
  
 diff --git a/net/minecraft/server/commands/TimeCommand.java b/net/minecraft/server/commands/TimeCommand.java
-index 86e7a04eeb083c4e6bf77aab6afb0c5e5b787b62..dbdeee7ddec785a53b717a58f6d2dd8dc9640114 100644
+index 8c79da43d7667a1a221cf59a76c609e76302ef56..8839ace3dbb9fe409aca91223ec228b098c308d9 100644
 --- a/net/minecraft/server/commands/TimeCommand.java
 +++ b/net/minecraft/server/commands/TimeCommand.java
 @@ -190,16 +190,17 @@ public class TimeCommand {
@@ -79,10 +79,10 @@ index cad6c0b70026c613ffe7b0a0176104ce82f66b8e..f74913d09610d5c5eb82ad5985ade026
                  this.abortDestroyBlock(pos, sequence);
              }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 44a0a624dd200760919e624fad9df8a8562c163e..e296ec225a9263992222b9f9c33567ffcaa934ed 100644
+index 4464c3187b70dbdc13b9868d0340b85db0f6fc25..83963f07e6b9492f1ff044616630174fae6ea42f 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -3581,17 +3581,20 @@ public class ServerGamePacketListenerImpl
+@@ -3580,17 +3580,20 @@ public class ServerGamePacketListenerImpl
      @Override
      public void handleSignUpdate(final ServerboundSignUpdatePacket packet) {
          // Paper start - limit client sign length

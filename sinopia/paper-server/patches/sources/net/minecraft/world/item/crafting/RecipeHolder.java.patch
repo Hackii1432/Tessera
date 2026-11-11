@@ -1,8 +1,8 @@
 --- a/net/minecraft/world/item/crafting/RecipeHolder.java
 +++ b/net/minecraft/world/item/crafting/RecipeHolder.java
-@@ -10,6 +_,12 @@
-         ResourceKey.streamCodec(Registries.RECIPE), RecipeHolder::id, Recipe.STREAM_CODEC, RecipeHolder::value, RecipeHolder::new
-     );
+@@ -16,6 +_,12 @@
+         return new RecipeHolder<>(key, holder.value());
+     }
  
 +    // CraftBukkit start
 +    public org.bukkit.inventory.Recipe toBukkitRecipe() {

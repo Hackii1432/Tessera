@@ -4119,6 +4119,8 @@ public interface Sound extends OldEnum<Sound>, Keyed, net.kyori.adventure.sound.
 
     Sound MUSIC_DISC_FLURRY = getSound("music_disc.flurry");
 
+    Sound ENTITY_FROSTBITE_THROW = getSound("entity.frostbite.throw");
+
     // End generate - Sound
 
     @NotNull

@@ -186,10 +186,10 @@ index 0000000000000000000000000000000000000000..c1b8695b8bd7c75c19ed7c80d46e565d
 +    }
 +}
 diff --git a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-index 0e01a102d76287d8d16f5fc2181469205d2e61e6..dcdd0ce2ec5aeecd37efbdfaf08a9da95b52efcd 100644
+index b93a787a62ef6cc2ea9b4bd9d0692b4964720021..81f2ed0d750e4378ce4f58a067ac43b2a95a81b3 100644
 --- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-@@ -283,8 +283,37 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -284,8 +284,37 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
              Climate.Sampler noiseClimateSampler = this.settings.value().noiseRouter().createClimateSampler(noiseChunk.cachingSamplers());
              NoiseBiomeResolver noiseBiomeResolver = this.biomeSource.createResolver(noiseClimateSampler);
  
@@ -229,7 +229,7 @@ index 0e01a102d76287d8d16f5fc2181469205d2e61e6..dcdd0ce2ec5aeecd37efbdfaf08a9da9
              try (Zone terrainBuilder = profiler.zone("generateCarvingMask")) {
                  carvingMask = this.generateCarvingMask(
                      chunk, blender, randomState, carverBiomeRegion, noiseBiomeResolver, chunk.getHeightAccessorForGeneration(), randomState.verticalAnchors()
-@@ -299,20 +328,12 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -300,20 +329,12 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  chunk,
                  possibleBiomes
                  , structureManager.level.getMinecraftWorld() // Paper - Flat bedrock generator settings

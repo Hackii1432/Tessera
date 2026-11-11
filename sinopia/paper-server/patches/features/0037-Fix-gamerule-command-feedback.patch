@@ -6,10 +6,10 @@ Subject: [PATCH] Fix gamerule command feedback
 Compare the effective event result to the value before mutation. Report plugin cancellation separately, preserve event-adjusted values and keep numeric zero results successful. Leave the shared Bukkit event and per-world mutation path unchanged.
 
 diff --git a/net/minecraft/server/commands/GameRuleCommand.java b/net/minecraft/server/commands/GameRuleCommand.java
-index 0b8ba22a4b696e319830e61fd8e6ffbec2907b49..a06d03cbcf626bed69c790633414405be87ebb8e 100644
+index 18199b850d6affe74570442f48f71486da992303..bb4fc96d63b6388cdc65e80d2b6bdabb8bdc8f23 100644
 --- a/net/minecraft/server/commands/GameRuleCommand.java
 +++ b/net/minecraft/server/commands/GameRuleCommand.java
-@@ -17,6 +17,13 @@ public class GameRuleCommand {
+@@ -18,6 +18,13 @@ public class GameRuleCommand {
      private static final Dynamic2CommandExceptionType ERROR_GAME_RULE_NOT_SET = new Dynamic2CommandExceptionType(
          (gameRule, value) -> Component.translatableEscape("commands.gamerule.not_set", gameRule, value)
      );
@@ -22,8 +22,8 @@ index 0b8ba22a4b696e319830e61fd8e6ffbec2907b49..a06d03cbcf626bed69c790633414405b
 +    // Sinopia end - distinguish cancelled gamerule changes from unchanged values
  
      public static void register(final CommandDispatcher<CommandSourceStack> dispatcher, final CommandBuildContext context) {
-         final LiteralArgumentBuilder<CommandSourceStack> base = Commands.literal("gamerule").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-@@ -40,15 +47,25 @@ public class GameRuleCommand {
+         final LiteralArgumentBuilder<CommandSourceStack> base = Commands.literal("gamerule")
+@@ -42,15 +49,25 @@ public class GameRuleCommand {
  
      private static <T> int setRule(final CommandContext<CommandSourceStack> context, final GameRule<T> gameRule) throws CommandSyntaxException {
          CommandSourceStack source = context.getSource();

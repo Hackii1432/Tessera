@@ -5,29 +5,29 @@ Subject: [PATCH] Route console block reads to their region
 
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a4d3dd4bb 100644
+index 35b7aa89acd95c8251f7dedfb17b598fdaf25bba..d278521b68aacc4097761c73d8f7f6cadb7cc635 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -29,6 +29,8 @@ import net.minecraft.ChatFormatting;
- import net.minecraft.SharedConstants;
+@@ -21,6 +21,8 @@ import net.minecraft.SharedConstants;
+ import net.minecraft.commands.arguments.ValidationWrapper;
  import net.minecraft.commands.arguments.DimensionArgument;
  import net.minecraft.commands.arguments.EntityArgument;
 +import net.minecraft.commands.arguments.blocks.BlockPredicateArgument;
 +import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
  import net.minecraft.commands.arguments.coordinates.Vec3Argument;
  import net.minecraft.commands.execution.ExecutionContext;
- import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-@@ -211,7 +213,7 @@ public class Commands {
-         //CloneCommands.register(this.dispatcher, context); // Folia - region threading - TODO
-         ComputeCommand.register(this.dispatcher, context);
-         DamageCommand.register(this.dispatcher, context);
--        //DataCommands.register(this.dispatcher, context); // Folia - region threading - TODO
-+        DataCommands.registerRegionSafeBlockReads(this.dispatcher); // Tessera - region-safe console block reads
-         //DataPackCommand.register(this.dispatcher, context); // Folia - region threading - TODO
-         //DebugCommand.register(this.dispatcher); // Folia - region threading - TODO
-         DefaultGameModeCommands.register(this.dispatcher);
-@@ -367,12 +369,12 @@ public class Commands {
-         this.performCommand(this.dispatcher.parse(command, sender), command);
+ import net.minecraft.gametest.framework.TestCommand;
+@@ -229,7 +231,7 @@ public class Commands {
+         //CloneCommands.register(dispatcher); // Folia - region threading
+         ComputeCommand.register(dispatcher);
+         DamageCommand.register(dispatcher);
+-        //DataCommands.register(dispatcher); // Folia - region threading
++        DataCommands.registerRegionSafeBlockReads(dispatcher); // Tessera - region-safe console block reads
+         //DataPackCommand.register(dispatcher); // Folia - region threading
+         //DebugCommand.register(dispatcher); // Folia - region threading
+         DefaultGameModeCommands.register(dispatcher);
+@@ -388,12 +390,12 @@ public class Commands {
+         performCommand(sender, this.parseBox.parse(command, sender), command);
      }
  
 -    // Tessera start - route spatial console entity selectors to their region
@@ -41,7 +41,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
  
      public static String trimOptionalPrefix(final String command) {
          return command.startsWith("/") ? command.substring(1) : command;
-@@ -387,7 +389,7 @@ public class Commands {
+@@ -415,7 +417,7 @@ public class Commands {
          this.performCommandAsync(command, commandString, throwCommandError);
      }
  
@@ -50,7 +50,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
      private CompletableFuture<Void> performCommandAsync(
          final ParseResults<CommandSourceStack> command,
          final String commandString,
-@@ -459,7 +461,7 @@ public class Commands {
+@@ -487,7 +489,7 @@ public class Commands {
          final int chunkZ = net.minecraft.util.Mth.floor(target.getPosition().z()) >> 4;
          if (level.regioniser.getRegionAtSynchronised(chunkX, chunkZ) == null) {
              sender.sendFailure(Component.literal(
@@ -59,7 +59,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
                      + level.dimension().identifier() + " [" + chunkX + ", " + chunkZ + "] is not loaded"
              ));
              return CompletableFuture.completedFuture(null);
-@@ -482,7 +484,7 @@ public class Commands {
+@@ -510,7 +512,7 @@ public class Commands {
              );
          if (!task.queue()) {
              sender.sendFailure(Component.literal(
@@ -68,7 +68,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
                      + level.dimension().identifier() + " [" + chunkX + ", " + chunkZ + "] is no longer available"
              ));
              completion.complete(null);
-@@ -495,8 +497,7 @@ public class Commands {
+@@ -523,8 +525,7 @@ public class Commands {
          final CommandSourceStack sender
      ) {
          if ((sender.source != sender.getServer()
@@ -78,7 +78,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
              return null;
          }
  
-@@ -506,9 +507,6 @@ public class Commands {
+@@ -534,9 +535,6 @@ public class Commands {
          try {
              while (true) {
                  final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context = stage.getTopContext();
@@ -88,7 +88,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
                  if (tessera$hasArgumentType(context, DimensionArgument.class)) {
                      target = target.withLevel(DimensionArgument.getDimension(context.copyFor(target), "dimension"));
                      explicitDimension = true;
-@@ -517,8 +515,20 @@ public class Commands {
+@@ -545,8 +543,20 @@ public class Commands {
                      target = target.withPosition(Vec3Argument.getVec3(context.copyFor(target), "pos"));
                  }
  
@@ -110,7 +110,7 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
                  }
                  stage = stage.nextStage();
              }
-@@ -526,20 +536,25 @@ public class Commands {
+@@ -554,20 +564,25 @@ public class Commands {
              // Let normal command execution report invalid dimensions/coordinates.
              return null;
          }
@@ -147,8 +147,8 @@ index f5662439ce8c284c647f1c115792abd5813a2f94..f082474b6f1a10a3761c1b1356ded96a
      }
  
      private static boolean tessera$hasNode(
-@@ -557,7 +572,7 @@ public class Commands {
-             node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(argument.getType())
+@@ -585,7 +600,7 @@ public class Commands {
+             node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(argument.getType() instanceof net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper<?> wrapper ? wrapper.argument() : argument.getType())
          );
      }
 -    // Tessera end - route spatial console entity selectors to their region
@@ -184,7 +184,7 @@ index 9542b4cd6f049a52dedd17a5f58bd90921867295..d701058e22bb39cc2208ef7dbd4022d7
                  throw ERROR_NOT_A_BLOCK_ENTITY.create();
              } else {
 diff --git a/net/minecraft/server/commands/data/DataCommands.java b/net/minecraft/server/commands/data/DataCommands.java
-index b3539df4b3427d275e351f9fe4fa16331d1a420d..7868a4a4cc17bdeec3370eda666950190b3e3c7c 100644
+index a94dc3062a525ed5612583a6f50b5be539085a74..533f260bf4efecb92a1916cb80174412d9f92ad2 100644
 --- a/net/minecraft/server/commands/data/DataCommands.java
 +++ b/net/minecraft/server/commands/data/DataCommands.java
 @@ -169,6 +169,42 @@ public class DataCommands {

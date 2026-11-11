@@ -186,7 +186,7 @@ index 4e84e0b8672a07132f72d5ed8f5737f87070229a..e39089f1c39b17baebeee3a06841aaa6
      @Override
      public PacketType<ClientboundLevelChunkWithLightPacket> type() {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 9699c9157c27b94bbd74d6de2dd8a1e9dae3ed1e..ab93efbc538f0915a20a704b9284e2112474926f 100644
+index 631bc14fef8571cd0c5534a323a75e68470a18b0..a21c4d475a4d6c6e96f48668d64c7efa4f353cb9 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -632,7 +632,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -684,10 +684,10 @@ index ea4c25a97e2c2a4fd8df4a3952d0bd058e2545a1..b6382b62b35458a4634538675abf849b
      private static final Palette.Factory HASHMAP_PALETTE_FACTORY = HashMapPalette::create;
      private static final Configuration ZERO_BITS = new Configuration.Simple(SINGLE_VALUE_PALETTE_FACTORY, 0);
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index ada9f949ac5ce7ed5804a147bdbab7ac02139b70..f8c3a1ac82b6301d7f1e41f7ef754e77d8b7f17d 100644
+index 3b7295244e4e6fa590a03acc421a774e768f1b41..bbd5c2f6d87bf9dc3115eb04511ff15f748b306e 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -146,6 +146,7 @@ public record SerializableChunkData(
+@@ -147,6 +147,7 @@ public record SerializableChunkData(
      public static SerializableChunkData parse(
          final LevelHeightAccessor levelHeight, final PalettedContainerFactory containerFactory, final CompoundTag chunkData
      ) {
@@ -695,7 +695,7 @@ index ada9f949ac5ce7ed5804a147bdbab7ac02139b70..f8c3a1ac82b6301d7f1e41f7ef754e77
          if (chunkData.getString("status").isEmpty()) {
              return null;
          }
-@@ -208,9 +209,11 @@ public record SerializableChunkData(
+@@ -209,9 +210,11 @@ public record SerializableChunkData(
                  int y = sectionTag.getByteOr("Y", (byte)0);
                  LevelChunkSection section;
                  if (y >= levelHeight.getMinSectionY() && y <= levelHeight.getMaxSectionY()) {

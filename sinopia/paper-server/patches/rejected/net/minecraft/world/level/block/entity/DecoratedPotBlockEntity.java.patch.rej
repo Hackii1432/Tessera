@@ -1,0 +1,18 @@
+++++ REJECTED HUNK: 3
+@@ -70,7 +112,14 @@
+ 
+     @Override
+     public CompoundTag getUpdateTag(final HolderLookup.Provider registries) {
+-        return this.saveCustomOnly(registries);
++        // Paper start - hide unnecessary update data
++        // Like chests, decorated pots should not allow clients to inspect their contents without breaking them.
++        final CompoundTag compoundTag = new CompoundTag();
++        if (!this.decorations.equals(PotDecorations.EMPTY)) {
++            compoundTag.store("sherds", PotDecorations.CODEC, this.decorations);
++        }
++        return compoundTag;
++        // Paper end - hide unnecessary update data
+     }
+ 
+     public Direction getDirection() {
+++++ END HUNK

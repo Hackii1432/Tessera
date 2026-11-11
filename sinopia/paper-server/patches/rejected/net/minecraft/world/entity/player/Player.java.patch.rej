@@ -1,0 +1,46 @@
+++++ REJECTED HUNK: 21
+@@ -1136,20 +1227,41 @@
+         if (knockbackAmount > 0.0F) {
+             if (entity instanceof LivingEntity livingTarget) {
+                 livingTarget.knockback(
+-                    knockbackAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect
++                    knockbackAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events
+                 );
+             } else {
+-                entity.push(-Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount);
++                entity.push(-Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, this); // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
+             }
+ 
+             this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
++            // Paper start - Configurable sprint interruption on attack
++            if (!this.level().paperConfig().misc.disableSprintInterruptionOnAttack) {
+             this.setSprinting(false);
++            }
++            // Paper end - Configurable sprint interruption on attack
+         }
+ 
+         if (entity instanceof ServerPlayer serverPlayer && entity.syncVelocity) {
++            // CraftBukkit start - Add Velocity Event
++            boolean cancelled = false;
++            org.bukkit.entity.Player player = (org.bukkit.entity.Player) entity.getBukkitEntity();
++            org.bukkit.util.Vector velocity = org.bukkit.craftbukkit.util.CraftVector.toBukkit(oldMovement);
++
++            org.bukkit.event.player.PlayerVelocityEvent event = new org.bukkit.event.player.PlayerVelocityEvent(player, velocity.clone());
++            this.level().getCraftServer().getPluginManager().callEvent(event);
++
++            if (event.isCancelled()) {
++                cancelled = true;
++            } else if (!velocity.equals(event.getVelocity())) {
++                player.setVelocity(event.getVelocity());
++            }
++
++            if (!cancelled) {
+             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(entity));
+             entity.syncVelocity = false;
+             entity.setDeltaMovement(oldMovement);
++            }
++            // CraftBukkit end
+         }
+     }
+ 
+++++ END HUNK

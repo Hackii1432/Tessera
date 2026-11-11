@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-@@ -232,10 +_,34 @@
+@@ -233,10 +_,34 @@
          final @Nullable WorldGenRegion carverBiomeRegion,
          final Set<Holder<Biome>> possibleBiomes
      ) {
@@ -36,7 +36,7 @@
                  Util.backgroundExecutor().forName("buildTerrain")
              )
              : CompletableFuture.completedFuture(chunk);
-@@ -249,6 +_,7 @@
+@@ -250,6 +_,7 @@
          final @Nullable WorldGenRegion carverBiomeRegion,
          final Set<Holder<Biome>> possibleBiomes,
          final NoiseSettings noiseSettings
@@ -44,7 +44,7 @@
      ) {
          ProfilerFiller profiler = Profiler.get();
          DensityVolume volume = chunkVolume(chunk, noiseSettings);
-@@ -258,7 +_,8 @@
+@@ -259,7 +_,8 @@
              Climate.Sampler noiseClimateSampler = this.settings.value().noiseRouter().createClimateSampler(noiseChunk.cachingSamplers());
              NoiseBiomeResolver noiseBiomeResolver = this.biomeSource.createResolver(noiseClimateSampler);
  
@@ -54,7 +54,7 @@
              try (Zone terrainBuilder = profiler.zone("generateCarvingMask")) {
                  carvingMask = this.generateCarvingMask(
                      chunk, blender, randomState, carverBiomeRegion, noiseBiomeResolver, chunk.getHeightAccessorForGeneration(), randomState.verticalAnchors()
-@@ -266,12 +_,27 @@
+@@ -267,12 +_,27 @@
              }
  
              ChunkTerrainBuilder terrainBuilder = new ChunkTerrainBuilder(

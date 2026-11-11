@@ -1,15 +1,15 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Snapshot 7"
+title: "Plugin-Anpassungen für 26.4 Snapshot 8"
 description: "Änderungen an Sounds, Biomen und Weltgenerierungs-Callbacks im 26.4-Snapshot-Zweig."
 navTitle: "26.4 Snapshot"
 order: 145
-updated: 2026-11-04
-minecraftVersion: "26.4-snapshot-7"
+updated: 2026-11-11
+minecraftVersion: "26.4-snapshot-8"
 badge: "Alpha"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-snapshot-7` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `002-alpha` und Java 25. Den tatsächlichen
+Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-snapshot-8` und die Plugin-
+Metadatenversion `26.4`, Tessera-Build `003-alpha` und Java 25. Den tatsächlichen
 Build- und Teststand dokumentiert der Portierungsbericht im Repository.
 Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
 Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen; Tesseras
@@ -124,11 +124,34 @@ die getrennten Tags `ENTITY_TYPES_IMMUNE_TO_POISON` und
 Klassen folgen den tatsächlichen Vanilla-Namen; eine Vereinigung alter und
 neuer Namen ist kein Kompatibilitätsvertrag.
 
+## Ergänzungen aus Snapshot 8
+
+`Sound.ENTITY_FROSTBITE_THROW` und `SoundEventKeys.ENTITY_FROSTBITE_THROW`
+bilden `minecraft:entity.frostbite.throw` ab. Die Wiedergabe erfolgt wie bei
+den übrigen Sounds auf dem Besitzer der betroffenen Weltposition oder Entity.
+Die Block-Tags `Tag.TRIGGERS_AMBIENT_ICE_BLOCK_SOUNDS` und
+`Tag.TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS` sowie die gleichnamigen
+`BlockTypeTagKeys` bilden die neuen Vanilla-Tags ab. Die Standarddaten nehmen
+alle Untoten in `ENTITY_TYPES_IMMUNE_TO_FREEZING` auf; Datapacks können
+Tag-Inhalte verändern. Bukkit-Material- und Entity-Zuordnungen aus Snapshot 7
+bleiben erhalten.
+
+Die geerbte Brigadier-API behält ihre öffentlichen Typen. Primitive
+Brigadier-Argumente und deklarierte native Typen eines `CustomArgumentType`
+werden mit den neuen Minecraft-Argumentformaten serialisiert. Eigene Parser,
+Vorschläge und Berechtigungsprüfungen laufen weiterhin mit ihrer ursprünglichen
+serverseitigen Befehlsquelle. `ArgumentTypes.resourceKey(...)` liefert einen
+typisierten Schlüssel; dieser allein bestätigt nicht, dass ein Registry-Eintrag
+existiert. Die neue Vanilla-Validierung von Datapack-Funktionen bleibt aktiv.
+Registrierung und Ausführung vergeben keine zusätzliche Regionszuständigkeit;
+es gelten weiterhin die [Befehlsgrenzen](commands.md) und Lifecycle-Regeln.
+
 ## Cold-Sulfur-Cube und Registry-Anpassungen
 
 `SulfurCube.Archetype.COLD` und `SulfurCubeArchetypeKeys.COLD` bezeichnen den
-neuen nativen Archetyp. Seine Orts-Effekte können Wasser unter dem Cube in
-Frosted Ice verwandeln. Beim Bearbeiten eines vorhandenen Registry-Eintrags
+neuen nativen Archetyp. Seine Orts-Effekte können ab Snapshot 8 ausschließlich Quellwasser unter dem
+Cube in Frosted Ice verwandeln; fließendes Wasser bleibt unverändert. Der
+native Cold-Archetyp ist nicht mehr auftriebsfähig. Beim Bearbeiten eines vorhandenen Registry-Eintrags
 über `SulfurCubeArchetypeRegistryEntry.Builder` bleiben diese nativen Effekte
 erhalten. Die öffentliche Builder-API bietet dafür keinen eigenen Getter oder
 Setter. Ein neu angelegter Eintrag startet ohne Orts-Effekte; durch dieselben

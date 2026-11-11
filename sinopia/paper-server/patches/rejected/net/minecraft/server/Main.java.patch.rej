@@ -1,0 +1,15 @@
+++++ REJECTED HUNK: 9
+@@ -315,7 +417,11 @@
+         final RegistryAccess registryAccess,
+         final boolean recreateRegionFiles
+     ) {
+-        LOGGER.info("Forcing world upgrade!");
++        throw new UnsupportedOperationException(
++            "World upgrade and region file recreation are not yet implemented in Paper 26.1."
++        );
++        /*
++        LOGGER.info("Forcing world upgrade! {}", storageSource.getLevelId()); // CraftBukkit
+ 
+         try (WorldUpgrader upgrader = new WorldUpgrader(storageSource, fixerUpper, registryAccess, eraseCache, recreateRegionFiles)) {
+             Component lastStatus = null;
+++++ END HUNK

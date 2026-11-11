@@ -43,6 +43,8 @@ class Snapshot7MovementTest {
         field.setAccessible(true);
         field.set(entity, fluids);
         doCallRealMethod().when(entity).updateFallDistanceAndCheckFallDamageForClientControlledEntity(any(), anyBoolean());
+        // Snapshot 8 delegates the unchanged fall calculation to this protected helper.
+        doCallRealMethod().when(entity).updateFallDistanceAndCheckFallDamage(anyDouble(), anyBoolean(), any(), any());
         Vec3 movement = new Vec3(1, -3, 2);
         entity.updateFallDistanceAndCheckFallDamageForClientControlledEntity(movement, false);
         assertEquals(3, entity.fallDistance);

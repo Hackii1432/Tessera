@@ -1,0 +1,11 @@
+--- a/net/minecraft/commands/ServerPlayerSuggestionContext.java
++++ b/net/minecraft/commands/ServerPlayerSuggestionContext.java
+@@ -37,6 +_,8 @@
+         this.filteredProvider = this.server.reloadableRegistries().lookup().filterFeatures(level.enabledFeatures());
+     }
+ 
++    public CommandSourceStack paperCommandSourceStack() { return this.serverPlayer.createCommandSourceStack(); }
++
+     @Override
+     public PermissionSet permissions() {
+         return this.serverPlayer.permissions();

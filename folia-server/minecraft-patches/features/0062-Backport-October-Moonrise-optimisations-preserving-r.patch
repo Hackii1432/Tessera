@@ -1093,19 +1093,19 @@ index 240fb0ddfc0d2128bc9639256fb8b42cac279df3..f0236b1bb37fd74e830306907ad80039
  
      @Override
 diff --git a/net/minecraft/tags/TagKey.java b/net/minecraft/tags/TagKey.java
-index fa1009e4543927d53d28bf21a72cf7fa0bf5e24d..c8f09fc2d2ed990bb6581b678eea52ce9341ee1f 100644
+index 2f349d9a1506301fc01b99fc3276154e02aea0f7..e415ef952b5f980d45ff0d6a56d95d4bb6c687c9 100644
 --- a/net/minecraft/tags/TagKey.java
 +++ b/net/minecraft/tags/TagKey.java
-@@ -35,7 +35,7 @@ public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier
-     }
+@@ -36,7 +36,7 @@ public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier
  
-     public static <T> TagKey<T> create(final ResourceKey<? extends Registry<T>> registry, final Identifier location) {
--        return (TagKey<T>)VALUES.intern(new TagKey<>(registry, location));
-+        return (TagKey<T>)VALUES.intern(new TagKey<>(registry, ((ca.spottedleaf.moonrise.patches.typed_instance.InternIdentifier)location).moonrise$intern())); // Paper - optimise TypedInstance
+     public static <T> TagKey<T> create(final ResourceKey<? extends Registry<? extends T>> registry, final Identifier location) {
+         ResourceKey<? extends Registry<T>> castAway = (ResourceKey<? extends Registry<T>>)registry;
+-        return (TagKey<T>)VALUES.intern(new TagKey<>(castAway, location));
++        return (TagKey<T>)VALUES.intern(new TagKey<>(castAway, ((ca.spottedleaf.moonrise.patches.typed_instance.InternIdentifier)location).moonrise$intern()));
      }
  
      public boolean isFor(final ResourceKey<? extends Registry<?>> registry) {
-@@ -46,6 +46,20 @@ public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier
+@@ -47,6 +47,20 @@ public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier
          return this.isFor(registry) ? Optional.of((TagKey<E>)this) : Optional.empty();
      }
  
@@ -1712,7 +1712,7 @@ index 7cd4dc77ba14dc9c90d681c59314031f15e9565d..77d9bd7ab147f4554755e2caccfaaf74
      @Deprecated
      public BiomeGenerationSettings carverBiome(final Supplier<BiomeGenerationSettings> source) {
 diff --git a/net/minecraft/world/level/chunk/ChunkGenerator.java b/net/minecraft/world/level/chunk/ChunkGenerator.java
-index 7ac58892de6f6b4ec642519a564517590bccbce2..131e50bd191ed83ed2f986a8d796214e6b4ee1fc 100644
+index fec5859fbec9573db4cb8f36bbee5f679df82309..456ac08f64c949ec3171feaa3772e3b368350008 100644
 --- a/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/net/minecraft/world/level/chunk/ChunkGenerator.java
 @@ -137,7 +137,10 @@ public abstract class ChunkGenerator {
@@ -2240,7 +2240,7 @@ index b6382b62b35458a4634538675abf849bc0f12d27..b95cb23eccaad11c8d4a803be8b77f45
      private static final Configuration ONE_BIT_LINEAR = new Configuration.Simple(LINEAR_PALETTE_FACTORY, 1);
      private static final Configuration TWO_BITS_LINEAR = new Configuration.Simple(LINEAR_PALETTE_FACTORY, 2);
 diff --git a/net/minecraft/world/level/levelgen/Beardifier.java b/net/minecraft/world/level/levelgen/Beardifier.java
-index 7041d673e6f6b7b629d325fee770e640f75725a1..7e2c64b1962fa36e006c0cd4a4f1df4616f419d8 100644
+index be8038e5c7b4e57c3353e6f6f5c7d148bce71123..7e2c64b1962fa36e006c0cd4a4f1df4616f419d8 100644
 --- a/net/minecraft/world/level/levelgen/Beardifier.java
 +++ b/net/minecraft/world/level/levelgen/Beardifier.java
 @@ -42,6 +42,10 @@ public class Beardifier implements DensitySampler {
@@ -2265,7 +2265,7 @@ index 7041d673e6f6b7b629d325fee770e640f75725a1..7e2c64b1962fa36e006c0cd4a4f1df46
          this.affectedBox = affectedBox;
      }
  
-@@ -140,41 +148,58 @@ public class Beardifier implements DensitySampler {
+@@ -140,46 +148,58 @@ public class Beardifier implements DensitySampler {
          return this.affectedBox != null && this.affectedBox.isInside(blockX, blockY, blockZ) ? this.sampleValueUnchecked(blockX, blockY, blockZ) : 0.0F;
      }
  
@@ -2273,8 +2273,10 @@ index 7041d673e6f6b7b629d325fee770e640f75725a1..7e2c64b1962fa36e006c0cd4a4f1df46
 +    // Avoid indirection through the list iterator and use arrays
      private float sampleValueUnchecked(final int blockX, final int blockY, final int blockZ) {
          float noiseValue = 0.0F;
- 
--        for (Beardifier.Rigid rigid : this.pieces) {
+-        int piecesSize = this.pieces.size();
+-
+-        for (int i = 0; i < piecesSize; i++) {
+-            Beardifier.Rigid rigid = this.pieces.get(i);
 -            BoundingBox box = rigid.box();
 -            int groundLevelDelta = rigid.groundLevelDelta();
 -            int dx = Math.max(0, Math.max(box.minX() - blockX, blockX - box.maxX()));
@@ -2295,6 +2297,9 @@ index 7041d673e6f6b7b629d325fee770e640f75725a1..7e2c64b1962fa36e006c0cd4a4f1df46
 -                case BEARD_THIN, BEARD_BOX -> getBeardContribution(dx, dy, dz, dyToGround) * 0.8F;
 -                case ENCAPSULATE -> getBuryContribution(dx / 2.0F, dy / 2.0F, dz / 2.0F) * 0.8F;
 -            };
+-        }
+ 
+-        int junctionsSize = this.junctions.size();
 +        for (final Beardifier.Rigid rigid : this.piecesArray) {
 +            final BoundingBox box = rigid.box();
 +            final int groundLevelDelta = rigid.groundLevelDelta();
@@ -2330,9 +2335,10 @@ index 7041d673e6f6b7b629d325fee770e640f75725a1..7e2c64b1962fa36e006c0cd4a4f1df46
 +                    throw new IllegalStateException();
 +                }
 +            }
-         }
++        }
  
--        for (JigsawJunction junction : this.junctions) {
+-        for (int i = 0; i < junctionsSize; i++) {
+-            JigsawJunction junction = this.junctions.get(i);
 -            int dx = blockX - junction.getSourceX();
 -            int dy = blockY - junction.getSourceGroundY();
 -            int dz = blockZ - junction.getSourceZ();
@@ -2457,10 +2463,10 @@ index 6370f0f2b3a90f4054d07496e3cb70c431c65e2f..dfcba9561ae3df04dbb16260233ea990
  
      public enum Types implements StringRepresentable {
 diff --git a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-index dcdd0ce2ec5aeecd37efbdfaf08a9da95b52efcd..feb3e44ac3de2ad1f55a36b64c87ff3a5f0a1131 100644
+index 81f2ed0d750e4378ce4f58a067ac43b2a95a81b3..8492f1164120dd970fdfb12c4c6538d6d1b1ac96 100644
 --- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-@@ -254,6 +254,9 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -255,6 +255,9 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  customGenerator.buildSurface(chunk);
                  customGenerator.applyCarvers(chunk);
                  return chunk;
@@ -2470,7 +2476,7 @@ index dcdd0ce2ec5aeecd37efbdfaf08a9da95b52efcd..feb3e44ac3de2ad1f55a36b64c87ff3a
              }, io.papermc.paper.FeatureHooks.getWorldgenExecutor());
          }
          // Paper end - Bukkit chunk generator callbacks
-@@ -291,6 +294,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -292,6 +295,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  }
                  customGenerator.fillFromNoise(chunk);
                  ChunkTerrainBuilder customTerrain = null;
@@ -2478,7 +2484,7 @@ index dcdd0ce2ec5aeecd37efbdfaf08a9da95b52efcd..feb3e44ac3de2ad1f55a36b64c87ff3a
                  if (customGenerator.shouldGenerateSurface(chunk)) {
                      customTerrain = new ChunkTerrainBuilder(randomState, noiseChunk.cachingSamplers(), noiseChunk.volumeWithBlocks(),
                          this.settings.value().materialRule().value(), chunk, possibleBiomes,
-@@ -320,7 +324,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -321,7 +325,7 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  );
              }
  
@@ -2487,7 +2493,7 @@ index dcdd0ce2ec5aeecd37efbdfaf08a9da95b52efcd..feb3e44ac3de2ad1f55a36b64c87ff3a
                  randomState,
                  noiseChunk.cachingSamplers(),
                  noiseChunk.volumeWithBlocks(),
-@@ -329,11 +333,12 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -330,11 +334,12 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  possibleBiomes
                  , structureManager.level.getMinecraftWorld() // Paper - Flat bedrock generator settings
                  , true // Paper - Bukkit chunk generator callbacks

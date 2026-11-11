@@ -321,7 +321,7 @@ index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f7180396
              this.disconnect(DISCONNECT_REASON_INVALID_DATA);
          }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 0f8b025af83e9ec83c58171185cabecca4d032a9..3ae51f6f1c89e158a3c3be5c89ce77a4ea0ab2ce 100644
+index 9ea032f66a4f399433287a34945d67887ccae7b9..16efb81e649a4b1dd95ccf9671caccc240079e49 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -2419,11 +2419,13 @@ public class ServerGamePacketListenerImpl
@@ -505,10 +505,10 @@ index f7dced934ad1c98855b8390eae80675835090e0a..ed1a6768090f98b5d8d6c4609cf1ad0e
          this.dirty.addAll(this.stats.keySet());
      }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 41099ea5655efb0beacdb9d44dc639c37b5d4962..2e47d2c4355bbf08a53023b6f38d5b07025c5733 100644
+index 43a52bd41105e667ac90f10245fff5890f017090..1a3f169d730608eaddd41c7111d71d5b45117ae6 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4631,7 +4631,7 @@ public abstract class Entity
+@@ -4627,7 +4627,7 @@ public abstract class Entity
          // TODO any events that can modify go HERE
  
          // check for same region

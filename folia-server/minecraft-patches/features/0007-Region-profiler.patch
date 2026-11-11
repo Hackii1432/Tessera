@@ -958,7 +958,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          //this.playerList.tick(); // Folia - region threading
          profiler.popPush("debugSubscribers");
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index 731b47b0faf8740670ae3927377ec279cf5dc8f7..ea77751a7ec71e78b9ecf3c3913cfe91ac740692 100644
+index 63e751fd8386ffb7744c6e5ec5339a0cf2731a47..dfa8bb7a5a96531c0cb5deca5b765e0b9c1996bc 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -387,12 +387,17 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -1141,7 +1141,7 @@ index cfd20783381b409dc9adb5866c26131e5078aa17..a2089933f8f9248d711086f86074368e
  
          profiler.pop();
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 62e10798275aca4c91daeb18c0270dc349576615..8781284655f12fc49fda437fe0292f8cff6b8467 100644
+index b58882915aba984abf445d2b6b34003e0460f10c..c321c2cac5de238c930475c8e1da97fb85a58d85 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -814,6 +814,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet

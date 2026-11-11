@@ -1,0 +1,13 @@
+--- a/net/minecraft/commands/CommandBox.java
++++ b/net/minecraft/commands/CommandBox.java
+@@ -64,6 +_,10 @@
+         ScopedValue.where(CONTEXT, context).run(action);
+     }
+ 
++    public static ParseContext parseContextOr(final ParseContext fallback) {
++        return CONTEXT.isBound() ? CONTEXT.get() : fallback;
++    }
++
+     public static ParseContext grabParseContext() {
+         return CONTEXT.get();
+     }

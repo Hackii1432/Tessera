@@ -1,0 +1,11 @@
+++++ REJECTED HUNK: 37
+@@ -1251,6 +1696,8 @@
+                     .send(new ClientboundExplodePacket(center, r, blockCount, playerKnockback, explosionParticle, effectiveExplosionSound, blockParticles));
+             }
+         }
++
++        return explosion; // CraftBukkit
+     }
+ 
+     private Explosion.BlockInteraction getDestroyType(final GameRule<Boolean> gameRule) {
+++++ END HUNK

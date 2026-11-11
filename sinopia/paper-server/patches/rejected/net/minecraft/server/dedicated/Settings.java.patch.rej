@@ -1,0 +1,23 @@
+++++ REJECTED HUNK: 5
+@@ -183,7 +253,7 @@
+         return result;
+     }
+ 
+-    protected abstract T reload(final RegistryAccess registryAccess, final Properties properties);
++    protected abstract T reload(final RegistryAccess registryAccess, final Properties properties, final joptsimple.OptionSet options); // CraftBukkit
+ 
+     public class MutableValue<V> implements Supplier<V> {
+         private final String key;
+++++ END HUNK
+
+++++ REJECTED HUNK: 6
+@@ -204,7 +274,7 @@
+         public T update(final RegistryAccess registryAccess, final V value) {
+             Properties properties = Settings.this.cloneProperties();
+             properties.put(this.key, this.serializer.apply(value));
+-            return Settings.this.reload(registryAccess, properties);
++            return Settings.this.reload(registryAccess, properties, Settings.this.options); // CraftBukkit
+         }
+     }
+ }
+++++ END HUNK

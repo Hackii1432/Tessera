@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.4-snapshot-8.build.003-alpha.jar",
+  "sha256": "23ac9e62f5096f353a03241e54033366c053d63643aa46106d01204668a98842",
+  "work": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\whitelist-command-1794408626124",
+  "port": 54018,
+  "rconPort": 54019,
+  "code": 0,
+  "timedOut": false,
+  "clientFailure": null,
+  "joins": 2,
+  "kicks": 1,
+  "disconnects": 1,
+  "intentionalDisconnects": 1,
+  "checks": "freeze: native simulation frozen\r\ncase: lowercase uncached add\r\ncase: namespaced mixed-case duplicate\r\ncase: exactly one request and one UUID\r\ncase: uppercase removal without network\r\ncase: removal retained canonical UUID\r\nalias: execute wrapper asynchronous lookup\r\nmissing: real HTTP 404 gives Vanilla not-found\r\nservice: real HTTP 503 is not player-not-found\r\nservice: retry with another spelling succeeds\r\nservice: no negative cache after outage\r\nslow: real authlib socket read timeout\r\nslow: global ticks progressed during HTTP wait at freeze\r\ntimeout: deadline rejects late plugin result\r\ntimeout: interception worker finished\r\ntimeout: no delayed whitelist mutation\r\nveto: Paper event cancellation is not success\r\nrequest: movingplayer reached real HTTP client\r\nplayer: dimension transfer completed during lookup\r\nplayer: dispatcher resumed on current entity owner at freeze\r\nrequest: permitplayer reached real HTTP client\r\npermission: revoked permission prevents pending add\r\nrequest: leaveplayer reached real HTTP client\r\ndisconnect: retired source cannot mutate whitelist\r\nrcon: actual socket replies verified by runner\r\nconsole: real stdin namespaced command completed\r\nclients: one intentional disconnect, other connection retained\r\nhttp: every outgoing name normalized with Locale.ROOT\r\n",
+  "rconChecks": [
+    {
+      "command": "minecraft:whitelist add RconPlayer",
+      "response": "Added rconplayer to the whitelist"
+    },
+    {
+      "command": "whitelist add rconplayer",
+      "response": "Player is already whitelisted"
+    },
+    {
+      "command": "whitelist remove RCONPLAYER",
+      "response": "Removed rconplayer from the whitelist"
+    },
+    {
+      "command": "execute run whitelist add RconPlayer",
+      "response": "Added rconplayer to the whitelist"
+    },
+    {
+      "command": "whitelist add missingplayer",
+      "response": "That player does not exist"
+    },
+    {
+      "command": "whitelist add RconFailure",
+      "response": "Unable to look up player 'RconFailure': profile service unavailable, timed out or busy. Please try again."
+    },
+    {
+      "command": "whitelist list",
+      "response": "There are 5 whitelisted player(s): consoleplayer, wrapperplayer, serviceplayer, movingplayer, rconplayer"
+    },
+    {
+      "command": "whitelist remove RconPlayer",
+      "response": "Removed rconplayer from the whitelist"
+    }
+  ],
+  "httpRequests": [
+    "smokelower",
+    "wrapperplayer",
+    "missingplayer",
+    "serviceplayer",
+    "serviceplayer",
+    "slowplayer",
+    "vetoplayer",
+    "movingplayer",
+    "permitplayer",
+    "leaveplayer",
+    "rconplayer",
+    "consoleplayer",
+    "missingplayer",
+    "rconfailure"
+  ],
+  "observations": [
+    {
+      "type": "status",
+      "username": "WhitelistOne",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 8",
+        "protocol": 1073742170
+      }
+    },
+    {
+      "type": "status",
+      "username": "WhitelistTwo",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 8",
+        "protocol": 1073742170
+      }
+    },
+    {
+      "type": "login",
+      "username": "WhitelistTwo"
+    },
+    {
+      "type": "login",
+      "username": "WhitelistOne"
+    },
+    {
+      "type": "teleport",
+      "username": "WhitelistTwo",
+      "id": 1,
+      "position": [
+        4.5,
+        -60,
+        -1.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true
+    },
+    {
+      "type": "teleport",
+      "username": "WhitelistTwo",
+      "id": 2,
+      "position": [
+        4.5,
+        -60,
+        -1.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true
+    },
+    {
+      "type": "teleport",
+      "username": "WhitelistOne",
+      "id": 1,
+      "position": [
+        -12.5,
+        -60,
+        -3.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true
+    },
+    {
+      "type": "advancements",
+      "username": "WhitelistTwo",
+      "reset": true
+    },
+    {
+      "type": "advancements",
+      "username": "WhitelistOne",
+      "reset": true
+    },
+    {
+      "type": "teleport",
+      "username": "WhitelistTwo",
+      "id": 3,
+      "position": [
+        8,
+        75,
+        8
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true
+    },
+    {
+      "type": "advancements",
+      "username": "WhitelistTwo",
+      "reset": false
+    },
+    {
+      "type": "advancements",
+      "username": "WhitelistTwo",
+      "reset": false
+    },
+    {
+      "type": "kicked",
+      "username": "WhitelistOne"
+    },
+    {
+      "type": "end",
+      "username": "WhitelistOne"
+    }
+  ]
+}

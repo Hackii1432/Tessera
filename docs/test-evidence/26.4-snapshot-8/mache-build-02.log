@@ -1,0 +1,60 @@
+
+> Task :versions:v26_4-snapshot-8:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\world\level\levelgen\Heightmap.java:54: Warnung: [removal] getHighestSectionPosition() in ChunkAccess ist veraltet und wurde zum Entfernen markiert
+            int highestSectionPosition = chunk.getHighestSectionPosition() + 16;
+                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\world\level\biome\BiomeSpecialEffects.java:90: Warnung: [removal] BIOME_INFO_NOISE in Biome ist veraltet und wurde zum Entfernen markiert
+                double groundValue = Biome.BIOME_INFO_NOISE.get(x * 0.0225, z * 0.0225);
+                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\data\recipes\RecipeProvider.java:112: Warnung: [removal] parent(Identifier) in Builder ist veraltet und wurde zum Entfernen markiert
+                return Advancement.Builder.recipeAdvancement().parent(RecipeBuilder.ROOT_RECIPE_ADVANCEMENT);
+                                                              ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\server\packs\FilePackResources.java:205: Warnung: [removal] finalize() in Object ist veraltet und wurde zum Entfernen markiert
+        protected void finalize() throws Throwable {
+                       ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\server\packs\FilePackResources.java:207: Warnung: [removal] finalize() in Object ist veraltet und wurde zum Entfernen markiert
+            super.finalize();
+                 ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\server\packs\resources\FallbackResourceManager.java:342: Warnung: [removal] finalize() in Object ist veraltet und wurde zum Entfernen markiert
+        protected void finalize() throws Throwable {
+                       ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\server\packs\resources\FallbackResourceManager.java:347: Warnung: [removal] finalize() in Object ist veraltet und wurde zum Entfernen markiert
+            super.finalize();
+                 ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\world\level\block\entity\TheEndGatewayBlockEntity.java:230: Warnung: [removal] getHighestSectionPosition() in ChunkAccess ist veraltet und wurde zum Entfernen markiert
+        int maxY = chunk.getHighestSectionPosition() + 16 - 1;
+                        ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\world\level\levelgen\placement\NoiseBasedCountPlacement.java:26: Warnung: [removal] BIOME_INFO_NOISE in Biome ist veraltet und wurde zum Entfernen markiert
+        double flowerNoise = Biome.BIOME_INFO_NOISE.get(origin.getX() / this.noiseFactor, origin.getZ() / this.noiseFactor);
+                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\build\port268\mache-upstream\versions\26.4-snapshot-8\src\main\java\net\minecraft\world\level\levelgen\placement\NoiseThresholdCountPlacement.java:26: Warnung: [removal] BIOME_INFO_NOISE in Biome ist veraltet und wurde zum Entfernen markiert
+        double flowerNoise = Biome.BIOME_INFO_NOISE.get(origin.getX() / 200.0, origin.getZ() / 200.0);
+                                  ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+10 Warnungen
+
+> Task :versions:v26_4-snapshot-8:processResources NO-SOURCE
+> Task :versions:v26_4-snapshot-8:classes
+> Task :versions:v26_4-snapshot-8:jar
+> Task :versions:v26_4-snapshot-8:assemble
+> Task :versions:v26_4-snapshot-8:compileTestJava NO-SOURCE
+> Task :versions:v26_4-snapshot-8:processTestResources NO-SOURCE
+> Task :versions:v26_4-snapshot-8:testClasses UP-TO-DATE
+> Task :versions:v26_4-snapshot-8:test NO-SOURCE
+> Task :versions:v26_4-snapshot-8:check UP-TO-DATE
+> Task :versions:v26_4-snapshot-8:build
+
+[Incubating] Problems report is available at: file:///C:/Users/hunte/IdeaProjects/Tessera/build/port268/mache-upstream/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 12s
+2 actionable tasks: 2 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html

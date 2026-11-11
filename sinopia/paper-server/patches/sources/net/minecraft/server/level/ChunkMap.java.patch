@@ -36,7 +36,7 @@
          final LevelStorageSource.LevelStorageAccess levelStorage,
 @@ -172,8 +_,14 @@
          this.level = level;
-         RegistryAccess registryAccess = level.registryAccess();
+         HolderLookup.Provider registryAccess = level.registryAccess();
          long levelSeed = level.getSeed();
 -        this.randomState = RandomState.createForGenerator(registryAccess.lookupOrThrow(Registries.NOISE), levelSeed, generator, level);
 -        this.chunkGeneratorState = generator.createState(registryAccess.lookupOrThrow(Registries.STRUCTURE_SET), this.randomState, levelSeed);

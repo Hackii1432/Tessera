@@ -48,7 +48,7 @@ index cff05f64af7f425b77cbbd7680c5cc592faa798c..0ab4080c8e30d5ee14ce5fcbac64b031
              serverEntity.getLastSentYRot(),
              entity.getType(),
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index 56e049b28b50ee4954e40608a386a924797f1b0b..c245c93423693a5f823050bb5fadba323ea97890 100644
+index 44c1b78306b29604d9e29fed3eabdb7436012ab3..939c2d7dd6fae79f3ffc19c3c821b7cc9aff110e 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -1367,6 +1367,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -60,7 +60,7 @@ index 56e049b28b50ee4954e40608a386a924797f1b0b..c245c93423693a5f823050bb5fadba32
                  } else {
                      this.removePlayer(player);
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index 75cff846d2e1552aac8fb945e941e3bf0baf7cff..6f9b6cf5b2b1232d80d43491c67aeacf83d11522 100644
+index 6b4f70c88feecc55d4ed2c1c21bdeb64f3e7f125..f18a18b5b28c63a6437a3843db7473b5f5e40403 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
 @@ -101,6 +101,13 @@ public class ServerEntity {
@@ -86,7 +86,7 @@ index 75cff846d2e1552aac8fb945e941e3bf0baf7cff..6f9b6cf5b2b1232d80d43491c67aeacf
              byte yRotn = Mth.packDegrees(this.entity.getYRot());
              byte xRotn = Mth.packDegrees(this.entity.getXRot());
              boolean shouldSendRotation = Math.abs(yRotn - this.lastSentYRot) >= 1 || Math.abs(xRotn - this.lastSentXRot) >= 1;
-@@ -228,6 +235,7 @@ public class ServerEntity {
+@@ -232,6 +239,7 @@ public class ServerEntity {
              }
  
              this.entity.needsSync = false;
@@ -94,7 +94,7 @@ index 75cff846d2e1552aac8fb945e941e3bf0baf7cff..6f9b6cf5b2b1232d80d43491c67aeacf
          }
  
          this.tickCount++;
-@@ -259,6 +267,13 @@ public class ServerEntity {
+@@ -263,6 +271,13 @@ public class ServerEntity {
      private @Nullable MovementPacket<ClientGamePacketListener> createMovePacket(
          final PositionPath position, final byte yRotn, final byte xRotn, final boolean shouldSendPosition, final boolean shouldSendRotation
      ) {

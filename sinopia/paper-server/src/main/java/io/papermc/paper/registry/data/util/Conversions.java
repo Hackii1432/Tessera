@@ -29,16 +29,16 @@ public class Conversions {
         if (globalInstance == null) {
             final RegistryAccess globalAccess = CraftRegistry.getMinecraftRegistry();
             Preconditions.checkState(globalAccess != null, "Global registry access is not available");
-            globalInstance = new Conversions(new RegistryOps.HolderLookupAdapter(globalAccess));
+            globalInstance = new Conversions(globalAccess);
         }
         return globalInstance;
     }
 
-    private final RegistryOps.RegistryInfoLookup lookup;
+    private final net.minecraft.core.HolderGetter.Provider lookup;
     private final RegistryOps<Object> javaOps;
     private final WrapperAwareSerializer serializer;
 
-    public Conversions(final RegistryOps.RegistryInfoLookup lookup) {
+    public Conversions(final net.minecraft.core.HolderGetter.Provider lookup) {
         this.lookup = lookup;
         this.javaOps = RegistryOps.create(JavaOps.INSTANCE, lookup);
         this.serializer = new WrapperAwareSerializer(() -> this.javaOps);
@@ -52,7 +52,7 @@ public class Conversions {
             .getFirst();
     }
 
-    public RegistryOps.RegistryInfoLookup lookup() {
+    public net.minecraft.core.HolderGetter.Provider lookup() {
         return this.lookup;
     }
 

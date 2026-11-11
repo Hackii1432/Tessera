@@ -46,7 +46,7 @@ index 34dc42ba4be7f6e89e7d6ccd844607f0e487d605..f75334594546453fea544c89447d5a1d
  
          GameProfile singleplayerProfile = this.getSingleplayerProfile();
 diff --git a/net/minecraft/world/level/storage/LevelStorageSource.java b/net/minecraft/world/level/storage/LevelStorageSource.java
-index d3ed32a299ed5dbb1f4f257a70187748e8286797..3a66556164d9b5334888522ee8962685829bd718 100644
+index e720e1b675214c452cfd420c501469ef506bfdf3..4125d730f801c325b281dfee42e2ad7ed0f7ecd5 100644
 --- a/net/minecraft/world/level/storage/LevelStorageSource.java
 +++ b/net/minecraft/world/level/storage/LevelStorageSource.java
 @@ -587,7 +587,18 @@ public class LevelStorageSource {
@@ -82,7 +82,7 @@ index d3ed32a299ed5dbb1f4f257a70187748e8286797..3a66556164d9b5334888522ee8962685
              }
          }
 diff --git a/net/minecraft/world/level/storage/SavedDataStorage.java b/net/minecraft/world/level/storage/SavedDataStorage.java
-index 81c1541d8fa272e84316e87c3418ee727111a65c..ee6a5b058ddf4fe2dc16a00573612ca0c9112c63 100644
+index e33c1ebea0eba3ebf0ffdee91542073c195655a0..f19dc200b484118ce97f69182f688179850d59c0 100644
 --- a/net/minecraft/world/level/storage/SavedDataStorage.java
 +++ b/net/minecraft/world/level/storage/SavedDataStorage.java
 @@ -46,6 +46,7 @@ public class SavedDataStorage implements AutoCloseable {
@@ -91,7 +91,7 @@ index 81c1541d8fa272e84316e87c3418ee727111a65c..ee6a5b058ddf4fe2dc16a00573612ca0
      private boolean closed;
 +    private boolean tessera$snapshotSave;
  
-     public SavedDataStorage(final Path dataFolder, final DataFixer fixerUpper, final HolderLookup.Provider registries) {
+     public SavedDataStorage(final Path dataFolder, final DataFixer fixerUpper, final HolderGetter.Provider registries) {
          this.fixerUpper = fixerUpper;
 @@ -184,6 +185,7 @@ public class SavedDataStorage implements AutoCloseable {
  

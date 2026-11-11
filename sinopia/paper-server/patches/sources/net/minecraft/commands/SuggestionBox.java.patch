@@ -1,0 +1,44 @@
+--- a/net/minecraft/commands/SuggestionBox.java
++++ b/net/minecraft/commands/SuggestionBox.java
+@@ -86,10 +_,32 @@
+         }
+     };
+ 
++    private boolean paperTree;
++
+     private SuggestionBox(final CommandDispatcher<SuggestionContext> dispatcher) {
+         super(dispatcher);
+     }
+ 
++    @SuppressWarnings({"rawtypes", "unchecked"})
++    public static SuggestionBox fromPaperTree(final CommandDispatcher<CommandSourceStack> dispatcher) {
++        SuggestionBox box = new SuggestionBox((CommandDispatcher) dispatcher);
++        box.paperTree = true;
++        return box;
++    }
++
++    @Override
++    @SuppressWarnings({"rawtypes", "unchecked"})
++    protected ParseResults<SuggestionContext> parseWithContext(final StringReader reader, final SuggestionContext context) {
++        if (!this.paperTree) return super.parseWithContext(reader, context);
++        CommandSourceStack source = PaperParseContext.executionSource(context);
++        return runWithParseContext(() -> ((CommandDispatcher) this.dispatcher).parse(reader, source), context);
++    }
++
++    @Override
++    protected ParseResults<SuggestionContext> parseWithContext(final String command, final SuggestionContext context) {
++        return this.parseWithContext(new StringReader(command), context);
++    }
++
+     public static SuggestionBox fromFullTree(final CommandDispatcher<CommandSourceStack> dispatcher) {
+         return new SuggestionBox(new SuggestionBox.SuggestionNodeConverter().convert(dispatcher));
+     }
+@@ -102,7 +_,7 @@
+         Map<CommandNode<SuggestionContext>, CommandNode<SuggestionContext>> playerCommands = new HashMap<>();
+         RootCommandNode<SuggestionContext> root = new RootCommandNode<>();
+         playerCommands.put(this.dispatcher.getRoot(), root);
+-        fillUsableCommands(this.dispatcher.getRoot(), root, new ServerPlayerSuggestionContext(player), playerCommands);
++        fillUsableCommands(this.dispatcher.getRoot(), root, (SuggestionContext) (this.paperTree ? player.createCommandSourceStack() : new ServerPlayerSuggestionContext(player)), playerCommands);
+         return new ClientboundCommandsPacket(root, COMMAND_NODE_INSPECTOR);
+     }
+ 

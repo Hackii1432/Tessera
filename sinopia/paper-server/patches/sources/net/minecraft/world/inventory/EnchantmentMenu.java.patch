@@ -167,7 +167,7 @@
                      currency.consume(enchantmentCost, player);
                      if (currency.isEmpty()) {
                          this.enchantSlots.setItem(1, ItemStack.EMPTY);
-@@ -204,6 +_,12 @@
+@@ -206,6 +_,12 @@
          return goldStack.isEmpty() ? 0 : goldStack.getCount();
      }
  
@@ -180,7 +180,7 @@
      public int getEnchantmentSeed() {
          return this.enchantmentSeed.get();
      }
-@@ -216,6 +_,7 @@
+@@ -218,6 +_,7 @@
  
      @Override
      public boolean stillValid(final Player player) {
@@ -188,7 +188,7 @@
          return stillValid(this.access, player, Blocks.ENCHANTING_TABLE);
      }
  
-@@ -263,4 +_,17 @@
+@@ -265,4 +_,17 @@
  
          return clicked;
      }

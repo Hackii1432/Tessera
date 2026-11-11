@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/commands/EffectCommands.java
 +++ b/net/minecraft/server/commands/EffectCommands.java
-@@ -204,7 +_,7 @@
+@@ -211,7 +_,7 @@
          for (Holder<MobEffect> effect : effects) {
              int duration = computeDurationInTicks(seconds, effect.value());
              MobEffectInstance instance = new MobEffectInstance(effect, duration, amplifier, false, particles);
@@ -9,7 +9,7 @@
                  applied++;
              }
          }
-@@ -229,7 +_,7 @@
+@@ -236,7 +_,7 @@
  
          for (Entity entity : entities) {
              if (entity instanceof LivingEntity livingEntity) {
@@ -18,7 +18,7 @@
              }
          }
  
-@@ -259,7 +_,7 @@
+@@ -271,7 +_,7 @@
          int removed = 0;
  
          for (Holder<MobEffect> effect : effects) {

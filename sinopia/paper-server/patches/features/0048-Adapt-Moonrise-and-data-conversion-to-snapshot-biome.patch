@@ -243,10 +243,10 @@ index 797450802db97351e790a87776f44c8cec644c80..c62552e65aa212f53b4b7f81aa788cd1
          ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel)this.moonrise$getChunkMap().level).moonrise$getPlayerChunkLoader().setTickDistance(clamped);
          // Paper end - rewrite chunk system
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index c2e31be13d78ef0705e8166e32708795ab2ee105..b514d852327da1b390350c7e40250495c8741d4e 100644
+index a86799a817426fae5a62000a2f852c5238b84c58..3d31979b75cb6aa03f2fd2320dbe4db841db1e78 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -2929,8 +2929,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2927,8 +2927,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      @VisibleForTesting
@@ -271,7 +271,7 @@ index 7ea04a16c01e0973d9ac62c64487ee2ab7146eac..9bb0133051c55bef1c9917b7a5fc95c0
          AsyncPlayerPreLoginEvent asyncEvent = new AsyncPlayerPreLoginEvent(playerName, address, rawAddress, uniqueId, this.transferred, profile, this.connection.hostname, this.paperLoginConnection); // Paper
          server.getPluginManager().callEvent(asyncEvent);
 diff --git a/net/minecraft/world/entity/ai/village/poi/PoiManager.java b/net/minecraft/world/entity/ai/village/poi/PoiManager.java
-index a32aaca629c0bd8546c3ea4154b75d2f77aa7eaa..15df685395ab8925b9044e2691f1b2b43ba1c728 100644
+index 050504198e833fde640459482f3205bc196b0c29..9b8ec08650f8044e22ee01048a46b82034784873 100644
 --- a/net/minecraft/world/entity/ai/village/poi/PoiManager.java
 +++ b/net/minecraft/world/entity/ai/village/poi/PoiManager.java
 @@ -152,7 +152,7 @@ public class PoiManager extends SectionStorage<PoiSection, PoiSection.Packed> im

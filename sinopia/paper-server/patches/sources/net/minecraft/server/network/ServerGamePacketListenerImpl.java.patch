@@ -1417,8 +1417,8 @@
 +        }
 +        command = event.getMessage().substring(1);
 +        // CraftBukkit end
-         ParseResults<CommandSourceStack> parsed = this.parseCommand(command);
-         if (this.server.enforceSecureProfile() && SignableCommand.hasSignableArguments(parsed)) {
+         ParseBox.Result parsed = this.parseCommand(command);
+         if (this.server.enforceSecureProfile() && parsed.signables().requiresSignature()) {
              LOGGER.error(
 @@ -1615,26 +_,55 @@
          Optional<LastSeenMessages> unpackedLastSeen = this.unpackAndApplyLastSeen(packet.lastSeenMessages());
@@ -1448,12 +1448,12 @@
 +        this.cserver.getPluginManager().callEvent(event);
 +        commandString = event.getMessage().substring(1);
 +
-         ParseResults<CommandSourceStack> command = this.parseCommand(packet.command());
+         ParseBox.Result command = this.parseCommand(packet.command());
  
          Map<String, PlayerChatMessage> signedArguments;
          try {
-+            // Paper - Always parse the original command to add to the chat chain
-             signedArguments = this.collectSignedArguments(packet, SignableCommand.of(command), lastSeenMessages);
++            // Paper - consume signatures of the original command even when its event changes it.
+             signedArguments = this.collectSignedArguments(packet, command.signables(), lastSeenMessages);
          } catch (SignedMessageChain.DecodeException e) {
              this.handleMessageDecodeFailure(e);
              return;
@@ -1473,14 +1473,14 @@
 +        // Paper end - Fix cancellation and message changing
 +
          CommandSigningContext signingContext = new CommandSigningContext.SignedArguments(signedArguments);
-         command = Commands.mapSource(command, source -> source.withSigningContext(signingContext, this.chatMessageChain));
--        this.server.getCommands().performCommand(command, packet.command());
-+        this.server.getCommands().performCommand(command, commandString); // CraftBukkit
+         CommandSourceStack executionContext = this.player.createCommandSourceStack().withSigningContext(signingContext, this.chatMessageChain);
+-        Commands.performCommand(executionContext, command, packet.command());
++        Commands.performCommand(executionContext, command, commandString);
      }
  
      private void handleMessageDecodeFailure(final SignedMessageChain.DecodeException e) {
-@@ -1698,14 +_,20 @@
-         return commands.parse(command, this.player.createCommandSourceStack());
+@@ -1697,14 +_,20 @@
+         return this.server.getCommands().parseBox().parse(command, ParseContext.of(this.player));
      }
  
 -    private void tryHandleChat(final String message, final boolean isCommand, final Runnable chatHandler) {
@@ -1504,7 +1504,7 @@
          }
      }
  
-@@ -1717,7 +_,7 @@
+@@ -1716,7 +_,7 @@
                  var10000 = Optional.of(result);
              } catch (LastSeenMessagesValidator.ValidationException e) {
                  LOGGER.error("Failed to validate message acknowledgements from {}", this.player.getPlainTextName(), e);
@@ -1513,7 +1513,7 @@
                  return Optional.empty();
              }
  
-@@ -1735,31 +_,91 @@
+@@ -1734,31 +_,91 @@
          return false;
      }
  
@@ -1615,7 +1615,7 @@
      }
  
      @Override
-@@ -1769,7 +_,7 @@
+@@ -1768,7 +_,7 @@
                  this.lastSeenMessages.applyOffset(packet.offset());
              } catch (LastSeenMessagesValidator.ValidationException e) {
                  LOGGER.error("Failed to validate message acknowledgement offset from {}", this.player.getPlainTextName(), e);
@@ -1624,7 +1624,7 @@
              }
          }
      }
-@@ -1777,7 +_,32 @@
+@@ -1776,7 +_,32 @@
      @Override
      public void handlePunch(final ServerboundPunchPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
@@ -1657,7 +1657,7 @@
          SwingAnimation swingAnimation = this.player.getItemInHand(InteractionHand.MAIN_HAND).getAttackAnimation();
          this.player.swing(InteractionHand.MAIN_HAND, swingAnimation, false);
          this.player.resetAttackStrengthTicker();
-@@ -1787,6 +_,21 @@
+@@ -1786,6 +_,21 @@
      public void handlePlayerCommand(final ServerboundPlayerCommandPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
          if (this.hasClientLoaded()) {
@@ -1679,7 +1679,7 @@
              this.player.resetLastActionTime();
              switch (packet.getAction()) {
                  case START_SPRINTING:
-@@ -1831,6 +_,14 @@
+@@ -1830,6 +_,14 @@
      }
  
      public void sendPlayerChatMessage(final PlayerChatMessage message, final ChatType.Bound chatType) {
@@ -1694,7 +1694,7 @@
          this.send(
              new ClientboundPlayerChatPacket(
                  this.nextChatIndex++,
-@@ -1853,9 +_,11 @@
+@@ -1852,9 +_,11 @@
              }
  
              if (trackedCount > 4096) {
@@ -1707,7 +1707,7 @@
      }
  
      public void sendDisguisedChatMessage(final Component content, final ChatType.Bound chatType) {
-@@ -1866,6 +_,17 @@
+@@ -1865,6 +_,17 @@
          return this.connection.getRemoteAddress();
      }
  
@@ -1725,7 +1725,7 @@
      public void switchToConfig() {
          this.waitingForSwitchToConfig = true;
          this.removePlayerFromWorld();
-@@ -1881,20 +_,27 @@
+@@ -1880,20 +_,27 @@
      @Override
      public void handleAttack(final ServerboundAttackPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
@@ -1755,7 +1755,7 @@
                              LOGGER.warn("Player {} tried to attack an invalid entity", this.player.getPlainTextName());
                          } else if (mainHandItem.isItemEnabled(level.enabledFeatures())) {
                              if (!this.player.cannotAttackWithItem(mainHandItem, 5)) {
-@@ -1904,25 +_,88 @@
+@@ -1903,25 +_,88 @@
                      }
                  }
              }
@@ -1845,7 +1845,7 @@
                          if (this.player.interactOn(target, hand, location) instanceof InteractionResult.Success success) {
                              ItemStack awardedForStack = success.wasItemInteraction() ? usedItemStack : ItemStack.EMPTY;
                              CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY.trigger(this.player, awardedForStack, target);
-@@ -1934,6 +_,12 @@
+@@ -1933,6 +_,12 @@
                      }
                  }
              }
@@ -1858,7 +1858,7 @@
          }
      }
  
-@@ -1946,7 +_,7 @@
+@@ -1945,7 +_,7 @@
                  ServerLevel level = this.player.level();
                  Entity target = level.getEntityOrPart(packet.spectateEntityId().getAsInt());
                  if (target != null && level.getWorldBorder().isWithinBounds(target.blockPosition())) {
@@ -1867,7 +1867,7 @@
                          if (target.isPickable()) {
                              this.player.setCamera(target);
                          }
-@@ -1965,7 +_,7 @@
+@@ -1964,7 +_,7 @@
              case PERFORM_RESPAWN:
                  if (this.player.wonGame) {
                      this.player.wonGame = false;
@@ -1876,7 +1876,7 @@
                      this.resetPosition();
                      this.restartClientLoadTimerAfterRespawn();
                      CriteriaTriggers.CHANGED_DIMENSION.trigger(this.player, Level.END, Level.OVERWORLD);
-@@ -1974,11 +_,11 @@
+@@ -1973,11 +_,11 @@
                          return;
                      }
  
@@ -1890,7 +1890,7 @@
                      }
                  }
                  break;
-@@ -1991,7 +_,7 @@
+@@ -1990,7 +_,7 @@
      }
  
      private void sendGameRuleValues() {
@@ -1899,7 +1899,7 @@
              LOGGER.warn("Player {} tried to request game rule values without required permissions", this.player.getGameProfile().name());
          } else {
              GameRules gameRules = this.player.level().getGameRules();
-@@ -2007,16 +_,27 @@
+@@ -2006,16 +_,27 @@
  
      @Override
      public void handleContainerClose(final ServerboundContainerClosePacket packet) {
@@ -1929,7 +1929,7 @@
                  this.player.containerMenu.sendAllDataToRemote();
              } else if (!this.player.containerMenu.stillValid(this.player)) {
                  LOGGER.debug("Player {} interacted with invalid menu {}", this.player, this.player.containerMenu);
-@@ -2032,7 +_,298 @@
+@@ -2031,7 +_,298 @@
                  } else {
                      boolean fullResyncNeeded = packet.stateId() != this.player.containerMenu.getStateId();
                      this.player.containerMenu.suppressRemoteUpdates();
@@ -2229,7 +2229,7 @@
  
                      for (Entry<HashedStack> e : Int2ObjectMaps.fastIterable(packet.changedSlots())) {
                          this.player.containerMenu.setRemoteSlotUnsafe(e.getIntKey(), e.getValue());
-@@ -2045,6 +_,8 @@
+@@ -2044,6 +_,8 @@
                      } else {
                          this.player.containerMenu.broadcastChanges();
                      }
@@ -2238,7 +2238,7 @@
                  }
              }
          }
-@@ -2052,6 +_,14 @@
+@@ -2051,6 +_,14 @@
  
      @Override
      public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
@@ -2253,7 +2253,7 @@
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
          this.player.resetLastActionTime();
          if (!this.player.isSpectator() && this.player.containerMenu.containerId == packet.containerId()) {
-@@ -2068,9 +_,44 @@
+@@ -2067,9 +_,44 @@
                                  return;
                              }
  
@@ -2299,7 +2299,7 @@
                              if (postPlaceAction == RecipeBookMenu.PostPlaceAction.PLACE_GHOST_RECIPE) {
                                  this.send(new ClientboundPlaceGhostRecipePacket(this.player.containerMenu.containerId, displayInfo.display().display()));
                              }
-@@ -2084,6 +_,7 @@
+@@ -2083,6 +_,7 @@
      @Override
      public void handleContainerButtonClick(final ServerboundContainerButtonClickPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
@@ -2307,7 +2307,7 @@
          this.player.resetLastActionTime();
          if (this.player.containerMenu.containerId == packet.containerId() && !this.player.isSpectator()) {
              if (!this.player.containerMenu.stillValid(this.player)) {
-@@ -2093,6 +_,7 @@
+@@ -2092,6 +_,7 @@
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -2315,7 +2315,7 @@
              }
          }
      }
-@@ -2109,10 +_,48 @@
+@@ -2108,10 +_,48 @@
  
              boolean validSlot = packet.slotNum() >= 1 && packet.slotNum() <= 45;
              boolean validData = itemStack.isEmpty() || itemStack.getCount() <= itemStack.getMaxStackSize();
@@ -2364,7 +2364,7 @@
              } else if (drop && validData) {
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
-@@ -2126,15 +_,34 @@
+@@ -2125,15 +_,34 @@
  
      @Override
      public void handleSignUpdate(final ServerboundSignUpdatePacket packet) {
@@ -2400,7 +2400,7 @@
              if (!(level.getBlockEntity(pos) instanceof SignBlockEntity sign)) {
                  return;
              }
-@@ -2146,14 +_,32 @@
+@@ -2145,14 +_,32 @@
      @Override
      public void handlePlayerAbilities(final ServerboundPlayerAbilitiesPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
@@ -2434,7 +2434,7 @@
          if (this.player.isModelPartShown(PlayerModelPart.HAT) != wasHatShown) {
              this.server.getPlayerList().broadcastAll(new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_HAT, this.player));
          }
-@@ -2169,21 +_,21 @@
+@@ -2168,21 +_,21 @@
                  packet.difficulty().getDisplayName()
              );
          } else {
@@ -2459,7 +2459,7 @@
          }
      }
  
-@@ -2203,7 +_,7 @@
+@@ -2202,7 +_,7 @@
          ProfilePublicKey.Data newProfileKey = newChatSession.profilePublicKey();
          if (!Objects.equals(oldProfileKey, newProfileKey)) {
              if (oldProfileKey != null && newProfileKey.expiresAt().isBefore(oldProfileKey.expiresAt())) {
@@ -2468,7 +2468,7 @@
              } else {
                  try {
                      SignatureValidator profileKeySignatureValidator = this.server.services().profileKeySignatureValidator();
-@@ -2214,8 +_,8 @@
+@@ -2213,8 +_,8 @@
  
                      this.resetPlayerChatState(newChatSession.validate(this.player.getGameProfile(), profileKeySignatureValidator));
                  } catch (ProfilePublicKey.ValidationException e) {
@@ -2479,7 +2479,7 @@
                  }
              }
          }
-@@ -2227,11 +_,13 @@
+@@ -2226,11 +_,13 @@
              throw new IllegalStateException("Client acknowledged config, but none was requested");
          }
  
@@ -2494,7 +2494,7 @@
      }
  
      @Override
-@@ -2248,16 +_,19 @@
+@@ -2247,16 +_,19 @@
  
      private void resetPlayerChatState(final RemoteChatSession chatSession) {
          this.chatSession = chatSession;
@@ -2515,7 +2515,7 @@
                  }
              );
      }
-@@ -2271,6 +_,7 @@
+@@ -2270,6 +_,7 @@
      @Override
      public void handleClientTickEnd(final ServerboundClientTickEndPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
@@ -2523,7 +2523,7 @@
          if (!this.receivedMovementThisTick) {
              this.player.setKnownMovement(Vec3.ZERO);
          }
-@@ -2308,12 +_,23 @@
+@@ -2307,12 +_,23 @@
      }
  
      public void tickClientLoadTimeout() {
@@ -2549,7 +2549,7 @@
          this.clientLoadedTimeoutTimer = 0;
      }
  
-@@ -2325,4 +_,80 @@
+@@ -2324,4 +_,80 @@
          this.waitingForRespawn = false;
          this.clientLoadedTimeoutTimer = 60;
      }

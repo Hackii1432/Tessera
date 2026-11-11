@@ -95,10 +95,10 @@ index f75334594546453fea544c89447d5a1d42827301..f76c12421bcc883dfb72ae2a45b363a7
          }
          // Folia end - region threading
 diff --git a/net/minecraft/server/commands/LootContextSources.java b/net/minecraft/server/commands/LootContextSources.java
-index e71746072144d4c8b68fdbc990a72d3c49974425..927e89bf4d13d81b21f043f74b1a7a7dacbc6e0e 100644
+index 3d0f1de55f89008e9d8ca3804fbbdeb3b17ca000..0ec0976b99b5f563d517e58c85231d24377b27f6 100644
 --- a/net/minecraft/server/commands/LootContextSources.java
 +++ b/net/minecraft/server/commands/LootContextSources.java
-@@ -20,6 +20,18 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+@@ -21,6 +21,18 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
  import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
  
  public class LootContextSources {
@@ -117,9 +117,9 @@ index e71746072144d4c8b68fdbc990a72d3c49974425..927e89bf4d13d81b21f043f74b1a7a7d
      private static ArgumentBuilder<CommandSourceStack, ?> decorate(
          final ArgumentBuilder<CommandSourceStack, ?> node,
          final LootContextSources.NodeVisitor nodeVisitor,
-@@ -38,7 +50,9 @@ public class LootContextSources {
-                             Commands.argument("computePos", BlockPosArgument.blockPos()),
+@@ -48,7 +60,9 @@ public class LootContextSources {
                              factory,
+                             LootContextParamSets.COMMAND_COMPUTE_POSITION,
                              (context, params) -> {
 -                                BlockPos pos = BlockPosArgument.getLoadedBlockPos(context, "computePos");
 +                                BlockPos pos = BlockPosArgument.getBlockPos(context, "computePos"); // Folia - check ownership before loading or reading
@@ -128,15 +128,15 @@ index e71746072144d4c8b68fdbc990a72d3c49974425..927e89bf4d13d81b21f043f74b1a7a7d
                                  CommandSourceStack source = context.getSource();
                                  ServerLevel level = source.getLevel();
                                  BlockState blockState = level.getBlockState(pos);
-@@ -52,6 +66,7 @@ public class LootContextSources {
-             )
-             .then(Commands.literal("entity").then(decorate(Commands.argument("computeTarget", EntityArgument.entity()), factory, (context, params) -> {
-                 Entity target = EntityArgument.getEntity(context, "computeTarget");
-+                checkRegion(context.getSource().getLevel(), context.getSource().getPosition(), target); // Folia
-                 return params.withParameter(LootContextParams.TARGET_ENTITY, target).create(LootContextParamSets.COMMAND_COMPUTE_ENTITY);
-             })));
-     }
-@@ -63,6 +78,7 @@ public class LootContextSources {
+@@ -69,6 +83,7 @@ public class LootContextSources {
+                             LootContextParamSets.COMMAND_COMPUTE_ENTITY,
+                             (context, params) -> {
+                                 Entity target = EntityArgument.getEntity(context, "computeTarget");
++                                checkRegion(context.getSource().getLevel(), context.getSource().getPosition(), target); // Folia
+                                 return params.withParameter(LootContextParams.TARGET_ENTITY, target).create(LootContextParamSets.COMMAND_COMPUTE_ENTITY);
+                             }
+                         )
+@@ -83,6 +98,7 @@ public class LootContextSources {
          default LootParams createParams(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
              CommandSourceStack source = context.getSource();
              ServerLevel level = source.getLevel();
@@ -158,7 +158,7 @@ index a2089933f8f9248d711086f86074368e91f77eef..11557c439e0d705a6cd8232dc3d2034a
                  throw new UnsupportedOperationException();
              }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index e83ef671c1623a1e91297796918fc6068c254086..0373bb9a272b33fec1b8f654d6c917897de77f48 100644
+index 0da618e21e8ff579f76fc9ae4396394f1460df5d..0e4acfc58ac79db7d41e32d540add88852a7634d 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -1042,7 +1042,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -204,7 +204,7 @@ index 60adf82ee5b5a71d7d54fe51728dba052eba1e82..523eb36c8b587923e5ef22e371cc71cc
  
      private ClockNetworkState packNetworkState(
 diff --git a/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java b/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java
-index 736fd9e0cc1e6a952f1a09b85d0ae55b3675d1c7..fe20b9271d43a76a9b2bec85af51b2566ee6a9ab 100644
+index 9ffa6b67baca60505032ddeb7687ebddef8e1000..8cf33636235615adb2b8d527c9cc326cf665f35a 100644
 --- a/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/TheEndGatewayBlockEntity.java
 @@ -150,7 +150,7 @@ public class TheEndGatewayBlockEntity extends TheEndPortalBlockEntity {

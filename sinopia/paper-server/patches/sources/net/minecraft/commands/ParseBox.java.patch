@@ -1,0 +1,33 @@
+--- a/net/minecraft/commands/ParseBox.java
++++ b/net/minecraft/commands/ParseBox.java
+@@ -21,8 +_,30 @@
+ public class ParseBox extends CommandBox<ParseContext> {
+     private static final Logger LOGGER = LogUtils.getLogger();
+ 
++    private boolean paperTree;
++
+     private ParseBox(final CommandDispatcher<ParseContext> dispatcher) {
+         super(dispatcher);
++    }
++
++    @SuppressWarnings({"rawtypes", "unchecked"})
++    public static ParseBox fromPaperTree(final CommandDispatcher<CommandSourceStack> dispatcher) {
++        ParseBox box = new ParseBox((CommandDispatcher) dispatcher);
++        box.paperTree = true;
++        return box;
++    }
++
++    @Override
++    @SuppressWarnings({"rawtypes", "unchecked"})
++    protected ParseResults<ParseContext> parseWithContext(final StringReader reader, final ParseContext context) {
++        if (!this.paperTree) return super.parseWithContext(reader, context);
++        CommandSourceStack source = PaperParseContext.executionSource(context);
++        return runWithParseContext(() -> ((CommandDispatcher) this.dispatcher).parse(reader, source), context);
++    }
++
++    @Override
++    protected ParseResults<ParseContext> parseWithContext(final String command, final ParseContext context) {
++        return this.parseWithContext(new StringReader(command), context);
+     }
+ 
+     public static ParseBox fromFullTree(final CommandDispatcher<CommandSourceStack> dispatcher) {

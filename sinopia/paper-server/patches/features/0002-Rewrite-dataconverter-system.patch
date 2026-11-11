@@ -33172,7 +33172,7 @@ index 01e40177945445a2001e061d3ed4463e99dd8b59..e84c136cd7950a16e71812aa2a0580ba
          return structureTemplate.save(new CompoundTag());
      }
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 2bb5c1cf2c6dd45f9a2c63a2e866ba63de562c7b..e2c46708387d0baeb6abf74fd4c2ea84816dd945 100644
+index 9d86fbe61c7f21cc541b2e241dde980009c9abdc..042b92dda61b6804343df817f0090575ee3b75ff 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -294,6 +294,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -33184,10 +33184,10 @@ index 2bb5c1cf2c6dd45f9a2c63a2e866ba63de562c7b..e2c46708387d0baeb6abf74fd4c2ea84
          Thread thread = new ca.spottedleaf.moonrise.common.util.TickThread(() -> serverReference.get().runServer(), "Server thread");
          thread.setUncaughtExceptionHandler((t, e) -> LOGGER.error("Uncaught exception in server thread", e));
 diff --git a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-index bfa085bc30a28d25eddf66364929cb0f5143e24f..ada9f949ac5ce7ed5804a147bdbab7ac02139b70 100644
+index 9041790f6f5e867d5d9bb66387dda87ba098632b..3b7295244e4e6fa590a03acc421a774e768f1b41 100644
 --- a/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
 +++ b/net/minecraft/world/level/chunk/storage/SerializableChunkData.java
-@@ -804,7 +804,7 @@ public record SerializableChunkData(
+@@ -809,7 +809,7 @@ public record SerializableChunkData(
                          SimpleRegionStorage.injectDatafixingContext(
                              chunkTag, ChunkMap.getChunkDataFixContextTag(scanner.dimension(), scanner.typeNameForDataFixer(), scanner.levelStem()) // Paper - pass level stem
                          );

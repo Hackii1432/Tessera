@@ -65,7 +65,7 @@ for(const mode of ['legacy', 'login-options', 'explicit-options']) {
             }
             const id=readVi(packet);
             if(probe) {
-              if(++received===2)send(0,string(JSON.stringify({version:{protocol:1073742169}})));
+              if(++received===2)send(0,string(JSON.stringify({version:{protocol:1073742170}})));
               continue;
             }
             if(++received===1)continue; // handshake

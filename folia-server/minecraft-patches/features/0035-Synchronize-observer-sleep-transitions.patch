@@ -5,7 +5,7 @@ Subject: [PATCH] Synchronize observer sleep transitions
 
 
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index 6f9b6cf5b2b1232d80d43491c67aeacf83d11522..4ba9d719aba8a580c576bc4517fb9f160eecae14 100644
+index f18a18b5b28c63a6437a3843db7473b5f5e40403..ec8e786d56e59b2f1d7c5cced67159d8c08ad9b8 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
 @@ -76,6 +76,7 @@ public class ServerEntity {
@@ -64,7 +64,7 @@ index 6f9b6cf5b2b1232d80d43491c67aeacf83d11522..4ba9d719aba8a580c576bc4517fb9f16
                      if (packet.hasPosition()) {
                          this.positionCodec.setBase(currentPosition);
                      }
-@@ -236,6 +253,7 @@ public class ServerEntity {
+@@ -240,6 +257,7 @@ public class ServerEntity {
  
              this.entity.needsSync = false;
              this.forceStateResync = false; // Paper - fix desync when a player is added to the tracker
@@ -72,7 +72,7 @@ index 6f9b6cf5b2b1232d80d43491c67aeacf83d11522..4ba9d719aba8a580c576bc4517fb9f16
          }
  
          this.tickCount++;
-@@ -436,11 +454,35 @@ public class ServerEntity {
+@@ -440,11 +458,35 @@ public class ServerEntity {
      }
  
      private void sendDirtyEntityData() {

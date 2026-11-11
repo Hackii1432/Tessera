@@ -1,0 +1,11 @@
+--- a/net/minecraft/commands/suggestions/CustomSuggestion.java
++++ b/net/minecraft/commands/suggestions/CustomSuggestion.java
+@@ -20,7 +_,7 @@
+         if (original instanceof CustomSuggestion.BrigadierWrapper<?> wrapper) {
+             return wrapper;
+         } else {
+-            throw new UnsupportedOperationException("Invalid suggestion type: " + original);
++            return new CustomSuggestion.BrigadierWrapper<>(AskServer.INSTANCE); // Paper - plugin providers are completed on the server
+         }
+     }
+ 

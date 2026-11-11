@@ -1,0 +1,20 @@
+--- a/net/minecraft/commands/arguments/SerializableArgument.java
++++ b/net/minecraft/commands/arguments/SerializableArgument.java
+@@ -37,7 +_,7 @@
+         if (original instanceof SerializableArgument.BrigadierWrapper<T> wrapper) {
+             return wrapper;
+         } else {
+-            throw new UnsupportedOperationException("Invalid argument type: " + original);
++            return io.papermc.paper.command.brigadier.argument.PaperArgumentTypes.serializable(original);
+         }
+     }
+ 
+@@ -105,7 +_,7 @@
+         @Override
+         public <S> T parse(final StringReader reader, final S source) throws CommandSyntaxException {
+             if (source instanceof ParseContext parseContext) {
+-                return this.argument.parse(reader, parseContext);
++                return this.argument.parse(reader, CommandBox.parseContextOr(parseContext));
+             } else {
+                 throw new UnsupportedOperationException("Invalid context: " + source);
+             }

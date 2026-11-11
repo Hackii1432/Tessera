@@ -1,0 +1,10 @@
+++++ REJECTED HUNK: 1
+@@ -40,6 +40,7 @@
+     @Override
+     public CompletableFuture<?> load(final RegistryOps.RegistryInfoLookup context, final Executor executor) {
+         FileToIdConverter lister = FileToIdConverter.registry(this.registryKey());
++        final io.papermc.paper.registry.data.util.Conversions conversions = new io.papermc.paper.registry.data.util.Conversions(context); // Paper - create conversions
+         return CompletableFuture.<Map<Identifier, Resource>>supplyAsync(() -> lister.listMatchingResources(this.resourceManager), executor)
+             .thenCompose(
+                 registryResources -> {
+++++ END HUNK

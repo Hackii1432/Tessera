@@ -1,0 +1,30 @@
+++++ REJECTED HUNK: 4
+@@ -155,15 +159,23 @@
+             this.get("initial-enabled-packs", String.join(",", WorldDataConfiguration.DEFAULT.dataPacks().getEnabled())),
+             this.get("initial-disabled-packs", String.join(",", WorldDataConfiguration.DEFAULT.dataPacks().getDisabled()))
+         );
++        // Paper start - Configurable rcon ip
++        final String rconIp = this.getStringRaw("rcon.ip");
++        this.rconIp = rconIp == null ? this.serverIp : rconIp;
++        // Paper end - Configurable rcon ip
+     }
+ 
+-    public static DedicatedServerProperties fromFile(final Path file) {
+-        return new DedicatedServerProperties(loadFromFile(file));
++    // CraftBukkit start
++    public static DedicatedServerProperties fromFile(final Path file, final joptsimple.OptionSet options) {
++        return new DedicatedServerProperties(loadFromFile(file), options);
++        // CraftBukkit end
+     }
+ 
+     @Override
+-    protected DedicatedServerProperties reload(final RegistryAccess registryAccess, final Properties properties) {
+-        return new DedicatedServerProperties(properties);
++    // CraftBukkit start
++    public DedicatedServerProperties reload(final RegistryAccess registryAccess, final Properties properties, final joptsimple.OptionSet options) {
++        return new DedicatedServerProperties(properties, options);
++        // CraftBukkit end
+     }
+ 
+     private static @Nullable Component parseResourcePackPrompt(final String prompt) {
+++++ END HUNK

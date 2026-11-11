@@ -1,0 +1,161 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 11 Nov 2026 14:38:38 +0100
+Subject: [PATCH] Adapt Paper runtime bridges to Snapshot 8 contracts
+
+
+diff --git a/net/minecraft/commands/CommandBox.java b/net/minecraft/commands/CommandBox.java
+index 65350eefc1e99fb8f8cab2115ffec52694540787..a54ac9c99194b599c27408eb85501909c1740a6b 100644
+--- a/net/minecraft/commands/CommandBox.java
++++ b/net/minecraft/commands/CommandBox.java
+@@ -39,7 +39,7 @@ public class CommandBox<C extends ParseContext> {
+         } else {
+             Predicate<? extends PermissionSetSupplier> requirement = node.getRequirement();
+             if (requirement instanceof PermissionProviderCheck<?> check) {
+-                return check.test(context);
++                return check.<PermissionSetSupplier>cast().test(context);
+             } else {
+                 throw new UnsupportedOperationException("Unsupported predicate: " + requirement + ", use PermissionProviderCheck instead");
+             }
+diff --git a/net/minecraft/commands/CommandSourceStack.java b/net/minecraft/commands/CommandSourceStack.java
+index 18534bf8dbd02c69cca556f19d5ca00f7b890f33..4a7f6e7e8b9d10f6c8db579806335b787eb391c1 100644
+--- a/net/minecraft/commands/CommandSourceStack.java
++++ b/net/minecraft/commands/CommandSourceStack.java
+@@ -642,7 +642,7 @@ public class CommandSourceStack implements ExecutionCommandSource<CommandSourceS
+     }
+ 
+     public HolderLookup.Provider holderLookups() {
+-        return this.server.reloadableRegistries().lookup();
++        return this.server.reloadableRegistries().lookup().filterFeatures(this.enabledFeatures());
+     }
+ 
+     public FeatureFlagSet enabledFeatures() {
+diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
+index 657ee6e004ed5460323c27ffac5148a18c3e5ca6..17142e963c814245d72e1d70f2e946f4433e59e5 100644
+--- a/net/minecraft/commands/Commands.java
++++ b/net/minecraft/commands/Commands.java
+@@ -181,20 +181,14 @@ public class Commands {
+         private final CommandSourceStack noPermissionSource = Commands.createCompilationContext(PermissionSet.NO_PERMISSIONS);
+ 
+         @Override
+-        public @Nullable Identifier suggestionId(final ArgumentCommandNode<CommandSourceStack, ?> node) {
+-            SuggestionProvider<CommandSourceStack> suggestionProvider = node.getCustomSuggestions();
+-            return suggestionProvider != null ? SuggestionProviders.getName(suggestionProvider) : null;
+-        }
+-
+-        @Override
+-        public boolean isExecutable(final CommandNode<CommandSourceStack> node) {
++        public boolean isExecutable(final CommandNode<? extends CommandSourceStack> node) {
+             return node.getCommand() != null;
+         }
+ 
+         @Override
+-        public boolean isRestricted(final CommandNode<CommandSourceStack> node) {
++        public boolean isRestricted(final CommandNode<? extends CommandSourceStack> node) {
+             if (node.getRequirement() instanceof RestrictedMarker marker) return marker.restricted(); // Paper - restricted api
+-            Predicate<CommandSourceStack> requirement = node.getRequirement();
++            Predicate<CommandSourceStack> requirement = (Predicate<CommandSourceStack>) (Predicate<?>) node.getRequirement();
+             return !requirement.test(this.noPermissionSource);
+         }
+     };
+@@ -696,6 +690,13 @@ public class Commands {
+         return new PermissionProviderCheck<>(permission);
+     }
+ 
++    public static CommandSourceStack createCompilationContext(final PermissionSet permissions) {
++        return new CommandSourceStack(CommandSource.NULL, Vec3.ZERO, Vec2.ZERO, null, permissions, CommonComponents.EMPTY, null);
++    }
++
++    public static final PermissionCheck LEVEL_ADMINS = new PermissionCheck.Require(Permissions.COMMANDS_ADMIN);
++    public static final PermissionCheck LEVEL_OWNERS = new PermissionCheck.Require(Permissions.COMMANDS_OWNER);
++
+     public enum CommandSelection {
+         ALL(true, true),
+         DEDICATED(false, true),
+diff --git a/net/minecraft/core/registries/BuiltInRegistries.java b/net/minecraft/core/registries/BuiltInRegistries.java
+index 23fe304fcb46cecb8c1c8894cafe409746b7efc6..b0270591291e5f5b5267dbfeb8a9a137eb1005b0 100644
+--- a/net/minecraft/core/registries/BuiltInRegistries.java
++++ b/net/minecraft/core/registries/BuiltInRegistries.java
+@@ -428,7 +428,7 @@ public class BuiltInRegistries {
+     public static final Registry<? extends Registry<?>> REGISTRY = BUILDER.build();
+     // Paper start - add built-in registry conversions
+     public static final io.papermc.paper.registry.data.util.Conversions STATIC_ACCESS_CONVERSIONS = new io.papermc.paper.registry.data.util.Conversions(
+-        new net.minecraft.resources.RegistryOps.HolderLookupAdapter(net.minecraft.server.RegistryLayer.STATIC_ACCESS)
++        net.minecraft.server.RegistryLayer.STATIC_ACCESS
+     );
+     // Paper end - add built-in registry conversions
+ 
+diff --git a/net/minecraft/network/chat/ComponentSerialization.java b/net/minecraft/network/chat/ComponentSerialization.java
+index f8e637abc12ffb4814276514f0c9a36c0993c547..0d3c1ec5cb15447444fc91e79f1f457aa91ca71f 100644
+--- a/net/minecraft/network/chat/ComponentSerialization.java
++++ b/net/minecraft/network/chat/ComponentSerialization.java
+@@ -46,13 +46,13 @@ public class ComponentSerialization {
+             @Override
+             public Component decode(RegistryFriendlyByteBuf registryFriendlyByteBuf) {
+                 net.minecraft.nbt.Tag tag = this.streamCodec.decode(registryFriendlyByteBuf);
+-                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
++                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registries().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+                 return CODEC.parse(registryOps, tag).getOrThrow(error -> new io.netty.handler.codec.DecoderException("Failed to decode: " + error + " " + tag));
+             }
+ 
+             @Override
+             public void encode(RegistryFriendlyByteBuf registryFriendlyByteBuf, Component object) {
+-                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
++                RegistryOps<net.minecraft.nbt.Tag> registryOps = registryFriendlyByteBuf.registries().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+                 net.minecraft.nbt.Tag tag = (DONT_RENDER_TRANSLATABLES.get() ? CODEC : ComponentSerialization.localizedCodec(registryFriendlyByteBuf.adventure$locale))
+                     .encodeStart(registryOps, object).getOrThrow(error -> new io.netty.handler.codec.EncoderException("Failed to encode: " + error + " " + object));
+                 this.streamCodec.encode(registryFriendlyByteBuf, tag);
+diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
+index 2185334be3a30443c8f889f8c0a75d6c2006e55b..61d9ef8c8a803b1b5ec7cb9e4316a8c41f46acc0 100644
+--- a/net/minecraft/server/Main.java
++++ b/net/minecraft/server/Main.java
+@@ -419,7 +419,7 @@ public class Main {
+         return new WorldLoader.InitConfig(packConfig, Commands.CommandSelection.DEDICATED, properties.functionPermissions);
+     }
+ 
+-    private static void forceUpgrade(
++    public static void forceUpgrade(
+         final LevelStorageSource.LevelStorageAccess storageSource,
+         final DataFixer fixerUpper,
+         final boolean eraseCache,
+diff --git a/net/minecraft/server/commands/ScheduleCommand.java b/net/minecraft/server/commands/ScheduleCommand.java
+index 852c23a70041a595baf2be486ece79413dc23e9e..08069e115ea20d34e6ef48e73b0cd4d658f08090 100644
+--- a/net/minecraft/server/commands/ScheduleCommand.java
++++ b/net/minecraft/server/commands/ScheduleCommand.java
+@@ -34,7 +34,7 @@ public class ScheduleCommand {
+     );
+     private static final SimpleCommandExceptionType ERROR_MACRO = new SimpleCommandExceptionType(Component.translatableEscape("commands.schedule.macro"));
+     private static final SuggestionProvider<CommandSourceStack> SUGGEST_SCHEDULE = SuggestionProviders.serverOnly(
+-        (server, context, builder) -> SuggestionContext.suggestResource(java.util.Objects.requireNonNull(context.getSource().level()).scheduledEvents.getEventsIds().stream().map(Identifier::parse), builder)
++        (server, context, builder) -> SuggestionContext.suggestResource(((net.minecraft.server.level.ServerLevel) java.util.Objects.requireNonNull(context.getSource().level())).scheduledEvents.getEventsIds().stream().map(Identifier::parse), builder)
+     );
+ 
+     public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
+diff --git a/net/minecraft/server/commands/TimeCommand.java b/net/minecraft/server/commands/TimeCommand.java
+index 8839ace3dbb9fe409aca91223ec228b098c308d9..fe500f2ce919d009eff5d802cbf4e6ab96f65d28 100644
+--- a/net/minecraft/server/commands/TimeCommand.java
++++ b/net/minecraft/server/commands/TimeCommand.java
+@@ -132,7 +132,7 @@ public class TimeCommand {
+     private static SuggestionProvider<CommandSourceStack> suggestTimeMarker(final TimeCommand.ClockGetter clockGetter) {
+         return SuggestionProviders.serverOnly((server, context, builder) -> {
+             Holder<WorldClock> clock = clockGetter.getClockForSuggestions(context);
+-            return SuggestionContext.suggestResource(java.util.Objects.requireNonNull(context.getSource().level()).clockManager().commandTimeMarkersForClock(clock).map(ResourceKey::identifier), builder);
++            return SuggestionContext.suggestResource(((net.minecraft.server.level.ServerLevel) java.util.Objects.requireNonNull(context.getSource().level())).clockManager().commandTimeMarkersForClock(clock).map(ResourceKey::identifier), builder);
+         });
+     }
+ 
+diff --git a/net/minecraft/world/level/ServerExplosion.java b/net/minecraft/world/level/ServerExplosion.java
+index 498b75e061fc16b6186ff2fd5ec1008622e82be4..07287e62e71ada1cea92b26e514d3b0bce214379 100644
+--- a/net/minecraft/world/level/ServerExplosion.java
++++ b/net/minecraft/world/level/ServerExplosion.java
+@@ -35,6 +35,10 @@ import net.minecraft.world.phys.HitResult;
+ import net.minecraft.world.phys.Vec3;
+ import org.jspecify.annotations.Nullable;
+ 
++import java.util.Map;
++import java.util.HashMap;
++import net.minecraft.world.entity.player.Player;
++
+ public class ServerExplosion implements Explosion {
+     private static final ExplosionDamageCalculator EXPLOSION_DAMAGE_CALCULATOR = new ExplosionDamageCalculator();
+     private static final int MAX_DROPS_PER_COMBINED_STACK = 16;

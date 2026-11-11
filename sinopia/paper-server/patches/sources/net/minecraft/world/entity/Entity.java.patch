@@ -641,7 +641,7 @@
                  double xa = entity.getX() - this.getX();
                  double za = entity.getZ() - this.getZ();
                  double dd = Mth.absMax(xa, za);
-@@ -1961,8 +_,24 @@
+@@ -1957,8 +_,24 @@
      }
  
      public void push(final double xa, final double ya, final double za) {
@@ -667,7 +667,7 @@
              this.needsSync = true;
          }
      }
-@@ -2077,8 +_,20 @@
+@@ -2073,8 +_,20 @@
      }
  
      public boolean isPushable() {
@@ -688,7 +688,7 @@
  
      public void awardKillScore(final Entity victim, final DamageSource killingBlow) {
          if (victim instanceof ServerPlayer serverPlayer) {
-@@ -2105,17 +_,25 @@
+@@ -2101,17 +_,25 @@
      }
  
      public boolean saveAsPassenger(final ValueOutput output) {
@@ -718,7 +718,7 @@
          return true;
      }
  
-@@ -2124,14 +_,34 @@
+@@ -2120,14 +_,34 @@
      }
  
      public void saveWithoutId(final ValueOutput output) {
@@ -753,7 +753,7 @@
              output.store("Rotation", Vec2.CODEC, new Vec2(this.getYRot(), this.getXRot()));
              output.putDouble("fall_distance", this.fallDistance);
              output.putShort("Fire", (short)this.remainingFireTicks);
-@@ -2143,7 +_,29 @@
+@@ -2139,7 +_,29 @@
                  output.putInt("invulnerable_time", this.invulnerableTime);
              }
  
@@ -783,7 +783,7 @@
              output.storeNullable("CustomName", ComponentSerialization.CODEC, this.getCustomName());
              if (this.isCustomNameVisible()) {
                  output.putBoolean("CustomNameVisible", this.isCustomNameVisible());
-@@ -2166,9 +_,14 @@
+@@ -2162,9 +_,14 @@
                  output.putInt("TicksFrozen", this.getTicksFrozen());
              }
  
@@ -801,7 +801,7 @@
  
              if (!this.tags.isEmpty()) {
                  output.store("Tags", TAG_LIST_CODEC, List.copyOf(this.tags));
-@@ -2178,13 +_,13 @@
+@@ -2174,13 +_,13 @@
                  output.store("data", CustomData.CODEC, this.customData);
              }
  
@@ -817,7 +817,7 @@
                          passengersList.discardLast();
                      }
                  }
-@@ -2193,6 +_,33 @@
+@@ -2189,6 +_,33 @@
                      output.discard("Passengers");
                  }
              }
@@ -851,7 +851,7 @@
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Saving entity NBT");
              CrashReportCategory category = report.addCategory("Entity being saved");
-@@ -2241,7 +_,20 @@
+@@ -2237,7 +_,20 @@
                  this.setNoGravity(input.getBooleanOr("NoGravity", false));
                  this.setGlowingTag(input.getBooleanOr("Glowing", false));
                  this.setTicksFrozen(input.getIntOr("TicksFrozen", 0));
@@ -873,7 +873,7 @@
                  this.customData = input.read("data", CustomData.CODEC).orElse(CustomData.EMPTY);
                  this.tags.clear();
                  input.read("Tags", TAG_LIST_CODEC).ifPresent(this.tags::addAll);
-@@ -2260,6 +_,54 @@
+@@ -2256,6 +_,54 @@
              } else {
                  throw new IllegalStateException("Entity has invalid rotation");
              }
@@ -928,7 +928,7 @@
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
-@@ -2276,7 +_,13 @@
+@@ -2272,7 +_,13 @@
      }
  
      public final @Nullable String getEncodeId() {
@@ -943,7 +943,7 @@
              return null;
          }
  
-@@ -2286,6 +_,12 @@
+@@ -2282,6 +_,12 @@
  
      protected abstract void readAdditionalSaveData(ValueInput input);
  
@@ -956,7 +956,7 @@
      protected abstract void addAdditionalSaveData(ValueOutput output);
  
      public @Nullable ItemEntity spawnAtLocation(final ServerLevel level, final ItemLike resource) {
-@@ -2297,14 +_,59 @@
+@@ -2293,14 +_,59 @@
      }
  
      public @Nullable ItemEntity spawnAtLocation(final ServerLevel level, final ItemStack itemStack, final Vec3 offset) {
@@ -1024,7 +1024,7 @@
      }
  
      public @Nullable ItemEntity spawnAtLocation(final ServerLevel level, final ItemStack itemStack, final float offset) {
-@@ -2346,6 +_,15 @@
+@@ -2342,6 +_,15 @@
  
                  for (Leashable mob : mobsToLeash) {
                      if (mob.canHaveALeashAttachedTo(this)) {
@@ -1040,7 +1040,7 @@
                          mob.setLeashedTo(this, true);
                          anyLeashed = true;
                      }
-@@ -2360,7 +_,7 @@
+@@ -2356,7 +_,7 @@
          }
  
          ItemStack heldItem = player.getItemInHand(hand);
@@ -1049,7 +1049,7 @@
              heldItem.hurtAndBreak(1, player, hand);
              return InteractionResult.SUCCESS;
          } else if (this instanceof Mob target
-@@ -2373,11 +_,13 @@
+@@ -2369,11 +_,13 @@
              if (this.isAlive() && this instanceof Leashable leashable) {
                  if (leashable.getLeashHolder() == player) {
                      if (!this.level().isClientSide()) {
@@ -1067,7 +1067,7 @@
  
                          this.gameEvent(GameEvent.ENTITY_INTERACT, player);
                          this.playSound(SoundEvents.LEAD_UNTIED);
-@@ -2394,9 +_,22 @@
+@@ -2390,9 +_,22 @@
  
                      if (leashable.canHaveALeashAttachedTo(player)) {
                          if (leashable.isLeashed()) {
@@ -1091,7 +1091,7 @@
                          leashable.setLeashedTo(player, true);
                          this.playSound(SoundEvents.LEAD_TIED);
                          itemStack.shrink(1);
-@@ -2410,7 +_,13 @@
+@@ -2406,7 +_,13 @@
      }
  
      public boolean shearOffAllLeashConnections(final @Nullable Player player) {
@@ -1106,7 +1106,7 @@
          if (dropped && this.level() instanceof ServerLevel serverLevel) {
              serverLevel.playSound(
                  null, this.blockPosition(), SoundEvents.SHEARS_SNIP, player != null ? player.getSoundSource() : this.getSoundSource(), 1.0F, 1.0F
-@@ -2421,15 +_,39 @@
+@@ -2417,15 +_,39 @@
      }
  
      public boolean dropAllLeashConnections(final @Nullable Player player) {
@@ -1150,7 +1150,7 @@
          }
  
          if (dropped) {
-@@ -2497,7 +_,7 @@
+@@ -2493,7 +_,7 @@
      }
  
      public boolean startRiding(final Entity entityToRide, final boolean force, final boolean sendEventAndTriggers) {
@@ -1159,7 +1159,7 @@
              return false;
          }
  
-@@ -2505,7 +_,7 @@
+@@ -2501,7 +_,7 @@
              return false;
          }
  
@@ -1168,7 +1168,7 @@
              return false;
          }
  
-@@ -2516,6 +_,27 @@
+@@ -2512,6 +_,27 @@
          }
  
          if (force || this.canRide(entityToRide) && entityToRide.canAddPassenger(this)) {
@@ -1196,7 +1196,7 @@
              if (this.isPassenger()) {
                  this.stopRiding();
              }
-@@ -2553,10 +_,16 @@
+@@ -2549,10 +_,16 @@
      }
  
      public void removeVehicle() {
@@ -1214,7 +1214,7 @@
              Entity.RemovalReason removalReason = this.getRemovalReason();
              if (removalReason == null || removalReason.shouldDestroy()) {
                  this.level().gameEvent(this, GameEvent.ENTITY_DISMOUNT, oldVehicle.position);
-@@ -2565,7 +_,13 @@
+@@ -2561,7 +_,13 @@
      }
  
      public void stopRiding() {
@@ -1229,7 +1229,7 @@
      }
  
      protected void addPassenger(final Entity passenger) {
-@@ -2587,11 +_,44 @@
+@@ -2583,11 +_,44 @@
          }
      }
  
@@ -1275,7 +1275,7 @@
          if (this.passengers.size() == 1 && this.passengers.get(0) == passenger) {
              this.passengers = ImmutableList.of();
          } else {
-@@ -2599,6 +_,7 @@
+@@ -2595,6 +_,7 @@
          }
  
          passenger.boardingCooldown = 60;
@@ -1283,7 +1283,7 @@
      }
  
      protected boolean canAddPassenger(final Entity passenger) {
-@@ -2799,7 +_,7 @@
+@@ -2795,7 +_,7 @@
      }
  
      public boolean isCrouching() {
@@ -1292,7 +1292,7 @@
      }
  
      public boolean isSprinting() {
-@@ -2815,7 +_,7 @@
+@@ -2811,7 +_,7 @@
      }
  
      public boolean isVisuallySwimming() {
@@ -1301,7 +1301,7 @@
      }
  
      public boolean isVisuallyCrawling() {
-@@ -2823,6 +_,13 @@
+@@ -2819,6 +_,13 @@
      }
  
      public void setSwimming(final boolean swimming) {
@@ -1315,7 +1315,7 @@
          this.setSharedFlag(FLAG_SWIMMING, swimming);
      }
  
-@@ -2860,6 +_,7 @@
+@@ -2856,6 +_,7 @@
      }
  
      public @Nullable PlayerTeam getTeam() {
@@ -1323,7 +1323,7 @@
          return this.level().getScoreboard().getPlayersTeam(this.getScoreboardName());
      }
  
-@@ -2876,7 +_,11 @@
+@@ -2872,7 +_,11 @@
      }
  
      public void setInvisible(final boolean invisible) {
@@ -1336,7 +1336,7 @@
      }
  
      public boolean getSharedFlag(final @Entity.Flags int flag) {
-@@ -2893,7 +_,7 @@
+@@ -2889,7 +_,7 @@
      }
  
      public int getMaxAirSupply() {
@@ -1345,7 +1345,7 @@
      }
  
      public int getAirSupply() {
-@@ -2901,10 +_,24 @@
+@@ -2897,10 +_,24 @@
      }
  
      public void setAirSupply(final int supply) {
@@ -1371,7 +1371,7 @@
          this.setTicksFrozen(0);
      }
  
-@@ -2917,7 +_,7 @@
+@@ -2913,7 +_,7 @@
      }
  
      public void freezeForTicks(final int numberOfTicks) {
@@ -1380,7 +1380,7 @@
              this.setTicksFrozen(Math.min(this.getTicksRequiredToFreeze(), this.getTicksFrozen() + numberOfTicks));
          }
      }
-@@ -2937,11 +_,42 @@
+@@ -2933,11 +_,42 @@
  
      public void thunderHit(final ServerLevel level, final LightningBolt lightningBolt) {
          this.setRemainingFireTicks(this.remainingFireTicks + 1);
@@ -1427,7 +1427,7 @@
      }
  
      public void onAboveBubbleColumn(final boolean dragDown, final BlockPos pos) {
-@@ -2999,6 +_,12 @@
+@@ -2995,6 +_,12 @@
          entity.resetFallDistance();
      }
  
@@ -1440,7 +1440,7 @@
      public boolean killedEntity(final ServerLevel level, final LivingEntity entity, final DamageSource source) {
          return true;
      }
-@@ -3101,26 +_,30 @@
+@@ -3097,26 +_,30 @@
          return this.removalReason != null
              ? String.format(
                  Locale.ROOT,
@@ -1474,7 +1474,7 @@
              );
      }
  
-@@ -3156,6 +_,13 @@
+@@ -3152,6 +_,13 @@
      }
  
      public void restoreFrom(final Entity oldEntity) {
@@ -1488,7 +1488,7 @@
          try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
              TagValueOutput entityData = TagValueOutput.createWithContext(reporter, oldEntity.registryAccess());
              oldEntity.saveWithoutId(entityData);
-@@ -3166,8 +_,66 @@
+@@ -3162,8 +_,66 @@
          this.portalProcess = oldEntity.portalProcess;
      }
  
@@ -1556,7 +1556,7 @@
              ServerLevel newLevel = transition.newLevel();
              boolean otherDimension = newLevel.dimension() != serverLevel.dimension();
              if (!transition.asPassenger()) {
-@@ -3217,10 +_,15 @@
+@@ -3213,10 +_,15 @@
              return null;
          }
  
@@ -1573,7 +1573,7 @@
  
          for (Entity newPassenger : newPassengers) {
              newPassenger.startRiding(newEntity, true, false);
-@@ -3245,6 +_,13 @@
+@@ -3241,6 +_,13 @@
      private TeleportTransition calculatePassengerTransition(final TeleportTransition transition, final Entity passenger) {
          float passengerYRot = transition.yRot() + (transition.relatives().contains(Relative.Y_ROT) ? 0.0F : passenger.getYRot() - this.getYRot());
          float passengerXRot = transition.xRot() + (transition.relatives().contains(Relative.X_ROT) ? 0.0F : passenger.getXRot() - this.getXRot());
@@ -1587,7 +1587,7 @@
          Vec3 passengerOffset = passenger.position().subtract(this.position());
          Vec3 passengerPos = transition.position()
              .add(
-@@ -3316,9 +_,17 @@
+@@ -3312,9 +_,17 @@
      }
  
      protected void removeAfterChangingDimensions() {
@@ -1608,7 +1608,7 @@
          }
  
          if (this instanceof WaypointTransmitter waypoint && this.level instanceof ServerLevel serverLevel) {
-@@ -3335,6 +_,7 @@
+@@ -3331,6 +_,7 @@
      }
  
      public boolean canTeleport(final Level from, final Level to) {
@@ -1741,7 +1741,7 @@
          return this.countPlayerPassengers() == 1;
      }
  
-@@ -3786,9 +_,38 @@
+@@ -3791,9 +_,38 @@
          return 0;
      }
  
@@ -1781,7 +1781,7 @@
          );
      }
  
-@@ -3878,7 +_,9 @@
+@@ -3883,7 +_,9 @@
  
      public void setDeltaMovement(final Vec3 deltaMovement) {
          if (deltaMovement.isFinite()) {
@@ -1791,7 +1791,7 @@
          }
      }
  
-@@ -3953,8 +_,34 @@
+@@ -3958,8 +_,34 @@
      }
  
      public final void setPosRaw(final double x, final double y, final double z) {
@@ -1826,7 +1826,7 @@
              int fx = Mth.floor(x);
              int fy = Mth.floor(y);
              int fz = Mth.floor(z);
-@@ -3976,7 +_,18 @@
+@@ -3981,7 +_,18 @@
                      serverLevel.getWaypointManager().updatePlayer(player);
                  }
              }
@@ -1846,7 +1846,7 @@
      }
  
      public void checkDespawn() {
-@@ -4028,6 +_,12 @@
+@@ -4033,6 +_,12 @@
          return this.getTicksFrozen() > 0;
      }
  
@@ -1859,7 +1859,7 @@
      public float getYRot() {
          return this.yRot;
      }
-@@ -4091,9 +_,12 @@
+@@ -4096,9 +_,12 @@
      }
  
      @Override
@@ -1873,7 +1873,7 @@
          }
  
          if (this.removalReason.shouldDestroy()) {
-@@ -4103,11 +_,31 @@
+@@ -4108,11 +_,31 @@
          this.getPassengers().forEach(Entity::stopRiding);
          this.levelCallback.onRemove(reason);
          this.onRemoval(reason);
@@ -1906,7 +1906,7 @@
  
      @Override
      public void setLevelCallback(final EntityInLevelCallback levelCallback) {
-@@ -4329,4 +_,10 @@
+@@ -4334,4 +_,10 @@
              return this.save;
          }
      }

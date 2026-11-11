@@ -5,29 +5,42 @@ Subject: [PATCH] Route console entity selectors to their region
 
 
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5813a2f94 100644
+index e27b26bd5013e574477aeebba8c2ff6a03da49b0..35b7aa89acd95c8251f7dedfb17b598fdaf25bba 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -19,6 +19,7 @@ import java.util.HashMap;
- import java.util.Map;
- import java.util.Optional;
- import java.util.Set;
+@@ -9,11 +9,19 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+ import com.mojang.brigadier.context.ContextChain;
+ import com.mojang.brigadier.exceptions.CommandSyntaxException;
+ import com.mojang.logging.LogUtils;
++import java.util.HashMap;
++import java.util.Map;
++import java.util.Optional;
++import java.util.Set;
 +import java.util.concurrent.CompletableFuture;
  import java.util.function.Consumer;
  import java.util.function.Predicate;
- import java.util.function.UnaryOperator;
-@@ -26,6 +27,9 @@ import java.util.stream.Collectors;
- import java.util.stream.Stream;
  import net.minecraft.ChatFormatting;
  import net.minecraft.SharedConstants;
+ import net.minecraft.commands.arguments.ValidationWrapper;
 +import net.minecraft.commands.arguments.DimensionArgument;
 +import net.minecraft.commands.arguments.EntityArgument;
 +import net.minecraft.commands.arguments.coordinates.Vec3Argument;
  import net.minecraft.commands.execution.ExecutionContext;
- import net.minecraft.commands.synchronization.ArgumentTypeInfos;
- import net.minecraft.commands.synchronization.ArgumentUtils;
-@@ -363,6 +367,13 @@ public class Commands {
-         this.performCommand(this.dispatcher.parse(command, sender), command);
+ import net.minecraft.gametest.framework.TestCommand;
+ import net.minecraft.network.chat.ClickEvent;
+@@ -141,10 +149,6 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
+ import com.mojang.brigadier.tree.ArgumentCommandNode;
+ import com.mojang.brigadier.tree.CommandNode;
+ import com.mojang.brigadier.tree.RootCommandNode;
+-import java.util.HashMap;
+-import java.util.Map;
+-import java.util.Optional;
+-import java.util.Set;
+ import java.util.function.UnaryOperator;
+ import java.util.stream.Collectors;
+ import java.util.stream.Stream;
+@@ -384,40 +388,70 @@ public class Commands {
+         performCommand(sender, this.parseBox.parse(command, sender), command);
      }
  
 +    // Tessera start - route spatial console entity selectors to their region
@@ -40,13 +53,30 @@ index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5
      public static String trimOptionalPrefix(final String command) {
          return command.startsWith("/") ? command.substring(1) : command;
      }
-@@ -373,6 +384,15 @@ public class Commands {
+ 
++    // Snapshot 8 entry points must share Tessera's ownership and asynchronous preflight path.
+     @SuppressWarnings({"unchecked", "rawtypes"})
+-    public void performCommand(final ParseResults<CommandSourceStack> parsed, final String commandString, final boolean throwCommandError) {
+-        performCommand(parsed.getContext().getSource(), new ParseBox.Result(commandString, (ParseResults) parsed), commandString, throwCommandError);
++    public static void performCommand(final CommandSourceStack executionContext, final ParseBox.Result command, final String commandString) {
++        ParseResults<CommandSourceStack> parsed = mapSource((ParseResults) command.parseResults(), ignored -> executionContext);
++        executionContext.getServer().getCommands().performCommand(parsed, commandString);
      }
  
-     public void performCommand(final ParseResults<CommandSourceStack> command, final String commandString, final boolean throwCommandError) {
+-    public void performCommand(final ParseResults<CommandSourceStack> parsed, final String commandString) {
+-        this.performCommand(parsed, commandString, false);
++    public void performCommand(final ParseResults<CommandSourceStack> command, final String commandString) {
++        // Paper start
++        this.performCommand(command, commandString, false);
+     }
+ 
+-    public static void performCommand(final CommandSourceStack executionContext, final ParseBox.Result command, final String commandString) {
+-        performCommand(executionContext, command, commandString, false);
++    public void performCommand(final ParseResults<CommandSourceStack> command, final String commandString, final boolean throwCommandError) {
 +        this.performCommandAsync(command, commandString, throwCommandError);
-+    }
-+
+     }
+ 
+-    private static void performCommand(final CommandSourceStack executionContext, final ParseBox.Result command, final String commandString, final boolean throwCommandError) {
 +    // Tessera start - route spatial console entity selectors to their region
 +    private CompletableFuture<Void> performCommandAsync(
 +        final ParseResults<CommandSourceStack> command,
@@ -54,9 +84,11 @@ index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5
 +        final boolean throwCommandError
 +    ) {
          org.spigotmc.AsyncCatcher.catchOp("Cannot perform command async");
-         // Paper end
-         CommandSourceStack sender = command.getContext().getSource();
-@@ -381,6 +401,15 @@ public class Commands {
++        // Paper end
++        CommandSourceStack sender = command.getContext().getSource();
+         Profiler.get().push(() -> "/" + commandString);
+-        ContextChain<CommandSourceStack> commandChain = finishParsing(command, executionContext);
++        ContextChain<CommandSourceStack> commandChain = finishParsing(command, commandString, sender);
  
          try {
              if (commandChain != null) {
@@ -70,18 +102,37 @@ index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5
 +                    );
 +                }
                  executeCommandInContext(
-                     sender,
-                     executionContext -> ExecutionContext.queueInitialCommandExecution(
-@@ -388,6 +417,7 @@ public class Commands {
-                     )
+-                    executionContext,
+-                    ec -> ExecutionContext.queueInitialCommandExecution(ec, commandString, commandChain, executionContext, CommandResultCallback.EMPTY)
++                    sender,
++                    executionContext -> ExecutionContext.queueInitialCommandExecution(
++                        executionContext, commandString, commandChain, sender, CommandResultCallback.EMPTY
++                    )
                  );
              }
+-        } catch (Throwable e) {
+-            if (throwCommandError) throw e;
 +            return CompletableFuture.completedFuture(null);
-             // Paper start
-         } catch (Throwable e) { // always gracefully handle it, no matter how bad:tm:
-             if (throwCommandError) throw e; // rethrow directly if requested
-@@ -411,11 +441,124 @@ public class Commands {
-                 sender.sendFailure(Component.literal(Util.describeError(e)));
++            // Paper start
++        } catch (Throwable e) { // always gracefully handle it, no matter how bad:tm:
++            if (throwCommandError) throw e; // rethrow directly if requested
+             MutableComponent hover = Component.literal(e.getMessage() == null ? e.getClass().getName() : e.getMessage());
+-            LOGGER.error("Command exception: /{}", commandString, e);
+-            if (executionContext.getServer().isDebugging() || LOGGER.isDebugEnabled()) {
++            LOGGER.error("Command exception: /{}", commandString, e); // Paper - always show execution exception in console log
++            if (sender.getServer().isDebugging() || LOGGER.isDebugEnabled()) { // Paper - Debugging
+                 StackTraceElement[] stackTrace = e.getStackTrace();
+ 
+                 for (int i = 0; i < Math.min(stackTrace.length, 3); i++) {
+@@ -430,20 +464,136 @@ public class Commands {
+                 }
+             }
+ 
+-            executionContext.sendFailure(Component.translatable("command.failed").withStyle(s -> s.withHoverEvent(new HoverEvent.ShowText(hover))));
++            sender.sendFailure(Component.translatable("command.failed").withStyle(s -> s.withHoverEvent(new HoverEvent.ShowText(hover))));
+             if (SharedConstants.DEBUG_VERBOSE_COMMAND_ERRORS || DevUtil.IS_RUNNING_IN_IDE) {
+-                executionContext.sendFailure(Component.literal(Util.describeError(e)));
++                sender.sendFailure(Component.literal(Util.describeError(e)));
                  LOGGER.error("'/{}' threw an exception", commandString, e);
              }
 +            return CompletableFuture.completedFuture(null);
@@ -90,6 +141,8 @@ index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5
          }
      }
  
+-    private static @Nullable ContextChain<CommandSourceStack> finishParsing(final ParseBox.Result command, final CommandSourceStack sender) {
+-        String commandString = command.commandString();
 +    private CompletableFuture<Void> tessera$scheduleRegionCommand(
 +        final ParseResults<CommandSourceStack> command,
 +        final String commandString,
@@ -194,19 +247,40 @@ index d439afdd0aa4879fcd4a05bbb4e853a7a2638580..f5662439ce8c284c647f1c115792abd5
 +
 +    private static boolean tessera$hasArgumentType(
 +        final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context,
-+        final Class<? extends ArgumentType<?>> type
++        final Class<?> type
 +    ) {
 +        return context.getNodes().stream().anyMatch(node ->
-+            node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(argument.getType())
++            node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(argument.getType() instanceof net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper<?> wrapper ? wrapper.argument() : argument.getType())
 +        );
 +    }
 +    // Tessera end - route spatial console entity selectors to their region
 +
-     private static @Nullable ContextChain<CommandSourceStack> finishParsing(
-         final ParseResults<CommandSourceStack> command, final String commandString, final CommandSourceStack sender
-     ) {
++    private static @Nullable ContextChain<CommandSourceStack> finishParsing(
++        final ParseResults<CommandSourceStack> command, final String commandString, final CommandSourceStack sender
++    ) {
+         try {
+-            return command.unpack();
++            validateParseResults(command);
++            return ContextChain.tryFlatten(command.getContext().build(commandString))
++                .orElseThrow(() -> CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().createWithContext(command.getReader()));
+         } catch (CommandSyntaxException e) {
+             // Paper start - Add UnknownCommandEvent
+             final net.kyori.adventure.text.TextComponent.Builder builder = net.kyori.adventure.text.Component.text();
+diff --git a/net/minecraft/commands/ParseBox.java b/net/minecraft/commands/ParseBox.java
+index 9b5594a5b546c3e1e09741756e1cde447f10c84f..bc08151241595084729bccc28018113e8f2afa19 100644
+--- a/net/minecraft/commands/ParseBox.java
++++ b/net/minecraft/commands/ParseBox.java
+@@ -106,6 +106,8 @@ public class ParseBox extends CommandBox<ParseContext> {
+             this.parseResults = parseResults;
+         }
+ 
++        public ParseResults<ParseContext> parseResults() { return this.parseResults; }
++
+         public String commandString() {
+             return this.commandString;
+         }
 diff --git a/net/minecraft/commands/arguments/selector/EntitySelector.java b/net/minecraft/commands/arguments/selector/EntitySelector.java
-index 6c05b9276bdc267a36376f6c64592a50e4b2b36e..a5890223c91c274bf95df4ff099d5756bd768da5 100644
+index 4fecf66a3f72b3d7a18282f81257bc4c4acaab9a..e376e3b5eb9241ebe1643a8ed1332e2b32da4371 100644
 --- a/net/minecraft/commands/arguments/selector/EntitySelector.java
 +++ b/net/minecraft/commands/arguments/selector/EntitySelector.java
 @@ -2,6 +2,7 @@ package net.minecraft.commands.arguments.selector;
@@ -217,7 +291,7 @@ index 6c05b9276bdc267a36376f6c64592a50e4b2b36e..a5890223c91c274bf95df4ff099d5756
  import com.mojang.serialization.Codec;
  import it.unimi.dsi.fastutil.objects.ObjectArrayList;
  import java.util.List;
-@@ -30,6 +31,11 @@ import org.jspecify.annotations.Nullable;
+@@ -35,6 +36,11 @@ import org.jspecify.annotations.Nullable;
  public class EntitySelector {
      public static final int INFINITE = Integer.MAX_VALUE;
      public static final BiConsumer<Vec3, List<? extends Entity>> ORDER_ARBITRARY = (p, c) -> {};
@@ -229,20 +303,20 @@ index 6c05b9276bdc267a36376f6c64592a50e4b2b36e..a5890223c91c274bf95df4ff099d5756
      private static final EntityTypeTest<Entity, ?> ANY_TYPE = new EntityTypeTest<Entity, Entity>() {
          @Override
          public Entity tryCast(final Entity entity) {
-@@ -169,26 +175,48 @@ public class EntitySelector {
+@@ -227,26 +233,48 @@ public class EntitySelector {
  
              Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, sender.enabledFeatures());
              List<Entity> result = new ObjectArrayList<>();
 -            if (this.isWorldLimited()) {
 -                this.addEntities(result, sender.getLevel(), absoluteAabb, predicate);
 -            } else {
--                for (ServerLevel level : sender.getServer().getAllLevels()) {
+-                for (ServerLevel level : server.getAllLevels()) {
 -                    this.addEntities(result, level, absoluteAabb, predicate);
 +            try {
 +                if (this.isWorldLimited()) {
 +                    this.addEntities(result, sender.getLevel(), absoluteAabb, predicate);
 +                } else {
-+                    for (ServerLevel level : sender.getServer().getAllLevels()) {
++                    for (ServerLevel level : server.getAllLevels()) {
 +                        this.addEntities(result, level, absoluteAabb, predicate);
 +                    }
                  }

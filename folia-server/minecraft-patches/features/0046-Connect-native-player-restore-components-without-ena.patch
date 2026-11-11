@@ -395,7 +395,7 @@ index 58da1516e415889651483b522b2eb29a3d7b4d18..499ce10f42a70beb07d04fe8abcb7d48
              if (this.valid && (!this.isSpectator() || !this.touchingUnloadedChunk())) { // Paper - don't tick dead players that are not in the world currently (pending respawn)
                  super.tick();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index c4edc9a9e0d124b7ba3ac3cf46782c03d85d9857..0f8b025af83e9ec83c58171185cabecca4d032a9 100644
+index 4c79dbcfb94a13893028f96d70aea776309aa145..9ea032f66a4f399433287a34945d67887ccae7b9 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -296,6 +296,27 @@ public class ServerGamePacketListenerImpl

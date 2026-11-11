@@ -65,12 +65,12 @@ index a2e2c54e208ab8b91e25b9b142dbd7ccfaac9da1..9ae2068763cf13a795a71f066c10a02b
          if (this.postEffects.contains(postEffect)) {
              return false;
 diff --git a/net/minecraft/server/network/ServerCommandSuggestionsProvider.java b/net/minecraft/server/network/ServerCommandSuggestionsProvider.java
-index 0a0d2bd53d2cb8b928a860b7a8ecc9704572b77f..14aab0deecb8a3f4f741fdf70b34a7d80fbaa1d0 100644
+index 5cb49baded217a82839fa0c8cffd8c89215f0999..6de789a0a93914b5616b64b96f4cdf87f08ce58a 100644
 --- a/net/minecraft/server/network/ServerCommandSuggestionsProvider.java
 +++ b/net/minecraft/server/network/ServerCommandSuggestionsProvider.java
 @@ -63,7 +63,7 @@ public class ServerCommandSuggestionsProvider {
                      } else {
-                         dispatcher.getCompletionSuggestions(parse).whenComplete((suggestions, failure) -> {
+                         result.computeSuggestions().whenComplete((suggestions, failure) -> {
                              if (failure != null) request.future.completeExceptionally(failure);
 -                            else request.future.complete(limitSuggestionCount(suggestions));
 +                            else request.future.complete(limitSuggestionCount(filterNamespacedSuggestions(suggestions)));
@@ -94,7 +94,7 @@ index 0a0d2bd53d2cb8b928a860b7a8ecc9704572b77f..14aab0deecb8a3f4f741fdf70b34a7d8
          if (this.hasBudget) {
              this.player.level().getServer().execute(this::tryProcessRequest);
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 5e19cd8a2864152e82643a0b9c39657e36fe0bc8..37dd0191bb3ee684b67aea6f1b2e298ba0733a4e 100644
+index 031b856753ab5ad890abbed2caefea06c792a0f9..250c1a779b3cf2e0a1b4f6af8092a15917c20535 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -697,7 +697,7 @@ public class ServerGamePacketListenerImpl
@@ -155,11 +155,11 @@ index dc2c52c67766ea62f1a80712e6b3a8225b296254..d152b01179b93741e50a103a667d2c71
          }
  
 diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
-index 44fd3d789a13e7335174117fae5a867b9a49b044..a8856d0ce8a0bbcfa303eb3f46f0a763d7999ce4 100644
+index 857eb6238e0fc4b973e74d8b6cb553295639bd26..fa975f8c8efeeaf36713cfc3cd10821a9c3875f1 100644
 --- a/net/minecraft/util/datafix/DataFixers.java
 +++ b/net/minecraft/util/datafix/DataFixers.java
 @@ -1660,6 +1660,7 @@ public class DataFixers {
-         fixerUpper.addFixer(new MapColorComponentRemovalFix(v5008));
+         fixerUpper.addFixer(new RemoveDataComponentFix(v5008, "MapColorComponentRemovalFix", "minecraft:map_color"));
          Schema v5009 = fixerUpper.addSchema(5009, SAME_NAMESPACED);
          fixerUpper.addFixer(new BlendingDataNoValueHeightFix(v5009));
 +        fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaRemoveTemptedMemoryFix(v5009)); // Sinopia - Paper's V5009 correction on our vanilla DFU path

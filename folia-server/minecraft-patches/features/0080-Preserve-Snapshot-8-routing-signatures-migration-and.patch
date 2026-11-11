@@ -1,0 +1,149 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 11 Nov 2026 15:08:03 +0100
+Subject: [PATCH] Preserve Snapshot 8 routing, signatures, migration and
+ attribute copies
+
+
+diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
+index 1be2a1b9a6c7a5756eb1b912beab722a0d0e66c1..a6f24a0b49ff5b83200f8492dc94bc4d88e7c745 100644
+--- a/net/minecraft/commands/Commands.java
++++ b/net/minecraft/commands/Commands.java
+@@ -653,7 +653,7 @@ public class Commands {
+                     if (tessera$containsNbtProvider(command)) {
+                         final String argument = context.getNodes().stream()
+                             .map(com.mojang.brigadier.context.ParsedCommandNode::getNode)
+-                            .filter(node -> node instanceof ArgumentCommandNode<?, ?> arg && arg.getType() instanceof EntityArgument)
++                            .filter(node -> node instanceof ArgumentCommandNode<?, ?> arg && tessera$nativeArgumentType(arg.getType()) instanceof EntityArgument)
+                             .map(CommandNode::getName).findFirst().orElseThrow();
+                         final net.minecraft.commands.arguments.selector.EntitySelector selector = context.getArgument(
+                             argument, net.minecraft.commands.arguments.selector.EntitySelector.class);
+@@ -696,7 +696,7 @@ public class Commands {
+ 
+         return context.getNodes().stream()
+             .map(com.mojang.brigadier.context.ParsedCommandNode::getNode)
+-            .filter(node -> node instanceof ArgumentCommandNode<?, ?> argument && argument.getType() instanceof BlockPosArgument)
++            .filter(node -> node instanceof ArgumentCommandNode<?, ?> argument && tessera$nativeArgumentType(argument.getType()) instanceof BlockPosArgument)
+             .map(CommandNode::getName)
+             .findFirst()
+             .orElse(null);
+@@ -725,7 +725,7 @@ public class Commands {
+         while (true) {
+             final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context = stage.getTopContext();
+             for (final com.mojang.brigadier.context.ParsedCommandNode<CommandSourceStack> parsed : context.getNodes()) {
+-                if (parsed.getNode() instanceof ArgumentCommandNode<?, ?> argument && argument.getType() instanceof EntityArgument) {
++                if (parsed.getNode() instanceof ArgumentCommandNode<?, ?> argument && tessera$nativeArgumentType(argument.getType()) instanceof EntityArgument) {
+                     final net.minecraft.commands.arguments.selector.EntitySelector selector = context.getArgument(
+                         argument.getName(), net.minecraft.commands.arguments.selector.EntitySelector.class);
+                     if (!selector.tessera$hasExplicitIdentity() && !selector.tessera$hasBoundedQuery()) {
+@@ -740,12 +740,17 @@ public class Commands {
+         }
+     }
+ 
++    private static Object tessera$nativeArgumentType(final ArgumentType<?> argument) {
++        return argument instanceof net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper<?> wrapper
++            ? wrapper.argument() : argument;
++    }
++
+     private static boolean tessera$hasArgumentType(
+         final com.mojang.brigadier.context.CommandContext<CommandSourceStack> context,
+         final Class<?> type
+     ) {
+         return context.getNodes().stream().anyMatch(node ->
+-            node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(argument.getType() instanceof net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper<?> wrapper ? wrapper.argument() : argument.getType())
++            node.getNode() instanceof ArgumentCommandNode<?, ?> argument && type.isInstance(tessera$nativeArgumentType(argument.getType()))
+         );
+     }
+     // Tessera end - route spatial console reads to their region
+diff --git a/net/minecraft/network/chat/SignableCommand.java b/net/minecraft/network/chat/SignableCommand.java
+index 22f0f0634cff5dfb16a8280bcf0924c7b065dcf4..3cdef08b9fa710dac6041f5167d316da2c61fb28 100644
+--- a/net/minecraft/network/chat/SignableCommand.java
++++ b/net/minecraft/network/chat/SignableCommand.java
+@@ -29,7 +29,7 @@ public record SignableCommand<S>(List<SignableCommand.Argument<S>> arguments) {
+                 public <T> void accept(
+                     final CommandContextBuilder<S> context, final ArgumentCommandNode<S, T> argument, final @Nullable ParsedArgument<S, T> value
+                 ) {
+-                    if (value != null && argument.getType() instanceof SignedArgument) {
++                    if (value != null && (argument.getType() instanceof net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper<?> wrapper ? wrapper.argument() : argument.getType()) instanceof SignedArgument) {
+                         String stringValue = value.getRange().get(commandString);
+                         arguments.add(new SignableCommand.Argument<>(argument, stringValue));
+                     }
+diff --git a/net/minecraft/server/commands/data/DataCommands.java b/net/minecraft/server/commands/data/DataCommands.java
+index b7a1ad4280b1107a61677fd7157a0143a22c4c90..0e963d506b2e7a6538bc3294ac794d49b0d89d1f 100644
+--- a/net/minecraft/server/commands/data/DataCommands.java
++++ b/net/minecraft/server/commands/data/DataCommands.java
+@@ -189,7 +189,7 @@ public class DataCommands {
+ 
+     private static void registerReads(final CommandDispatcher<CommandSourceStack> dispatcher, final ArgProvider<DataAccessor> provider) {
+         final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("data")
+-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
++            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
+         root.then(
+             provider.wrap(
+                 Commands.literal("get"),
+@@ -204,13 +204,13 @@ public class DataCommands {
+                                 )
+                             )
+                             .then(
+-                                Commands.argument("scale", DoubleArgumentType.doubleArg())
++                                Commands.argument("scale", DoubleArgument.doubleArg())
+                                     .executes(
+                                         context -> getNumeric(
+                                             context.getSource(),
+                                             provider.access(context),
+                                             NbtPathArgument.getPath(context, "path"),
+-                                            DoubleArgumentType.getDouble(context, "scale")
++                                            DoubleArgument.getDouble(context, "scale")
+                                         )
+                                     )
+                             )
+diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
+index 317abcad000fc1cdc99e89663ce0c4c628c1605a..2095b81af9eb74a9ff45dbb58fdf9caace2c5b6e 100644
+--- a/net/minecraft/util/datafix/DataFixers.java
++++ b/net/minecraft/util/datafix/DataFixers.java
+@@ -1655,8 +1655,8 @@ public class DataFixers {
+         fixerUpper.addFixer(new BlockStateFieldNamesFix(v5006));
+         fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaStructureStateFix(v5006)); // Sinopia - embedded structure states
+         Schema v5007 = fixerUpper.addSchema(5007, SAME_NAMESPACED);
+-        fixerUpper.addFixer(new SwingAnimationComponentSplitFix(v5007));
+         fixerUpper.addFixer(new net.minecraft.util.datafix.fixes.SinopiaHiddenComponentsFix(v5007, "minecraft:swing_animation", "minecraft:attack_animation", "minecraft:interact_animation"));
++        fixerUpper.addFixer(new SwingAnimationComponentSplitFix(v5007)); // Tessera - normalize hidden entries before vanilla expands them
+         Schema v5008 = fixerUpper.addSchema(5008, SAME_NAMESPACED);
+         fixerUpper.addFixer(new ExplorerMapItemFix(v5008));
+         fixerUpper.addFixer(new RemoveDataComponentFix(v5008, "MapColorComponentRemovalFix", "minecraft:map_color"));
+diff --git a/net/minecraft/world/attribute/EnvironmentAttributeSystem.java b/net/minecraft/world/attribute/EnvironmentAttributeSystem.java
+index 9a1dfc89ded1f0ec320897f8abd399a67153d6a4..b719deb9569fa8eae7e00ddfacf4408a9d41b094 100644
+--- a/net/minecraft/world/attribute/EnvironmentAttributeSystem.java
++++ b/net/minecraft/world/attribute/EnvironmentAttributeSystem.java
+@@ -330,12 +330,16 @@ public class EnvironmentAttributeSystem implements EnvironmentAttributeReader {
+ 
+         // Folia start - region threading
+         public ValueSampler<Value> copy() {
+-            final List<EnvironmentAttributeLayer<Value>> newLayers = new ArrayList<>(this.layers.size());
+-            for (final EnvironmentAttributeLayer<Value> layer : this.layers) {
++            final List<EnvironmentAttributeLayer<Value>> newLayers = new ArrayList<>(this.allLayers.size());
++            for (final EnvironmentAttributeLayer<Value> layer : this.allLayers) {
+                 newLayers.add(layer.copy());
+             }
+ 
+-            return new ValueSampler<>(this.attribute, this.baseValue, newLayers, this.isAffectedByPosition);
++            final ValueSampler<Value> copy = new ValueSampler<>(this.attribute, this.baseValue, newLayers, this.isAffectedByPosition);
++            if (this.disabledLayers != null) {
++                for (final int disabled : this.disabledLayers) copy.setLayerDisabled(disabled, true);
++            }
++            return copy;
+         }
+         // Folia end - region threading
+ 
+diff --git a/net/minecraft/world/inventory/EnchantmentMenu.java b/net/minecraft/world/inventory/EnchantmentMenu.java
+index 0eb03116525f75d05da01e93b3bbe1a8ae8efdae..46f439e2abb85f723ea7b80f990639dbb080f771 100644
+--- a/net/minecraft/world/inventory/EnchantmentMenu.java
++++ b/net/minecraft/world/inventory/EnchantmentMenu.java
+@@ -6,6 +6,7 @@ import net.minecraft.advancements.triggers.CriteriaTriggers;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Holder;
+ import net.minecraft.core.HolderGetter;
++import net.minecraft.core.RegistryAccess;
+ import net.minecraft.core.HolderSet;
+ import net.minecraft.core.IdMap;
+ import net.minecraft.core.registries.Registries;

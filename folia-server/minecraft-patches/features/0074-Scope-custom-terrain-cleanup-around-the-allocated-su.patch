@@ -6,10 +6,10 @@ Subject: [PATCH] Scope custom terrain cleanup around the allocated surface
 
 
 diff --git a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-index feb3e44ac3de2ad1f55a36b64c87ff3a5f0a1131..3a5d5b7cbe27cdecfae72c6b2fb0d0e3ac1198c4 100644
+index 8492f1164120dd970fdfb12c4c6538d6d1b1ac96..412bf576ae3ed3bf33e18cc01666469bd7e6cb9d 100644
 --- a/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-@@ -254,9 +254,6 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -255,9 +255,6 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  customGenerator.buildSurface(chunk);
                  customGenerator.applyCarvers(chunk);
                  return chunk;
@@ -19,7 +19,7 @@ index feb3e44ac3de2ad1f55a36b64c87ff3a5f0a1131..3a5d5b7cbe27cdecfae72c6b2fb0d0e3
              }, io.papermc.paper.FeatureHooks.getWorldgenExecutor());
          }
          // Paper end - Bukkit chunk generator callbacks
-@@ -315,6 +312,9 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
+@@ -316,6 +313,9 @@ public final class NoiseBasedChunkGenerator extends ChunkGenerator {
                  }
                  customGenerator.applyCarvers(chunk);
                  return chunk;

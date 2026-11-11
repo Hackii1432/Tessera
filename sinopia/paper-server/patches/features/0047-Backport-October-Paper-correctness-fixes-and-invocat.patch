@@ -25,10 +25,10 @@ index c34b3c1c0e4fe6503a5702e544a192d2bb11d263..02fc0e8bbbee1bbaf5c12917852fb014
  
      @Override
 diff --git a/net/minecraft/commands/Commands.java b/net/minecraft/commands/Commands.java
-index 418ee9a831ae83100bd8a23b5189b02b9a0ff326..22d5a4ccc510fd82fc9bf024b15b6d0cc1bae229 100644
+index a339bef028de04e32d20b38a72c2c98828b24ed1..657ee6e004ed5460323c27ffac5148a18c3e5ca6 100644
 --- a/net/minecraft/commands/Commands.java
 +++ b/net/minecraft/commands/Commands.java
-@@ -491,9 +491,10 @@ public class Commands {
+@@ -518,9 +518,10 @@ public class Commands {
          // CraftBukkit start
          // Register Vanilla commands into builtRoot as before
          // Paper start - Perf: Async command map building
@@ -42,7 +42,7 @@ index 418ee9a831ae83100bd8a23b5189b02b9a0ff326..22d5a4ccc510fd82fc9bf024b15b6d0c
      }
  
      // Fixed pool, but with discard policy
-@@ -507,12 +508,12 @@ public class Commands {
+@@ -534,12 +535,12 @@ public class Commands {
          new java.util.concurrent.ThreadPoolExecutor.DiscardPolicy()
      );
  
@@ -58,7 +58,7 @@ index 418ee9a831ae83100bd8a23b5189b02b9a0ff326..22d5a4ccc510fd82fc9bf024b15b6d0c
  
          java.util.Collection<String> bukkit = new java.util.LinkedHashSet<>();
          for (CommandNode node : root.getChildren()) {
-@@ -542,9 +543,9 @@ public class Commands {
+@@ -569,9 +570,9 @@ public class Commands {
      }
  
      private static <S> void fillUsableCommands(
@@ -70,7 +70,7 @@ index 418ee9a831ae83100bd8a23b5189b02b9a0ff326..22d5a4ccc510fd82fc9bf024b15b6d0c
              // Paper start - Brigadier API
              if (child.clientNode != null) {
                  child = child.clientNode;
-@@ -596,7 +597,7 @@ public class Commands {
+@@ -623,7 +624,7 @@ public class Commands {
                  converted.put(child, node);
                  target.addChild(node);
                  if (!child.getChildren().isEmpty()) {
@@ -80,7 +80,7 @@ index 418ee9a831ae83100bd8a23b5189b02b9a0ff326..22d5a4ccc510fd82fc9bf024b15b6d0c
              }
          }
 diff --git a/net/minecraft/network/protocol/game/GameProtocols.java b/net/minecraft/network/protocol/game/GameProtocols.java
-index ef1ff52dbcafcfb1840bc6eb8260adafff09bb7e..27ce361e8c129d89479ed077adcf965a89241ad7 100644
+index 297c5f34b0e13f07769a35bf58e28f2ad499734f..dc76d597ad5c294378db702106399d44878cca06 100644
 --- a/net/minecraft/network/protocol/game/GameProtocols.java
 +++ b/net/minecraft/network/protocol/game/GameProtocols.java
 @@ -60,6 +60,27 @@ public class GameProtocols {
@@ -194,10 +194,10 @@ index 49ded8671febedb8a0ca977f7bf444e6f28ecfc2..140a803f60e36618997d56570a280a5c
      }
  }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index b0d91689c798b3fcd1b42548021429bcb3b96426..5a8deac048241ff9e6bc981b5c5dcce6a8f7da51 100644
+index 94d9f5ca03622127da753494d17fd16526e81057..03b78d0ebc14547e965c9d343bfb020955151d0f 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4223,7 +4223,7 @@ public abstract class Entity
+@@ -4219,7 +4219,7 @@ public abstract class Entity
              // Paper start - gateway-specific teleport event
              final org.bukkit.event.entity.EntityTeleportEvent teleEvent;
              if (this.portalProcess != null && this.portalProcess.isSamePortal(((net.minecraft.world.level.block.EndGatewayBlock) Blocks.END_GATEWAY)) && this.level.getBlockEntity(this.portalProcess.getEntryPosition()) instanceof net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity theEndGatewayBlockEntity) {
@@ -207,10 +207,10 @@ index b0d91689c798b3fcd1b42548021429bcb3b96426..5a8deac048241ff9e6bc981b5c5dcce6
              } else {
                  teleEvent = org.bukkit.craftbukkit.event.CraftEventFactory.callEntityTeleportEvent(this, to);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 109534a5fe6fce65fb3cdad25e4bafba32700697..48029a12d65b9ca43925425d1b5bf58d88d51335 100644
+index f2429b98d59dd53f792e07025990fd2350d1959c..3e91b61e04044cfe2cd9079b98d8b899de395648 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -275,7 +275,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -276,7 +276,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      private long lastKineticHitFeedbackTime = -2147483648L;
      private BlockPos lastPos;
      private Optional<BlockPos> lastClimbablePos = Optional.empty();

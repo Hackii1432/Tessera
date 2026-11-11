@@ -36,7 +36,7 @@ index 0230b973d7434dc426528dc9ba8b9f798df1f3c5..30b12211d3e91975eb08566a32847e1c
              this.playAttackSound();
          }
 diff --git a/net/minecraft/world/entity/monster/zombie/Frostbite.java b/net/minecraft/world/entity/monster/zombie/Frostbite.java
-index 2974016059306e3547785992c798092a683f9961..82d64f0ffc70172885a0865497a281d9f530ce24 100644
+index aa663233c75bd665bf0433c2a1102b44bb67ff23..fc0f0735c666427ece3f81ee05ce9989d36d81af 100644
 --- a/net/minecraft/world/entity/monster/zombie/Frostbite.java
 +++ b/net/minecraft/world/entity/monster/zombie/Frostbite.java
 @@ -129,6 +129,14 @@ public class Frostbite extends RangedZombie {
@@ -68,7 +68,7 @@ index 2974016059306e3547785992c798092a683f9961..82d64f0ffc70172885a0865497a281d9
      }
  
 diff --git a/net/minecraft/world/entity/monster/zombie/RangedZombie.java b/net/minecraft/world/entity/monster/zombie/RangedZombie.java
-index d8674616fc6d11baf3eee148403ad707d99019f5..0a2fc3e2ef34480ff0de9331ecc115be1c2ceea5 100644
+index 9bcb4e77ce21cc50a932d8390c76609a8761e504..4e9adf0c84e6ae227d1ae5002526ffea9ea502a7 100644
 --- a/net/minecraft/world/entity/monster/zombie/RangedZombie.java
 +++ b/net/minecraft/world/entity/monster/zombie/RangedZombie.java
 @@ -51,6 +51,15 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
@@ -95,7 +95,7 @@ index d8674616fc6d11baf3eee148403ad707d99019f5..0a2fc3e2ef34480ff0de9331ecc115be
 +            || this.isRemoved() || this.level() != attackLevel) {
 +            return;
 +        }
-         this.playSound(this.getRangedAttackSound(), 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+         this.playSound(this.getRangedAttackSound(), 1.0F, 0.4F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
      }
  
 diff --git a/net/minecraft/world/entity/monster/zombie/Zombie.java b/net/minecraft/world/entity/monster/zombie/Zombie.java
