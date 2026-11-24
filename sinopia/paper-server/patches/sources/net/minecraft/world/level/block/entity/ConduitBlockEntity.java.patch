@@ -30,7 +30,7 @@
                  }
              }
          }
-@@ -180,13 +_,19 @@
+@@ -180,11 +_,17 @@
      private static void updateAndAttackTarget(
          final ServerLevel level, final BlockPos worldPosition, final BlockState blockState, final ConduitBlockEntity entity, final boolean isActive
      ) {
@@ -43,12 +43,11 @@
          EntityReference<LivingEntity> newDestroyTarget = updateDestroyTarget(entity.destroyTarget, level, worldPosition, isActive);
          LivingEntity targetEntity = EntityReference.getLivingEntity(newDestroyTarget, level);
 -        if (targetEntity != null) {
+-            level.playSound(null, targetEntity.getX(), targetEntity.getY(), targetEntity.getZ(), SoundEvents.CONDUIT_ATTACK_TARGET, SoundSource.BLOCKS);
+-            targetEntity.hurtServer(level, level.damageSources().magic(), 4.0F);
 +        if (damageTarget && targetEntity != null) { // CraftBukkit
 +            if (targetEntity.hurtServer(level, level.damageSources().magic().eventBlockDamager(level, worldPosition), 4.0F)) // CraftBukkit - move up
-             level.playSound(
-                 null, targetEntity.getX(), targetEntity.getY(), targetEntity.getZ(), SoundEvents.CONDUIT_ATTACK_TARGET, SoundSource.BLOCKS, 1.0F, 1.0F
-             );
--            targetEntity.hurtServer(level, level.damageSources().magic(), 4.0F);
++                level.playSound(null, targetEntity.getX(), targetEntity.getY(), targetEntity.getZ(), SoundEvents.CONDUIT_ATTACK_TARGET, SoundSource.BLOCKS);
          }
  
          if (!Objects.equals(newDestroyTarget, entity.destroyTarget)) {

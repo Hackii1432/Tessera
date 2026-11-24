@@ -5,7 +5,7 @@ Subject: [PATCH] Guard snapshot location and fall callbacks on current owners
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index ad371f2e64d994142fee2a8c6c43543f8bff1dc4..2ed838574b0e9b5b45048dc0b1cfcd5019652fee 100644
+index e807615af8c158cc549e7f9cf4fb4660cc2e4b8a..d613b3188e5c9b75fae800e211341ea57497626c 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -807,7 +807,9 @@ public class ServerGamePacketListenerImpl
@@ -39,7 +39,7 @@ index ad371f2e64d994142fee2a8c6c43543f8bff1dc4..2ed838574b0e9b5b45048dc0b1cfcd50
                  }
              }
 diff --git a/net/minecraft/world/entity/AgeableMob.java b/net/minecraft/world/entity/AgeableMob.java
-index 25568c2302dbd94d2d4beae3d632bf91ff19bca9..9479c42ab76ca41726e8aafb957300c664563b79 100644
+index 1499a090a870a2638ee46e523ab85867565d4f34..3fcec982ac5d536036eb51a23f417e95745d57cc 100644
 --- a/net/minecraft/world/entity/AgeableMob.java
 +++ b/net/minecraft/world/entity/AgeableMob.java
 @@ -214,7 +214,9 @@ public abstract class AgeableMob extends PathfinderMob {
@@ -53,13 +53,13 @@ index 25568c2302dbd94d2d4beae3d632bf91ff19bca9..9479c42ab76ca41726e8aafb957300c6
          if (level instanceof ServerLevel serverLevel) {
              if (this.forcedAgeTimer > 0) {
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 93c5de556fa60a57437857f7394d0b11217c4bf6..e45b46f6b3ea3f521c2b6bc828880acaa1fb8123 100644
+index df260ca6dd7f3f340d846690f57a7a8c7bc8e198..ed0fd5d8a916950d3e8c38dbf9078b6eef7fb466 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -1455,18 +1455,22 @@ public abstract class Entity
      }
  
-     private void applyEffectsFromBlocks(final List<Entity.Movement> movements) {
+     protected void applyEffectsFromBlocks(final List<Entity.Movement> movements, final boolean accumulateFallDistace) {
 +        final Level callbackLevel = this.level();
          if (this.isAffectedByBlocks()) {
              BlockPos effectPos = this.getOnPosLegacy();
@@ -76,7 +76,7 @@ index 93c5de556fa60a57437857f7394d0b11217c4bf6..e45b46f6b3ea3f521c2b6bc828880aca
 +            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - callback ownership
              this.insideEffectCollector.applyAndClear(this);
 +            if (!Entity.tessera$isOwnedEntity(this, callbackLevel)) return; // Tessera - callback ownership
-             if (this.isLocalInstanceAuthoritative()) {
+             if (this.isLocalInstanceAuthoritative() && accumulateFallDistace) {
                  double y = 0.0;
  
 @@ -1475,6 +1479,7 @@ public abstract class Entity
@@ -87,7 +87,7 @@ index 93c5de556fa60a57437857f7394d0b11217c4bf6..e45b46f6b3ea3f521c2b6bc828880aca
              }
  
              if (this.isInRain()) {
-@@ -2142,9 +2147,11 @@ public abstract class Entity
+@@ -2144,9 +2149,11 @@ public abstract class Entity
      }
  
      protected void checkFallDamage(final boolean onGround, final BlockState onState, final BlockPos pos) {
@@ -99,7 +99,7 @@ index 93c5de556fa60a57437857f7394d0b11217c4bf6..e45b46f6b3ea3f521c2b6bc828880aca
                  this.level()
                      .gameEvent(
                          GameEvent.HIT_GROUND,
-@@ -2155,6 +2162,7 @@ public abstract class Entity
+@@ -2157,6 +2164,7 @@ public abstract class Entity
                      );
              }
  
@@ -108,7 +108,7 @@ index 93c5de556fa60a57437857f7394d0b11217c4bf6..e45b46f6b3ea3f521c2b6bc828880aca
          }
      }
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6b8d9abb8 100644
+index 689861ebc762ede07477ab752fbdcb324d684179..a3f484b5cea7336059efeb79111ee5f8a01f1561 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -405,8 +405,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -166,7 +166,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          this.yHeadRotO = this.yHeadRot;
          this.yBodyRotO = this.yBodyRot;
          profiler.pop();
-@@ -3449,8 +3457,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3463,8 +3471,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      @Override
      public void tick() {
@@ -178,7 +178,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          this.updateSwimAmount();
          if (!this.level().isClientSide()) {
              int arrowCount = this.getArrowCount();
-@@ -3478,6 +3489,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3492,6 +3503,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
  
              this.detectEquipmentUpdates();
@@ -186,7 +186,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
              if (this.tickCount % 20 == 0) {
                  this.getCombatTracker().recheckStatus();
              }
-@@ -3489,6 +3501,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3503,6 +3515,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
          if (!this.isRemoved()) {
              this.aiStep();
@@ -194,7 +194,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          }
  
          double xd = this.getX() - this.xo;
-@@ -3614,7 +3627,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3628,7 +3641,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void detectEquipmentUpdates() {
@@ -204,7 +204,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          if (changedItems != null) {
              this.handleHandSwap(changedItems);
              if (!changedItems.isEmpty()) {
-@@ -3624,6 +3639,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3638,6 +3653,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      protected @Nullable Map<EquipmentSlot, ItemStack> collectEquipmentChanges(final Map<EquipmentSlot, ItemStack> lastEquipmentItems) {
@@ -212,7 +212,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          Map<EquipmentSlot, ItemStack> changedItems = null;
          // Paper start - EntityEquipmentChangedEvent
          record EquipmentChangeImpl(org.bukkit.inventory.ItemStack oldItem, org.bukkit.inventory.ItemStack newItem) implements io.papermc.paper.event.entity.EntityEquipmentChangedEvent.EquipmentChange {
-@@ -3649,6 +3665,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3663,6 +3679,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  final org.bukkit.inventory.ItemStack newItem = CraftItemStack.asBukkitCopy(current);
                  if (this instanceof ServerPlayer && slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
                      new com.destroystokyo.paper.event.player.PlayerArmorChangeEvent((org.bukkit.entity.Player)this.getBukkitEntity(), com.destroystokyo.paper.event.player.PlayerArmorChangeEvent.SlotType.valueOf(slot.name()), oldItem, newItem).callEvent();
@@ -220,7 +220,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
                  }
                  // Paper end - EntityEquipmentChangedEvent, PlayerArmorChangeEvent
                  if (changedItems == null) {
-@@ -3661,6 +3678,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3675,6 +3692,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  AttributeMap attributes = this.getAttributes();
                  if (!previous.isEmpty()) {
                      this.stopLocationBasedEffects(previous, slot, attributes);
@@ -228,7 +228,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
                  }
              }
          }
-@@ -3679,11 +3697,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3693,11 +3711,13 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                      });
                      if (this.level() instanceof ServerLevel serverLevel) {
                          EnchantmentHelper.runLocationChangedEffects(serverLevel, current, this, slot);
@@ -242,7 +242,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          }
  
          return changedItems;
-@@ -3737,6 +3757,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3751,6 +3771,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void aiStep() {
@@ -250,7 +250,7 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
          if (this.noJumpDelay > 0) {
              this.noJumpDelay--;
          }
-@@ -3824,6 +3845,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3838,6 +3859,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
          if (!this.level().isClientSide() || this.isLocalInstanceAuthoritative()) {
              this.applyEffectsFromBlocks();
@@ -259,10 +259,10 @@ index b684306362345f166a00a5029a3861c35c6173df..96b8581823bec89f02265ed7150730b6
  
          if (this.level().isClientSide()) {
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 30b12211d3e91975eb08566a32847e1c232bb38e..e275d0c83dcfc208eb0acad1952ef6ac3e0775d0 100644
+index 39e634947c80995bd7a4609dc27b19e67797afec..f26a0a09d4a8507970085acd895b77a754f2b2e6 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -365,7 +365,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -380,7 +380,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
  
      @Override
      public void baseTick() {
@@ -272,7 +272,7 @@ index 30b12211d3e91975eb08566a32847e1c232bb38e..e275d0c83dcfc208eb0acad1952ef6ac
          ProfilerFiller profiler = Profiler.get();
          profiler.push("mobBaseTick");
          if (this.isAlive() && this.random.nextInt(1000) < this.ambientSoundTime++) {
-@@ -425,7 +427,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -440,7 +442,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
  
      @Override
      public void tick() {
@@ -282,7 +282,7 @@ index 30b12211d3e91975eb08566a32847e1c232bb38e..e275d0c83dcfc208eb0acad1952ef6ac
          if (!this.level().isClientSide() && this.tickCount % 5 == 0) {
              this.updateControlFlags();
          }
-@@ -553,7 +557,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -570,7 +574,9 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
  
      @Override
      public void aiStep() {
@@ -309,7 +309,7 @@ index ba79a54be785090b3dca9fd33b9c795e5a026c69..80ac434b412d78d3ccd02a5a7d764a2b
              float size = this.getDimensions(this.getPose()).width() * 2.0F;
              float radius = size / 2.0F;
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index eb1f34795f845eac9275eb5320038c66f1df0023..849da59936ebb6363b83adcd713b4d25cbbe36ee 100644
+index d689d8438a3a8ae5d9186051becdd74c88e6b596..71f485580ded6bba044e88ec1b0bf20d46a0ca0d 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 @@ -411,7 +411,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
@@ -330,7 +330,7 @@ index eb1f34795f845eac9275eb5320038c66f1df0023..849da59936ebb6363b83adcd713b4d25
                      if (!active) {
                          this.activeLocationDependentEffects.add(effect.effect());
                      }
-@@ -446,6 +449,8 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -447,6 +450,8 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
  
      @Override
      protected @Nullable Map<EquipmentSlot, ItemStack> collectEquipmentChanges(final Map<EquipmentSlot, ItemStack> lastEquipmentItems) {
@@ -339,7 +339,7 @@ index eb1f34795f845eac9275eb5320038c66f1df0023..849da59936ebb6363b83adcd713b4d25
          ItemStack previous = lastEquipmentItems.get(EquipmentSlot.BODY);
          ItemStack current = this.getItemBySlot(EquipmentSlot.BODY);
          if (this.equipmentHasChanged(previous, current)) {
-@@ -500,8 +505,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -501,8 +506,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
  
              EnchantedItemInUse previousItemInUse = new EnchantedItemInUse(previous, EquipmentSlot.BODY, this);
  
@@ -350,7 +350,7 @@ index eb1f34795f845eac9275eb5320038c66f1df0023..849da59936ebb6363b83adcd713b4d25
              }
  
              this.activeLocationDependentEffects.clear();
-@@ -517,6 +523,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -518,6 +524,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
                  for (ConditionalEffect<EnchantmentLocationBasedEffect> effect : newEffects) {
                      if (effect.matches(context)) {
                          effect.effect().onChangedBlock(serverLevel, 1, currentItemInUse, this, this.position(), true);
@@ -359,31 +359,39 @@ index eb1f34795f845eac9275eb5320038c66f1df0023..849da59936ebb6363b83adcd713b4d25
                      }
                  }
 diff --git a/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java b/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java
-index 142dd65b5e452ebd73401a757ce40a628bba1f49..0b2446b9f692c92b1bee3c686d8c7cc933ba0b88 100644
+index d6a4aa8c4d678f72ad073260d9cd0008bb7a7552..f87b8e2ba3b8feae4973979feee8a98d52588c5d 100644
 --- a/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java
 +++ b/net/minecraft/world/item/enchantment/effects/ReplaceDisk.java
-@@ -39,17 +39,23 @@ public record ReplaceDisk(
+@@ -41,19 +41,24 @@ public record ReplaceDisk(
  
      @Override
      public void apply(final ServerLevel serverLevel, final int enchantmentLevel, final EnchantedItemInUse item, final Entity entity, final Vec3 position) {
+-        if (!(entity instanceof Mob) || serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) {
+-            BlockPos centerBlock = BlockPos.containing(position).offset(this.offset);
+-            RandomSource random = entity.getRandom();
+-            int dist = (int)this.radius.calculate(enchantmentLevel);
+-            int height = (int)this.height.calculate(enchantmentLevel);
 +        if (!Entity.tessera$isOwnedEntity(entity, serverLevel)) return;
-         BlockPos centerBlock = BlockPos.containing(position).offset(this.offset);
-         RandomSource random = entity.getRandom();
-         int dist = (int)this.radius.calculate(enchantmentLevel);
-         int height = (int)this.height.calculate(enchantmentLevel);
++        if (entity instanceof Mob && !serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) return;
++        BlockPos centerBlock = BlockPos.containing(position).offset(this.offset);
++        RandomSource random = entity.getRandom();
++        int dist = (int)this.radius.calculate(enchantmentLevel);
++        int height = (int)this.height.calculate(enchantmentLevel);
  
-         for (BlockPos pos : BlockPos.betweenClosed(centerBlock.offset(-dist, 0, -dist), centerBlock.offset(dist, Math.min(height - 1, 0), dist))) {
--            if (pos.distToCenterSqr(position.x(), pos.getY() + 0.5, position.z()) < Mth.square(dist)
--                && this.predicate.map(p -> p.test(serverLevel, pos)).orElse(true)
--                && org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(serverLevel, pos, this.blockState.value().getState(serverLevel, random, pos), net.minecraft.world.level.block.Block.UPDATE_ALL, entity, true)) { // CraftBukkit - Call EntityBlockFormEvent for Frost Walker
--                this.triggerGameEvent.ifPresent(event -> serverLevel.gameEvent(entity, (Holder<GameEvent>)event, pos));
+-            for (BlockPos pos : BlockPos.betweenClosed(centerBlock.offset(-dist, 0, -dist), centerBlock.offset(dist, Math.min(height - 1, 0), dist))) {
+-                if (pos.distToCenterSqr(position.x(), pos.getY() + 0.5, position.z()) < Mth.square(dist)
+-                    && this.predicate.map(p -> p.test(serverLevel, pos)).orElse(true)
+-                    && org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(serverLevel, pos, this.blockState.value().getState(serverLevel, random, pos), net.minecraft.world.level.block.Block.UPDATE_ALL, entity, true)) { // CraftBukkit - Call EntityBlockFormEvent for Frost Walker
+-                    this.triggerGameEvent.ifPresent(event -> serverLevel.gameEvent(entity, (Holder<GameEvent>)event, pos));
+-                }
 -            }
++        for (BlockPos pos : BlockPos.betweenClosed(centerBlock.offset(-dist, 0, -dist), centerBlock.offset(dist, Math.min(height - 1, 0), dist))) {
 +            if (!Entity.tessera$isOwnedEntity(entity, serverLevel)) return;
 +            // Tessera - admit the block before predicates, collision checks or providers read the world.
 +            if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(serverLevel, pos, 1)) continue;
 +            if (pos.distToCenterSqr(position.x(), pos.getY() + 0.5, position.z()) >= Mth.square(dist)
 +                || !this.predicate.map(p -> p.test(serverLevel, pos)).orElse(true)) continue;
-+            boolean formed = org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(serverLevel, pos,
++            boolean formed = org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(serverLevel, pos, // CraftBukkit - Call EntityBlockFormEvent for Frost Walker
 +                this.blockState.value().getState(serverLevel, random, pos), net.minecraft.world.level.block.Block.UPDATE_ALL, entity, true);
 +            if (!Entity.tessera$isOwnedEntity(entity, serverLevel)
 +                || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(serverLevel, pos, 1)) return;

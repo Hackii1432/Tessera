@@ -7,10 +7,10 @@ Subject: [PATCH] Stop accepted disconnect ticks while draining native
 Honor the accepted-disconnect marker in the shared Connection tick used by both Folia region and global owners. Continue flushing not-yet-ready packets and completing channel cleanup; suppress obsolete requests, listener ticks and in-flight keepalive retries. Seal only after PlayerKickEvent accepts the kick, retain the first reason and log actual accepted timeouts once.
 
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d..44e4fc49b88340ecdeeb0226a866ca2ecf471afe 100644
+index 11c156f221f5f21396250691eb4c6b60f31ba614..daa2f74748bd31cf11f4fa260262aacc1378f685 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -85,7 +85,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -86,7 +86,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
      private volatile @Nullable DisconnectionDetails delayedDisconnect;
      private @Nullable BandwidthDebugMonitor bandwidthDebugMonitor;
      public String hostname = ""; // CraftBukkit - add field
@@ -19,7 +19,7 @@ index ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d..44e4fc49b88340ecdeeb0226a866ca2e
      // Paper start - NetworkClient implementation
      public int protocolVersion;
      public java.net.InetSocketAddress virtualHost;
-@@ -174,6 +174,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -179,6 +179,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
       * same thread that could disconnect.
       */
      public final void disconnectSafely(DisconnectionDetails details) {
@@ -27,7 +27,7 @@ index ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d..44e4fc49b88340ecdeeb0226a866ca2e
          this.disconnectReqs.add(new DisconnectReq(details));
          // We can't halt packet processing here because a plugin could cancel a kick request.
      }
-@@ -183,7 +184,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -188,7 +189,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
       * same thread that could disconnect.
       */
      public final void disconnectSafely(Component disconnectReason, io.papermc.paper.connection.DisconnectionReason cause) {
@@ -36,7 +36,7 @@ index ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d..44e4fc49b88340ecdeeb0226a866ca2e
          // We can't halt packet processing here because a plugin could cancel a kick request.
      }
  
-@@ -693,6 +694,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -698,6 +699,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          // handle disconnect requests, but only after flushQueue()
          DisconnectReq disconnectReq;
          while ((disconnectReq = this.disconnectReqs.poll()) != null) {
@@ -45,7 +45,7 @@ index ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d..44e4fc49b88340ecdeeb0226a866ca2e
              PacketListener packetlistener = this.packetListener;
  
              if (packetlistener instanceof net.minecraft.server.network.ServerLoginPacketListenerImpl loginPacketListener) {
-@@ -715,7 +718,9 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -720,7 +723,9 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
              return;
          }
          // Folia end - region threading
@@ -57,10 +57,10 @@ index ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d..44e4fc49b88340ecdeeb0226a866ca2e
              if (true) { // Folia - region threading
              // Paper start - detailed watchdog information
 diff --git a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-index 004cd90fa05a97903e438443b94844ec4ad0e77c..1171cc1677ec357585a38915ef24fa0723de0c5f 100644
+index 4a9d44e3b3225d936b6e3e6a647ab267124b2fc4..5ae169442022c515e34c9efcd3feda8b9ddcf98d 100644
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-@@ -109,6 +109,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -112,6 +112,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
  
      @Override
      public void handleKeepAlive(final ServerboundKeepAlivePacket packet) {
@@ -68,7 +68,7 @@ index 004cd90fa05a97903e438443b94844ec4ad0e77c..1171cc1677ec357585a38915ef24fa07
          // Paper start - improve keepalives
          long now = System.nanoTime();
          io.papermc.paper.util.KeepAlive.PendingKeepAlive pending = this.keepAlive.pendingKeepAlives.peek();
-@@ -265,7 +266,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -268,7 +269,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
          Profiler.get().push("keepAlive");
          long now = Util.getMillis();
          // Paper start - improve keepalives
@@ -77,7 +77,7 @@ index 004cd90fa05a97903e438443b94844ec4ad0e77c..1171cc1677ec357585a38915ef24fa07
              long currTime = System.nanoTime();
  
              if ((currTime - this.keepAlive.lastKeepAliveTx) >= java.util.concurrent.TimeUnit.SECONDS.toNanos(1L)) {
-@@ -278,7 +279,6 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -281,7 +282,6 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
  
              io.papermc.paper.util.KeepAlive.PendingKeepAlive oldest = this.keepAlive.pendingKeepAlives.peek();
              if (oldest != null && (currTime - oldest.txTimeNS()) > java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(KEEPALIVE_LIMIT)) {
@@ -85,7 +85,7 @@ index 004cd90fa05a97903e438443b94844ec4ad0e77c..1171cc1677ec357585a38915ef24fa07
                  this.disconnect(TIMEOUT_DISCONNECTION_MESSAGE, io.papermc.paper.connection.DisconnectionReason.TIMEOUT); // Paper - kick event cause
                  // Paper end - improve keepalives
              }
-@@ -349,7 +349,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -352,7 +352,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
  
      public void disconnect(final DisconnectionDetails details) {
          // CraftBukkit start - fire PlayerKickEvent
@@ -94,7 +94,7 @@ index 004cd90fa05a97903e438443b94844ec4ad0e77c..1171cc1677ec357585a38915ef24fa07
              return;
          }
          // Folia start - region threading
-@@ -410,9 +410,15 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -413,9 +413,15 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
      }
  
      private void disconnect0(final DisconnectionDetails details) {
@@ -110,4 +110,4 @@ index 004cd90fa05a97903e438443b94844ec4ad0e77c..1171cc1677ec357585a38915ef24fa07
 -        this.connection.handleConnectionDisconnectOnNextTick = true; // Paper - Force kill connection ticking. Let this close the connection
      }
  
-     // Paper start - add proper async disconnect
+     public void disconnectForShutdown() {

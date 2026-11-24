@@ -2668,7 +2668,7 @@ public final class CraftServer implements Server {
         Preconditions.checkArgument(selector != null, "selector cannot be null");
         Preconditions.checkArgument(sender != null, "CommandSender sender cannot be null");
 
-        EntityArgument arg = (EntityArgument) net.minecraft.commands.arguments.SerializableArgument.unwrapOrThrow(EntityArgument.entities()).argument();
+        EntityArgument arg = (EntityArgument) net.minecraft.commands.arguments.SerializableArgument.unwrapOrThrow(EntityArgument.entities());
         List<? extends net.minecraft.world.entity.Entity> entities;
 
         try {

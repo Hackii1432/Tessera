@@ -55,19 +55,6 @@ index 1be2a1b9a6c7a5756eb1b912beab722a0d0e66c1..a6f24a0b49ff5b83200f8492dc94bc4d
          );
      }
      // Tessera end - route spatial console reads to their region
-diff --git a/net/minecraft/network/chat/SignableCommand.java b/net/minecraft/network/chat/SignableCommand.java
-index 22f0f0634cff5dfb16a8280bcf0924c7b065dcf4..3cdef08b9fa710dac6041f5167d316da2c61fb28 100644
---- a/net/minecraft/network/chat/SignableCommand.java
-+++ b/net/minecraft/network/chat/SignableCommand.java
-@@ -29,7 +29,7 @@ public record SignableCommand<S>(List<SignableCommand.Argument<S>> arguments) {
-                 public <T> void accept(
-                     final CommandContextBuilder<S> context, final ArgumentCommandNode<S, T> argument, final @Nullable ParsedArgument<S, T> value
-                 ) {
--                    if (value != null && argument.getType() instanceof SignedArgument) {
-+                    if (value != null && (argument.getType() instanceof net.minecraft.commands.arguments.SerializableArgument.BrigadierWrapper<?> wrapper ? wrapper.argument() : argument.getType()) instanceof SignedArgument) {
-                         String stringValue = value.getRange().get(commandString);
-                         arguments.add(new SignableCommand.Argument<>(argument, stringValue));
-                     }
 diff --git a/net/minecraft/server/commands/data/DataCommands.java b/net/minecraft/server/commands/data/DataCommands.java
 index b7a1ad4280b1107a61677fd7157a0143a22c4c90..0e963d506b2e7a6538bc3294ac794d49b0d89d1f 100644
 --- a/net/minecraft/server/commands/data/DataCommands.java
@@ -98,7 +85,7 @@ index b7a1ad4280b1107a61677fd7157a0143a22c4c90..0e963d506b2e7a6538bc3294ac794d49
                                      )
                              )
 diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
-index 317abcad000fc1cdc99e89663ce0c4c628c1605a..2095b81af9eb74a9ff45dbb58fdf9caace2c5b6e 100644
+index 0c2d6e82eb9789dd87e045d40d4e29492ca8b74e..8a7341d24215c832bb6993d826eabdbccdd48d73 100644
 --- a/net/minecraft/util/datafix/DataFixers.java
 +++ b/net/minecraft/util/datafix/DataFixers.java
 @@ -1655,8 +1655,8 @@ public class DataFixers {

@@ -9,7 +9,7 @@ add explicit block update suppression techniques, it's better
 than the server crashing.
 
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 7e6107541587e4345d717e5bacccb5bc465739a7..bb2b3db4b793d9d08947620ff642228e3bca2ac7 100644
+index 91d2f74440d1132a3cb390c67463d5ef3540cc18..7a15738c748fc6cf89cf1f6266efd17318f84980 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -2127,7 +2127,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl

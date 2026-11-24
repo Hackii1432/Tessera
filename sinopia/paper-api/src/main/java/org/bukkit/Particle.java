@@ -84,8 +84,10 @@ public enum Particle implements Keyed {
     SPIT("spit"),
     SQUID_INK("squid_ink"),
     BUBBLE_POP("bubble_pop"),
-    CURRENT_DOWN("current_down"),
-    BUBBLE_COLUMN_UP("bubble_column_up"),
+    /** Optional Float radius, finite and non-negative; defaults to 0.5. */
+    CURRENT_DOWN("current_down", Float.class),
+    /** Optional Float pop chance in [0, 1]; defaults to 0. */
+    BUBBLE_COLUMN_UP("bubble_column_up", Float.class),
     NAUTILUS("nautilus"),
     DOLPHIN("dolphin"),
     SNEEZE("sneeze"),

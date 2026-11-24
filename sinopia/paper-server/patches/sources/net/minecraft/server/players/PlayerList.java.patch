@@ -785,23 +785,26 @@
      }
  
      public int getPlayerCount() {
-@@ -712,9 +_,26 @@
+@@ -711,10 +_,29 @@
+         return this.server;
      }
  
-     public void removeAll() {
--        for (int i = 0; i < this.players.size(); i++) {
--            this.players.get(i).connection.disconnect(Component.translatable("multiplayer.disconnect.server_shutdown"));
--        }
-+        // Paper start - Extract method to allow for restarting flag
+-    public void removeAllForShutdown() {
++    public void removeAll() {
 +        this.removeAll(false);
 +    }
 +
-+    public void removeAll(boolean isRestarting) {
-+        // Paper end
-+        // CraftBukkit start - disconnect safely
-+        for (ServerPlayer player : this.players) {
-+            if (isRestarting) player.connection.disconnect(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(org.spigotmc.SpigotConfig.restartMessage), org.bukkit.event.player.PlayerKickEvent.Cause.UNKNOWN); else // Paper - kick event cause (cause is never used here)
-+            player.connection.disconnect(java.util.Objects.requireNonNullElseGet(this.server.server.shutdownMessage(), net.kyori.adventure.text.Component::empty)); // CraftBukkit - add custom shutdown message // Paper - Adventure
++    public void removeAll(final boolean isRestarting) {
++        // CraftBukkit start - use the configured shutdown message with the native nonblocking close
++        final net.kyori.adventure.text.Component message = isRestarting
++            ? net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(org.spigotmc.SpigotConfig.restartMessage)
++            : java.util.Objects.requireNonNullElseGet(this.server.server.shutdownMessage(), net.kyori.adventure.text.Component::empty);
++        final net.minecraft.network.DisconnectionDetails details =
++            new net.minecraft.network.DisconnectionDetails(io.papermc.paper.adventure.PaperAdventure.asVanilla(message));
+         for (ServerPlayer player : List.copyOf(this.players)) {
+-            player.connection.disconnectForShutdown();
+-        }
++            player.connection.disconnectForShutdown(details);
 +        }
 +        // CraftBukkit end
 +

@@ -1,11 +1,8 @@
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -79,9 +_,9 @@
-     private static final Logger LOGGER = LogUtils.getLogger();
-     private static final int CONVERSION_RETRY_DELAY_MS = 5000;
+@@ -81,7 +_,7 @@
      private static final int CONVERSION_RETRIES = 2;
--    private final List<ConsoleInput> consoleInput = Collections.synchronizedList(new ArrayList<>());
-+    private final java.util.Queue<ConsoleInput> serverCommandQueue = new java.util.concurrent.ConcurrentLinkedQueue<>(); // Paper - Perf: use a proper queue
+     private final Queue<String> consoleInput = new ConcurrentLinkedQueue<>();
      private @Nullable QueryThreadGs4 queryThreadGs4;
 -    private final RconConsoleSource rconConsoleSource;
 +    // private final RconConsoleSource rconConsoleSource; // CraftBukkit - remove field
@@ -28,8 +25,8 @@
              serverThread,
              levelStorageSource,
              packRepository,
-@@ -118,7 +_,8 @@
-             notificationManager
+@@ -119,7 +_,8 @@
+             settings.getProperties().keyRotationPeriodSeconds * TimeUtil.MILLISECONDS_PER_SECOND
          );
          this.settings = settings;
 -        this.rconConsoleSource = new RconConsoleSource(this);
@@ -38,7 +35,7 @@
          this.serverTextFilter = ServerTextFilter.createFromConfig(settings.getProperties());
          this.jsonRpcServer = jsonRpcServer;
          this.serverLinks = createServerLinks(settings);
-@@ -170,6 +_,10 @@
+@@ -171,6 +_,10 @@
          Thread consoleThread = new Thread("Server console handler") {
              @Override
              public void run() {
@@ -49,7 +46,7 @@
                  BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
  
                  String line;
-@@ -180,16 +_,41 @@
+@@ -181,16 +_,41 @@
                  } catch (IOException e) {
                      DedicatedServer.LOGGER.error("Exception handling console input", e);
                  }
@@ -92,7 +89,7 @@
          LOGGER.info("Loading properties");
          DedicatedServerProperties properties = this.settings.getProperties();
          if (this.isSingleplayer()) {
-@@ -200,8 +_,45 @@
+@@ -201,8 +_,45 @@
              this.setLocalIp(properties.serverIp);
          }
  
@@ -139,7 +136,7 @@
          InetAddress localAddress = null;
          if (!this.getLocalIp().isEmpty()) {
              localAddress = InetAddress.getByName(this.getLocalIp());
-@@ -210,47 +_,73 @@
+@@ -211,46 +_,72 @@
          if (this.getPort() < 0) {
              this.setPort(properties.serverPort);
          }
@@ -147,7 +144,6 @@
 +        }
 +        // Paper end - Unix domain socket support
  
-         this.initializeKeyPair();
          LOGGER.info("Starting Minecraft server on {}:{}", this.getLocalIp().isEmpty() ? "*" : this.getLocalIp(), this.getPort());
  
          try {
@@ -284,31 +280,37 @@
      }
  
      @Override
-@@ -429,12 +_,20 @@
+@@ -429,18 +_,26 @@
      }
  
-     public void handleConsoleInput(final String msg, final CommandSourceStack source) {
--        this.consoleInput.add(new ConsoleInput(msg, source));
-+        this.serverCommandQueue.add(new ConsoleInput(msg, source)); // Paper - Perf: use proper queue
+     public void handleConsoleInput(final String msg) {
++        if (!this.hasStarted) {
++            LOGGER.warn("Rejecting command '{}', server has not started", msg);
++            return;
++        }
+         this.consoleInput.add(msg);
      }
  
      public void handleConsoleInputs() {
--        while (!this.consoleInput.isEmpty()) {
--            ConsoleInput input = this.consoleInput.remove(0);
-+        // Paper start - Perf: use proper queue
-+        ConsoleInput input;
-+        while ((input = this.serverCommandQueue.poll()) != null) {
-+            // Paper end - Perf: use proper queue
+         String input;
+         while ((input = this.consoleInput.poll()) != null) {
+-            CommandSourceStack source = this.createCommandSourceStack();
++            final CommandSourceStack source = this.createCommandSourceStack();
+             if (source == null) {
+                 LOGGER.warn("Rejecting command '{}', server has not started", input);
+-            } else {
+-                this.getCommands().performPrefixedCommand(source, input);
++                continue;
+             }
 +            // CraftBukkit start - ServerCommand for preprocessing
-+            org.bukkit.event.server.ServerCommandEvent event = new org.bukkit.event.server.ServerCommandEvent(this.console, input.msg);
-+            this.server.getPluginManager().callEvent(event);
-+            if (event.isCancelled()) continue;
-+            input = new ConsoleInput(event.getCommand(), input.source);
++            org.bukkit.event.server.ServerCommandEvent event = new org.bukkit.event.server.ServerCommandEvent(this.console, input);
++            if (!event.callEvent()) continue;
++            this.getCommands().performPrefixedCommand(source, event.getCommand());
 +            // CraftBukkit end
-             this.getCommands().performPrefixedCommand(input.source, input.msg);
          }
      }
-@@ -600,12 +_,15 @@
+ 
+@@ -605,12 +_,15 @@
  
      @Override
      public String getMotd() {
@@ -326,7 +328,7 @@
      }
  
      @Override
-@@ -631,7 +_,11 @@
+@@ -636,7 +_,11 @@
      @Override
      public boolean enforceSecureProfile() {
          DedicatedServerProperties properties = this.getProperties();
@@ -339,7 +341,7 @@
      }
  
      @Override
-@@ -721,21 +_,60 @@
+@@ -726,21 +_,60 @@
  
      @Override
      public String getPluginNames() {
@@ -405,7 +407,7 @@
      }
  
      @Override
-@@ -871,4 +_,15 @@
+@@ -876,4 +_,15 @@
      public Map<String, String> getCodeOfConducts() {
          return this.codeOfConductTexts;
      }

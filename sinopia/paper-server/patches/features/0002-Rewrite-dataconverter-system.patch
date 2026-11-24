@@ -33172,10 +33172,10 @@ index 01e40177945445a2001e061d3ed4463e99dd8b59..e84c136cd7950a16e71812aa2a0580ba
          return structureTemplate.save(new CompoundTag());
      }
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 9d86fbe61c7f21cc541b2e241dde980009c9abdc..042b92dda61b6804343df817f0090575ee3b75ff 100644
+index ccc487f6dda9c28467cce17a04cb857c47b1c0b8..fc5669f708fbfa2d363a93edf4d18cb3edd7cb80 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -294,6 +294,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -295,6 +295,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      private final ServerClockManager clockManager;
  
      public static <S extends MinecraftServer> S spin(final Function<Thread, S> factory) {

@@ -155,13 +155,13 @@ final class NativePaperOctoberUpdateSmoke implements Listener {
 
     private void snapshotApis(Player player) {
         var version = net.minecraft.SharedConstants.getCurrentVersion();
-        require(version.id().equals("26.4-snapshot-8") && version.protocolVersion() == 1073742170
-            && version.dataVersion().version() == 5128 && version.dataVersion().series().equals("main") && !version.stable()
+        require(version.id().equals("26.4-pre-1") && version.protocolVersion() == 1073742173
+            && version.dataVersion().version() == 5131 && version.dataVersion().series().equals("main") && !version.stable()
             && version.packVersion(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
-                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(103, 0))
+                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(104, 0))
             && version.packVersion(net.minecraft.server.packs.PackType.SERVER_DATA)
-                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(127, 0)),
-            "snapshot runtime metadata 26.4-snapshot-8 protocol=1073742170 data=5128 resource=103.0 datapack=127.0 stable=false");
+                .equals(net.minecraft.server.packs.metadata.pack.PackFormat.of(128, 1)),
+            "snapshot runtime metadata 26.4-pre-1 protocol=1073742173 data=5131 resource=104.0 datapack=128.1 stable=false");
         World world = player.getWorld();
         Location location = player.getLocation().add(1, 0, 1);
         org.bukkit.entity.Frostbite frostbite = world.spawn(location, org.bukkit.entity.Frostbite.class, entity -> entity.setAI(false));

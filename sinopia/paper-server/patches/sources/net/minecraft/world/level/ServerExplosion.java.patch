@@ -63,7 +63,7 @@
                  if (!entity.ignoreExplosion(this)) {
                      double dist = Math.sqrt(entity.distanceToSqr(this.center)) / doubleRadius;
                      if (!(dist > 1.0)) {
-@@ -185,22 +_,61 @@
+@@ -185,17 +_,53 @@
                          Vec3 direction = entityOrigin.subtract(this.center).normalize();
                          boolean shouldDamageEntity = this.damageCalculator.shouldDamageEntity(this, entity);
                          float knockbackMultiplier = this.damageCalculator.getKnockbackMultiplier(entity);
@@ -71,16 +71,6 @@
 +                        float exposure = !shouldDamageEntity && knockbackMultiplier == 0.0F ? 0.0F : this.getBlockDensity(this.center, entity); // Paper - Optimize explosions
                          if (shouldDamageEntity && (this.source == null || this.source.doTeamsAllowDamage(entity))) {
 -                            entity.hurtServer(this.level, this.damageSource, this.damageCalculator.getEntityDamageAmount(this, entity, exposure));
--                        }
--
--                        if (entity.isPushedByExplosions()) {
--                            double knockbackResistance = entity instanceof LivingEntity livingEntity
--                                ? livingEntity.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE)
--                                : 0.0;
--                            double knockbackPower = (1.0 - dist) * exposure * knockbackMultiplier * (1.0 - knockbackResistance);
--                            Vec3 knockback = direction.scale(knockbackPower);
--                            if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer) {
--                                serverPlayer.connection.send(new ClientboundAddEntityMotionPacket(entity.getId(), knockback));
 +                            // CraftBukkit start
 +
 +                            // Special case ender dragon only give knockback if no damage is cancelled
@@ -102,9 +92,7 @@
 +                                        dragonPart.hurtServer(this.level, this.damageSource, this.damageCalculator.getEntityDamageAmount(this, dragonPart, exposure));
 +                                    }
 +                                }
-                             } else {
--                                entity.push(knockback);
--                            }
++                            } else {
 +                                entity.hurtServer(this.level, this.damageSource, this.damageCalculator.getEntityDamageAmount(this, entity, exposure));
 +                            }
 +
@@ -112,34 +100,37 @@
 +                                continue;
 +                            }
 +                            // CraftBukkit end
-+                        }
-+
-+                        if (entity.isPushedByExplosions()) {
-+                        double knockbackResistance = entity instanceof LivingEntity livingEntity
-+                            ? livingEntity.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE)
-+                            : 0.0;
-+                        double knockbackPower = entity instanceof Player && this.level.paperConfig().environment.disableExplosionKnockback ? 0 : (1.0 - dist) * exposure * knockbackMultiplier * (1.0 - knockbackResistance); // Paper
-+                        Vec3 knockback = direction.scale(knockbackPower);
-+                        // CraftBukkit start - Call EntityKnockbackEvent
-+                        if (entity instanceof LivingEntity) {
-+                            // Paper start - knockback events
-+                            io.papermc.paper.event.entity.EntityKnockbackEvent event = org.bukkit.craftbukkit.event.CraftEventFactory.callEntityKnockbackEvent((org.bukkit.craftbukkit.entity.CraftLivingEntity) entity.getBukkitEntity(), this.source, this.damageSource.getEntity() != null ? this.damageSource.getEntity() : this.source, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.EXPLOSION, knockbackPower, knockback);
-+                            knockback = event.isCancelled() ? Vec3.ZERO : org.bukkit.craftbukkit.util.CraftVector.toVec3(event.getKnockback());
-+                            // Paper end - knockback events
-+                        }
-+                        // CraftBukkit end
-+                        if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer) {
-+                            serverPlayer.connection.send(new net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket(entity.getId(), knockback));
-+                        } else {
-+                            entity.push(knockback);
-+                        }
-+                        if (entity instanceof Player player && !level.paperConfig().environment.disableExplosionKnockback) {
-+                            this.hitPlayers.put(player, knockback);
-+                        }
+                         }
+ 
+                         if (entity.isPushedByExplosions()) {
+                             double knockbackResistance = entity instanceof LivingEntity livingEntity
+                                 ? livingEntity.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE)
+                                 : 0.0;
+-                            double knockbackPower = (1.0 - dist) * exposure * knockbackMultiplier * (1.0 - knockbackResistance);
++                            double knockbackPower = entity instanceof Player && this.level.paperConfig().environment.disableExplosionKnockback ? 0 : (1.0 - dist) * exposure * knockbackMultiplier * (1.0 - knockbackResistance); // Paper
+                             Vec3 knockback = direction.scale(knockbackPower);
++                            // CraftBukkit start - Call EntityKnockbackEvent
++                            if (entity instanceof LivingEntity) {
++                                // Paper start - knockback events
++                                io.papermc.paper.event.entity.EntityKnockbackEvent event = org.bukkit.craftbukkit.event.CraftEventFactory.callEntityKnockbackEvent((org.bukkit.craftbukkit.entity.CraftLivingEntity) entity.getBukkitEntity(), this.source, this.damageSource.getEntity() != null ? this.damageSource.getEntity() : this.source, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.EXPLOSION, knockbackPower, knockback);
++                                knockback = event.isCancelled() ? Vec3.ZERO : org.bukkit.craftbukkit.util.CraftVector.toVec3(event.getKnockback());
++                                // Paper end - knockback events
++                            }
++                            // CraftBukkit end
+                             if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer) {
+                                 serverPlayer.connection.send(new ClientboundAddEntityMotionPacket(entity.getId(), knockback));
+                                 if (entity.canSimulateMovement()) {
+@@ -204,6 +_,9 @@
+                             } else {
+                                 entity.pushFromExplosion(knockback);
+                             }
++                            if (entity instanceof Player player && !level.paperConfig().environment.disableExplosionKnockback) {
++                                this.hitPlayers.put(player, knockback);
++                            }
                          }
  
                          if (entity.is(EntityTypeTags.REDIRECTABLE_PROJECTILE) && entity instanceof Projectile projectile) {
-@@ -218,7 +_,56 @@
+@@ -221,7 +_,56 @@
          List<ServerExplosion.StackCollector> stacks = new ArrayList<>();
          Util.shuffle(targetBlocks, this.level.random);
  
@@ -196,7 +187,7 @@
              this.level.getBlockState(pos).onExplosionHit(this.level, pos, this, (stackx, position) -> addOrAppendStack(stacks, stackx, position));
          }
  
-@@ -230,7 +_,11 @@
+@@ -233,7 +_,11 @@
      private void createFire(final List<BlockPos> targetBlocks) {
          for (BlockPos pos : targetBlocks) {
              if (this.level.random.nextInt(3) == 0 && this.level.getBlockState(pos).isAir() && this.level.getBlockState(pos.below()).isSolidRender()) {
@@ -209,7 +200,7 @@
              }
          }
      }
-@@ -324,4 +_,85 @@
+@@ -327,4 +_,85 @@
              }
          }
      }

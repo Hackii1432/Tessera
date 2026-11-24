@@ -88,7 +88,7 @@ index f74913d09610d5c5eb82ad5985ade026edc80a15..df63db6ec1716eeda3350c51eb01b471
  
          if (player.getCooldowns().isOnCooldown(itemStack)) {
 diff --git a/net/minecraft/world/entity/animal/bee/Bee.java b/net/minecraft/world/entity/animal/bee/Bee.java
-index ccdfac534252d73d09060bbd59ec9b9a7a80ef38..bafdcd82c58f590cd9a31cb857820e8dbc7a91cb 100644
+index 9c9742d63b418d3b872b931f18ecb53591694942..90f2c20db54a1675cd9de82ab9106986073526aa 100644
 --- a/net/minecraft/world/entity/animal/bee/Bee.java
 +++ b/net/minecraft/world/entity/animal/bee/Bee.java
 @@ -1033,7 +1033,7 @@ public class Bee extends Animal implements NeutralMob {
@@ -101,7 +101,7 @@ index ccdfac534252d73d09060bbd59ec9b9a7a80ef38..bafdcd82c58f590cd9a31cb857820e8d
          }
      }
 diff --git a/net/minecraft/world/entity/animal/panda/Panda.java b/net/minecraft/world/entity/animal/panda/Panda.java
-index 4ed8dc9b97fe6319502f651a01d32e6eafa62718..c669ae4b6168d59073b8d7d96e1c076dbc98021c 100644
+index 777076663d7c7871a4bb9c0a9f2c8d63b41c8e4d..f9d4f802b6845111ce54542cd0d0325816e71870 100644
 --- a/net/minecraft/world/entity/animal/panda/Panda.java
 +++ b/net/minecraft/world/entity/animal/panda/Panda.java
 @@ -873,7 +873,7 @@ public class Panda extends Animal {
@@ -114,10 +114,10 @@ index 4ed8dc9b97fe6319502f651a01d32e6eafa62718..c669ae4b6168d59073b8d7d96e1c076d
          }
      }
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index 35d45189d4ba23b20f674a4033bab46bb5bda482..1cbfc62cd171a9e73f5b2595b4ceeb7947e26295 100644
+index e1d081a783a3e54466c406bc90589eeafed9a2e6..0f9195ccf7ac84f1fe214bc5ce578c12bd558fda 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-@@ -899,6 +899,12 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -900,6 +900,12 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
              double sulfurCubeTopPosition = sulfurCubeBottomPosition + this.getBbHeight();
              double pusherTopPosition = pusherFeetPosition + pusher.getBbHeight();
              if (cubeToPusher.horizontalDistance() < 1.3F && pusherFeetPosition <= sulfurCubeTopPosition && pusherTopPosition > sulfurCubeBottomPosition) {
@@ -131,7 +131,7 @@ index 35d45189d4ba23b20f674a4033bab46bb5bda482..1cbfc62cd171a9e73f5b2595b4ceeb79
                  Vec3 pushDirection = cubeToPusher.horizontal().normalize().scale(knockback);
                  float pushSpeedScale = player.isPassenger() ? 0.16F : 0.3F;
 diff --git a/net/minecraft/world/item/CushionItem.java b/net/minecraft/world/item/CushionItem.java
-index 23a45c65d4dc1e1a52d6ce7f9635e32d42e8119b..c64574ebd5a60cfcf468627e0faeb67936563f53 100644
+index 80e7b72f6a0dc297044a7add5a068bcad5ade540..4463c1fbb999a0880e75b42cd143deb39691b27c 100644
 --- a/net/minecraft/world/item/CushionItem.java
 +++ b/net/minecraft/world/item/CushionItem.java
 @@ -59,6 +59,11 @@ public class CushionItem extends Item {
@@ -145,7 +145,7 @@ index 23a45c65d4dc1e1a52d6ce7f9635e32d42e8119b..c64574ebd5a60cfcf468627e0faeb679
 +            // Paper end - allow plugins to cancel cushion placement
              serverLevel.addFreshEntity(cushion);
              cushion.destroyIfInFire(serverLevel);
-             level.playSound(null, cushion.getX(), cushion.getY(), cushion.getZ(), SoundEvents.CUSHION_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
+             if (!cushion.isSilent()) {
 diff --git a/net/minecraft/world/level/block/state/properties/IntegerProperty.java b/net/minecraft/world/level/block/state/properties/IntegerProperty.java
 index 954e61059e07bf4bc36270d64c6aa513ecbabc26..8e89405ed73e68b641fd8a47963c60a1ccb1c907 100644
 --- a/net/minecraft/world/level/block/state/properties/IntegerProperty.java

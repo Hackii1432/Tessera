@@ -5,10 +5,10 @@ Subject: [PATCH] Adapt portal transitions to updated Paper API
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 4e2f748f978bef22cc64a5d06d1b5aaacd3ebbbf..bbf105726458d1fdffb584306d7a92b18144863b 100644
+index 9da7277d40703c62fab04a9850ed05536bd6234b..aac9695a5182da5de3738d87ba4bda884eca8f92 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4739,9 +4739,8 @@ public abstract class Entity
+@@ -4738,9 +4738,8 @@ public abstract class Entity
                                  new net.minecraft.world.level.portal.TeleportTransition(
                                      destination, Vec3.atBottomCenterOf(targetPos.below()), Vec3.ZERO, Direction.WEST.toYRot(), 0.0f,
                                      Relative.union(Relative.DELTA, Set.of(Relative.X_ROT)),
@@ -20,7 +20,7 @@ index 4e2f748f978bef22cc64a5d06d1b5aaacd3ebbbf..bbf105726458d1fdffb584306d7a92b1
                              );
                          }
                      );
-@@ -4759,9 +4758,8 @@ public abstract class Entity
+@@ -4758,9 +4757,8 @@ public abstract class Entity
                                  new net.minecraft.world.level.portal.TeleportTransition(
                                      destination, Vec3.atBottomCenterOf(adjustedSpawn), Vec3.ZERO, 0.0f, 0.0f,
                                      Relative.union(Relative.DELTA, Relative.ROTATION),

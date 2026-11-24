@@ -87,9 +87,13 @@ public class CraftBlockProjectileSource implements BlockProjectileSource {
 
         ItemStack itemstack = new ItemStack(item);
         ProjectileItem projectileItem = (ProjectileItem) item;
-        ProjectileItem.DispenseConfig dispenseConfig = projectileItem.createDispenseConfig();
+        var behaviors = itemstack.get(net.minecraft.core.component.DataComponents.DISPENSE_BEHAVIOR);
+        var dispenseConfig = behaviors == null ? net.minecraft.core.dispenser.ShootProjectileDispenseBehavior.DEFAULT
+            : behaviors.value().stream().filter(net.minecraft.core.dispenser.ShootProjectileDispenseBehavior.class::isInstance)
+                .map(net.minecraft.core.dispenser.ShootProjectileDispenseBehavior.class::cast).findFirst()
+                .orElse(net.minecraft.core.dispenser.ShootProjectileDispenseBehavior.DEFAULT);
 
-        Position position = dispenseConfig.positionFunction().getDispensePosition(source, direction);
+        Position position = net.minecraft.world.level.block.DispenserBlock.getDispensePosition(source, dispenseConfig.scale(), dispenseConfig.offset());
         net.minecraft.world.entity.projectile.Projectile launch = projectileItem.asProjectile(level, position, itemstack, direction);
         launch.projectileSource = this;
         projectileItem.shoot(launch, direction.getStepX(), direction.getStepY(), direction.getStepZ(), dispenseConfig.power(), dispenseConfig.uncertainty());

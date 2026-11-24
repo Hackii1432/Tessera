@@ -42,11 +42,11 @@ index f29347c395f8441b69dc15261797cbbaa1afdfbb..794b9505ae35996ace6949ac3db08ca6
  
      @Override
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index a2e2c54e208ab8b91e25b9b142dbd7ccfaac9da1..9ae2068763cf13a795a71f066c10a02bd75ac312 100644
+index b6879768a5207022ff32fd6dffb857b09eb51a6c..3e70f486580506a89d14fe2277a54aeb47576178 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -1483,6 +1483,18 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
-         this.connection.send(new ClientboundPostEffectsPacket(this.postEffects));
+         this.connection.send(new ClientboundPostEffectsPacket(List.copyOf(this.postEffects)));
      }
  
 +    // Paper start - Post effects API
@@ -94,7 +94,7 @@ index 5cb49baded217a82839fa0c8cffd8c89215f0999..6de789a0a93914b5616b64b96f4cdf87
          if (this.hasBudget) {
              this.player.level().getServer().execute(this::tryProcessRequest);
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 031b856753ab5ad890abbed2caefea06c792a0f9..250c1a779b3cf2e0a1b4f6af8092a15917c20535 100644
+index ac4a346cd6f789f4b9fc8062beb837d87f9b126c..f71a42fc050b7c358f5355d1feb53f4828261a7a 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -697,7 +697,7 @@ public class ServerGamePacketListenerImpl
@@ -140,7 +140,7 @@ index 031b856753ab5ad890abbed2caefea06c792a0f9..250c1a779b3cf2e0a1b4f6af8092a159
                      if ((delta > 1f / 256 || deltaAngle > 10.0F) && !this.player.isImmobile()) {
                          this.lastPosX = to.getX();
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index dc2c52c67766ea62f1a80712e6b3a8225b296254..d152b01179b93741e50a103a667d2c71af847cbc 100644
+index 7d9080b1d9a2fc8ed7ea656683075026ef873637..25373c542154cf321a8048e53ddb18e32a953916 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -1010,6 +1010,10 @@ public abstract class PlayerList {
@@ -155,7 +155,7 @@ index dc2c52c67766ea62f1a80712e6b3a8225b296254..d152b01179b93741e50a103a667d2c71
          }
  
 diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
-index 857eb6238e0fc4b973e74d8b6cb553295639bd26..fa975f8c8efeeaf36713cfc3cd10821a9c3875f1 100644
+index 7445cb1d7bc48aca58daaab4e9b4bc5dec674fb7..7fff13bae4fec89e3e6a086e8823f10988f8148b 100644
 --- a/net/minecraft/util/datafix/DataFixers.java
 +++ b/net/minecraft/util/datafix/DataFixers.java
 @@ -1660,6 +1660,7 @@ public class DataFixers {
@@ -238,7 +238,7 @@ index 4c86cddeb5ea0aa8a848c61d8ec282579b67c0b9..6abea6f795832b9d40c8d485edf14899
      private Stream<TransportItemsBetweenContainers.TransportItemTarget> getConnectedTargets(
          final TransportItemsBetweenContainers.TransportItemTarget target, final Level level
 diff --git a/net/minecraft/world/entity/decoration/Cushion.java b/net/minecraft/world/entity/decoration/Cushion.java
-index 846c33dd3731960643f79bcd0bb2243b6a05abd5..988c9a0baf13df4326eaa842e30ebe62acd6d081 100644
+index 3f74ddc756372dfb958c21beacec2a54d2c170bd..d3fb3e97befeb3113d06735f6c9ab74b5a6c37fc 100644
 --- a/net/minecraft/world/entity/decoration/Cushion.java
 +++ b/net/minecraft/world/entity/decoration/Cushion.java
 @@ -122,6 +122,7 @@ public class Cushion extends BlockAttachedEntity {

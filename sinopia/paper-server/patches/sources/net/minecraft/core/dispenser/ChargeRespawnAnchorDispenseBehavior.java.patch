@@ -1,0 +1,13 @@
+--- a/net/minecraft/core/dispenser/ChargeRespawnAnchorDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/ChargeRespawnAnchorDispenseBehavior.java
+@@ -25,7 +_,9 @@
+         BlockState blockState = level.getBlockState(pos);
+         if (blockState.is(Blocks.RESPAWN_ANCHOR)) {
+             if (blockState.getValue(RespawnAnchorBlock.CHARGE) != 4) {
+-                RespawnAnchorBlock.charge(null, level, pos, blockState);
++                PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(pos.getX(), pos.getY(), pos.getZ()), null);
++        if (event.stop() != null) return event.stop();
++        RespawnAnchorBlock.charge(null, level, pos, blockState);
+                 dispensed.shrink(1);
+                 return DispenseBehavior.DispenseResult.success(dispensed);
+             } else {

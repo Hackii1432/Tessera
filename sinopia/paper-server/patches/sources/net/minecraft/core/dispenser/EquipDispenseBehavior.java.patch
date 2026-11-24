@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/EquipDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/EquipDispenseBehavior.java
+@@ -26,6 +_,8 @@
+         }
+ 
+         LivingEntity target = entities.getFirst();
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(0, 0, 0), target);
++        if (event.stop() != null) return event.stop();
+         EquipmentSlot slot = target.getEquipmentSlotForItem(dispensed);
+         ItemStack equip = dispensed.split(1);
+         target.setItemSlot(slot, equip);

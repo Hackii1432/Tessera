@@ -21,6 +21,13 @@ public interface TooltipDisplay {
 
     boolean hideTooltip();
 
+    /**
+     * Returns whether the client splits and wraps tooltip lines.
+     *
+     * @return whether line splitting is enabled
+     */
+    boolean splitLines();
+
     Set<DataComponentType> hiddenComponents();
 
     /**
@@ -31,6 +38,15 @@ public interface TooltipDisplay {
 
         @Contract(value = "_ -> this", mutates = "this")
         Builder hideTooltip(boolean hide);
+
+        /**
+         * Controls line splitting and wrapping. New builders default to {@code true}.
+         *
+         * @param splitLines whether the client should split and wrap tooltip lines
+         * @return this builder
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder splitLines(boolean splitLines);
 
         @Contract(value = "_ -> this", mutates = "this")
         Builder addHiddenComponents(DataComponentType... components);

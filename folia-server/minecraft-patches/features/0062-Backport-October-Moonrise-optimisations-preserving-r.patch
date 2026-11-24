@@ -1498,10 +1498,10 @@ index b593d07eb09afc46156ccf47dc57b523c208b559..1e2645fe403cae060552fe5c1db37823
  
              @Override
 diff --git a/net/minecraft/world/level/block/state/BlockBehaviour.java b/net/minecraft/world/level/block/state/BlockBehaviour.java
-index ae0e84dd37a8926b6e22ba858c183d7fea5a0ca6..0f39fa20c712abfded6282e91d87db7f97ac68b9 100644
+index d43bf6433614869d0c05d4b33c30bf6e3f21b235..197a77f71b47807bba8d16bad150ea4bd750600a 100644
 --- a/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/net/minecraft/world/level/block/state/BlockBehaviour.java
-@@ -492,6 +492,12 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -497,6 +497,12 @@ public abstract class BlockBehaviour implements FeatureElement {
          private boolean emptyCollisionShape;
          private boolean emptyConstantCollisionShape;
          private VoxelShape constantCollisionShape;
@@ -1514,7 +1514,7 @@ index ae0e84dd37a8926b6e22ba858c183d7fea5a0ca6..0f39fa20c712abfded6282e91d87db7f
  
          private static void initCaches(final VoxelShape shape, final boolean neighbours) {
              ((ca.spottedleaf.moonrise.patches.collisions.shape.CollisionVoxelShape)shape).moonrise$isFullBlock();
-@@ -542,10 +548,24 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -547,10 +553,24 @@ public abstract class BlockBehaviour implements FeatureElement {
          public final VoxelShape moonrise$getConstantContextCollisionShape() {
              return this.constantCollisionShape;
          }
@@ -1539,7 +1539,7 @@ index ae0e84dd37a8926b6e22ba858c183d7fea5a0ca6..0f39fa20c712abfded6282e91d87db7f
              BlockBehaviour.Properties properties = owner.properties;
              this.lightEmission = properties.lightEmission.applyAsInt(this.asState());
              this.useShapeForLightOcclusion = owner.useShapeForLightOcclusion(this.asState());
-@@ -631,6 +651,7 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -636,6 +656,7 @@ public abstract class BlockBehaviour implements FeatureElement {
              this.isConditionallyFullOpaque = this.canOcclude & this.useShapeForLightOcclusion;
              // Paper end - rewrite chunk system
              // Paper start - optimise collisions
@@ -1547,7 +1547,7 @@ index ae0e84dd37a8926b6e22ba858c183d7fea5a0ca6..0f39fa20c712abfded6282e91d87db7f
              if (this.cache != null) {
                  final VoxelShape collisionShape = this.cache.collisionShape;
                  if (this.isAir()) {
-@@ -665,13 +686,45 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -670,13 +691,45 @@ public abstract class BlockBehaviour implements FeatureElement {
          }
  
          public Block getBlock() {
@@ -2240,7 +2240,7 @@ index b6382b62b35458a4634538675abf849bc0f12d27..b95cb23eccaad11c8d4a803be8b77f45
      private static final Configuration ONE_BIT_LINEAR = new Configuration.Simple(LINEAR_PALETTE_FACTORY, 1);
      private static final Configuration TWO_BITS_LINEAR = new Configuration.Simple(LINEAR_PALETTE_FACTORY, 2);
 diff --git a/net/minecraft/world/level/levelgen/Beardifier.java b/net/minecraft/world/level/levelgen/Beardifier.java
-index be8038e5c7b4e57c3353e6f6f5c7d148bce71123..7e2c64b1962fa36e006c0cd4a4f1df4616f419d8 100644
+index 2c2dc13ba6755aa44390ac718a49bf15ff68ecbd..3e431cc62213d6f09cbc34cfac37f6e1ee9f5fc4 100644
 --- a/net/minecraft/world/level/levelgen/Beardifier.java
 +++ b/net/minecraft/world/level/levelgen/Beardifier.java
 @@ -42,6 +42,10 @@ public class Beardifier implements DensitySampler {
@@ -2356,7 +2356,7 @@ index be8038e5c7b4e57c3353e6f6f5c7d148bce71123..7e2c64b1962fa36e006c0cd4a4f1df46
      private static float getBuryContribution(final float dx, final float dy, final float dz) {
          float distanceSq = Mth.lengthSquared(dx, dy, dz);
 diff --git a/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java b/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
-index 9561cba41712575da7c163def1f26af5273a3c86..58dd3f9d8a6c329f408acf401e8c5da5ac95f95b 100644
+index 26980d11027fbdb483762c63477660a9d79e54a1..fca9036bf6286770830a6505643dcedfc66524f1 100644
 --- a/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
 +++ b/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
 @@ -25,7 +25,9 @@ import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
@@ -2720,7 +2720,7 @@ index d7b2a91df8c5c0ce480bc537b3457fcd144162e1..6da4d95f6a5f6043aaea6d62c550cd9f
              return this.x * x + this.y * y + this.z * z;
          }
 diff --git a/net/minecraft/world/level/levelgen/synth/PerlinNoise.java b/net/minecraft/world/level/levelgen/synth/PerlinNoise.java
-index ecbd95204e4650b514d341f79c5756430e08e70f..8e5ba8f7bed5754b6b657db30cba92fb4c7ee1b3 100644
+index 104a3a4e42c991c27566f09a301b05cb1add0137..6305a3342306cb4b2749fc640a905ec3a185bee4 100644
 --- a/net/minecraft/world/level/levelgen/synth/PerlinNoise.java
 +++ b/net/minecraft/world/level/levelgen/synth/PerlinNoise.java
 @@ -6,13 +6,39 @@ import net.minecraft.util.Mth;
@@ -2821,7 +2821,7 @@ index ecbd95204e4650b514d341f79c5756430e08e70f..8e5ba8f7bed5754b6b657db30cba92fb
          final int x, final int y, final int z, final float relativeX, final float relativeY, final float relativeZ, final float originalRelativeY
      ) {
          int x0 = this.permute(x);
-@@ -75,8 +149,172 @@ public class PerlinNoise extends GradientNoise {
+@@ -75,8 +149,169 @@ public class PerlinNoise extends GradientNoise {
          return Mth.lerp3(xAlpha, yAlpha, zAlpha, d000, d100, d010, d110, d001, d101, d011, d111);
      }
  
@@ -2909,12 +2909,10 @@ index ecbd95204e4650b514d341f79c5756430e08e70f..8e5ba8f7bed5754b6b657db30cba92fb
 +            cz.relative = relative;
 +        }
 +
-+        // index = indexY + indexX*(sizeY) + indexZ*(sizeY*sizeX)
-+
 +        final char[] p = this.pAdj;
 +
-+        // re-order X to be primary so we never repeat the p table lookup
-+        // note: this means we can no longer store index
++        // The X/Z/Y iteration visits the density buffer in order.
++        int index = 0;
 +        for (int indexX = 0; indexX < sX; ++indexX) {
 +            final NoiseGradients.CoordCache cx = cacheX[indexX];
 +            final int floorX = cx.floor;
@@ -2931,7 +2929,6 @@ index ecbd95204e4650b514d341f79c5756430e08e70f..8e5ba8f7bed5754b6b657db30cba92fb
 +                final float relativeZ = cz.relative;
 +                int lastFloorY = Integer.MIN_VALUE;
 +
-+                int index = sY*(indexX + indexZ*sX);
 +                for (int indexY = 0; indexY < sY; ++indexY) {
 +                    final NoiseGradients.CoordCache cy = cacheY[indexY];
 +                    final int floorY = cy.floor;
@@ -2996,7 +2993,7 @@ index ecbd95204e4650b514d341f79c5756430e08e70f..8e5ba8f7bed5754b6b657db30cba92fb
          float d100xz = 0.0F;
          float d010xz = 0.0F;
 diff --git a/net/minecraft/world/level/levelgen/synth/SmearedPerlinNoise.java b/net/minecraft/world/level/levelgen/synth/SmearedPerlinNoise.java
-index 4884b35596ea7ab327f75f0537affab97df492be..64868bdc6554dea2b1b45fbdac8da6551f6ecc08 100644
+index 4624164a5613f39c589cd0b634dade683fa4f673..af1a31afc65055c649f2e0c01f5bf4044c8e1247 100644
 --- a/net/minecraft/world/level/levelgen/synth/SmearedPerlinNoise.java
 +++ b/net/minecraft/world/level/levelgen/synth/SmearedPerlinNoise.java
 @@ -5,6 +5,13 @@ import net.minecraft.util.Mth;
@@ -3013,7 +3010,7 @@ index 4884b35596ea7ab327f75f0537affab97df492be..64868bdc6554dea2b1b45fbdac8da655
  
  @Deprecated
  public class SmearedPerlinNoise extends PerlinNoise {
-@@ -51,8 +58,175 @@ public class SmearedPerlinNoise extends PerlinNoise {
+@@ -51,8 +58,172 @@ public class SmearedPerlinNoise extends PerlinNoise {
          return Mth.floor(fudgeLimit / this.fudgeYScale + 1.0E-7F) * this.fudgeYScale;
      }
  
@@ -3104,12 +3101,10 @@ index 4884b35596ea7ab327f75f0537affab97df492be..64868bdc6554dea2b1b45fbdac8da655
 +            cz.relative = relative;
 +        }
 +
-+        // index = indexY + indexX*(sizeY) + indexZ*(sizeY*sizeX)
-+
 +        final char[] p = this.pAdj;
 +
-+        // re-order X to be primary so we never repeat the p table lookup
-+        // note: this means we can no longer store index
++        // The X/Z/Y iteration visits the density buffer in order.
++        int index = 0;
 +        for (int indexX = 0; indexX < sX; ++indexX) {
 +            final NoiseGradients.CoordCache cx = cacheX[indexX];
 +            final int floorX = cx.floor;
@@ -3126,7 +3121,6 @@ index 4884b35596ea7ab327f75f0537affab97df492be..64868bdc6554dea2b1b45fbdac8da655
 +                final float relativeZ = cz.relative;
 +                int lastFloorY = Integer.MIN_VALUE;
 +
-+                int index = sY*(indexX + indexZ*sX);
 +                for (int indexY = 0; indexY < sY; ++indexY) {
 +                    final NoiseGradients.CoordCache cy = cacheY[indexY];
 +                    final int floorY = cy.floor;

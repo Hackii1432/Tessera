@@ -1,4 +1,12 @@
-# Lokale Mache-Basis für Snapshot 8
+# Mache-Basis für Pre-Release 1
+
+Der aktive Build verwendet `io.papermc:mache:26.4-pre-1+build.1` direkt mit
+Paperweight. Quelle und Prüfsummen stehen im
+[Portierungsbericht](../../../docs/PORTIERUNG-26.4-pre-1.md).
+Die frühere Mache-Anpassung steht in
+[snapshot-10/README.md](snapshot-10/README.md).
+
+## Historische lokale Mache-Basis für Snapshot 8
 
 Diese Buildabhängigkeit ist ein lokal erzeugter Fork von PaperMC/Mache bei
 `d7a39d8078f26e001bdf7c20083842ddf8ef6ff5`. Die Koordinate lautet

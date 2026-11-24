@@ -6,10 +6,10 @@ Subject: [PATCH] Guard snapshot frostbite attacks across callback ownership
 
 
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 0230b973d7434dc426528dc9ba8b9f798df1f3c5..30b12211d3e91975eb08566a32847e1c232bb38e 100644
+index d0b1a6cce480da8cad9b8274c60f7e40035fafb7..39e634947c80995bd7a4609dc27b19e67797afec 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -1633,6 +1633,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -1653,6 +1653,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
  
      @Override
      public boolean doHurtTarget(final ServerLevel level, final Entity target) {
@@ -17,7 +17,7 @@ index 0230b973d7434dc426528dc9ba8b9f798df1f3c5..30b12211d3e91975eb08566a32847e1c
          float dmg = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
          ItemStack weaponItem = this.getWeaponItem();
          DamageSource damageSource = weaponItem.getDamageSource(this);
-@@ -1640,13 +1641,17 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -1660,13 +1661,17 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          dmg += weaponItem.getItem().getAttackDamageBonus(target, dmg, damageSource);
          Vec3 oldMovement = target.getDeltaMovement();
          boolean wasHurt = target.hurtServer(level, damageSource, dmg);
@@ -36,10 +36,10 @@ index 0230b973d7434dc426528dc9ba8b9f798df1f3c5..30b12211d3e91975eb08566a32847e1c
              this.playAttackSound();
          }
 diff --git a/net/minecraft/world/entity/monster/zombie/Frostbite.java b/net/minecraft/world/entity/monster/zombie/Frostbite.java
-index aa663233c75bd665bf0433c2a1102b44bb67ff23..fc0f0735c666427ece3f81ee05ce9989d36d81af 100644
+index 83377849ef459721737151712ebc810b93ab285f..f8b4332cbff2f602937334c0f6b4bbd78fe62b6e 100644
 --- a/net/minecraft/world/entity/monster/zombie/Frostbite.java
 +++ b/net/minecraft/world/entity/monster/zombie/Frostbite.java
-@@ -129,6 +129,14 @@ public class Frostbite extends RangedZombie {
+@@ -135,6 +135,14 @@ public class Frostbite extends RangedZombie {
      @Override
      public boolean doHurtTarget(final ServerLevel level, final Entity target) {
          boolean result = super.doHurtTarget(level, target);
@@ -54,7 +54,7 @@ index aa663233c75bd665bf0433c2a1102b44bb67ff23..fc0f0735c666427ece3f81ee05ce9989
          if (result && target instanceof LivingEntity livingEntity) {
              livingEntity.addEffect(new MobEffectInstance(MobEffects.FREEZING, 60), this);
          }
-@@ -161,7 +169,12 @@ public class Frostbite extends RangedZombie {
+@@ -167,7 +175,12 @@ public class Frostbite extends RangedZombie {
  
      @Override
      public void performRangedAttack(final LivingEntity target, final float power) {
@@ -68,10 +68,10 @@ index aa663233c75bd665bf0433c2a1102b44bb67ff23..fc0f0735c666427ece3f81ee05ce9989
      }
  
 diff --git a/net/minecraft/world/entity/monster/zombie/RangedZombie.java b/net/minecraft/world/entity/monster/zombie/RangedZombie.java
-index 9bcb4e77ce21cc50a932d8390c76609a8761e504..4e9adf0c84e6ae227d1ae5002526ffea9ea502a7 100644
+index 6d5a31d629ae8244f491f7c6fbcdf7e10687e95b..35e03a7908f6a688abe4a3f6efb5615fb757c870 100644
 --- a/net/minecraft/world/entity/monster/zombie/RangedZombie.java
 +++ b/net/minecraft/world/entity/monster/zombie/RangedZombie.java
-@@ -51,6 +51,15 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
+@@ -53,6 +53,15 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
  
      @Override
      public void performRangedAttack(final LivingEntity target, final float power) {
@@ -87,7 +87,7 @@ index 9bcb4e77ce21cc50a932d8390c76609a8761e504..4e9adf0c84e6ae227d1ae5002526ffea
          ItemStack mainHandItem = this.getMainHandItem();
          ItemStack itemStack = mainHandItem.is(this.getRangedWeaponType()) ? mainHandItem : new ItemStack(this.getRangedWeaponType());
          Projectile projectile = this.getProjectile(this.level(), this, itemStack);
-@@ -71,6 +80,10 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
+@@ -73,6 +82,10 @@ public abstract class RangedZombie extends Zombie implements RangedAttackMob {
              );
          }
  
@@ -99,7 +99,7 @@ index 9bcb4e77ce21cc50a932d8390c76609a8761e504..4e9adf0c84e6ae227d1ae5002526ffea
      }
  
 diff --git a/net/minecraft/world/entity/monster/zombie/Zombie.java b/net/minecraft/world/entity/monster/zombie/Zombie.java
-index 1621691aca28cc9f7e114b63db5e83c00cc68535..cb0cfdf1827ae1e554c3511b0f01d129e88a0633 100644
+index 97792912794c4441a1c8b1d0977a7be1e5c81c1f..f3bf4bfbf12c03c3343ba47d752d595c38b2a32d 100644
 --- a/net/minecraft/world/entity/monster/zombie/Zombie.java
 +++ b/net/minecraft/world/entity/monster/zombie/Zombie.java
 @@ -374,12 +374,13 @@ public class Zombie extends Monster {

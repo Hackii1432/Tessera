@@ -21,7 +21,7 @@ index a0a57f5430b86a15349823cfa70213b49f6c5a38..44f8139c66b984f19c5b637a0d7edf27
      }
  
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff5890f017090 100644
+index 87ff5e6fe5f31cc933cf3bb153685192ba9d35ec..49d9a733ed0fb945ec9827a39f5a1aaf1a63e2e4 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -133,6 +133,7 @@ import net.minecraft.world.level.portal.PortalShape;
@@ -32,7 +32,7 @@ index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff589
  import net.minecraft.world.level.storage.ValueInput;
  import net.minecraft.world.level.storage.ValueOutput;
  import net.minecraft.world.level.storage.loot.LootTable;
-@@ -4693,28 +4694,147 @@ public abstract class Entity
+@@ -4692,28 +4693,147 @@ public abstract class Entity
          NETHER, END;
      }
  
@@ -187,7 +187,7 @@ index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff589
      }
  
      private static final java.util.concurrent.atomic.AtomicLong CREATE_PORTAL_DOUBLE_CHECK = new java.util.concurrent.atomic.AtomicLong();
-@@ -4727,25 +4847,25 @@ public abstract class Entity
+@@ -4726,25 +4846,25 @@ public abstract class Entity
      // If we have to worry about whether the entity may not teleport,
      // we need to first search, then report back, ...
      protected void findOrCreatePortalAsync(ServerLevel origin, BlockPos originPortal, ServerLevel destination, PortalType type,
@@ -218,7 +218,7 @@ index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff589
                                      Relative.union(Relative.DELTA, Set.of(Relative.X_ROT)),
                                      TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET)
                                  ).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.END_PORTAL)
-@@ -4753,18 +4873,23 @@ public abstract class Entity
+@@ -4752,18 +4872,23 @@ public abstract class Entity
                          }
                      );
                  } else {
@@ -245,7 +245,7 @@ index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff589
                                      Relative.union(Relative.DELTA, Relative.ROTATION),
                                      TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET)
                                  ).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.END_PORTAL)
-@@ -4794,16 +4919,13 @@ public abstract class Entity
+@@ -4793,16 +4918,13 @@ public abstract class Entity
                              }
                          );
  
@@ -267,7 +267,7 @@ index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff589
  
                  ca.spottedleaf.concurrentutil.completable.CallbackCompletable<BlockUtil.FoundRectangle> portalFound
                      = new ca.spottedleaf.concurrentutil.completable.CallbackCompletable<>();
-@@ -4848,6 +4970,11 @@ public abstract class Entity
+@@ -4847,6 +4969,11 @@ public abstract class Entity
                              return;
                          }
  
@@ -279,7 +279,7 @@ index 31fd90271b1097c3f4a752c7509520a4b86fd896..43a52bd41105e667ac90f10245fff589
                          // add tickets so that we can re-search for a portal once the chunks are loaded
                          Long ticketId = Long.valueOf(CREATE_PORTAL_DOUBLE_CHECK.getAndIncrement());
                          for (net.minecraft.world.level.chunk.ChunkAccess chunk : chunks) {
-@@ -4936,87 +5063,90 @@ public abstract class Entity
+@@ -4935,87 +5062,90 @@ public abstract class Entity
      }
  
      protected boolean portalToAsync(ServerLevel destination, BlockPos portalPos, boolean takePassengers,

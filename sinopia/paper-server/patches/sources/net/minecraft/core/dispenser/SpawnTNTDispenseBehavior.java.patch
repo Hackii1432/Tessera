@@ -1,0 +1,18 @@
+--- a/net/minecraft/core/dispenser/SpawnTNTDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/SpawnTNTDispenseBehavior.java
+@@ -26,10 +_,13 @@
+         }
+ 
+         BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+-        PrimedTnt tnt = new PrimedTnt(level, target.getX() + 0.5, target.getY(), target.getZ() + 0.5, null);
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(target.getX() + 0.5, target.getY(), target.getZ() + 0.5), null);
++        if (event.stop() != null) return event.stop();
++        if (!PaperDispenseSupport.canAccess(source, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()))) return DispenseBehavior.DispenseResult.stoppingFailure();
++        PrimedTnt tnt = new PrimedTnt(level, event.vector().getX(), event.vector().getY(), event.vector().getZ(), null);
+         level.addFreshEntity(tnt);
+         level.playSound(null, tnt.getX(), tnt.getY(), tnt.getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS);
+-        level.gameEvent(null, GameEvent.ENTITY_PLACE, target);
++        level.gameEvent(null, GameEvent.ENTITY_PLACE, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()));
+         dispensed.shrink(1);
+         return DispenseBehavior.DispenseResult.success(dispensed);
+     }

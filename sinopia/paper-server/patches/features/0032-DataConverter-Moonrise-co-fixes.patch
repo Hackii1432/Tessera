@@ -5,7 +5,7 @@ Subject: [PATCH] DataConverter, Moonrise & co fixes
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 20e356bcf8a611dd12a2bbd1e815d9b4bbd79124..10f45926b60a17a41d2758d3d2eec14793decbe1 100644
+index 7376ceba13d420c71268defbf6f9f83f2aa6e271..9f32fb3d0725d6b0fad3c6ddd6df85aa2b2236cf 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
 @@ -411,9 +411,9 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
@@ -21,7 +21,7 @@ index 20e356bcf8a611dd12a2bbd1e815d9b4bbd79124..10f45926b60a17a41d2758d3d2eec147
          return savedChunks;
      }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 5d1d4a01b5f6640a643ba422a4132346923ceead..44a0a624dd200760919e624fad9df8a8562c163e 100644
+index 53e8af4f64b7e82e590a5fb958902aa1360ab504..00a1229cc39304375abe14f41532c41231ad641a 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1836,9 +1836,14 @@ public class ServerGamePacketListenerImpl
@@ -41,7 +41,7 @@ index 5d1d4a01b5f6640a643ba422a4132346923ceead..44a0a624dd200760919e624fad9df8a8
          );
  
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index f76a178349f3df515c0ffccf3492850038aecfc0..103a235026fd16b1cff1a6f232e0570ce94f56ad 100644
+index fd80717689c3990d8ff444e286352cfd1bb79678..8c6f81899ec052981ffb6839de67ca42efea5406 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -1537,7 +1537,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl

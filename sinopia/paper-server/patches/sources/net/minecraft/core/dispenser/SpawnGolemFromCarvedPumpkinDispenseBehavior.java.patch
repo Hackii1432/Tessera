@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/SpawnGolemFromCarvedPumpkinDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/SpawnGolemFromCarvedPumpkinDispenseBehavior.java
+@@ -22,6 +_,8 @@
+         BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+         CarvedPumpkinBlock pumpkinBlock = (CarvedPumpkinBlock)Blocks.CARVED_PUMPKIN;
+         if (level.isEmptyBlock(target) && pumpkinBlock.canSpawnGolem(level, target)) {
++            PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(target.getX(), target.getY(), target.getZ()), null);
++            if (event.stop() != null) return event.stop();
+             level.setBlockAndUpdate(target, pumpkinBlock.defaultBlockState());
+             level.gameEvent(null, GameEvent.BLOCK_PLACE, target);
+             dispensed.shrink(1);

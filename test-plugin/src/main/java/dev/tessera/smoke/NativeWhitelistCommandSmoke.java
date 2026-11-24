@@ -192,7 +192,7 @@ final class NativeWhitelistCommandSmoke implements Listener {
     private void installLocalProfiles() throws ReflectiveOperationException {
         var discovery = MinecraftServicesDiscoveryService.createOffline(Proxy.NO_PROXY, net.minecraft.SharedConstants.getCurrentVersion().id());
         var endpoints = new Endpoints(Map.of("getByName", new Endpoint("http://127.0.0.1:" + this.http.getAddress().getPort() + "/profiles/{name}")));
-        var response = new DiscoveryResponse("test", "minecraft", new Discovery("minecraft", Endpoints.empty(), Endpoints.empty(), Endpoints.empty(), endpoints, Endpoints.empty()));
+        var response = new DiscoveryResponse("test", "minecraft", new Discovery("minecraft", Endpoints.empty(), Endpoints.empty(), Endpoints.empty(), endpoints, Endpoints.empty(), Endpoints.empty()));
         Field supplier = MinecraftServicesDiscoveryService.class.getDeclaredField("discoverySupplier");
         supplier.setAccessible(true);
         supplier.set(discovery, (Supplier<DiscoveryResponse>) () -> response);

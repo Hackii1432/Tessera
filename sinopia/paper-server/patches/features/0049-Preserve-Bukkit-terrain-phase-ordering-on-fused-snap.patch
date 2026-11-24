@@ -6,7 +6,7 @@ Subject: [PATCH] Preserve Bukkit terrain phase ordering on fused snapshot
 
 
 diff --git a/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java b/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
-index f12c71f24b32e528f3fd64a2767440daf502178a..9561cba41712575da7c163def1f26af5273a3c86 100644
+index 3fbb11f422c32094cac6ec0e465a11c90c889865..26980d11027fbdb483762c63477660a9d79e54a1 100644
 --- a/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
 +++ b/net/minecraft/world/level/levelgen/ChunkTerrainBuilder.java
 @@ -86,6 +86,37 @@ public class ChunkTerrainBuilder {
@@ -252,16 +252,3 @@ index b93a787a62ef6cc2ea9b4bd9d0692b4964720021..81f2ed0d750e4378ce4f58a067ac43b2
  
              return chunk;
          }
-diff --git a/net/minecraft/world/level/levelgen/SurfaceExtensions.java b/net/minecraft/world/level/levelgen/SurfaceExtensions.java
-index f42426f223df79ab6f9fa1f07a75f7f01d193a40..518c4837edb571b867a5f43dea74243e635669f5 100644
---- a/net/minecraft/world/level/levelgen/SurfaceExtensions.java
-+++ b/net/minecraft/world/level/levelgen/SurfaceExtensions.java
-@@ -43,7 +43,7 @@ public class SurfaceExtensions {
-             double floorAmplitude = 1.5;
-             double pillarFloor = Math.abs(this.badlandsPillarRoofNoise.get(blockX * 0.75, 0.0, blockZ * 0.75) * 1.5);
-             double extensionTop = 64.0 + Math.min(pillarBuffer * pillarBuffer * 2.5, Math.ceil(pillarFloor * 50.0) + 24.0);
--            int startBlockY = Mth.floor(extensionTop);
-+            int startBlockY = Math.min(Mth.floor(extensionTop), column.minBlockY() + column.sizeY() - 1); // Sinopia - custom generation heights
-             if (column.topBlockY() + 1 <= startBlockY) {
-                 for (int y = startBlockY; y >= column.minBlockY(); y--) {
-                     BlockState block = column.getBlock(y);

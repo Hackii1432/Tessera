@@ -143,7 +143,7 @@ index 83ce3e3e5b289f5d5dfb9589a16102b0607ab8eb..cd5aae1bd7baf5ee355291e1f15d6680
                  }
              }
 diff --git a/net/minecraft/world/entity/animal/golem/IronGolem.java b/net/minecraft/world/entity/animal/golem/IronGolem.java
-index b8d16adf7985781b88e1d732181982d132a76314..08ee01e769535b9baf666f94bcaaa95b4d05a848 100644
+index 33dd6d24a3a193c66c6e7f930a5ad763f4cff45b..cbe7e63101d24ac9e05d53a8a99f6b5b7055de60 100644
 --- a/net/minecraft/world/entity/animal/golem/IronGolem.java
 +++ b/net/minecraft/world/entity/animal/golem/IronGolem.java
 @@ -1,6 +1,10 @@
@@ -226,7 +226,7 @@ index b8d16adf7985781b88e1d732181982d132a76314..08ee01e769535b9baf666f94bcaaa95b
          return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
      }
 diff --git a/net/minecraft/world/entity/npc/villager/Villager.java b/net/minecraft/world/entity/npc/villager/Villager.java
-index 299e31043f311852085c430b9ba8fc80eb424d29..c94047f48d1a434fe4878749a3539535c4711866 100644
+index 5cf3acf46dd641e493c78f358df34dde9e8feafc..6a57951dc0209e50bc0dde741476321101f326aa 100644
 --- a/net/minecraft/world/entity/npc/villager/Villager.java
 +++ b/net/minecraft/world/entity/npc/villager/Villager.java
 @@ -9,6 +9,7 @@ import java.util.ArrayList;
@@ -253,7 +253,7 @@ index 299e31043f311852085c430b9ba8fc80eb424d29..c94047f48d1a434fe4878749a3539535
  import net.minecraft.world.entity.item.ItemEntity;
  import net.minecraft.world.entity.monster.Witch;
  import net.minecraft.world.entity.npc.InventoryCarrier;
-@@ -926,6 +929,18 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -924,6 +927,18 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
  
      @Override
      public void onReputationEventFrom(final ReputationEventType type, final Entity source) {

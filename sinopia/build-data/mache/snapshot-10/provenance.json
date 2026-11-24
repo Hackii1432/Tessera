@@ -1,0 +1,35 @@
+{
+  "createdAt": "2026-11-18T19:42:27.058Z",
+  "upstream": "https://github.com/PaperMC/mache",
+  "commit": "511e7605c2bfa4448d3515c1359c96fd52fb5bf8",
+  "officialCoordinate": "io.papermc:mache:26.4-snapshot-10+build.1",
+  "officialCi": {
+    "id": 44231852752,
+    "conclusion": "success"
+  },
+  "officialZip": {
+    "sha256": "1934289d14879182cd8b772e7a6a3ec469de6e88d9d4292447d96e4bbed5ed5c",
+    "bytes": 69168
+  },
+  "adjustedZip": {
+    "file": "mache-paperweight.zip",
+    "sha256": "6c46391d661a233a3ffa4d947eb5e4a8a392885ceb4664394f76d5a9f2008aba",
+    "bytes": 69076
+  },
+  "changes": {
+    "patches/net/minecraft/commands/arguments/SerializableArgument.java.patch": {
+      "oldHeader": "@@ -57,7 +_,7 @@",
+      "newHeader": "@@ -61,7 +_,7 @@"
+    },
+    "patches/net/minecraft/commands/suggestions/CustomSuggestion.java.patch": {
+      "oldHeader": "@@ -28,14 +_,14 @@",
+      "newHeader": "@@ -32,14 +_,14 @@"
+    },
+    "patches/net/minecraft/resources/RegistryDataLoader.java.patch": {
+      "oldHeader": "@@ -98,7 +_,7 @@",
+      "newHeader": "@@ -99,7 +_,7 @@"
+    }
+  },
+  "scope": "Only SetupMinecraftSources.mache input uses this ZIP. All dependency metadata, codebook, remapping, decompilation and server dependency variants use the official coordinate unchanged.",
+  "behaviorChanges": false
+}

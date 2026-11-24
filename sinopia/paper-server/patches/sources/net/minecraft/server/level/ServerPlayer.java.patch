@@ -1351,7 +1351,7 @@
          this.requestedViewDistance = information.viewDistance();
          this.chatVisibility = information.chatVisibility();
          this.canChatColor = information.chatColors();
-@@ -2026,8 +_,23 @@
+@@ -2032,8 +_,23 @@
          Entity oldCamera = this.getCamera();
          this.camera = newCamera == null ? this : newCamera;
          if (oldCamera != this.camera) {
@@ -1376,7 +1376,7 @@
              }
  
              if (newCamera != null) {
-@@ -2051,11 +_,11 @@
+@@ -2057,11 +_,11 @@
      }
  
      public @Nullable Component getTabListDisplayName() {
@@ -1390,7 +1390,7 @@
      }
  
      public boolean isChangingDimension() {
-@@ -2079,11 +_,60 @@
+@@ -2085,11 +_,60 @@
      }
  
      public void setRespawnPosition(final ServerPlayer.@Nullable RespawnConfig respawnConfig, final boolean showMessage) {
@@ -1453,7 +1453,7 @@
      }
  
      public SectionPos getLastSectionPos() {
-@@ -2103,16 +_,23 @@
+@@ -2109,16 +_,23 @@
      }
  
      @Override
@@ -1482,7 +1482,7 @@
          return entity;
      }
  
-@@ -2165,7 +_,7 @@
+@@ -2171,7 +_,7 @@
          super.updateUsingItem(useItem);
      }
  
@@ -1491,7 +1491,7 @@
          Inventory inventory = this.getInventory();
          ItemStack removed = inventory.removeFromSelected(all);
          this.containerMenu
-@@ -2175,8 +_,9 @@
+@@ -2181,8 +_,9 @@
              this.stopUsingItem();
          }
  
@@ -1502,7 +1502,7 @@
      }
  
      @Override
-@@ -2238,9 +_,9 @@
+@@ -2244,9 +_,9 @@
      }
  
      @Override
@@ -1514,7 +1514,7 @@
          if (oldVehicle instanceof LivingEntity livingEntity) {
              for (MobEffectInstance effect : livingEntity.getActiveEffects()) {
                  this.connection.send(new ClientboundRemoveMobEffectPacket(oldVehicle.getId(), effect.getEffect()));
-@@ -2360,7 +_,7 @@
+@@ -2366,7 +_,7 @@
      }
  
      public static long placeEnderPearlTicket(final ServerLevel level, final ChunkPos chunk) {
@@ -1523,7 +1523,7 @@
          return TicketType.ENDER_PEARL.timeout();
      }
  
-@@ -2397,9 +_,11 @@
+@@ -2403,9 +_,11 @@
          }
      }
  
@@ -1538,7 +1538,7 @@
          }
  
          private static float calculateLookAtYaw(final Vec3 position, final BlockPos lookAtBlockPos) {
-@@ -2419,4 +_,135 @@
+@@ -2425,4 +_,135 @@
          );
          public static final ServerPlayer.SavedPosition EMPTY = new ServerPlayer.SavedPosition(Optional.empty(), Optional.empty(), Optional.empty());
      }

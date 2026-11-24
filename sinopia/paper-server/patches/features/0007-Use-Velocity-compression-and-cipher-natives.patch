@@ -267,35 +267,51 @@ index 595db570b0ade9cad7de77d2ab7b10d9e68699df..ac095f59d9f17d8239d6493d1c1e3942
 +    // Paper end - Use Velocity cipher
  }
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 50c1697a370705e436a5450161153e6f5a88f824..aeb2d942bcbe4a62a21d3c66f14af7992a2a9533 100644
+index 3d23bcf415f9b1519113c65349936f503633763a..85018ba7d9f3463231d93c0e4b9012e118ddf32b 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -785,18 +785,31 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -801,18 +801,49 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          return connection;
      }
  
--    public void setEncryptionKey(final Cipher decryptCipher, final Cipher encryptCipher) {
--        this.setInboundEncryptionKey(decryptCipher);
--        this.setOutboundEncryptionKey(encryptCipher);
--    }
 +    // Paper start - Use Velocity cipher
 +    private boolean encrypted;
- 
--    public void setInboundEncryptionKey(final Cipher decryptCipher) {
-+    public void setEncryptionKey(final javax.crypto.SecretKey key) throws net.minecraft.util.CryptException {
-+        if (!this.encrypted) {
-+            try {
-+                final com.velocitypowered.natives.encryption.VelocityCipher decryptionCipher = com.velocitypowered.natives.util.Natives.cipher.get().forDecryption(key);
-+                final com.velocitypowered.natives.encryption.VelocityCipher encryptionCipher = com.velocitypowered.natives.util.Natives.cipher.get().forEncryption(key);
 +
-+                this.encrypted = true;
-+                this.setInboundEncryptionKey(decryptionCipher);
-+                this.setOutboundEncryptionKey(encryptionCipher);
-+            } catch (final java.security.GeneralSecurityException e) {
-+                throw new net.minecraft.util.CryptException(e);
-+            }
++    // Snapshot 9 uses independent directional keys and IVs. Velocity 4.1's factory assumes IV == key.
+     public void setEncryptionKey(final Cipher decryptCipher, final Cipher encryptCipher) {
+-        this.setInboundEncryptionKey(decryptCipher);
+-        this.setOutboundEncryptionKey(encryptCipher);
++        if (!this.encrypted) {
++            this.setInboundEncryptionKey(new JdkStreamCipher(decryptCipher));
++            this.setOutboundEncryptionKey(new JdkStreamCipher(encryptCipher));
++            this.encrypted = true;
 +        }
 +    }
++
++    private record JdkStreamCipher(Cipher cipher) implements com.velocitypowered.natives.encryption.VelocityCipher {
++        @Override
++        public com.velocitypowered.natives.util.BufferPreference preferredBufferType() {
++            return com.velocitypowered.natives.util.BufferPreference.HEAP_REQUIRED;
++        }
++
++        @Override
++        public void process(final io.netty.buffer.ByteBuf buffer) {
++            int length = buffer.readableBytes();
++            if (length == 0) return;
++            int offset = buffer.arrayOffset() + buffer.readerIndex();
++            try {
++                int written = this.cipher.update(buffer.array(), offset, length, buffer.array(), offset);
++                if (written != length) throw new IllegalStateException("Unexpected stream cipher output length");
++            } catch (javax.crypto.ShortBufferException e) {
++                throw new IllegalStateException("Stream cipher buffer too small", e);
++            }
++        }
++
++        @Override
++        public void close() {}
+     }
+ 
+-    public void setInboundEncryptionKey(final Cipher decryptCipher) {
 +    public void setInboundEncryptionKey(final com.velocitypowered.natives.encryption.VelocityCipher decryptCipher) {
          this.channel.pipeline().addBefore(HandlerNames.SPLITTER, HandlerNames.DECRYPT, new CipherDecoder(decryptCipher));
      }
@@ -308,7 +324,7 @@ index 50c1697a370705e436a5450161153e6f5a88f824..aeb2d942bcbe4a62a21d3c66f14af799
  
      public boolean isConnected() {
          return this.channel != null && this.channel.isOpen();
-@@ -847,9 +860,10 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -863,9 +894,10 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
  
      public void setupInboundCompression(final int threshold, final boolean validateDecompressed) {
          if (this.channel.pipeline().get(HandlerNames.DECOMPRESS) instanceof CompressionDecoder compressionDecoder) {
@@ -321,7 +337,7 @@ index 50c1697a370705e436a5450161153e6f5a88f824..aeb2d942bcbe4a62a21d3c66f14af799
          }
      }
  
-@@ -857,7 +871,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -873,7 +905,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          if (this.channel.pipeline().get(HandlerNames.COMPRESS) instanceof CompressionEncoder compressionEncoder) {
              compressionEncoder.setThreshold(threshold);
          } else {
@@ -332,7 +348,7 @@ index 50c1697a370705e436a5450161153e6f5a88f824..aeb2d942bcbe4a62a21d3c66f14af799
      }
  
 diff --git a/net/minecraft/server/network/ServerConnectionListener.java b/net/minecraft/server/network/ServerConnectionListener.java
-index 6370d06ac42241b2ead1cb068e5ac01224cd959e..0c763694924883e6f521054ff7bb6826faeff52e 100644
+index 6370d06ac42241b2ead1cb068e5ac01224cd959e..667ac1003ce96aa3f9fa482cd75389e0d2893605 100644
 --- a/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/net/minecraft/server/network/ServerConnectionListener.java
 @@ -71,6 +71,10 @@ public class ServerConnectionListener {
@@ -341,23 +357,8 @@ index 6370d06ac42241b2ead1cb068e5ac01224cd959e..0c763694924883e6f521054ff7bb6826
              // Paper end - Warn people with console access that HAProxy is in use.
 +            // Paper start - Use Velocity cipher
 +            ServerConnectionListener.LOGGER.info("Paper: Using " + com.velocitypowered.natives.util.Natives.compress.getLoadedVariant() + " compression from Velocity.");
-+            ServerConnectionListener.LOGGER.info("Paper: Using " + com.velocitypowered.natives.util.Natives.cipher.getLoadedVariant() + " cipher from Velocity.");
++            ServerConnectionListener.LOGGER.info("Paper: Using JDK directional stream ciphers for Snapshot 9+ key exchange.");
 +            // Paper end - Use Velocity cipher
              this.channels
                  .add(
                      new ServerBootstrap()
-diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 2accb3b9ea8cff0db0e300689f7d4a4622325014..7ea04a16c01e0973d9ac62c64487ee2ab7146eac 100644
---- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-+++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -396,9 +396,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
-             this.pendingSecretKey = null;
- 
-             try {
--                Cipher decryptCipher = Crypt.getCipher(Cipher.DECRYPT_MODE, secretKey);
--                Cipher encryptCipher = Crypt.getCipher(Cipher.ENCRYPT_MODE, secretKey);
--                this.connection.setEncryptionKey(decryptCipher, encryptCipher);
-+                this.connection.setEncryptionKey(secretKey); // Paper - enable native ciphers only after the snapshot options acknowledgement
-             } catch (CryptException e) {
-                 throw new IllegalStateException("Protocol error", e);
-             }

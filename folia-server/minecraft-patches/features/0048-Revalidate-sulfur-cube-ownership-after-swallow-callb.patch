@@ -5,10 +5,10 @@ Subject: [PATCH] Revalidate sulfur cube ownership after swallow callbacks
 
 
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index dbfe2a7608b51582d3b0d8a3cd31d7d5715bb470..8f41c5ac617349d376986529635af91d4e575de7 100644
+index 06c14f5a8ecbd6a4ddd2dbc25effa67f9ec4fcf7..bf4b176eea517302a441942640c0f07c1bffadbc 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-@@ -624,6 +624,10 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -625,6 +625,10 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
      }
  
      public boolean equipItem(final ItemStack heldItem) {
@@ -16,27 +16,27 @@ index dbfe2a7608b51582d3b0d8a3cd31d7d5715bb470..8f41c5ac617349d376986529635af91d
 +        ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot equip a sulfur cube off-region");
 +        final Level originalLevel = this.level();
 +        if (this.isRemoved()) return false;
-         if (this.isBaby()) {
-             return false;
-         }
-@@ -637,6 +641,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
-             Vec3 equipmentSpawnOffset = this.getAttachments().getAverage(EntityAttachment.PASSENGER);
-             if (this.level() instanceof ServerLevel serverLevel) {
-                 this.spawnAtLocation(serverLevel, this.getItemBySlot(EquipmentSlot.BODY), equipmentSpawnOffset);
-+                if (!this.tessera$ownsSwallow(originalLevel)) return false; // Tessera - EntityAddToWorldEvent may transfer/remove this cube
+         if (!this.isBaby() && !this.isPrimed()) {
+             if (this.hasBodyItem()) {
+                 Item swallowedItem = this.getItemBySlot(EquipmentSlot.BODY).getItem();
+@@ -635,6 +639,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+                 Vec3 equipmentSpawnOffset = this.getAttachments().getAverage(EntityAttachment.PASSENGER);
+                 if (this.level() instanceof ServerLevel serverLevel) {
+                     this.spawnAtLocation(serverLevel, this.getItemBySlot(EquipmentSlot.BODY), equipmentSpawnOffset);
++                    if (!this.tessera$ownsSwallow(originalLevel)) return false; // Tessera - EntityAddToWorldEvent may transfer/remove this cube
+                 }
              }
-         }
  
-@@ -647,6 +652,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
-                 Map<EquipmentSlot, ItemStack> lastEquipmentItems = Util.makeEnumMap(EquipmentSlot.class, slot -> ItemStack.EMPTY);
-                 lastEquipmentItems.put(EquipmentSlot.BODY, swallowedItem);
-                 this.collectEquipmentChanges(lastEquipmentItems);
-+                if (!this.tessera$ownsSwallow(originalLevel)) return true; // Tessera - equipment already changed; no sound on a stale owner
+@@ -645,6 +650,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+                     Map<EquipmentSlot, ItemStack> lastEquipmentItems = Util.makeEnumMap(EquipmentSlot.class, slot -> ItemStack.EMPTY);
+                     lastEquipmentItems.put(EquipmentSlot.BODY, swallowedItem);
+                     this.collectEquipmentChanges(lastEquipmentItems);
++                    if (!this.tessera$ownsSwallow(originalLevel)) return true; // Tessera - equipment already changed; no sound on a stale owner
+                 }
              }
-         }
  
-@@ -654,6 +660,11 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
-         return true;
+@@ -655,6 +661,11 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+         }
      }
  
 +    private boolean tessera$ownsSwallow(final Level originalLevel) {

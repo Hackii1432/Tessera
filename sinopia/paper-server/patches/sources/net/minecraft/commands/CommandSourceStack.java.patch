@@ -101,20 +101,67 @@
      public Vec3 getPosition() {
          return this.worldPosition;
      }
-@@ -478,20 +_,25 @@
-         GameRules gameRules = this.level.getGameRules();
+@@ -459,7 +_,7 @@
+     }
+ 
+     public void sendSuccess(final Supplier<Component> messageSupplier, final boolean broadcast) {
+-        sendSuccess(this.server, this.source, this.silent, this::getDisplayName, messageSupplier, broadcast);
++        sendSuccess(this.server, this.source, this.silent, this::getDisplayName, messageSupplier, broadcast, this.level); // Paper - per-level GameRules
+     }
+ 
+     public static void sendSuccessAsServer(final MinecraftServer server, final Supplier<Component> messageSupplier, final boolean broadcast) {
+@@ -474,6 +_,20 @@
+         final Supplier<Component> messageSupplier,
+         final boolean broadcast
+     ) {
++        sendSuccess(server, source, silent, nameSupplier, messageSupplier, broadcast, null); // Paper - per-level GameRules
++    }
++
++    // Paper start - per-level GameRules
++    private static void sendSuccess(
++        final MinecraftServer server,
++        final CommandSource source,
++        final boolean silent,
++        final Supplier<Component> nameSupplier,
++        final Supplier<Component> messageSupplier,
++        final boolean broadcast,
++        final @Nullable ServerLevel level
++    ) {
++        // Paper end - per-level GameRules
+         boolean shouldSendSystemMessage = source.acceptsSuccess() && !silent;
+         boolean shouldBroadcast = broadcast && source.shouldInformAdmins() && !silent;
+         if (shouldSendSystemMessage || shouldBroadcast) {
+@@ -483,30 +_,39 @@
+             }
+ 
+             if (shouldBroadcast) {
+-                broadcastToAdmins(server, source, nameSupplier.get(), message);
++                // Paper start - per-level GameRules
++                final ServerLevel feedbackLevel = level != null ? level : server.overworld();
++                if (feedbackLevel != null) {
++                    broadcastToAdmins(server, source, nameSupplier.get(), message, feedbackLevel.getGameRules());
++                }
++                // Paper end - per-level GameRules
+             }
+         }
+     }
+ 
+-    private static void broadcastToAdmins(final MinecraftServer server, final CommandSource source, final Component displayName, final Component message) {
++    private static void broadcastToAdmins(final MinecraftServer server, final CommandSource source, final Component displayName, final Component message, final GameRules gameRules) { // Paper - per-level GameRules
+         Component broadcast = Component.translatable("chat.type.admin", displayName, message).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+-        GameRules gameRules = server.getGameRules();
          if (gameRules.get(GameRules.SEND_COMMAND_FEEDBACK)) {
-             for (ServerPlayer player : this.server.getPlayerList().getPlayers()) {
--                if (player.commandSource() != this.source && this.server.getPlayerList().isOp(player.nameAndId())) {
-+                if (player.commandSource() != this.source && player.getBukkitEntity().hasPermission("minecraft.admin.command_feedback")) { // CraftBukkit
+             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+-                if (player.commandSource() != source && server.getPlayerList().isOp(player.nameAndId())) {
++                if (player.commandSource() != source && player.getBukkitEntity().hasPermission("minecraft.admin.command_feedback")) { // CraftBukkit
                      player.sendSystemMessage(broadcast);
                  }
              }
          }
  
--        if (this.source != this.server && gameRules.get(GameRules.LOG_ADMIN_COMMANDS)) {
-+        if (this.source != this.server && gameRules.get(GameRules.LOG_ADMIN_COMMANDS) && (!org.spigotmc.SpigotConfig.silentCommandBlocks || !(this.source instanceof net.minecraft.world.level.BaseCommandBlock.CloseableCommandBlockSource))) { // Spigot // Paper - Fix spigot config silentCommandBlocks filtering player commands
-             this.server.sendSystemMessage(broadcast);
+-        if (source != server && gameRules.get(GameRules.LOG_ADMIN_COMMANDS)) {
++        if (source != server && gameRules.get(GameRules.LOG_ADMIN_COMMANDS) && (!org.spigotmc.SpigotConfig.silentCommandBlocks || !(source instanceof net.minecraft.world.level.BaseCommandBlock.CloseableCommandBlockSource))) { // Spigot // Paper - Fix spigot config silentCommandBlocks filtering player commands
+             server.sendSystemMessage(broadcast);
          }
      }
  
@@ -130,7 +177,7 @@
          }
      }
  
-@@ -500,6 +_,70 @@
+@@ -515,6 +_,70 @@
          return this.resultCallback;
      }
  
@@ -201,7 +248,7 @@
      public Set<ResourceKey<Level>> levels() {
          return this.server.levelKeys();
      }
-@@ -563,4 +_,16 @@
+@@ -578,4 +_,16 @@
              };
          }
      }

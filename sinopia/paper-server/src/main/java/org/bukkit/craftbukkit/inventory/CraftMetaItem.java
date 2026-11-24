@@ -247,6 +247,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
     static final ItemMetaKey HIDEFLAGS = new ItemMetaKey("ItemFlags");
     @Specific(Specific.To.NBT)
     static final ItemMetaKeyType<TooltipDisplay> TOOLTIP_DISPLAY = new ItemMetaKeyType<>(DataComponents.TOOLTIP_DISPLAY, "tool-tip-display");
+    private static final String TOOLTIP_SPLIT_LINES = "tooltip-split-lines";
     @Specific(Specific.To.NBT)
     static final ItemMetaKeyType<Identifier> TOOLTIP_STYLE = new ItemMetaKeyType<>(DataComponents.TOOLTIP_STYLE, "tool-tip-style");
     @Specific(Specific.To.NBT)
@@ -388,7 +389,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
 
         this.repairCost = meta.repairCost;
         if (meta.tooltipDisplay != null) {
-            this.tooltipDisplay = new TooltipDisplay(meta.tooltipDisplay.hideTooltip(), new ReferenceLinkedOpenHashSet<>(meta.tooltipDisplay.hiddenComponents()));
+            this.tooltipDisplay = copyTooltipDisplay(meta.tooltipDisplay);
         }
         this.tooltipStyle = meta.tooltipStyle;
         this.itemModel = meta.itemModel;
@@ -468,7 +469,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
         });
 
         getOrEmpty(patch, CraftMetaItem.TOOLTIP_DISPLAY).ifPresent((tooltipDisplay) -> {
-            this.tooltipDisplay = new TooltipDisplay(tooltipDisplay.hideTooltip(), new ReferenceLinkedOpenHashSet<>(tooltipDisplay.hiddenComponents()));
+            this.tooltipDisplay = copyTooltipDisplay(tooltipDisplay);
         });
 
         getOrEmpty(patch, CraftMetaItem.TOOLTIP_STYLE).ifPresent((tooltipStyle) -> {
@@ -664,6 +665,14 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
                 } catch (IllegalArgumentException ex) {
                     // Ignore when we got a old String which does not map to a Enum value anymore
                 }
+            }
+        }
+
+        if (Boolean.FALSE.equals(SerializableMeta.getObject(Boolean.class, map, TOOLTIP_SPLIT_LINES, true))) {
+            if (this.tooltipDisplay == null) {
+                this.tooltipDisplay = new TooltipDisplay(false, false, new ReferenceLinkedOpenHashSet<>());
+            } else {
+                this.tooltipDisplay = new TooltipDisplay(false, this.tooltipDisplay.hideTooltip(), this.tooltipDisplay.hiddenComponents());
             }
         }
 
@@ -979,7 +988,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
         }
 
         if (this.tooltipDisplay != null) {
-            tag.put(CraftMetaItem.TOOLTIP_DISPLAY, new TooltipDisplay(this.tooltipDisplay.hideTooltip(), new ReferenceLinkedOpenHashSet<>(this.tooltipDisplay.hiddenComponents())));
+            tag.put(CraftMetaItem.TOOLTIP_DISPLAY, copyTooltipDisplay(this.tooltipDisplay));
         }
 
         if (this.hasTooltipStyle()) {
@@ -1137,7 +1146,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
 
     @Overridden
     boolean isEmpty() {
-        return !(this.hasDisplayName() || this.hasItemName() || this.hasLocalizedName() || this.hasEnchants() || (this.lore != null) || this.hasCustomModelDataComponent() || this.hasEnchantable() || this.hasBlockData() || this.hasRepairCost() || !this.unhandledTags.build().isEmpty() || !this.removedTags.isEmpty() || !this.persistentDataContainer.isEmpty() || this.hasAnyItemFlag() || this.isHideTooltip() || this.hasTooltipStyle() || this.hasItemModel() || this.isUnbreakable() || this.hasEnchantmentGlintOverride() || this.isGlider() || this.hasDamageResistant() || this.hasMaxStackSize() || this.hasRarity() || this.hasUseRemainder() || this.hasUseCooldown() || this.hasFood() || this.hasTool() || this.hasJukeboxPlayable() || this.hasEquippable() || this.hasDamageValue() || this.hasMaxDamage() || this.hasAttributeModifiers() || this.customTag != null || this.canPlaceOnPredicates != null || this.canBreakPredicates != null);
+        return !(this.hasDisplayName() || this.hasItemName() || this.hasLocalizedName() || this.hasEnchants() || (this.lore != null) || this.hasCustomModelDataComponent() || this.hasEnchantable() || this.hasBlockData() || this.hasRepairCost() || !this.unhandledTags.build().isEmpty() || !this.removedTags.isEmpty() || !this.persistentDataContainer.isEmpty() || this.hasNonDefaultTooltipDisplay() || this.hasTooltipStyle() || this.hasItemModel() || this.isUnbreakable() || this.hasEnchantmentGlintOverride() || this.isGlider() || this.hasDamageResistant() || this.hasMaxStackSize() || this.hasRarity() || this.hasUseRemainder() || this.hasUseCooldown() || this.hasFood() || this.hasTool() || this.hasJukeboxPlayable() || this.hasEquippable() || this.hasDamageValue() || this.hasMaxDamage() || this.hasAttributeModifiers() || this.customTag != null || this.canPlaceOnPredicates != null || this.canBreakPredicates != null);
     }
 
     @Override
@@ -1311,7 +1320,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
     @Override
     public void addItemFlags(ItemFlag... hideFlags) {
         if (this.tooltipDisplay == null) {
-            this.tooltipDisplay = new TooltipDisplay(false, new ReferenceLinkedOpenHashSet<>());
+            this.tooltipDisplay = new TooltipDisplay(TooltipDisplay.DEFAULT.splitLines(), false, new ReferenceLinkedOpenHashSet<>());
         }
         for (ItemFlag f : hideFlags) {
             this.tooltipDisplay.hiddenComponents().addAll(ITEM_FLAG_EQUIVALENTS.get(f));
@@ -1355,8 +1364,12 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
         return this.tooltipDisplay.hiddenComponents().containsAll(ITEM_FLAG_EQUIVALENTS.get(flag));
     }
 
-    private boolean hasAnyItemFlag() {
-        return this.tooltipDisplay != null && !this.tooltipDisplay.hiddenComponents().isEmpty();
+    private static TooltipDisplay copyTooltipDisplay(TooltipDisplay display) {
+        return new TooltipDisplay(display.splitLines(), display.hideTooltip(), new ReferenceLinkedOpenHashSet<>(display.hiddenComponents()));
+    }
+
+    private boolean hasNonDefaultTooltipDisplay() {
+        return this.tooltipDisplay != null && !this.tooltipDisplay.equals(TooltipDisplay.DEFAULT);
     }
 
     @Override
@@ -1489,9 +1502,9 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
     @Override
     public void setHideTooltip(boolean hideTooltip) {
         if (this.tooltipDisplay == null) {
-            this.tooltipDisplay = new TooltipDisplay(hideTooltip, new ReferenceLinkedOpenHashSet<>());
+            this.tooltipDisplay = new TooltipDisplay(TooltipDisplay.DEFAULT.splitLines(), hideTooltip, new ReferenceLinkedOpenHashSet<>());
         } else {
-            this.tooltipDisplay = new TooltipDisplay(hideTooltip, this.tooltipDisplay.hiddenComponents());
+            this.tooltipDisplay = new TooltipDisplay(this.tooltipDisplay.splitLines(), hideTooltip, this.tooltipDisplay.hiddenComponents());
         }
     }
 
@@ -2107,7 +2120,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
             clone.removedTags = Sets.newHashSet(this.removedTags);
             clone.persistentDataContainer = new CraftPersistentDataContainer(this.persistentDataContainer.getTagsCloned(), CraftMetaItem.DATA_TYPE_REGISTRY); // Paper - deep clone NBT tags
             if (this.tooltipDisplay != null) {
-                clone.tooltipDisplay = new TooltipDisplay(this.tooltipDisplay.hideTooltip(), new ReferenceLinkedOpenHashSet<>(this.tooltipDisplay.hiddenComponents()));
+                clone.tooltipDisplay = copyTooltipDisplay(this.tooltipDisplay);
             }
             clone.tooltipStyle = this.tooltipStyle;
             clone.itemModel = this.itemModel;
@@ -2204,6 +2217,9 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat
         }
         if (!hideFlags.isEmpty()) {
             builder.put(CraftMetaItem.HIDEFLAGS.BUKKIT, hideFlags);
+        }
+        if (this.tooltipDisplay != null && !this.tooltipDisplay.splitLines()) {
+            builder.put(TOOLTIP_SPLIT_LINES, false);
         }
 
         if (this.hasTooltipStyle()) {

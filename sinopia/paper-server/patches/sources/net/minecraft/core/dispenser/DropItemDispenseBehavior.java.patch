@@ -1,0 +1,64 @@
+--- a/net/minecraft/core/dispenser/DropItemDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/DropItemDispenseBehavior.java
+@@ -19,37 +_,43 @@
+ 
+     @Override
+     public DispenseBehavior.DispenseResult execute(final BlockSource source, final ItemStack dispensed) {
+-        ItemStack itemStack = dispensed.split(1);
+-        spawnItem(source, itemStack);
++        if (source.state().getBlock() instanceof net.minecraft.world.level.block.DropperBlock) {
++            int slot = -1;
++            for (int i = 0; i < source.blockEntity().getContainerSize(); ++i) if (source.blockEntity().getItem(i) == dispensed) { slot = i; break; }
++            if (slot >= 0 && !org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockPreDispenseEvent(source.level(), source.pos(), dispensed, slot)) return DispenseBehavior.DispenseResult.stoppingFailure();
++        }
++        if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
++        Direction direction = source.state().getValue(DispenserBlock.FACING);
++        Position position = DispenserBlock.getDispensePosition(source);
++        ItemEntity entity = createItem(source.level(), dispensed.copyWithCount(1), 6, direction, position);
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, org.bukkit.craftbukkit.util.CraftVector.toBukkit(entity.getDeltaMovement()));
++        if (event.stop() != null) return event.stop();
++        if (!PaperDispenseSupport.canAccess(source, entity.blockPosition())) return DispenseBehavior.DispenseResult.stoppingFailure();
++        if (event.dropItem() != null) entity.setItem(event.dropItem());
++        entity.setDeltaMovement(event.vector().getX(), event.vector().getY(), event.vector().getZ());
++        source.level().addFreshEntity(entity);
++        if (PaperDispenseSupport.canContinue(source)) dispensed.shrink(1);
+         return DispenseBehavior.DispenseResult.success(dispensed);
+     }
+ 
+     public static Direction spawnItem(final BlockSource source, final ItemStack itemStack) {
+         Direction direction = source.state().getValue(DispenserBlock.FACING);
+         Position position = DispenserBlock.getDispensePosition(source);
+-        spawnItem(source.level(), itemStack, 6, direction, position);
++        if (PaperDispenseSupport.canAccess(source, net.minecraft.core.BlockPos.containing(position.x(), position.y(), position.z()))) spawnItem(source.level(), itemStack, 6, direction, position);
+         return direction;
+     }
+ 
+     public static void spawnItem(final Level level, final ItemStack itemStack, final int accuracy, final Direction direction, final Position position) {
+-        double spawnX = position.x();
+-        double spawnY = position.y();
+-        double spawnZ = position.z();
+-        if (direction.getAxis() == Direction.Axis.Y) {
+-            spawnY -= 0.125;
+-        } else {
+-            spawnY -= 0.15625;
+-        }
++        level.addFreshEntity(createItem(level, itemStack, accuracy, direction, position));
++    }
+ 
+-        ItemEntity itemEntity = new ItemEntity(level, spawnX, spawnY, spawnZ, itemStack);
++    private static ItemEntity createItem(final Level level, final ItemStack itemStack, final int accuracy, final Direction direction, final Position position) {
++        double spawnY = position.y() - (direction.getAxis() == Direction.Axis.Y ? 0.125 : 0.15625);
++        ItemEntity entity = new ItemEntity(level, position.x(), spawnY, position.z(), itemStack);
+         RandomSource random = level.getRandom();
+         double pow = random.nextDouble() * 0.1 + 0.2;
+-        itemEntity.setDeltaMovement(
+-            random.triangle(direction.getStepX() * pow, 0.0172275 * accuracy),
+-            random.triangle(0.2, 0.0172275 * accuracy),
+-            random.triangle(direction.getStepZ() * pow, 0.0172275 * accuracy)
+-        );
+-        level.addFreshEntity(itemEntity);
++        entity.setDeltaMovement(random.triangle(direction.getStepX() * pow, 0.0172275 * accuracy), random.triangle(0.2, 0.0172275 * accuracy), random.triangle(direction.getStepZ() * pow, 0.0172275 * accuracy));
++        return entity;
+     }
+ 
+     @Override

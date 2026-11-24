@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/ConvertToMudDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/ConvertToMudDispenseBehavior.java
+@@ -38,6 +_,8 @@
+             return DispenseBehavior.DispenseResult.failure();
+         }
+ 
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(target.getX(), target.getY(), target.getZ()), null);
++        if (event.stop() != null) return event.stop();
+         RandomSource random = level.getRandom();
+ 
+         for (int i = 0; i < 5; i++) {

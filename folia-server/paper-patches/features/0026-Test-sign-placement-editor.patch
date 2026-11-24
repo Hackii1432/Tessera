@@ -6,10 +6,10 @@ Subject: [PATCH] Test sign placement editor
 
 diff --git a/src/test/java/io/papermc/paper/porting/SignPlacementEditorTest.java b/src/test/java/io/papermc/paper/porting/SignPlacementEditorTest.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..e502a248eda00d213ce8248fa61be41f3d831f06
+index 0000000000000000000000000000000000000000..4c00731a5f44ac6a16bcf5dcf50100719d545d43
 --- /dev/null
 +++ b/src/test/java/io/papermc/paper/porting/SignPlacementEditorTest.java
-@@ -0,0 +1,367 @@
+@@ -0,0 +1,368 @@
 +package io.papermc.paper.porting;
 +
 +import io.papermc.paper.event.player.PlayerOpenSignEvent;
@@ -206,6 +206,7 @@ index 0000000000000000000000000000000000000000..e502a248eda00d213ce8248fa61be41f
 +                when(context.getHand()).thenReturn(InteractionHand.MAIN_HAND);
 +                when(context.getItemInHand()).thenReturn(this.stack);
 +                when(context.getClickedPos()).thenReturn(POS);
++                when(context.getClickedFluidState()).thenReturn(Fluids.EMPTY.defaultFluidState());
 +                when(context.getClickedFace()).thenReturn(Direction.UP);
 +                when(context.getNearestLookingDirections()).thenReturn(new Direction[] {direction});
 +                when(context.canPlace()).thenReturn(true);

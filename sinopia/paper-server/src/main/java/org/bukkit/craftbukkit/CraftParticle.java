@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
+import net.minecraft.core.particles.WaterCurrentDownParticleOptions;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.DustColorTransitionOptions;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -72,6 +74,12 @@ public abstract class CraftParticle<D> implements Keyed {
         Preconditions.checkArgument(particle != null, "particle cannot be null");
 
         data = CraftParticle.convertLegacy(data);
+        // Preserve existing no-data calls while exposing the new Snapshot 9 parameters.
+        if (data == null && particle == Particle.CURRENT_DOWN) {
+            data = (D) Float.valueOf(WaterCurrentDownParticleOptions.DEFAULT.radius());
+        } else if (data == null && particle == Particle.BUBBLE_COLUMN_UP) {
+            data = (D) Float.valueOf(0.0F);
+        }
         if (particle.getDataType() != Void.class) {
             Preconditions.checkArgument(data != null, "missing required data %s", particle.getDataType());
         }
@@ -176,6 +184,21 @@ public abstract class CraftParticle<D> implements Keyed {
                 }
             };
 
+            BiFunction<NamespacedKey, net.minecraft.core.particles.ParticleType<?>, CraftParticle<?>> currentDown = (name, particle) -> new CraftParticle<>(name, particle, Float.class) {
+                @Override
+                public ParticleOptions createParticleParam(Float data) {
+                    Preconditions.checkArgument(Float.isFinite(data) && data >= 0.0F, "radius must be finite and non-negative");
+                    return new WaterCurrentDownParticleOptions(data);
+                }
+            };
+            BiFunction<NamespacedKey, net.minecraft.core.particles.ParticleType<?>, CraftParticle<?>> bubbleColumnUp = (name, particle) -> new CraftParticle<>(name, particle, Float.class) {
+                @Override
+                public ParticleOptions createParticleParam(Float data) {
+                    Preconditions.checkArgument(Float.isFinite(data) && data >= 0.0F && data <= 1.0F, "pop chance must be finite and in [0, 1]");
+                    return new BubbleColumnUpParticleOptions(data);
+                }
+            };
+
             BiFunction<NamespacedKey, net.minecraft.core.particles.ParticleType<?>, CraftParticle<?>> sculkFunction = (name, particle) -> new CraftParticle<>(name, particle, Float.class) {
                 @Override
                 public ParticleOptions createParticleParam(Float data) {
@@ -258,6 +281,8 @@ public abstract class CraftParticle<D> implements Keyed {
             add("geyser", geyser);
             add("geyser_plume", geyser);
             add("geyser", geyser);
+            add("current_down", currentDown);
+            add("bubble_column_up", bubbleColumnUp);
             add("geyser_base", geyserBase);
             add("geyser_poof", geyserBase);
         }

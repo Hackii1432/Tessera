@@ -25,7 +25,8 @@ for (const enabled of flight ? [true] : [false, true]) {
   const port = listener.address().port;
   await new Promise(resolve => listener.close(resolve));
   const flat = JSON.stringify({biome: 'minecraft:plains', lakes: false, features: false, structure_overrides: [], layers: [{block: 'minecraft:bedrock', height: 1}]});
-  writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\n`);
+  // Keep End cities out of the destination pads so natural Purpur drops cannot affect the item count.
+  writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nlevel-type=minecraft:flat\ngenerate-structures=false\ngenerator-settings=${flat}\n`);
   writeFileSync(path.join(work, 'config/paper-global.yml'), `_version: 31\nunsupported-settings:\n  allow-unsafe-end-portal-teleportation: ${enabled}\n`);
   copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
   copyBootstrapCache(repo, work);

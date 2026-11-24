@@ -5,10 +5,10 @@ Subject: [PATCH] Revalidate region ownership after new entity events
 
 
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index 1cbfc62cd171a9e73f5b2595b4ceeb7947e26295..dbfe2a7608b51582d3b0d8a3cd31d7d5715bb470 100644
+index 0f9195ccf7ac84f1fe214bc5ce578c12bd558fda..06c14f5a8ecbd6a4ddd2dbc25effa67f9ec4fcf7 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-@@ -891,8 +891,15 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -892,8 +892,15 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
      }
  
      private void playerPush(final Player player) {
@@ -24,7 +24,7 @@ index 1cbfc62cd171a9e73f5b2595b4ceeb7947e26295..dbfe2a7608b51582d3b0d8a3cd31d7d5
              Vec3 cubeToPusher = this.position().subtract(pusher.position());
              double pusherFeetPosition = pusher.getY();
              double sulfurCubeBottomPosition = this.getY();
-@@ -905,6 +912,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -906,6 +913,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
                      return;
                  }
                  // Paper end - allow plugins to cancel sulfur cube collisions
@@ -32,7 +32,7 @@ index 1cbfc62cd171a9e73f5b2595b4ceeb7947e26295..dbfe2a7608b51582d3b0d8a3cd31d7d5
                  double knockback = Math.max(0.0, 1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
                  Vec3 pushDirection = cubeToPusher.horizontal().normalize().scale(knockback);
                  float pushSpeedScale = player.isPassenger() ? 0.16F : 0.3F;
-@@ -925,6 +933,16 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+@@ -926,6 +934,16 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
          }
      }
  
@@ -50,7 +50,7 @@ index 1cbfc62cd171a9e73f5b2595b4ceeb7947e26295..dbfe2a7608b51582d3b0d8a3cd31d7d5
          final float horizontalAngleScale, final Vec2 originalAngle, final Vec3 attackerPosition, final Vec3 attackerAimDirection, final Vec3 targetCenter
      ) {
 diff --git a/net/minecraft/world/item/CushionItem.java b/net/minecraft/world/item/CushionItem.java
-index c64574ebd5a60cfcf468627e0faeb67936563f53..3a65f6a55995fddb9d409f0393109d7a1bcddb20 100644
+index 4463c1fbb999a0880e75b42cd143deb39691b27c..87a875b8e3dec9f2ddfd2528779c549acb7e4809 100644
 --- a/net/minecraft/world/item/CushionItem.java
 +++ b/net/minecraft/world/item/CushionItem.java
 @@ -64,6 +64,11 @@ public class CushionItem extends Item {
@@ -64,4 +64,4 @@ index c64574ebd5a60cfcf468627e0faeb67936563f53..3a65f6a55995fddb9d409f0393109d7a
 +            }
              serverLevel.addFreshEntity(cushion);
              cushion.destroyIfInFire(serverLevel);
-             level.playSound(null, cushion.getX(), cushion.getY(), cushion.getZ(), SoundEvents.CUSHION_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
+             if (!cushion.isSilent()) {

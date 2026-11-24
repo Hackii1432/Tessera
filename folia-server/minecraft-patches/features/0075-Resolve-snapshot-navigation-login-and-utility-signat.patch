@@ -32,10 +32,10 @@ index f3e112b6d097a0eae6859c4e9918cd9d7a538bd1..7fa23f68be7d95d3c7fd6cea201ee52c
          }
      }
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 44e4fc49b88340ecdeeb0226a866ca2ecf471afe..a9a88e7cdd417996f348a3db750980ece6c43c45 100644
+index daa2f74748bd31cf11f4fa260262aacc1378f685..e9a1da55ba93ea9787eb43c5adfdb343404e7bbe 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -1037,8 +1037,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -1079,8 +1079,8 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
                  } else if (packetListener instanceof net.minecraft.server.network.ServerLoginPacketListenerImpl loginPacketListener) {
                      if (loginPacketListener.state.ordinal() >= net.minecraft.server.network.ServerLoginPacketListenerImpl.State.VERIFYING.ordinal()) {
                          net.minecraft.server.MinecraftServer.getServer().getPlayerList().removeConnection(

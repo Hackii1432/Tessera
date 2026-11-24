@@ -208,10 +208,10 @@ index 95154636727366adfb4fb67e7db8b09f3684f853..9df862c81280002d8ffa43899c7582b3
              ListTag sections = tag.getListOrEmpty("sections");
  
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 6e609a016b3118ed31ccbab6397f1d22499cd6db..88b639ca433f2861820b4891acf435e950b7039a 100644
+index ea522598a7b3bbaa73c0379674ff2a6ec50bd21d..086d958b58185318f116aa80280a984247366d1e 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -909,7 +909,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -951,7 +951,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
                      /* Player was logged in, either game listener or configuration listener */
                      final com.mojang.authlib.GameProfile profile = commonPacketListener.getOwner();
                      new com.destroystokyo.paper.event.player.PlayerConnectionCloseEvent(profile.id(),
@@ -220,7 +220,7 @@ index 6e609a016b3118ed31ccbab6397f1d22499cd6db..88b639ca433f2861820b4891acf435e9
                  } else if (packetListener instanceof net.minecraft.server.network.ServerLoginPacketListenerImpl loginListener) {
                      /* Player is login stage */
                      switch (loginListener.state) {
-@@ -919,7 +919,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -961,7 +961,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
                          case ACCEPTED:
                              final com.mojang.authlib.GameProfile profile = loginListener.resolvedUserProfile; /* Should be non-null at this stage */
                              new com.destroystokyo.paper.event.player.PlayerConnectionCloseEvent(profile.id(), profile.name(),
@@ -258,10 +258,10 @@ index a86799a817426fae5a62000a2f852c5238b84c58..3d31979b75cb6aa03f2fd2320dbe4db8
  
      public boolean areEntitiesLoaded(final long chunkKey) {
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 7ea04a16c01e0973d9ac62c64487ee2ab7146eac..9bb0133051c55bef1c9917b7a5fc95c0e7e60380 100644
+index 48f2aa81f51e6b21e3f3c561d6956377f8d04836..520aa0f1ce87d6a868cfacf4302d823e39c44236 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -339,7 +339,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -348,7 +348,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
          final org.bukkit.craftbukkit.CraftServer server = ServerLoginPacketListenerImpl.this.server.server;
  
          // Paper start - Add more fields to AsyncPlayerPreLoginEvent
@@ -284,7 +284,7 @@ index 050504198e833fde640459482f3205bc196b0c29..9b8ec08650f8044e22ee01048a46b820
          }
      }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 103a235026fd16b1cff1a6f232e0570ce94f56ad..8c869fd1527a9af9bde2fa3cc512043723807aa3 100644
+index 8c6f81899ec052981ffb6839de67ca42efea5406..f60b0888666ecae5887cf51e4298a546b7073ed3 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -804,18 +804,18 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl

@@ -1,0 +1,15 @@
+--- a/net/minecraft/core/dispenser/PlaceBoatDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceBoatDispenseBehavior.java
+@@ -46,8 +_,11 @@
+             yOffset = 0.0;
+         }
+ 
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(spawnX, spawnY + yOffset, spawnZ), null);
++        if (event.stop() != null) return event.stop();
++        if (!PaperDispenseSupport.canAccess(source, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()))) return DispenseBehavior.DispenseResult.stoppingFailure();
+         if (type.create(level, EntitySpawnReason.DISPENSER) instanceof AbstractBoat boat) {
+-            boat.setInitialPos(spawnX, spawnY + yOffset, spawnZ);
++            boat.setInitialPos(event.vector().getX(), event.vector().getY(), event.vector().getZ());
+             EntityType.<AbstractBoat>createDefaultStackConfig(level, dispensed, null).apply(boat);
+             boat.setYRot(direction.toYRot());
+             level.addFreshEntity(boat);

@@ -1,0 +1,481 @@
+{
+  "date": "2026-11-18T21:45:24.144Z",
+  "baseCommit": "b8e9a42cede9c406612c79db54ed31d567347080",
+  "branch": "ver/26.4.x",
+  "paperCommit": "806b0db07c2c625f80cf47a1f6cab4d1735d1b8e",
+  "macheCommit": "511e7605c2bfa4448d3515c1359c96fd52fb5bf8",
+  "mache": "io.papermc:mache:26.4-snapshot-10+build.1",
+  "baseline": "Clean committed local Snapshot 8 including subsequent local corrections.",
+  "jar": "build/libs/tessera-server-26.4-snapshot-10.build.004-alpha.jar",
+  "sha256": "6d344bbd63bf24f7bf57045e16bc98e5f7a8fcb4dd2f9790bfa574d9c10731c9",
+  "bytes": 56847801,
+  "javaToolOptions": "",
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 218,
+      "tests": 10688,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10601
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "native": [
+    {
+      "name": "snapshot10",
+      "passed": true,
+      "elapsedMs": 20480
+    },
+    {
+      "name": "october",
+      "passed": true,
+      "elapsedMs": 35580
+    },
+    {
+      "name": "debug",
+      "passed": true,
+      "elapsedMs": 33850
+    },
+    {
+      "name": "alliance",
+      "passed": true,
+      "elapsedMs": 28604
+    },
+    {
+      "name": "snapshot",
+      "passed": true,
+      "elapsedMs": 23513
+    },
+    {
+      "name": "pregen",
+      "passed": true,
+      "elapsedMs": 129109
+    },
+    {
+      "name": "restore",
+      "passed": true,
+      "elapsedMs": 44686
+    },
+    {
+      "name": "navigation",
+      "passed": true,
+      "elapsedMs": 23511
+    },
+    {
+      "name": "spark",
+      "passed": true,
+      "elapsedMs": 96085
+    },
+    {
+      "name": "flight",
+      "passed": true,
+      "elapsedMs": 37274
+    },
+    {
+      "name": "data",
+      "passed": true,
+      "elapsedMs": 33689
+    },
+    {
+      "name": "portal",
+      "passed": true,
+      "elapsedMs": 172516
+    },
+    {
+      "name": "whitelist",
+      "passed": true,
+      "elapsedMs": 39382
+    },
+    {
+      "name": "disconnect",
+      "passed": true,
+      "elapsedMs": 34475
+    },
+    {
+      "name": "worldgen-startup",
+      "passed": true,
+      "missing": {
+        "name": "missing-settings",
+        "passed": true,
+        "code": 0,
+        "ready": true,
+        "timedOut": false,
+        "elapsedMs": 46834
+      },
+      "corrupt": {
+        "name": "corrupt-settings",
+        "passed": true,
+        "code": 0,
+        "ready": false,
+        "timedOut": false,
+        "elapsedMs": 8636
+      }
+    }
+  ],
+  "files": {
+    "native-snapshot10.log.gz": {
+      "sha256": "d369a5c43bfd4516dfa7a9e813a08bc0b28c7748e7cc8f1c2d40373e0e0e78be",
+      "bytes": 2533
+    },
+    "native-snapshot10.json": {
+      "sha256": "7c1c731e39627240f4679a00f1d9903f4cecc47a51638d822b1eea6e8eeed1f8",
+      "bytes": 2932
+    },
+    "native-october.log.gz": {
+      "sha256": "bf9dbaceaf21a50aa12b569aeaeea7e34b93e894940d7806a05fa308717387ae",
+      "bytes": 3008
+    },
+    "native-october.json": {
+      "sha256": "8077aafc041bf48b5886710c18ae728807cdcd0cd0b9bab0903cae1fc3e9e631",
+      "bytes": 23540
+    },
+    "native-debug.log.gz": {
+      "sha256": "4224b58dfca51c0d81022239902e54d2acdf22a919fba47d6436e1e28c682b88",
+      "bytes": 3046
+    },
+    "native-debug.json": {
+      "sha256": "5168fcd1778fb64276a0fbebcc45640a6faee619ddaa6369fd16c153d5fb3039",
+      "bytes": 33197
+    },
+    "native-alliance.log.gz": {
+      "sha256": "eb5dd813a9e92ca4415bab48759d68e876c69731697633f12600c37f932abf48",
+      "bytes": 3222
+    },
+    "native-alliance.json": {
+      "sha256": "e895e968b27129fa9abe70c9defbe5a78a601267caff812beadf4662f210a778",
+      "bytes": 10451
+    },
+    "native-snapshot.log.gz": {
+      "sha256": "32317867bf2ba930b3f9976c0157e0ed42b68f1f0996dbc69a617d31b6159cf1",
+      "bytes": 3308
+    },
+    "native-snapshot.json": {
+      "sha256": "ae86cf165705eee1e847344e98565c5224caaffeb6e6042fc56a135b96095c71",
+      "bytes": 1799
+    },
+    "native-pregen.log.gz": {
+      "sha256": "9abcfb98926b3cfb820c4285382e5dd5b44f43c96ed3627358ced7911e9d4f14",
+      "bytes": 4634
+    },
+    "native-pregen.json": {
+      "sha256": "0682fa33ba690a96ebbf4e2ffec400eefbfc9ed7d850f16db2074ca85117a7eb",
+      "bytes": 6037
+    },
+    "native-restore.log.gz": {
+      "sha256": "1616f43660273dbb0fdee1c2705370d620927907dc6110747bddbed7b83519e7",
+      "bytes": 2992
+    },
+    "native-restore.json": {
+      "sha256": "9ddc0f6bc64937f09ba6acc62f81042cc625d7beaa9fbb9bedc62ea00849b2ac",
+      "bytes": 28935
+    },
+    "native-navigation.log.gz": {
+      "sha256": "5c7eaa674d34056e886cd92f3b010322fac125b0fb8e24921c8d28aa50775ab2",
+      "bytes": 3644
+    },
+    "native-navigation.json": {
+      "sha256": "2a6a986ca31017acc90f9077dfedefb90a3794c1ec8f8ff4f968c7d8e5b44746",
+      "bytes": 10644
+    },
+    "native-spark.log.gz": {
+      "sha256": "a72058120402d512005bc0fb3199e59f4ebc710787c32110e98c8e025f1adc75",
+      "bytes": 3855
+    },
+    "native-spark.json": {
+      "sha256": "7904dcc4c95ac485de8cbd98311cff15f9d001216bdef2a80e21d54a46efe1f7",
+      "bytes": 82142
+    },
+    "native-flight.log.gz": {
+      "sha256": "5ea23057bd957899f0ee7456aea36febb034d2e0828987822605dbd2811c2e94",
+      "bytes": 2677
+    },
+    "native-flight.json": {
+      "sha256": "4776d232f20a13b2b47483908ea69517567b93d4c23d8336a1a90b110ec82c8c",
+      "bytes": 3757
+    },
+    "native-data.log.gz": {
+      "sha256": "9ccdaa52f990cb9e3fb1bd20f9d8d40bbfb857389e868940634573ae4cf423f3",
+      "bytes": 4208
+    },
+    "native-data.json": {
+      "sha256": "0f47200849bcde553334a2e57a7f5257c5b8cabb6673079dddcd1bba3fc47009",
+      "bytes": 8405
+    },
+    "native-portal.log.gz": {
+      "sha256": "5e2efa30d1ae0318df1c3de1fe5f65ed19976588878ecb54186dcd87e07e342c",
+      "bytes": 3899
+    },
+    "native-portal-1.json": {
+      "sha256": "bf23507c7232f21a0a2d6432f172a29071f220c6e1ae70f2e09d639b8edfbb6a",
+      "bytes": 5030
+    },
+    "native-portal-2.json": {
+      "sha256": "0e7c1898f9a4868d896ce293751528ab2e681670c077029c323016d130fa84cf",
+      "bytes": 5028
+    },
+    "native-whitelist.log.gz": {
+      "sha256": "77d601ed0b1c5fcc6f77d4ea1ba9bf573cedf0b239925bf593609babe194b3ec",
+      "bytes": 3206
+    },
+    "native-whitelist.json": {
+      "sha256": "c3d92863df7bdfc3130c9fed4d90e4df31b9a720aa0e4ee059337db3a63b12a1",
+      "bytes": 5437
+    },
+    "native-disconnect.log.gz": {
+      "sha256": "7938b3464ee5fccf3df6501c5d7883a844b5a718a141c0ef189f0f6afc685fbe",
+      "bytes": 3201
+    },
+    "native-disconnect.json": {
+      "sha256": "73e9c87feb98de0edee73c6f152d495a660e9e78b7500a5f3f3f9543f40ada6d",
+      "bytes": 11810
+    },
+    "native-worldgen.json": {
+      "sha256": "296f90d61af047f149596364451f75c4cef0e8b03e96346660bb27464653f49b",
+      "bytes": 761
+    },
+    "native-worldgen-runner.log": {
+      "sha256": "ed54943a6f819cf9021410e3ce220fa4833e92a0e251121cbf8b9c66f9cc7827",
+      "bytes": 500
+    },
+    "native-worldgen-missing-settings.log.gz": {
+      "sha256": "e88ccd3781c05aea33e5f017c70a6cf306ee162f2c47fd3655f1a1073530e097",
+      "bytes": 3996
+    },
+    "native-worldgen-corrupt-settings.log.gz": {
+      "sha256": "77954a26a5e3f75d63695acf321dc4a517dbc3d693c032c1ae2e9265ec368157",
+      "bytes": 1202
+    },
+    "junit-folia-api.xml.gz": {
+      "sha256": "ad8048e67fa458969c0874641192406d131b598e46d3c23b51e47969d43b9f33",
+      "bytes": 7175
+    },
+    "junit-folia-server.xml.gz": {
+      "sha256": "02e75584295c022d10c5db74c35420f4bdaa9d6b1765e340747725caed3a4222",
+      "bytes": 129543
+    },
+    "junit-paper-checkstyle.xml.gz": {
+      "sha256": "2a55ab4d4c7a50d8adb9aa2527015d94b59a33d1141e5687ac4e6744b1de9a56",
+      "bytes": 391
+    },
+    "verified-sources.json": {
+      "sha256": "23f7436f5d03cce299f37a61d1fbb3483fa19fbf92c246295b271152dd2ffd8d",
+      "bytes": 548
+    },
+    "dispenser-patch-mapping.json": {
+      "sha256": "ff583bf785b3560eaf7019a3cf91d8863c4e92a1834b57bd7972a9ea8bcb9d2b",
+      "bytes": 7146
+    },
+    "build-source-verification.json": {
+      "sha256": "3d0521eaac990fe1e78d4d3955741e958e1f8066c755abe51a5159fa83df3709",
+      "bytes": 1055
+    },
+    "artifact-verification.json": {
+      "sha256": "809d9f69633d503d800a41196388105060b72536348b9ee899b69e760bcc2440",
+      "bytes": 1211
+    },
+    "mache-compatibility-verification.json": {
+      "sha256": "994847ab50b908433ec7779ffe609a5c53dfb87602b6d11e85d41e433005a951",
+      "bytes": 1077
+    },
+    "changelog-baseline.json": {
+      "sha256": "3985d53d5b245f84d1ee3cb63d83424c4022910234a36662231e18c7d5362611",
+      "bytes": 513
+    },
+    "original-sinopia-workspace-check.json": {
+      "sha256": "62aaef59426c8e202cd8779c279d5b450ced9b2efdb2d607ce3e191cc7fbfeab",
+      "bytes": 49
+    },
+    "registry-delta-8-to-10.json": {
+      "sha256": "9c581f0c0dbe1264c2d814e26a37f3b92d106223efc443f67ec8a1575c2575f4",
+      "bytes": 927
+    },
+    "staging-preservation.json": {
+      "sha256": "46a04c407ae04ee9cb87052030fa81f0f96b3182137ba4b750732414b63d76d5",
+      "bytes": 291
+    },
+    "preservation.json": {
+      "sha256": "e578d1e6f3781f835e2c0549ed8d04e1a648f1c3eb4e33266e5d1f5a46b6bca6",
+      "bytes": 1167
+    },
+    "skip-comparison.json": {
+      "sha256": "b9f185a2dd9c7906adb2c8c69748b5b64e942b93e57e70b40494851f77a8fb00",
+      "bytes": 188
+    },
+    "reapply-tree.json": {
+      "sha256": "ea76f29f3efcc85a8d46da594f766100524d802bc1bf247ed658c190404516a3",
+      "bytes": 553
+    },
+    "rejected-patch-archive.json": {
+      "sha256": "6d88d6b2300144753d717f492e3bcc07df64366a6e53336571d2415a65d1035b",
+      "bytes": 20486
+    },
+    "native-matrix.json": {
+      "sha256": "86c03c3e569abfb1abb9f6c47da037d6a80d304017346b0580c045fd9fc6c8f2",
+      "bytes": 3271
+    },
+    "version.json": {
+      "sha256": "0d2f5ea215704b961f5533d484d0e1476dad6e3e3615a727d93d4486626db7e4",
+      "bytes": 474
+    },
+    "vanilla-9-to-10-summary.json": {
+      "sha256": "c4eaf22bfba3cebb9ed2cb1d6b0fa1950cfeb04f461ab2ea6f3251d749928628",
+      "bytes": 1255
+    },
+    "buildTessera.log": {
+      "sha256": "10436cc2ad22cd6ffdb28cd09ebd7bf2eb28e32f0a646750ce7a031bd5e3450c",
+      "bytes": 75067
+    },
+    "api-examples.log": {
+      "sha256": "f7d20b5c3d85bad84f86aa1ed302017aa4e770494284b840033b92b069318558",
+      "bytes": 1095
+    },
+    "api-docs-validation.log": {
+      "sha256": "e0b4b04411515311e36c41a4ceb59b8b9581ee2b20c3237ecfe83c9f704afea6",
+      "bytes": 86
+    },
+    "validator-unit-tests.log": {
+      "sha256": "0d5b60890e0db0275a09bd0fc31c3c8e2b1aa1df39faad57711469d666db52a4",
+      "bytes": 3339
+    },
+    "buildsupport-selftest.log": {
+      "sha256": "b3ef25200223124cd0cd48c9077f5643fa225cd2f95a2e8df1e19f15bf3d898b",
+      "bytes": 125
+    },
+    "sinopia-bucket-apply.log": {
+      "sha256": "7c91884d74679b0370eaf79218cff5205f99f2e6445ad954a8f0d03b6a5bbd58",
+      "bytes": 1812
+    },
+    "sinopia-bucket-export.log": {
+      "sha256": "3cc169ed4915df9d0c1cee760258d2ee65675ccd9e1aa29599c18f8217ae8639",
+      "bytes": 1889
+    },
+    "smoke-plugin.log": {
+      "sha256": "b825f31206e889ff943281ee04a87ae859925f2d7fa1fabcdcb5cf2f7bac2b2f",
+      "bytes": 3609
+    },
+    "changelog-full.log": {
+      "sha256": "cdc038529a78dc4c3905d946f370331e5747616d063e1d5b00bfe4233c983a30",
+      "bytes": 131
+    },
+    "SHA256SUMS": {
+      "sha256": "582376e72a721ef8e4136eb01b2489feac7ce7197c06ccdb31a5526fd44462c5",
+      "bytes": 118
+    }
+  },
+  "snapshotRegressions": [
+    {
+      "name": "Snapshot8CommandTest",
+      "tests": 7,
+      "skipped": 0,
+      "passed": 7
+    },
+    {
+      "name": "Snapshot8PositionSyncTest",
+      "tests": 4,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "name": "Snapshot8RegistryTest",
+      "tests": 3,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "name": "Snapshot8SignatureTest",
+      "tests": 2,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "name": "Snapshot7LocationEffectOwnershipTest",
+      "tests": 7,
+      "skipped": 0,
+      "passed": 7
+    },
+    {
+      "name": "Snapshot7NaturalHealingTest",
+      "tests": 5,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "name": "Snapshot7RegistryTest",
+      "tests": 5,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "name": "Snapshot7SoundMigrationTest",
+      "tests": 4,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "name": "SnapshotLoginCryptoTest",
+      "tests": 4,
+      "skipped": 0,
+      "passed": 4
+    },
+    {
+      "name": "SnapshotLegacyEffectTest",
+      "tests": 1,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "name": "SnapshotParticleOptionsTest",
+      "tests": 2,
+      "skipped": 0,
+      "passed": 2
+    },
+    {
+      "name": "SnapshotBucketProbeTest",
+      "tests": 1,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "name": "MinecraftReleaseVersionTest",
+      "tests": 1,
+      "skipped": 0,
+      "passed": 1
+    }
+  ],
+  "smokePlugin": {
+    "source": "test-plugin",
+    "jar": "test-plugin/build/libs/tessera-runtime-world-smoke.jar",
+    "sha256": "0fb50fcd102edb44d5903aad3b226f313fdc128ce54a6b428afed5a9ed879a7b",
+    "note": "Final fixture rebuilt after the server build to use legal one-item stacks for boats, minecarts and helmets."
+  },
+  "documentation": {
+    "apiArticlesPassed": 24,
+    "apiExamplesCompiled": 17,
+    "newChangelogPassed": true,
+    "fullChangelogTreePassed": false,
+    "preExistingFailure": "docs/builds/26.4/0.0.2.md: missing Änderungen am Unterbau; historical file unchanged"
+  },
+  "otherTests": {
+    "node": 60,
+    "buildSupport": 25
+  }
+}

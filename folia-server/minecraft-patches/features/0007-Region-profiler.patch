@@ -860,10 +860,10 @@ index 8cce537803cb9fcda7f3112bffce993b20205938..05fd95b6417638571e83e85b86697310
                      if (e instanceof ReportedException re && re.getCause() instanceof OutOfMemoryError) {
                          throw PacketUtils.makeReportedException(e, (Packet<? extends T>)this.packet, this.listener);
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea99a430cb8 100644
+index 13077b0891a3bff04b519a8cc43d48411c8fd4bb..e4fa4c75bd79a06509eeb93366e04d585a990e94 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1634,6 +1634,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1638,6 +1638,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      // Folia start - region threading
      public void tickServer(final long startTime, final long scheduledEnd, final long targetBuffer,
                             final io.papermc.paper.threadedregions.TickRegions.TickRegionData region) {
@@ -871,7 +871,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          // Folia end - region threading
          org.spigotmc.WatchdogThread.tick(); // Spigot
          long nano = startTime; // Folia - region threading
-@@ -1671,6 +1672,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1675,6 +1676,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              }
          }
  
@@ -879,7 +879,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          // Folia start - region threading
          region.world.getCurrentWorldData().updateTickData();
          BooleanSupplier haveTime = () -> {
-@@ -1682,22 +1684,33 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1686,22 +1688,33 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          new com.destroystokyo.paper.event.server.ServerTickStartEvent((int)region.getCurrentTick()).callEvent(); // Paper - Server Tick Events // Folia - region threading
          // Folia start - region threading
          if (region != null) {
@@ -913,7 +913,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          }
          // Folia end - region threading
          //this.tickCount++; // Folia - region threading
-@@ -1716,6 +1729,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1720,6 +1733,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          }
          Profiler.get().push("save");
          final boolean fullSave = this.autosavePeriod > 0 && io.papermc.paper.threadedregions.RegionizedServer.getCurrentTick() % this.autosavePeriod == 0; // Folia - region threading
@@ -921,7 +921,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          try {
              this.isSaving = true;
              if (playerSaveInterval > 0) {
-@@ -1733,6 +1747,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1737,6 +1751,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              this.isSaving = false;
          }
          Profiler.get().pop();
@@ -929,7 +929,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          // Paper end - Incremental chunk and player saving
  
          ProfilerFiller profiler = Profiler.get();
-@@ -1833,6 +1848,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1837,6 +1852,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
      protected void tickChildren(final BooleanSupplier haveTime, final io.papermc.paper.threadedregions.TickRegions.TickRegionData region) { // Folia - region threading
          final io.papermc.paper.threadedregions.RegionizedWorldData regionizedWorldData = io.papermc.paper.threadedregions.TickRegionScheduler.getCurrentRegionizedWorldData(); // Folia - regionised ticking
@@ -937,7 +937,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
          ProfilerFiller profiler = Profiler.get();
          //this.getPlayerList().getPlayers().forEach(playerx -> playerx.connection.suspendFlushing()); // Folia - region threading
          //this.server.getScheduler().mainThreadHeartbeat(); // CraftBukkit // Folia - region threading
-@@ -1893,7 +1909,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1897,7 +1913,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              profiler.push("tick");
  
              try {
@@ -947,7 +947,7 @@ index 417bfe9d194767296f972f64afff2c98d27cd7ce..ac3c9f7e87bacdf2d8e308919b807ea9
              } catch (Throwable t) {
                  CrashReport report = CrashReport.forThrowable(t, "Exception ticking world");
                  level.fillReportDetails(report);
-@@ -1907,7 +1925,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1911,7 +1929,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          //this.isIteratingOverLevels = false; // Paper - Throw exception on world create while being ticked // Folia - region threading
  
          profiler.popPush("connection");
@@ -1277,7 +1277,7 @@ index b58882915aba984abf445d2b6b34003e0460f10c..c321c2cac5de238c930475c8e1da97fb
      }
  
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 71ea3db4b822efc39d5aff6196d7e2b9f96f7ffe..e71c4da56bd812b305c017073162672ab5beba12 100644
+index d9f35ad6ceea1f6b25407d0b9324b767eb13ca34..67c1e8efef8ce74ef3b529382be9e31d6f9d20d8 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -1036,6 +1036,7 @@ public abstract class PlayerList {
@@ -1342,7 +1342,7 @@ index 04b9138882054b8d5160463987821d9ad205c628..bd570bac12e48dd2ebfd7e71cb792f77
          }
      }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index bb2b3db4b793d9d08947620ff642228e3bca2ac7..d6e44e5da5deecfa977e3fbd5117e0e8b46973f1 100644
+index 7a15738c748fc6cf89cf1f6266efd17318f84980..9ea15019e068c2dad182d9638e3585f16797c87a 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -194,6 +194,9 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl

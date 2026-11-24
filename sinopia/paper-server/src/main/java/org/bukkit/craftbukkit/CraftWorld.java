@@ -1286,8 +1286,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
         Preconditions.checkArgument(effect != null, "Effect cannot be null");
         Preconditions.checkArgument(location != null, "Location cannot be null");
         Preconditions.checkArgument(location.getWorld() != null, "World of Location cannot be null");
-        int packetData = effect.getId();
-        ClientboundLevelEventPacket packet = new ClientboundLevelEventPacket(packetData, CraftLocation.toBlockPos(location), data, false);
+        net.minecraft.network.protocol.Packet<?> packet = CraftEffect.createPacket(effect, CraftLocation.toBlockPos(location), data);
         int distance;
         radius *= radius;
 

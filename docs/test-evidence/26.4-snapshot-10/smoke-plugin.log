@@ -1,0 +1,49 @@
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+paperweight-patcher v2.0.0-beta.24 (running on 'Windows 11')
+
+> Configure project :folia-server
+paperweight-core v2.0.0-beta.24 (running on 'Windows 11')
+
+> Task :folia-api:compileJava UP-TO-DATE
+> Task :folia-server:compileJava UP-TO-DATE
+
+> Task :test-plugin:compileJava
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:390: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                this.template.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                                                  ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:511: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+            first.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, true);
+                                      ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:513: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+            second.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                                       ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:515: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                Boolean.TRUE.equals(first.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE))
+                                                                   ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:516: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                    && Boolean.FALSE.equals(second.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE)),
+                                                                            ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:518: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                "first=" + first.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE)
+                                                          ^
+C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\RuntimeWorldLifecycleSmokePlugin.java:519: Warnung: [removal] DO_DAYLIGHT_CYCLE in GameRule ist veraltet und wurde zum Entfernen markiert
+                    + ", second=" + second.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE)
+                                                                    ^
+Hinweis: C:\Users\hunte\IdeaProjects\Tessera\test-plugin\src\main\java\dev\tessera\smoke\NativeSnapshotTenSmoke.java verwendet oder überschreibt eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+7 Warnungen
+
+> Task :test-plugin:processResources UP-TO-DATE
+> Task :test-plugin:classes
+> Task :test-plugin:jar
+
+[Incubating] Problems report is available at: file:///C:/Users/hunte/IdeaProjects/Tessera/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5s
+7 actionable tasks: 2 executed, 5 up-to-date

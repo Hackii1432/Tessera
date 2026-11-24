@@ -126,6 +126,35 @@ class ItemStackDataComponentTest {
     }
 
     @Test
+    void testTooltipLineSplittingSurvivesItemMetaEditsAndSerialization() throws Throwable {
+        final ItemStack stack = new ItemStack(Material.STONE);
+        Assertions.assertTrue(TooltipDisplay.tooltipDisplay().build().splitLines());
+        stack.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().splitLines(false).build());
+
+        final ItemMeta meta = stack.getItemMeta().clone();
+        Assertions.assertTrue(stack.setItemMeta(meta));
+        TooltipDisplay display = stack.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        Assertions.assertNotNull(display);
+        Assertions.assertFalse(display.splitLines());
+
+        meta.setHideTooltip(true);
+        meta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE);
+        Assertions.assertTrue(stack.setItemMeta(meta));
+        display = stack.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        Assertions.assertNotNull(display);
+        Assertions.assertFalse(display.splitLines());
+        Assertions.assertTrue(display.hideTooltip());
+        Assertions.assertTrue(display.hiddenComponents().contains(DataComponentTypes.UNBREAKABLE));
+
+        final ItemMeta deserialized = org.bukkit.craftbukkit.inventory.SerializableMeta.deserialize(meta.serialize());
+        Assertions.assertTrue(stack.setItemMeta(deserialized));
+        display = stack.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        Assertions.assertNotNull(display);
+        Assertions.assertFalse(display.splitLines());
+        Assertions.assertTrue(display.hiddenComponents().contains(DataComponentTypes.UNBREAKABLE));
+    }
+
+    @Test
     void testRepairCost() {
         final ItemStack stack = new ItemStack(Material.STONE);
         testWithMeta(stack, DataComponentTypes.REPAIR_COST, 120, Repairable.class, Repairable::getRepairCost, Repairable::setRepairCost);

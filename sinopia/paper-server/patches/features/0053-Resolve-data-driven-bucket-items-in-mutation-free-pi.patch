@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 18 Nov 2026 22:25:03 +0100
+Subject: [PATCH] Resolve data driven bucket items in mutation free pickup
+ probes
+
+
+diff --git a/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java b/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java
+index a7e5f9d5f7fcb5e827476f6a818b3983b8e6f3c5..92e208127dd03b28c5bd1b50f5f7e14ad0a9143d 100644
+--- a/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java
+@@ -23,7 +23,7 @@ public class FillBucketDispenseBehavior implements DispenseBehavior {
+         BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+         BlockState blockState = level.getBlockState(target);
+         if (blockState.getBlock() instanceof BucketPickup pickupSource) {
+-            ItemStack pickup = pickupSource.pickupBlock(null, org.bukkit.craftbukkit.util.DummyLevelAccessor.INSTANCE, target, blockState);
++            ItemStack pickup = pickupSource.pickupBlock(null, org.bukkit.craftbukkit.util.DummyLevelAccessor.withRegistryAccess(level.registryAccess()), target, blockState);
+             if (pickup.isEmpty()) {
+                 return DispenseBehavior.DispenseResult.failure();
+             }
+diff --git a/net/minecraft/world/item/BucketItem.java b/net/minecraft/world/item/BucketItem.java
+index 2b7c88c855d1bee84973b4e6c39a738c31f3e79e..cd5f17382169eb7526aa78e526ecbbfb8f053888 100644
+--- a/net/minecraft/world/item/BucketItem.java
++++ b/net/minecraft/world/item/BucketItem.java
+@@ -81,7 +81,7 @@ public class BucketItem extends Item implements DispensibleContainerItem {
+                     BlockState blockState = level.getBlockState(pos);
+                     if (blockState.getBlock() instanceof BucketPickup bucketPickupBlock) {
+                         // CraftBukkit start
+-                        ItemStack dummyFluid = bucketPickupBlock.pickupBlock(player, org.bukkit.craftbukkit.util.DummyLevelAccessor.INSTANCE, pos, blockState);
++                        ItemStack dummyFluid = bucketPickupBlock.pickupBlock(player, org.bukkit.craftbukkit.util.DummyLevelAccessor.withRegistryAccess(level.registryAccess()), pos, blockState);
+                         if (dummyFluid.isEmpty()) return InteractionResult.FAIL; // Don't fire event if the bucket won't be filled.
+                         org.bukkit.event.player.PlayerBucketFillEvent event = org.bukkit.craftbukkit.event.CraftEventFactory.callPlayerBucketFillEvent(level, player, pos, pos, hitResult.getDirection(), itemStack, dummyFluid.getItem(), hand);
+ 

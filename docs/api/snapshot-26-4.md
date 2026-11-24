@@ -1,19 +1,126 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Snapshot 8"
-description: "Änderungen an Sounds, Biomen und Weltgenerierungs-Callbacks im 26.4-Snapshot-Zweig."
+title: "Plugin-Anpassungen für 26.4 Pre-Release 1"
+description: "Änderungen an Item-Tooltips, Dispensern, Partikeln, Sounds und Weltgenerierung für Minecraft 26.4."
 navTitle: "26.4 Snapshot"
 order: 145
-updated: 2026-11-11
-minecraftVersion: "26.4-snapshot-8"
+updated: 2026-11-24
+minecraftVersion: "26.4-pre-1"
 badge: "Alpha"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-snapshot-8` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `003-alpha` und Java 25. Den tatsächlichen
+Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-pre-1` und die Plugin-
+Metadatenversion `26.4`, Tessera-Build `005-alpha` und Java 25. Den tatsächlichen
 Build- und Teststand dokumentiert der Portierungsbericht im Repository.
 Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
 Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen; Tesseras
 [Ownership-Regeln](ownership.md) gelten weiterhin.
+
+## Änderungen in Pre-Release 1
+
+`DataComponentTypes.TOOLTIP_DISPLAY` bietet mit `TooltipDisplay#splitLines()`
+und `TooltipDisplay.Builder#splitLines(boolean)` Zugriff auf das neue Feld
+`split_lines`. Der Standardwert `true` aktiviert die clientseitigen Zeilenumbrüche.
+`false` deaktiviert sie. Beide Einstellungen lassen sich mit `hideTooltip` und
+ausgeblendeten Komponenten kombinieren. Änderungen an Item-Flags oder an der
+Tooltip-Sichtbarkeit über `ItemMeta` erhalten die Einstellung.
+
+Der Builder arbeitet mit lokalen Daten. Ein isoliertes Item kann direkt
+bearbeitet werden. Änderungen am Inventar eines Spielers gehören auf seinen
+EntityScheduler oder den bereits zuständigen Thread.
+
+<!-- compile: TooltipLineSplittingExample -->
+```java
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+
+public final class TooltipLineSplittingExample {
+    public static ItemStack createItem() {
+        ItemStack item = ItemStack.of(Material.PAPER);
+        item.setData(DataComponentTypes.TOOLTIP_DISPLAY,
+                TooltipDisplay.tooltipDisplay().splitLines(false).build());
+        return item;
+    }
+}
+```
+
+Das Datapack-Format ist `128.1`, das Ressourcenpaket-Format `104.0`. Die
+`upscale`-Dichtefunktion wertet ihre Achsen in der Reihenfolge X, Z, Y aus.
+Serverkonsole und die Plugin-Schnittstellen für Dispenser verwenden die
+nativen Änderungen dieses Pre-Releases. Die Anwendung von Konsolenbefehlen
+beginnt nach der Initialisierung des Servers.
+
+## Ergänzungen aus Snapshot 9 und 10
+
+`Particle.CURRENT_DOWN` und `Particle.BUBBLE_COLUMN_UP` verwenden nun `Float`
+als Datentyp. Für `CURRENT_DOWN` ist der Wert ein endlicher Radius ab `0.0F`;
+für `BUBBLE_COLUMN_UP` eine endliche Zerplatzwahrscheinlichkeit von `0.0F` bis
+`1.0F`. Ungültige Werte lösen `IllegalArgumentException` aus. Bestehende Aufrufe
+ohne Daten beziehungsweise mit `null` bleiben gültig: der Standardradius ist
+`0.5F`, die Standardwahrscheinlichkeit `0.0F`. Beide Werte ändern nur die
+Darstellung des Partikels und keine Strömung oder Entity-Physik.
+
+Das Beispiel wird auf dem aktuellen Spieler-Besitzer aufgerufen. Es registriert
+keine Tasks und hält keine Entity-Referenzen über den Aufruf hinaus. Bei späterer
+Ausführung den [EntityScheduler](scheduler.md#entityscheduler) und dessen
+Retirement-Vertrag verwenden.
+
+<!-- compile: SnapshotParticleExample -->
+```java
+import org.bukkit.Particle;
+import org.bukkit.entity.Player;
+
+public final class SnapshotParticleExample {
+    public static void show(Player player) {
+        player.spawnParticle(Particle.CURRENT_DOWN, player.getLocation(), 5,
+                0.0, 0.0, 0.0, 0.0, 0.75F);
+        player.spawnParticle(Particle.BUBBLE_COLUMN_UP, player.getLocation(), 5,
+                0.0, 0.0, 0.0, 0.0, 0.25F);
+    }
+}
+```
+
+Dispenser verwenden ab Snapshot 9 das Datapack-Register
+`minecraft:dispense_behavior` und die gleichnamige Item-Komponente. Eine Liste
+von Verhaltensschritten wird der Reihe nach ausgewertet. Ein Fehlschlag kann
+zum nächsten Schritt führen; ein Erfolg oder ein stoppender Fehlschlag beendet
+die Liste. Boots- und Loren-Items verwenden zusätzlich `minecraft:entity_data`
+für ihren Entity-Typ. Plugins dürfen das Verhalten daher nicht allein aus dem
+Materialnamen ableiten. Das Dispenser-Register bleibt Bestandteil des
+Datapack-Formats `128.1`.
+
+`BlockPreDispenseEvent`, `BlockDispenseEvent`, `BlockDispenseArmorEvent` und
+`InventoryMoveItemEvent` bleiben die geerbten Plugin-Ereignisse. Ihre Callbacks
+laufen auf dem zuständigen Besitzer; ein Callback verleiht keine Zuständigkeit
+für andere Regionen. Abbrechen verhindert den jeweiligen Vorgang. Entfernt ein
+Plugin den Dispenser im Callback, wird die Fortsetzung auf dessen altem
+Blockentity beendet. Bereits abgeschlossene Änderungen werden nicht pauschal
+zurückgerollt. Das neue native Register stellt hier keine neue typisierte
+Paper-Registry- oder DataComponent-Builder-API dar.
+
+Der Login verwendet den neuen nativen X25519-Schlüsselaustausch mit getrennten
+Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Protokoll von
+Pre-Release 1 unterstützen; die Plugin-Metadatenversion `26.4` beschreibt diese
+Netzwerkkompatibilität nicht. Die Servereigenschaft
+`key-rotation-period-seconds` hat den Vanilla-Standard `60`; `0` erzeugt für
+jeden Verbindungsaufbau ein neues Schlüsselpaar. Snapshot 10 übernimmt die
+Server-Spiellogik aus Snapshot 9 und korrigiert zusätzlich einen clientseitigen
+Absturz im Mehrspielermenü.
+
+Die alten Welteffekt-IDs für `Effect.DISPENSER_PROJECTILE_LAUNCH`,
+`FIREWORK_SHOOT` und `WIND_CHARGE_SHOOT` entfallen in Minecraft. Die Konstanten
+bleiben deprecated erhalten; `World#playEffect` und `Player#playEffect` spielen
+dafür passende Soundpakete in der Kategorie `BLOCKS`. Neue Plugins verwenden
+`Sound.BLOCK_DISPENSER_LAUNCH`, `Sound.ENTITY_FIREWORK_ROCKET_SHOOT` und
+`Sound.ENTITY_WIND_CHARGE_THROW` über die Sound-API. Bei Welt- und Spielerzugriffen
+gelten weiterhin die jeweiligen Besitzer; Empfängerauswahl und Radius der
+bestehenden Effekt-Aufrufe bleiben erhalten.
+
+`DamageTypeTagKeys.CANNOT_HURT_PERCHING_ENDER_DRAGON` bildet den neuen nativen
+Damage-Type-Tag ab. Der Schlüssel ist Metadatum; sein Erzeugen oder Lesen
+verändert keine Schadensregel und verleiht keine Regionszuständigkeit. Den
+Inhalt des Tags bestimmen die geladenen Datapacks.
 
 ## Optionale Geräusche
 

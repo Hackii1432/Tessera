@@ -1,0 +1,92 @@
+--- /dev/null
++++ b/net/minecraft/core/dispenser/PaperDispenseSupport.java
+@@ -1,0 +_,89 @@
++package net.minecraft.core.dispenser;
++
++import ca.spottedleaf.moonrise.common.util.TickThread;
++import net.minecraft.core.BlockPos;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.item.ItemStack;
++import net.minecraft.world.level.block.DispenserBlock;
++import net.minecraft.world.level.block.DropperBlock;
++import org.bukkit.craftbukkit.block.CraftBlock;
++import org.bukkit.craftbukkit.inventory.CraftItemStack;
++import org.bukkit.event.block.BlockDispenseArmorEvent;
++import org.bukkit.event.block.BlockDispenseEvent;
++import org.bukkit.util.Vector;
++import org.jspecify.annotations.Nullable;
++
++/** Bukkit events shared by the data driven dispenser behaviors. */
++public final class PaperDispenseSupport {
++    private static final ScopedValue<Replacement> REPLACEMENT = ScopedValue.newInstance();
++
++    private PaperDispenseSupport() {}
++
++    public static boolean canContinue(BlockSource source) {
++        return TickThread.isTickThreadFor(source.level(), source.pos())
++            && !source.blockEntity().isRemoved()
++            && source.level().getChunkIfLoaded(source.pos().getX() >> 4, source.pos().getZ() >> 4) != null
++            && source.level().getBlockEntity(source.pos()) == source.blockEntity();
++    }
++
++    public static boolean canAccess(BlockSource source, BlockPos pos) {
++        return canContinue(source) && TickThread.isTickThreadFor(source.level(), pos)
++            && source.level().getChunkIfLoaded(pos.getX() >> 4, pos.getZ() >> 4) != null;
++    }
++
++    public static Decision prepare(BlockSource source, ItemStack item, DispenseBehavior behavior, BlockPos target) {
++        return prepare(source, item, behavior, new Vector(target.getX(), target.getY(), target.getZ()), null);
++    }
++
++    public static Decision prepare(BlockSource source, ItemStack item, DispenseBehavior behavior, Vector vector) {
++        return prepare(source, item, behavior, vector, null);
++    }
++
++    public static Decision prepare(BlockSource source, ItemStack item, DispenseBehavior behavior, Vector vector, @Nullable LivingEntity target) {
++        if (!canContinue(source) || target != null && (!target.isAlive() || !TickThread.isTickThreadFor(target))) {
++            return new Decision(vector, DispenseBehavior.DispenseResult.stoppingFailure());
++        }
++        Replacement replacement = REPLACEMENT.isBound() ? REPLACEMENT.get() : null;
++        // Suppress only the recursive invocation for the detached event item. A plugin may activate another dispenser in its callback.
++        if (replacement != null && replacement.item == item && replacement.behavior == behavior.getClass()) {
++            return new Decision(replacement.vector.clone(), null);
++        }
++        boolean tool = behavior instanceof IgniteDispenseBehavior || behavior instanceof ShearDispenseBehavior || behavior instanceof BrushArmadilloDispenseBehavior;
++        org.bukkit.inventory.ItemStack original = CraftItemStack.asBukkitCopy(tool ? item : item.copyWithCount(1));
++        BlockDispenseEvent event = target == null
++            ? new BlockDispenseEvent(CraftBlock.at(source.level(), source.pos()), original.clone(), vector.clone())
++            : new BlockDispenseArmorEvent(CraftBlock.at(source.level(), source.pos()), original.clone(), target.getBukkitLivingEntity());
++        source.level().getCraftServer().getPluginManager().callEvent(event);
++        if (event.isCancelled() || !canContinue(source) || target != null && (!target.isAlive() || !TickThread.isTickThreadFor(target))) {
++            return new Decision(vector, DispenseBehavior.DispenseResult.stoppingFailure());
++        }
++        Vector changedVector = event.getVelocity();
++        if (!Double.isFinite(changedVector.getX()) || !Double.isFinite(changedVector.getY()) || !Double.isFinite(changedVector.getZ())) {
++            return new Decision(vector, DispenseBehavior.DispenseResult.stoppingFailure());
++        }
++        if (!original.equals(event.getItem())) {
++            ItemStack changed = CraftItemStack.asNMSCopy(event.getItem());
++            if (behavior instanceof DropItemDispenseBehavior && (source.state().getBlock() instanceof DropperBlock || changed.is(item.getItem()))) {
++                return new Decision(changedVector, null, changed);
++            }
++            int depth = replacement == null ? 0 : replacement.depth + 1;
++            if (depth >= 32 || changed.isEmpty()) return new Decision(changedVector, new DispenseBehavior.DispenseResult.Handled(item));
++            ScopedValue.where(REPLACEMENT, new Replacement(changed, behavior.getClass(), changedVector.clone(), depth))
++                .run(() -> DispenseBehavior.dispense(DispenserBlock.getDispenseBehaviors(source, changed), source, changed));
++            return new Decision(changedVector, new DispenseBehavior.DispenseResult.Handled(item));
++        }
++        return new Decision(changedVector, null);
++    }
++
++    public static @Nullable BlockSource transformationSource() {
++        return TRANSFORM_SOURCE.isBound() ? TRANSFORM_SOURCE.get() : null;
++    }
++
++    static final ScopedValue<BlockSource> TRANSFORM_SOURCE = ScopedValue.newInstance();
++
++    private record Replacement(ItemStack item, Class<?> behavior, Vector vector, int depth) {}
++
++    public record Decision(Vector vector, @Nullable DispenseBehavior.DispenseResult stop, @Nullable ItemStack dropItem) {
++        Decision(Vector vector, @Nullable DispenseBehavior.DispenseResult stop) { this(vector, stop, null); }
++    }
++}

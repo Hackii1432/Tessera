@@ -6,7 +6,7 @@ Subject: [PATCH] Guard snapshot block formation and verify callback
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index deabdc40c950f193c20bd1a7815900fde61ebb57..9dbc5213f9277e3a4067f515c6a846b355bf4c96 100644
+index 3ec648121f2c1c8fa83d173a4c6d0baf2791e00e..e0a719b139c66a50eba0048b0550b48a6ee42ec7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 @@ -1998,11 +1998,16 @@ public class CraftEventFactory {

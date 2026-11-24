@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/FillBottleDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/FillBottleDispenseBehavior.java
+@@ -42,6 +_,8 @@
+         ServerLevel level = source.level();
+         BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+         BlockState state = level.getBlockState(target);
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(target.getX(), target.getY(), target.getZ()), null);
++        if (event.stop() != null) return event.stop();
+         if (state.is(BlockTags.BEEHIVES, s -> s.getBlock() instanceof BeehiveBlock) && state.getValueOrElse(BeehiveBlock.HONEY_LEVEL, 0) >= 5) {
+             ((BeehiveBlock)state.getBlock()).releaseBeesAndResetHoneyLevel(level, state, target, null, BeehiveBlockEntity.BeeReleaseStatus.BEE_RELEASED);
+             return this.takeLiquid(source, dispensed, new ItemStack(Items.HONEY_BOTTLE));

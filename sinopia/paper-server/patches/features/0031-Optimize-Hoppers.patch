@@ -48,10 +48,10 @@ index 0000000000000000000000000000000000000000..24a2090e068ad3c0d08705050944abdf
 +    }
 +}
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index dffeb37152595e2560992cbccc9b302eea9ff135..f944d589a2a7e6316f78b4f0ebbf938edb954e66 100644
+index 5ab50a3df1ba8e5846493a071f7bb932ff602e05..27b16be40cf2703bfafc2cf72a0f9c3290bf5318 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1802,6 +1802,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1805,6 +1805,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              level.hasPhysicsEvent = org.bukkit.event.block.BlockPhysicsEvent.getHandlerList().getRegisteredListeners().length > 0; // Paper - BlockPhysicsEvent
              level.hasEntityMoveEvent = io.papermc.paper.event.entity.EntityMoveEvent.getHandlerList().getRegisteredListeners().length > 0; // Paper - Add EntityMoveEvent
              level.updateLagCompensationTick(); // Paper - lag compensation
@@ -60,10 +60,10 @@ index dffeb37152595e2560992cbccc9b302eea9ff135..f944d589a2a7e6316f78b4f0ebbf938e
              profiler.push("tick");
  
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index ce5fcab9c8d9f75f22138b6f64601f19a0034abf..5ab3421c0899d48e18d0b2ce4ea629cfa08004e8 100644
+index a1d2f4353532688277b5a98fcaa33ca41a0efe52..354898fede885e53a18f027aac62658f1a314765 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -792,11 +792,17 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -794,11 +794,17 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
      }
  
      public ItemStack copy() {
@@ -84,7 +84,7 @@ index ce5fcab9c8d9f75f22138b6f64601f19a0034abf..5ab3421c0899d48e18d0b2ce4ea629cf
          return copy;
      }
 diff --git a/net/minecraft/world/level/block/entity/BlockEntity.java b/net/minecraft/world/level/block/entity/BlockEntity.java
-index 32525118c44c9540d8a8617c26f985cf9d60f77a..4391e4c3edd9ce5a6cf062aedc93926566b5a856 100644
+index cac6afc574691a4e597e6e29fd7f3d2ff3e853dc..00e6649c8bdf2c7763b788f768876a1e09f1bd2e 100644
 --- a/net/minecraft/world/level/block/entity/BlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/BlockEntity.java
 @@ -40,6 +40,7 @@ import org.jspecify.annotations.Nullable;

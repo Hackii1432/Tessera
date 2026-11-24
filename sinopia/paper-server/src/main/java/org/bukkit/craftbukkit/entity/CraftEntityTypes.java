@@ -532,7 +532,15 @@ public final class CraftEntityTypes {
     private static <R extends AbstractMinecart> Function<SpawnData, R> createMinecart(net.minecraft.world.entity.EntityType<R> entityTypes) {
         return spawnData -> {
             if (spawnData.normalWorld()) {
-                return AbstractMinecart.createMinecart(spawnData.minecraftWorld(), spawnData.x(), spawnData.y(), spawnData.z(), entityTypes, EntitySpawnReason.TRIGGERED, ItemStack.EMPTY, null);
+                R minecart = entityTypes.create(spawnData.minecraftWorld(), EntitySpawnReason.TRIGGERED);
+                if (minecart != null) {
+                    minecart.setInitialPos(spawnData.x(), spawnData.y(), spawnData.z());
+                    if (minecart.getBehavior() instanceof net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior behavior) {
+                        net.minecraft.core.BlockPos pos = minecart.getCurrentBlockPosOrRailBelow();
+                        behavior.adjustToRails(pos, spawnData.minecraftWorld().getBlockState(pos), true);
+                    }
+                }
+                return minecart;
             } else {
                 return CraftEntityTypes.combine(CraftEntityTypes.fromEntityType(entityTypes), (_, entity) -> entity.setInitialPos(spawnData.x(), spawnData.y(), spawnData.z())).apply(spawnData);
             }

@@ -277,19 +277,3 @@ index 0000000000000000000000000000000000000000..b8cf08ca6691c282f97f9fc4f077bbcf
 +        }
 +    }
 +}
-diff --git a/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java b/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java
-index 3747e846b82e865fcc2157092beff7c46b4d0310..51bcb373be07c4570166988cb4a81c1c7c867d60 100644
---- a/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java
-+++ b/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java
-@@ -76,10 +76,8 @@ class DedicatedServerConsoleSourceTestSuite {
-             Vec2.ZERO,
-             level,
-             LevelBasedPermissionSet.OWNER,
--            "Server",
-             Component.literal("Server"),
--            server,
--            null
-+            server
-         );
-     }
- }

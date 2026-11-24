@@ -260,6 +260,12 @@ public class ParticleTest {
                     Float power for particle %s do not match.
                     Did something change in the implementation or minecraft?
                     """, bukkit.getKey()));
+        } else if (bukkit == Particle.CURRENT_DOWN) {
+            var param = this.createAndTest(bukkit, minecraft, 0.75F, net.minecraft.core.particles.WaterCurrentDownParticleOptions.class);
+            assertEquals(0.75F, param.radius());
+        } else if (bukkit == Particle.BUBBLE_COLUMN_UP) {
+            var param = this.createAndTest(bukkit, minecraft, 0.25F, net.minecraft.core.particles.BubbleColumnUpParticleOptions.class);
+            assertEquals(0.25F, param.popChance());
         } else {
             throw new IllegalArgumentException("Missing float particle options test mapping, please add it here.");
         }

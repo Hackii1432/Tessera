@@ -1,0 +1,39 @@
+--- a/net/minecraft/core/dispenser/DispenseBehavior.java
++++ b/net/minecraft/core/dispenser/DispenseBehavior.java
+@@ -18,10 +_,14 @@
+     Codec<Holder<List<DispenseBehavior>>> CODEC = RegistryCodecs.holder(Registries.DISPENSE_BEHAVIOR, LIST_CODEC);
+ 
+     static ItemStack dispense(final Iterable<DispenseBehavior> behaviors, final BlockSource source, final ItemStack dispensed) {
++        if (!PaperDispenseSupport.canContinue(source)) return dispensed;
+         Direction direction = source.state().getValue(DispenserBlock.FACING);
+ 
+         for (DispenseBehavior behavior : behaviors) {
++            if (!PaperDispenseSupport.canAccess(source, source.pos().relative(direction))) return dispensed;
+             DispenseBehavior.DispenseResult result = behavior.execute(source, dispensed);
++            if (result instanceof DispenseBehavior.DispenseResult.Handled(ItemStack remaining)) return remaining;
++            if (!PaperDispenseSupport.canContinue(source)) return dispensed;
+             if (result.shouldStop()) {
+                 behavior.playAnimation(source, direction);
+                 if (result instanceof DispenseBehavior.DispenseResult.Success(ItemStack remaining)) {
+@@ -89,7 +_,8 @@
+     sealed interface DispenseResult
+         permits DispenseBehavior.DispenseResult.Success,
+         DispenseBehavior.DispenseResult.Failure,
+-        DispenseBehavior.DispenseResult.StoppingFailure {
++        DispenseBehavior.DispenseResult.StoppingFailure,
++        DispenseBehavior.DispenseResult.Handled {
+         boolean shouldStop();
+ 
+         static DispenseBehavior.DispenseResult.Success success(final ItemStack remaining) {
+@@ -126,6 +_,11 @@
+             public boolean shouldStop() {
+                 return true;
+             }
++        }
++
++        record Handled(ItemStack remaining) implements DispenseBehavior.DispenseResult {
++            @Override
++            public boolean shouldStop() { return true; }
+         }
+ 
+         record Success(ItemStack remaining) implements DispenseBehavior.DispenseResult {

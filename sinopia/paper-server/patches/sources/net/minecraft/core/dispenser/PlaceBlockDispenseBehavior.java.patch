@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/PlaceBlockDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceBlockDispenseBehavior.java
+@@ -23,6 +_,8 @@
+         if (dispensed.getItem() instanceof BlockItem blockItem) {
+             Direction facing = source.state().getValue(DispenserBlock.FACING);
+             BlockPos relativePos = source.pos().relative(facing);
++            PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(relativePos.getX(), relativePos.getY(), relativePos.getZ()), null);
++            if (event.stop() != null) return event.stop();
+             Direction clickedFace = source.level().isEmptyBlock(relativePos.below()) ? facing : Direction.UP;
+ 
+             try {

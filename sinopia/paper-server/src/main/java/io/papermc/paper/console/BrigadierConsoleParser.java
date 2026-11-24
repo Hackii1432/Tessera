@@ -13,10 +13,12 @@ import net.minecraft.server.dedicated.DedicatedServer;
 import org.jline.reader.ParsedLine;
 import org.jline.reader.Parser;
 import org.jline.reader.SyntaxError;
+import org.jline.reader.impl.DefaultParser;
 
 public class BrigadierConsoleParser implements Parser {
 
     private final DedicatedServer server;
+    private final DefaultParser fallbackParser = new DefaultParser();
 
     public BrigadierConsoleParser(DedicatedServer server) {
         this.server = server;
@@ -24,7 +26,11 @@ public class BrigadierConsoleParser implements Parser {
 
     @Override
     public ParsedLine parse(final String line, final int cursor, final ParseContext context) throws SyntaxError {
-        final ParseResults<CommandSourceStack> results = this.server.getCommands().getDispatcher().parse(new StringReader(line), this.server.createCommandSourceStack());
+        final CommandSourceStack source = this.server.createCommandSourceStack();
+        if (source == null) {
+            return this.fallbackParser.parse(line, cursor, context);
+        }
+        final ParseResults<CommandSourceStack> results = this.server.getCommands().getDispatcher().parse(new StringReader(line), source);
         final ImmutableStringReader reader = results.getReader();
         final List<String> words = new ArrayList<>();
         CommandContextBuilder<CommandSourceStack> currentContext = results.getContext();

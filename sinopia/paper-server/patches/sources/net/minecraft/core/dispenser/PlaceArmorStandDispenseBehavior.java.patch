@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/PlaceArmorStandDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceArmorStandDispenseBehavior.java
+@@ -25,6 +_,8 @@
+         Direction direction = source.state().getValue(DispenserBlock.FACING);
+         BlockPos pos = source.pos().relative(direction);
+         ServerLevel serverLevel = source.level();
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(0, 0, 0), null);
++        if (event.stop() != null) return event.stop();
+         PostSpawnProcessor<ArmorStand> postSpawnConfig = EntityType.appendDefaultStackConfig(
+             armorStandx -> armorStandx.setYRot(direction.toYRot()), serverLevel, dispensed, null
+         );

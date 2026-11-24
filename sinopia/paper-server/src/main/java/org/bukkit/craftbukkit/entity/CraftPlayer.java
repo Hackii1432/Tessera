@@ -888,8 +888,7 @@ public class CraftPlayer extends CraftHumanEntity implements Player, PluginMessa
 
         if (this.getHandle().connection == null) return;
 
-        int packetData = effect.getId();
-        ClientboundLevelEventPacket packet = new ClientboundLevelEventPacket(packetData, CraftLocation.toBlockPos(loc), data, false);
+        net.minecraft.network.protocol.Packet<?> packet = CraftEffect.createPacket(effect, CraftLocation.toBlockPos(loc), data);
         this.getHandle().connection.send(packet);
     }
 

@@ -5,10 +5,10 @@ Subject: [PATCH] Flush and protect global level snapshot storage
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 34dc42ba4be7f6e89e7d6ccd844607f0e487d605..f75334594546453fea544c89447d5a1d42827301 100644
+index 71254eb75dce0757725eee9c839617ea473b78a4..71ca6b75563319d0e40754bece42e852fbc66109 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1003,7 +1003,36 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1006,7 +1006,36 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      }
  
      // Paper start - split out global level data

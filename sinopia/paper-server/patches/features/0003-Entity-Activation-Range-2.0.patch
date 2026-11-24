@@ -415,7 +415,7 @@ index cb189ac02d3971438d00898e243420b139169d6a..e76811a2d257c90f2dbb8c002c32e08a
          }
      }
 diff --git a/net/minecraft/world/entity/AgeableMob.java b/net/minecraft/world/entity/AgeableMob.java
-index 4f746f22cc63219952b000ecef4df122d608edd3..25568c2302dbd94d2d4beae3d632bf91ff19bca9 100644
+index 84afaaf4a67eb3a441c621d2b872547dc3944dcd..1499a090a870a2638ee46e523ab85867565d4f34 100644
 --- a/net/minecraft/world/entity/AgeableMob.java
 +++ b/net/minecraft/world/entity/AgeableMob.java
 @@ -197,6 +197,21 @@ public abstract class AgeableMob extends PathfinderMob {
@@ -441,10 +441,10 @@ index 4f746f22cc63219952b000ecef4df122d608edd3..25568c2302dbd94d2d4beae3d632bf91
      public void aiStep() {
          super.aiStep();
 diff --git a/net/minecraft/world/entity/AreaEffectCloud.java b/net/minecraft/world/entity/AreaEffectCloud.java
-index e94e884a31a78a4393a8d60f092004257be25618..c542537f920aa05cc3dd6c8853e72a6b85d3a345 100644
+index 78c98a7c1df1d01c6ded261bb2a1e3bf5a469e4d..69bfe258b5fb5b0c27c9e712bef62608c2d77591 100644
 --- a/net/minecraft/world/entity/AreaEffectCloud.java
 +++ b/net/minecraft/world/entity/AreaEffectCloud.java
-@@ -140,6 +140,16 @@ public class AreaEffectCloud extends Entity implements TraceableEntity {
+@@ -144,6 +144,16 @@ public class AreaEffectCloud extends Entity implements TraceableEntity {
          this.duration = duration;
      }
  
@@ -462,7 +462,7 @@ index e94e884a31a78a4393a8d60f092004257be25618..c542537f920aa05cc3dd6c8853e72a6b
      public void tick() {
          super.tick();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index ac21e0747ec080cccaa96b54f935ee2733317f99..c02642f26d64cfb299c1c90c0692a913fed8d52c 100644
+index 6905a5e5bf960b3a0b09504d624b92e94574c9b0..895b3e75d88bf2443327407cf3322225e50fa140 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -383,6 +383,15 @@ public abstract class Entity
@@ -521,10 +521,10 @@ index ac21e0747ec080cccaa96b54f935ee2733317f99..c02642f26d64cfb299c1c90c0692a913
              delta = this.maybeBackOffFromEdge(delta, moverType);
              Vec3 movement = this.collide(delta);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 041432bb262241f83eee8dd8a854ba72f0e9248a..f2429b98d59dd53f792e07025990fd2350d1959c 100644
+index 789a71e5adc2ad92d5982388e8b48c7c7c099f60..6ad12518076f08b4c69bdf55f4f7ae5d1bfba89d 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -3406,6 +3406,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3415,6 +3415,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      protected void playAttackSound() {
      }
  
@@ -540,10 +540,10 @@ index 041432bb262241f83eee8dd8a854ba72f0e9248a..f2429b98d59dd53f792e07025990fd23
      public void tick() {
          super.tick();
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index fd416af8ae4d3decd997488b656d5b0a04b803cb..6f51d9d0bd5c89d388c06b231b53c4328dbad6b1 100644
+index abfeddd791a19bbc682219d9876df3b46f78af6e..6ea38cf9091308b4de864535aa0e800b5e6617d7 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -217,6 +217,20 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -218,6 +218,20 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          return this.lookControl;
      }
  
@@ -674,10 +674,10 @@ index ad553e7de35f52661b3b846cdfc31b34c3168714..3ffb9eb3647d1f4ca04834669193a8ee
      public void tick() {
          if (this.getItem().isEmpty()) {
 diff --git a/net/minecraft/world/entity/npc/villager/Villager.java b/net/minecraft/world/entity/npc/villager/Villager.java
-index 9100865ebb98cdfbf2615209e31d5f34e5e898b8..cc84eb2b189b8d4b5f4723067c757b9871be62fe 100644
+index 90fab8c1d924a6411e759131f016ff0e019a91f2..359b60cc248abcb0b1d48d53ed1d6c0ca96bf0b9 100644
 --- a/net/minecraft/world/entity/npc/villager/Villager.java
 +++ b/net/minecraft/world/entity/npc/villager/Villager.java
-@@ -230,9 +230,27 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -229,9 +229,27 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
  
      @Override
      protected void customServerAiStep(final ServerLevel level) {
@@ -706,7 +706,7 @@ index 9100865ebb98cdfbf2615209e31d5f34e5e898b8..cc84eb2b189b8d4b5f4723067c757b98
          profiler.pop();
          if (this.lastTradedPlayer != null) {
              level.onReputationEvent(ReputationEventType.TRADE, this.lastTradedPlayer, this);
-@@ -240,7 +258,7 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -239,7 +257,7 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
              this.lastTradedPlayer = null;
          }
  
@@ -715,7 +715,7 @@ index 9100865ebb98cdfbf2615209e31d5f34e5e898b8..cc84eb2b189b8d4b5f4723067c757b98
              Raid raid = level.getRaidAt(this.blockPosition());
              if (raid != null && raid.isActive() && !raid.isOver()) {
                  level.broadcastEntityEvent(this, EntityEvent.VILLAGER_SWEAT);
-@@ -251,6 +269,7 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -250,6 +268,7 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
              this.stopTrading();
          }
  
@@ -810,7 +810,7 @@ index f46cca0467bb4da5511bc953ce5b43fa606bf978..445c5cafad71028171c1f26193966177
 +
  }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index e8d264695e795c324a5ff3e523f884457c418cca..906c3f8e0f5ca368574f26e037ec41b9a3a183b8 100644
+index f36dc1bfbf35661bc54950e60255583a3d33e4bd..011c319fdb043946c42b6d0624069e95976dbaf4 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -151,6 +151,12 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl

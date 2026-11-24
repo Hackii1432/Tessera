@@ -16,6 +16,23 @@ import org.bukkit.inventory.ItemType;
 
 public class CraftEffect {
 
+    // Preserve the three removed level-event sounds for existing Bukkit callers.
+    @SuppressWarnings("removal")
+    public static net.minecraft.network.protocol.Packet<?> createPacket(Effect effect, net.minecraft.core.BlockPos pos, int data) {
+        net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> sound = switch (effect) {
+            case DISPENSER_PROJECTILE_LAUNCH -> net.minecraft.sounds.SoundEvents.DISPENSER_LAUNCH;
+            case FIREWORK_SHOOT -> net.minecraft.sounds.SoundEvents.FIREWORK_ROCKET_SHOOT;
+            case WIND_CHARGE_SHOOT -> net.minecraft.sounds.SoundEvents.WIND_CHARGE_THROW;
+            default -> null;
+        };
+        if (sound == null) return new net.minecraft.network.protocol.game.ClientboundLevelEventPacket(effect.getId(), pos, data, false);
+        var random = java.util.concurrent.ThreadLocalRandom.current();
+        float volume = effect == Effect.WIND_CHARGE_SHOOT ? 0.5F : 1.0F;
+        float pitch = effect == Effect.WIND_CHARGE_SHOOT ? random.nextFloat(1.0F / 3.0F, 0.5F) : 1.2F;
+        return new net.minecraft.network.protocol.game.ClientboundSoundPacket(sound, net.minecraft.sounds.SoundSource.BLOCKS,
+            pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, volume, pitch, random.nextLong());
+    }
+
     public static <T> int getDataValue(Effect effect, T data, RegistryAccess registryAccess) {
         int dataValue;
         switch (effect) {

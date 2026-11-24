@@ -1,6 +1,6 @@
 --- a/com/mojang/authlib/services/MinecraftServicesDiscoveryService.java
 +++ b/com/mojang/authlib/services/MinecraftServicesDiscoveryService.java
-@@ -40,7 +_,7 @@
+@@ -41,7 +_,7 @@
      private final Supplier<DiscoveryResponse> discoverySupplier;
      private final String clientVersion;
  
@@ -9,7 +9,7 @@
          final Proxy proxy,
          final boolean servicesKeySetEnabled,
          final Supplier<DiscoveryResponse> discoverySupplier,
-@@ -75,7 +_,7 @@
+@@ -76,7 +_,7 @@
          );
      }
  
@@ -18,7 +18,7 @@
          final MinecraftClient client = MinecraftClient.unauthenticated(proxy, clientVersion);
          return RetryableFetch.fetch(
              () -> HttpDiscoveryService.constantURL(environment.discoveryUrl()),
-@@ -95,7 +_,7 @@
+@@ -96,7 +_,7 @@
          return clientVersion;
      }
  

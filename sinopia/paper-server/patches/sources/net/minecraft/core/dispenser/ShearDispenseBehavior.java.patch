@@ -1,0 +1,34 @@
+--- a/net/minecraft/core/dispenser/ShearDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/ShearDispenseBehavior.java
+@@ -27,8 +_,10 @@
+     @Override
+     public DispenseBehavior.DispenseResult execute(final BlockSource source, final ItemStack dispensed) {
+         ServerLevel level = source.level();
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(0, 0, 0), null);
++        if (event.stop() != null) return event.stop();
+         BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+-        if (!tryShearBeehive(level, dispensed, pos) && !tryShearEntity(level, pos, dispensed)) {
++        if (!tryShearBeehive(level, dispensed, pos) && !tryShearEntity(level, pos, dispensed, source)) {
+             return DispenseBehavior.DispenseResult.failure();
+         }
+ 
+@@ -52,14 +_,17 @@
+         return false;
+     }
+ 
+-    private static boolean tryShearEntity(final ServerLevel level, final BlockPos pos, final ItemStack tool) {
++    private static boolean tryShearEntity(final ServerLevel level, final BlockPos pos, final ItemStack tool, final BlockSource source) {
+         for (Entity entity : level.getEntitiesOfClass(Entity.class, new AABB(pos), EntitySelector.NO_SPECTATORS)) {
+             if (entity.shearOffAllLeashConnections(null)) {
+                 return true;
+             }
+ 
+             if (entity.isAlive() && entity instanceof Shearable shearable && shearable.readyForShearing()) {
+-                shearable.shear(level, SoundSource.BLOCKS, tool);
++                org.bukkit.event.block.BlockShearEntityEvent event = org.bukkit.craftbukkit.event.CraftEventFactory.callBlockShearEntityEvent(entity, org.bukkit.craftbukkit.block.CraftBlock.at(level, source.pos()), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(tool), shearable.generateDefaultDrops(level, tool));
++                if (event.isCancelled()) continue;
++                if (!PaperDispenseSupport.canAccess(source, pos) || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(entity) || entity.isRemoved()) return false;
++                shearable.shear(level, SoundSource.BLOCKS, tool, org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(event.getDrops()));
+                 level.gameEvent(null, GameEvent.SHEAR, pos);
+                 return true;
+             }

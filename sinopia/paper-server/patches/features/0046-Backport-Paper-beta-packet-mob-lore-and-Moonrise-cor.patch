@@ -58,10 +58,10 @@ index 96ccb8f657d755b2e58a8dd0cda00ca0df4886b2..f41b3247df8c3e088f253d40a333fac7
                  chunk.registerAllBlockEntitiesAfterLevelLoad();
                  chunk.registerTickContainerInLevel(this.world);
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index aeb2d942bcbe4a62a21d3c66f14af7992a2a9533..6e609a016b3118ed31ccbab6397f1d22499cd6db 100644
+index 85018ba7d9f3463231d93c0e4b9012e118ddf32b..ea522598a7b3bbaa73c0379674ff2a6ec50bd21d 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -165,6 +165,19 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -170,6 +170,19 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          }
          // Paper end - Handle large packets disconnecting client
          if (cause instanceof SkipPacketException) {
@@ -82,7 +82,7 @@ index aeb2d942bcbe4a62a21d3c66f14af7992a2a9533..6e609a016b3118ed31ccbab6397f1d22
          } else {
              boolean isFirstFault = !this.handlingFault;
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index c748d6f61c851bcc432c877538d4e309a5c06584..a2e450768fa90b5ddbacefda177d90dadd5e598b 100644
+index 19cbfcd51c5d41c086c7feff04b0a9639cad4965..b0afecb7929b2d22b0d8765284b47ee2f075c1ed 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -1030,6 +1030,40 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -204,10 +204,10 @@ index 25252a0a15c479c64239df91abe3ff2b2d301c0b..cafff2cc4e6aa5aeddc084488b508feb
      private boolean chunkAbsent(final @Nullable ChunkHolder chunkHolder, final int targetTicketLevel) {
          throw new UnsupportedOperationException(); // Paper - rewrite chunk system
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 6f51d9d0bd5c89d388c06b231b53c4328dbad6b1..1502aac8ccb931ecf1038ba125f08fea64054612 100644
+index 6ea38cf9091308b4de864535aa0e800b5e6617d7..0755102a3630c93d2729c9edc315d4481dc7fb7f 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -156,6 +156,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -157,6 +157,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
      private BlockPos homePosition = BlockPos.ZERO;
      private int homeRadius = -1;
      public boolean aware = true; // CraftBukkit
@@ -215,7 +215,7 @@ index 6f51d9d0bd5c89d388c06b231b53c4328dbad6b1..1502aac8ccb931ecf1038ba125f08fea
  
      protected Mob(final EntityType<? extends Mob> type, final Level level) {
          super(type, level);
-@@ -452,6 +453,11 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -469,6 +470,11 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
              output.putBoolean("NoAI", this.isNoAi());
          }
          output.putBoolean("Bukkit.Aware", this.aware); // CraftBukkit
@@ -227,7 +227,7 @@ index 6f51d9d0bd5c89d388c06b231b53c4328dbad6b1..1502aac8ccb931ecf1038ba125f08fea
      }
  
      @Override
-@@ -479,6 +485,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -496,6 +502,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          this.lootTableSeed = input.getLongOr("DeathLootTableSeed", 0L);
          this.setNoAi(input.getBooleanOr("NoAI", false));
          this.aware = input.getBooleanOr("Bukkit.Aware", true); // CraftBukkit
@@ -235,7 +235,7 @@ index 6f51d9d0bd5c89d388c06b231b53c4328dbad6b1..1502aac8ccb931ecf1038ba125f08fea
      }
  
      @Override
-@@ -771,7 +778,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -788,7 +795,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
  
      @Override
      public void checkDespawn() {

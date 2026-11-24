@@ -7,10 +7,10 @@ Subject: [PATCH] Restore opt-in End portal duplication with owned tick
 Resume the vanilla landing tail on a separately registered source entity instead of ticking the removed original. Preserve Tessera asynchronous portal preflight, plugin vetoes and wrapper ownership. Continuation approach informed by CraftCanvasMC/Canvas PR 307; implemented against Tessera's deferred transfer lifecycle.
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 1a3f169d730608eaddd41c7111d71d5b45117ae6..40e47757e8445df4b8dec4852107d44f46dc1857 100644
+index a26cb2a388e5042ec4f2e8ee6b74129277f5fa4d..249d4c16e8ac09a09408082151afd1a76c22658f 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5062,6 +5062,15 @@ public abstract class Entity
+@@ -5061,6 +5061,15 @@ public abstract class Entity
  
      }
  
@@ -26,7 +26,7 @@ index 1a3f169d730608eaddd41c7111d71d5b45117ae6..40e47757e8445df4b8dec4852107d44f
      protected boolean portalToAsync(ServerLevel destination, BlockPos portalPos, boolean takePassengers,
                                      PortalType type, AsyncPortalTarget target,
                                      java.util.function.Consumer<Entity> teleportComplete) {
-@@ -5086,6 +5095,7 @@ public abstract class Entity
+@@ -5085,6 +5094,7 @@ public abstract class Entity
                      if (throwable != null || info == null || current.level() != originWorld
                          || !isUsablePortalTarget(destination)
                          || !current.canPortalAsync(destination, takePassengers)) {
@@ -34,7 +34,7 @@ index 1a3f169d730608eaddd41c7111d71d5b45117ae6..40e47757e8445df4b8dec4852107d44f
                          if (teleportComplete != null) {
                              teleportComplete.accept(null);
                          }
-@@ -5107,7 +5117,16 @@ public abstract class Entity
+@@ -5106,7 +5116,16 @@ public abstract class Entity
              }
          });
  
@@ -52,7 +52,7 @@ index 1a3f169d730608eaddd41c7111d71d5b45117ae6..40e47757e8445df4b8dec4852107d44f
  
          return true;
      }
-@@ -5121,6 +5140,7 @@ public abstract class Entity
+@@ -5120,6 +5139,7 @@ public abstract class Entity
          final java.util.function.Consumer<Entity> teleportComplete
      ) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot complete portal transfer off the owning region");
@@ -60,7 +60,7 @@ index 1a3f169d730608eaddd41c7111d71d5b45117ae6..40e47757e8445df4b8dec4852107d44f
          final EntityTreeNode passengerTree = this.detachPassengers();
          final List<EntityTreeNode> fullPassengerTree = passengerTree.getFullTree();
          for (final EntityTreeNode node : fullPassengerTree) {
-@@ -5146,6 +5166,11 @@ public abstract class Entity
+@@ -5145,6 +5165,11 @@ public abstract class Entity
                  }
              }
          );

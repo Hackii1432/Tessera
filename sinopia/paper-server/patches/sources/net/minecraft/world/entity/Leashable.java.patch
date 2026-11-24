@@ -29,16 +29,15 @@
                      entity.dropLeash();
                  } else {
                      entity.removeLeash();
-@@ -154,8 +_,7 @@
+@@ -154,7 +_,7 @@
              if (leashHolder != null && leashHolder.level() == entity.level()) {
                  double distanceTo = entity.leashDistanceTo(leashHolder);
                  entity.whenLeashedTo(leashHolder);
 -                if (distanceTo > entity.leashSnapDistance()) {
--                    level.playSound(null, leashHolder.getX(), leashHolder.getY(), leashHolder.getZ(), SoundEvents.LEAD_BREAK, SoundSource.NEUTRAL, 1.0F, 1.0F);
 +                if (distanceTo > entity.leashSnapDistanceOrConfig()) { // Paper - Configurable max leash distance
+                     level.playSound(null, leashHolder.getX(), leashHolder.getY(), leashHolder.getZ(), SoundEvents.LEAD_BREAK, SoundSource.NEUTRAL);
                      entity.leashTooFarBehaviour();
                  } else if (distanceTo > entity.leashElasticDistance() - leashHolder.getBbWidth() - entity.getBbWidth()
-                     && entity.checkElasticInteractions(leashHolder, leashData)) {
 @@ -175,6 +_,12 @@
          entity.checkFallDistanceAccumulation();
      }

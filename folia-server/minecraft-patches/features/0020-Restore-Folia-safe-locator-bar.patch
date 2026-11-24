@@ -18,10 +18,10 @@ index 513ad0cdb40c4ac232cc8ade75dfeb50f61d2210..e27b26bd5013e574477aeebba8c2ff6a
          WorldBorderCommand.register(dispatcher);
          if (JvmProfiler.INSTANCE.isAvailable()) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index afe47d0ee89c1c70d93be6aa669f15d2a5163b9b..34dc42ba4be7f6e89e7d6ccd844607f0e487d605 100644
+index b30590cabfd410ab8b3c945afec3100a91b2275a..71254eb75dce0757725eee9c839617ea473b78a4 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -3091,12 +3091,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -3089,12 +3089,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          } else if (rule == GameRules.LOCATOR_BAR) {
              // this.getAllLevels().forEach(level -> { // Paper - per-world game rules
                  ServerWaypointManager waypointManager = level.getWaypointManager();

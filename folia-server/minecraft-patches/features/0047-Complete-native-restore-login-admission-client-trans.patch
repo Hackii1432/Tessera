@@ -6,10 +6,10 @@ Subject: [PATCH] Complete native restore login admission client transfer and
 
 
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index efe28cd32673ad8859d9c58a69156d5c1c3bd045..ba92290107fb8fbb1667beb5fb1d9ed708e8fe4d 100644
+index 548c21591161d94e2e0befcb0a57ddbf0650ccca..11c156f221f5f21396250691eb4c6b60f31ba614 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -121,6 +121,32 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -122,6 +122,32 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
      public java.util.@Nullable Optional<net.minecraft.network.chat.Component> legacySavedLoginEventResultOverride; // Paper - playerloginevent
      public boolean handledLegacyLoginEvent; // Paper - playerloginevent
      public net.minecraft.server.level.@Nullable ServerPlayer savedPlayerForLegacyEvents; // Paper - playerloginevent & PlayerSpawnLocationEvent
@@ -42,7 +42,7 @@ index efe28cd32673ad8859d9c58a69156d5c1c3bd045..ba92290107fb8fbb1667beb5fb1d9ed7
      public org.bukkit.event.player.PlayerResourcePackStatusEvent.@Nullable Status resourcePackStatus; // Paper
      // Paper start - Optimize network
      public boolean isPending = true;
-@@ -968,6 +994,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -1010,6 +1036,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
                  // LOGGER.warn("handleDisconnection() called twice"); // Paper - Don't log useless message
              } else {
                  //this.disconnectionHandled = true; // Folia - region threading - may be called concurrently during configuration stage - set above
@@ -51,10 +51,10 @@ index efe28cd32673ad8859d9c58a69156d5c1c3bd045..ba92290107fb8fbb1667beb5fb1d9ed7
                  PacketListener disconnectListener = packetListener != null ? packetListener : this.disconnectListener;
                  if (disconnectListener != null) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index f76c12421bcc883dfb72ae2a45b363a769593c62..a8811cf3c6e013035014c602722d8b78961e4f82 100644
+index 66defa2b360c656edf72312bc739c636b193bef2..89898155aa9c779ab85decfe1af9f75b0c25e236 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1097,6 +1097,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1100,6 +1100,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          // Close the admission gate before the region scheduler is halted. Any
          // already-started operation is reconciled by RegionShutdownThread.
          if (this.server != null) {
@@ -62,7 +62,7 @@ index f76c12421bcc883dfb72ae2a45b363a769593c62..a8811cf3c6e013035014c602722d8b78
              this.server.tessera$beginRuntimeWorldManagerShutdown();
          }
          // Tessera end - runtime world lifecycle
-@@ -1211,6 +1212,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1214,6 +1215,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          // Only now may stop-interrupted API futures report SERVER_STOPPING:
          // every world and global storage worker has completed its final flush.
          if (this.server != null) {
@@ -266,10 +266,10 @@ index 499ce10f42a70beb07d04fe8abcb7d48e2800650..206407af7ee3dc425a6d6f9089bfebff
          ResourceKey<Level> newKey = this.level().dimension();
          // CraftBukkit start
 diff --git a/net/minecraft/server/network/ServerConfigurationPacketListenerImpl.java b/net/minecraft/server/network/ServerConfigurationPacketListenerImpl.java
-index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f718039671ff2fe1 100644
+index d8afc5f00a3db29bd21ec7c4a1018a5525af45d4..33c6e6e77d0ecf0b115c639c947397d6382f9f80 100644
 --- a/net/minecraft/server/network/ServerConfigurationPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerConfigurationPacketListenerImpl.java
-@@ -198,6 +198,7 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
+@@ -199,6 +199,7 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
          PacketUtils.ensureRunningOnSameThread(packet, this, this.server.packetProcessor());
          this.finishCurrentTask(JoinWorldTask.TYPE);
          this.connection.setupOutboundProtocol(GameProtocols.CLIENTBOUND_TEMPLATE.bind(RegistryFriendlyByteBuf.decorator(this.server.registryAccess())));
@@ -277,7 +277,7 @@ index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f7180396
  
          try {
              PlayerList playerList = this.server.getPlayerList();
-@@ -215,16 +216,22 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
+@@ -216,16 +217,22 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
              // Folia start - region threading
              final Connection connection = this.connection;
              final CommonListenerCookie commonListenerCookie = this.createCookie(this.clientInformation);
@@ -303,7 +303,7 @@ index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f7180396
                          world.moonrise$getChunkTaskScheduler().chunkHolderManager.addTicketAtLevel(
                                  net.minecraft.server.level.TicketType.PLAYER_SPAWN, chunkPos,
                                  ca.spottedleaf.moonrise.patches.chunk_system.scheduling.ChunkHolderManager.ENTITY_TICKING_TICKET_LEVEL,
-@@ -232,7 +239,7 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
+@@ -233,7 +240,7 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
                          );
                          io.papermc.paper.threadedregions.RegionizedServer.getInstance().taskQueue.queueTickTaskQueue(
                                  world, chunkPos.x(), chunkPos.z(), () -> {
@@ -312,7 +312,7 @@ index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f7180396
                                              this.connection, commonListenerCookie, serverPlayer
                                      );
                                  }
-@@ -241,6 +248,7 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
+@@ -242,6 +249,7 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
              );
              // Folia end - region threading - rewrite login process
          } catch (Exception e) {
@@ -321,10 +321,10 @@ index 77c4670868a95dc7b13461dfa67af34b0a3c329a..747478882f1831f9b9c967c9f7180396
              this.disconnect(DISCONNECT_REASON_INVALID_DATA);
          }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9ea032f66a4f399433287a34945d67887ccae7b9..16efb81e649a4b1dd95ccf9671caccc240079e49 100644
+index 594fa8f99a532fbc0fe1dc7910009212aa0d1366..09820aa53988e756e89daa5aea4c2665566b006d 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2419,11 +2419,13 @@ public class ServerGamePacketListenerImpl
+@@ -2418,11 +2418,13 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void onDisconnect(final DisconnectionDetails details) {
@@ -340,10 +340,10 @@ index 9ea032f66a4f399433287a34945d67887ccae7b9..16efb81e649a4b1dd95ccf9671caccc2
          super.onDisconnect(details);
      }
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 7bc31f31009f973719dff07593ed76cc1ce92015..3bef09a1eac7a255a43109a76b3ade24de5698f2 100644
+index c4c67309215ce70173d7e220f7793b659eaf9188..f71e6acf0cc6d414875f059f14270b9fe06d4c45 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -102,6 +102,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -104,6 +104,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
          // Paper end - login cookie API
  
          if (this.state == ServerLoginPacketListenerImpl.State.VERIFYING) {
@@ -351,7 +351,7 @@ index 7bc31f31009f973719dff07593ed76cc1ce92015..3bef09a1eac7a255a43109a76b3ade24
              // Folia start - region threading - rewrite login process
              String name = this.resolvedUserProfile.name();
              java.util.UUID uniqueId = this.resolvedUserProfile.id();
-@@ -227,6 +228,12 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -235,6 +236,12 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
      }
  
      private void verifyLoginAndFinishConnectionSetup(final GameProfile profile) {
@@ -448,7 +448,7 @@ index 62b4c7c73c789f362e0f7d53daac82b13d6e45c0..aa09e90ce99d4a2a682284eed359becf
              this.tessera$storeAdmission.close();
              this.tessera$storeAdmission = null;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 4ec6e4ac9769910fd14c68f2d254f80ef213ecd9..80beed6a417d807e9dcdf5285aefa97b2146683a 100644
+index 1190557740bb666480716f1020573652d8dae7fe..691bdada36d76cb64f3d648cb2af304c2a0fdde1 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -488,7 +488,10 @@ public abstract class PlayerList {
@@ -505,10 +505,10 @@ index f7dced934ad1c98855b8390eae80675835090e0a..ed1a6768090f98b5d8d6c4609cf1ad0e
          this.dirty.addAll(this.stats.keySet());
      }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 43a52bd41105e667ac90f10245fff5890f017090..1a3f169d730608eaddd41c7111d71d5b45117ae6 100644
+index 49d9a733ed0fb945ec9827a39f5a1aaf1a63e2e4..a26cb2a388e5042ec4f2e8ee6b74129277f5fa4d 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4627,7 +4627,7 @@ public abstract class Entity
+@@ -4626,7 +4626,7 @@ public abstract class Entity
          // TODO any events that can modify go HERE
  
          // check for same region

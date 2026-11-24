@@ -90,6 +90,10 @@ public final class RuntimeWorldLifecycleSmokePlugin extends JavaPlugin {
             return;
         }
         this.worlds = Bukkit.getRuntimeWorldManager();
+        if (this.mode.equals("snapshot-ten")) {
+            new NativeSnapshotTenSmoke(this).start();
+            return;
+        }
         if (this.mode.equals("native-navigation")) {
             new NativeNavigationSmoke(this).start();
             return;

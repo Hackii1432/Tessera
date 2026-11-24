@@ -5,7 +5,7 @@ Subject: [PATCH] Keep October Paper damage attribution on the owning region
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index fef1d4d008eab2aef65a861b773c35a21dc2b74c..3aa8c8eedbab11fbee0b5b2c670541ca856f6383 100644
+index 7e0e3e63ca01accd431ff7d717e65ef69a6005b8..a9d64bb1e5a2c5296834348117a9c7e4809af56a 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -277,7 +277,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -18,7 +18,7 @@ index fef1d4d008eab2aef65a861b773c35a21dc2b74c..3aa8c8eedbab11fbee0b5b2c670541ca
      protected float autoSpinAttackDmg;
      protected @Nullable ItemStack autoSpinAttackItemStack;
 diff --git a/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java b/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
-index ee702069de8ae6c14bf14f70dde038b818983007..81456d91ae5301f9caea3725072a4e110486d8bb 100644
+index 80acc8f3c5cc53cb2abf4b47051a5b5df3f180a6..dc79cc02236297098ed62fff811b2415845a68ac 100644
 --- a/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
 @@ -92,7 +92,10 @@ public class SculkShriekerBlockEntity extends BlockEntity implements GameEventLi

@@ -24088,7 +24088,7 @@ index 0000000000000000000000000000000000000000..8424cf9d4617b4732d44cc460d25b044
 +
 +}
 diff --git a/net/minecraft/core/Direction.java b/net/minecraft/core/Direction.java
-index 473f68638468c45ccda6964ce8b7df83539d8e84..511b1e0e16ebaf7d21cc8511887890b0fbf5a7a5 100644
+index a507a7a75daa9d64c7f30808bd3052a5139eadd5..d0d74311b05146bc31795ffb09f39c781d3a429f 100644
 --- a/net/minecraft/core/Direction.java
 +++ b/net/minecraft/core/Direction.java
 @@ -28,7 +28,7 @@ import org.joml.Vector3f;
@@ -24229,10 +24229,10 @@ index df015eb75aa283b8f5056c059e2188e08e59e0c2..cc04152753121f47df66b9b75fd87773
      }
  
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde980009c9abdc 100644
+index cd224d97f6cc6e4a2c2217f16895ae999fd80087..ccc487f6dda9c28467cce17a04cb857c47b1c0b8 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -188,7 +188,7 @@ import net.minecraft.world.scores.ScoreboardSaveData;
+@@ -187,7 +187,7 @@ import net.minecraft.world.scores.ScoreboardSaveData;
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
  
@@ -24241,7 +24241,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
      private static MinecraftServer SERVER; // Paper
      public static final Logger LOGGER = LogUtils.getLogger();
      public static final net.kyori.adventure.text.logger.slf4j.ComponentLogger COMPONENT_LOGGER = net.kyori.adventure.text.logger.slf4j.ComponentLogger.logger(LOGGER.getName()); // Paper
-@@ -420,6 +420,92 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -421,6 +421,92 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          };
      }
      // Paper end - improve tick loop
@@ -24334,7 +24334,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
  
      public MinecraftServer(
          // CraftBukkit start
-@@ -816,7 +902,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -819,7 +905,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          level.setSpawnSettings(level.isSpawningMonsters()); // Paper - per level difficulty (from setDifficulty(ServerLevel, Difficulty, boolean))
          this.updateEffectiveRespawnData();
          this.forceTicks = false; // CraftBukkit
@@ -24343,7 +24343,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
          new org.bukkit.event.world.WorldLoadEvent(level.getWorld()).callEvent(); // Paper - call WorldLoadEvent
      }
  
-@@ -839,6 +925,11 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -842,6 +928,11 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      public abstract boolean shouldRconBroadcast();
  
      public boolean saveAllChunks(final boolean silent, final boolean flush, final boolean force) {
@@ -24355,7 +24355,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
          this.scoreboard.storeToSaveDataIfDirty(this.getDataStorage().computeIfAbsent(ScoreboardSaveData.TYPE));
          boolean result = false;
  
-@@ -847,7 +938,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -850,7 +941,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
                  LOGGER.info("Saving chunks for level '{}'/{}", level, level.dimension().identifier());
              }
  
@@ -24364,7 +24364,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
              result = true;
          }
  
-@@ -932,7 +1023,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -935,7 +1026,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              }
          }
  
@@ -24373,7 +24373,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
              this.nextTickTimeNanos = Util.getNanos() + TimeUtil.NANOSECONDS_PER_MILLISECOND;
  
              for (ServerLevel level : this.getAllLevels()) {
-@@ -943,17 +1034,14 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -946,17 +1037,14 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              this.waitUntilNextTick();
          }
  
@@ -24398,7 +24398,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
  
          this.isSaving = false;
          this.savedDataStorage.close();
-@@ -974,6 +1062,14 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -977,6 +1065,14 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              this.services().nameToIdCache().save(false); // Paper - Perf: Async GameProfileCache saving
          }
          // Spigot end
@@ -24413,7 +24413,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
          // Paper start - Improved watchdog support - move final shutdown items here
          Util.shutdownExecutors();
          this.onServerExit();
-@@ -1068,16 +1164,31 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1071,16 +1167,31 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // execute small amounts of other tasks just in case the number of tasks we are
              // draining is large - chunk system and packet processing may be latency sensitive
  
@@ -24448,7 +24448,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
          profiler.pop(); // moonrise:run_all_chunk
          profiler.pop(); // moonrise:run_all_tasks
  
-@@ -1378,6 +1489,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1381,6 +1492,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
      private boolean pollTaskInternal() {
          if (super.pollTask()) {
@@ -24456,7 +24456,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
              return true;
          }
  
-@@ -1519,6 +1631,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1522,6 +1634,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          // Paper - improve tick loop - moved into runAllTasksAtTickStart
          this.runAllTasksAtTickStart(); // Paper - improve tick loop
          this.tickServer(sprinting ? () -> false : this::haveTime);
@@ -24470,7 +24470,7 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
          this.tickFrame.end();
          this.recordEndOfTick(); // Paper - improve tick loop
          profiler.pop();
-@@ -2576,6 +2695,12 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2573,6 +2692,12 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          }
      }
  
@@ -24484,16 +24484,20 @@ index 21dd3f511936d6491a1c15ff9c38e02e52b61678..9d86fbe61c7f21cc541b2e241dde9800
      // CraftBukkit start
      public boolean isDebugging() {
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 9c0f6ef463462003cd8b70d1a08954c28b82ad61..20e356bcf8a611dd12a2bbd1e815d9b4bbd79124 100644
+index 8d24195a11ee8421bc60af7ad275760b55d1f9de..7376ceba13d420c71268defbf6f9f83f2aa6e271 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -533,7 +533,33 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -533,11 +533,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          this.handleConsoleInputs();
      }
  
 +    private static final java.util.concurrent.atomic.AtomicInteger ASYNC_DEBUG_CHUNKS_COUNT = new java.util.concurrent.atomic.AtomicInteger(); // Paper - rewrite chunk system
 +
-     public void handleConsoleInput(final String msg, final CommandSourceStack source) {
+     public void handleConsoleInput(final String msg) {
+         if (!this.hasStarted) {
+             LOGGER.warn("Rejecting command '{}', server has not started", msg);
+             return;
+         }
 +        // Paper start - rewrite chunk system
 +        if (msg.equalsIgnoreCase("paper debug chunks --async")) {
 +            LOGGER.info("Scheduling async debug chunks");
@@ -24518,7 +24522,7 @@ index 9c0f6ef463462003cd8b70d1a08954c28b82ad61..20e356bcf8a611dd12a2bbd1e815d9b4
 +            return;
 +        }
 +        // Paper end - rewrite chunk system
-         this.serverCommandQueue.add(new ConsoleInput(msg, source)); // Paper - Perf: use proper queue
+         this.consoleInput.add(msg);
      }
  
 diff --git a/net/minecraft/server/level/ChunkHolder.java b/net/minecraft/server/level/ChunkHolder.java
@@ -26526,10 +26530,10 @@ index cd93a8964277776907b0bfd0214bc2b513a4b15d..797450802db97351e790a87776f44c8c
 +    }*/  // Paper - rewrite chunk system
  }
 diff --git a/net/minecraft/server/level/GenerationChunkHolder.java b/net/minecraft/server/level/GenerationChunkHolder.java
-index bd140f2d39307d4f909b11cc78da84e03aa4c3ca..75686eb990d7275b442e16df39b7b2e181c0048f 100644
+index 0e596e5966b5d8dbd4d92802b998fa84874aca0f..33e58a3b4ef4d34f2786027cf64337ef87b2099f 100644
 --- a/net/minecraft/server/level/GenerationChunkHolder.java
 +++ b/net/minecraft/server/level/GenerationChunkHolder.java
-@@ -26,12 +26,7 @@ public abstract class GenerationChunkHolder {
+@@ -27,12 +27,7 @@ public abstract class GenerationChunkHolder {
      public static final ChunkResult<ChunkAccess> UNLOADED_CHUNK = ChunkResult.error("Unloaded chunk");
      public static final CompletableFuture<ChunkResult<ChunkAccess>> UNLOADED_CHUNK_FUTURE = CompletableFuture.completedFuture(UNLOADED_CHUNK);
      protected final ChunkPos pos;
@@ -26543,7 +26547,7 @@ index bd140f2d39307d4f909b11cc78da84e03aa4c3ca..75686eb990d7275b442e16df39b7b2e1
  
      public GenerationChunkHolder(final ChunkPos pos) {
          this.pos = pos;
-@@ -41,240 +36,93 @@ public abstract class GenerationChunkHolder {
+@@ -42,250 +37,93 @@ public abstract class GenerationChunkHolder {
      }
  
      public CompletableFuture<ChunkResult<ChunkAccess>> scheduleChunkGenerationTask(final ChunkStatus status, final ChunkMap scheduler) {
@@ -26573,7 +26577,17 @@ index bd140f2d39307d4f909b11cc78da84e03aa4c3ca..75686eb990d7275b442e16df39b7b2e1
 -        } else {
 -            return this.acquireStatusBump(step.targetStatus()) ? chunkMap.applyStep(this, step, cache).handle((chunk, exception) -> {
 -                if (exception != null) {
+-                    ChunkAccess latestChunk = this.getLatestChunk();
 -                    CrashReport report = CrashReport.forThrowable(exception, "Exception chunk generation/loading");
+-                    CrashReportCategory chunkBeingLoaded = report.addCategory("Chunk being loaded");
+-                    chunkBeingLoaded.setDetail("Position", this.pos);
+-                    chunkBeingLoaded.setDetail("Target Status", step.targetStatus());
+-                    if (latestChunk != null) {
+-                        chunkBeingLoaded.setDetail("Persisted Status", latestChunk.getPersistedStatus());
+-                        chunkBeingLoaded.setDetail("Retrogen", latestChunk.getRetroGen());
+-                        chunkBeingLoaded.setDetail("Has BlendingData", latestChunk.isOldNoiseGeneration());
+-                    }
+-
 -                    BlockableEventLoop.relayDelayCrash(report);
 -                } else {
 -                    this.completeFuture(step.targetStatus(), chunk);
@@ -26813,7 +26827,7 @@ index bd140f2d39307d4f909b11cc78da84e03aa4c3ca..75686eb990d7275b442e16df39b7b2e1
      }
  
      public ChunkPos getPos() {
-@@ -282,7 +130,7 @@ public abstract class GenerationChunkHolder {
+@@ -293,7 +131,7 @@ public abstract class GenerationChunkHolder {
      }
  
      public FullChunkStatus getFullStatus() {
@@ -26822,7 +26836,7 @@ index bd140f2d39307d4f909b11cc78da84e03aa4c3ca..75686eb990d7275b442e16df39b7b2e1
      }
  
      public abstract int getTicketLevel();
-@@ -291,23 +139,14 @@ public abstract class GenerationChunkHolder {
+@@ -302,23 +140,14 @@ public abstract class GenerationChunkHolder {
  
      @VisibleForDebug
      public List<Pair<ChunkStatus, @Nullable CompletableFuture<ChunkResult<ChunkAccess>>>> getAllFutures() {
@@ -28192,7 +28206,7 @@ index 2bf533b4f91f050520f96524b078e23fcc0e70c7..cb189ac02d3971438d00898e243420b1
              "Server weather",
              () -> String.format(
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index ec59ab0cd8d4032778aa58801df3424afc026c5a..6855336a81eddc7cad7a69a01b1fbe3489a53993 100644
+index 42c58198d8718fe712d9cbf10032a66798ab618e..b91d0102cffa0ebc188f74bbb9055c44a0f93816 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -214,7 +214,7 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
@@ -28893,7 +28907,7 @@ index 3271c83bd103bea9b9ffcd6882b52896ea4da770..f6601bc30fa37a309923ea9883b04233
                  PrepareSpawnTask.this.loadListener.updateFocus(this.spawnLevel.dimension(), spawnChunk);
              }
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index fbfa6a069b17fac29f3b961240f6e5bc773f5ddb..935afa10fdd329b9afd65694fcc186d0fca9e192 100644
+index dd130bf6e9e3f85c2c4c5802a4c12fd718fbe507..b46ff6f7db3f3462b96ed17b32464ac58cd1c60e 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -985,8 +985,8 @@ public abstract class PlayerList {
@@ -28907,7 +28921,7 @@ index fbfa6a069b17fac29f3b961240f6e5bc773f5ddb..935afa10fdd329b9afd65694fcc186d0
          // Paper end - view distances
          if (level.isRaining()) {
              // CraftBukkit start - handle player weather
-@@ -1199,7 +1199,7 @@ public abstract class PlayerList {
+@@ -1201,7 +1201,7 @@ public abstract class PlayerList {
  
      public void setViewDistance(final int viewDistance) {
          this.viewDistance = viewDistance;
@@ -28916,7 +28930,7 @@ index fbfa6a069b17fac29f3b961240f6e5bc773f5ddb..935afa10fdd329b9afd65694fcc186d0
  
          for (ServerLevel level : this.server.getAllLevels()) {
              level.getChunkSource().setViewDistance(viewDistance);
-@@ -1208,7 +1208,7 @@ public abstract class PlayerList {
+@@ -1210,7 +1210,7 @@ public abstract class PlayerList {
  
      public void setSimulationDistance(final int simulationDistance) {
          this.simulationDistance = simulationDistance;
@@ -29303,7 +29317,7 @@ index e3644ac93ffc2cfdc5e788456e9d54a9975272f3..a6b5e56465a867a830a920cb4745ee85
 +    // Paper end - block counting
  }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee2733317f99 100644
+index ee6380c16118f2880cdd2fe3424a98197ca86e56..6905a5e5bf960b3a0b09504d624b92e94574c9b0 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -166,7 +166,7 @@ public abstract class Entity
@@ -29554,7 +29568,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
  
      public Entity(final EntityType<?> type, final Level level) {
          this.type = type;
-@@ -1506,34 +1612,76 @@ public abstract class Entity
+@@ -1508,34 +1614,76 @@ public abstract class Entity
      }
  
      private Vec3 collide(final Vec3 movement) {
@@ -29654,7 +29668,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
      }
  
      private static float[] collectCandidateStepUpHeights(
-@@ -2899,17 +3047,106 @@ public abstract class Entity
+@@ -2904,17 +3052,106 @@ public abstract class Entity
              return false;
          }
  
@@ -29771,7 +29785,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
      }
  
      public InteractionResult interact(final Player player, final InteractionHand hand, final Vec3 location) {
-@@ -4591,15 +4828,17 @@ public abstract class Entity
+@@ -4590,15 +4827,17 @@ public abstract class Entity
      }
  
      public Iterable<Entity> getIndirectPassengers() {
@@ -29797,7 +29811,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
      }
  
      public int countPlayerPassengers() {
-@@ -4919,6 +5158,15 @@ public abstract class Entity
+@@ -4926,6 +5165,15 @@ public abstract class Entity
      }
  
      public final void setPosRaw(double x, double y, double z, boolean forceBoundingBoxUpdate) {
@@ -29813,7 +29827,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
          if (!checkPosition(this, x, y, z)) {
              return;
          }
-@@ -5081,6 +5329,12 @@ public abstract class Entity
+@@ -5088,6 +5336,12 @@ public abstract class Entity
  
      @Override
      public final void setRemoved(final Entity.RemovalReason reason, org.bukkit.event.entity.EntityRemoveEvent.@Nullable Cause cause) { // CraftBukkit - add Bukkit remove cause
@@ -29826,7 +29840,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
          org.bukkit.craftbukkit.event.CraftEventFactory.callEntityRemoveEvent(this, cause); // CraftBukkit
          final boolean alreadyRemoved = this.removalReason != null; // Paper - Folia schedulers
          if (this.removalReason == null) {
-@@ -5092,7 +5346,7 @@ public abstract class Entity
+@@ -5099,7 +5353,7 @@ public abstract class Entity
              this.stopRiding();
          }
  
@@ -29835,7 +29849,7 @@ index 22dbcce48258abc2818a059071b6127e2522c348..ac21e0747ec080cccaa96b54f935ee27
          this.levelCallback.onRemove(reason);
          this.onRemoval(reason);
          // Paper start - Folia schedulers
-@@ -5130,7 +5384,7 @@ public abstract class Entity
+@@ -5137,7 +5391,7 @@ public abstract class Entity
      public boolean shouldBeSaved() {
          return (this.removalReason == null || this.removalReason.shouldSave())
              && !this.isPassenger()
@@ -30310,7 +30324,7 @@ index dd2dbdf55263af58b325fe356e2cde35b2807e35..1af90b6ce500e0a07ccd07b66d30daf7
          this(setDirty, true, ImmutableList.of());
      }
 diff --git a/net/minecraft/world/entity/decoration/ArmorStand.java b/net/minecraft/world/entity/decoration/ArmorStand.java
-index 3a794f8e3f83c37f21ad7e27cec4758177189009..c7299c5339c0161c393ac252d15fbb8ebbe5f9aa 100644
+index d561c8ee7cdaa72e99fda849a21bf2a817a01d01..545a6bbdfefd72b686eb74f711d0071ce5f9e838 100644
 --- a/net/minecraft/world/entity/decoration/ArmorStand.java
 +++ b/net/minecraft/world/entity/decoration/ArmorStand.java
 @@ -208,7 +208,7 @@ public class ArmorStand extends LivingEntity {
@@ -30452,7 +30466,7 @@ index 892b338a2b0a185511c352ca2bb76ee3890836fd..cc938f43c4a5e947ed87ca2001cbaca4
  
      // Paper start - Affects Spawning API
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 33005cfff131bdb7c27fcc4f19bfc90e1ae9d321..e8d264695e795c324a5ff3e523f884457c418cca 100644
+index 40f8e9905393b96a4f3c0f47c6c2d4f9c68c4fda..f36dc1bfbf35661bc54950e60255583a3d33e4bd 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -84,6 +84,7 @@ import net.minecraft.world.level.storage.LevelData;
@@ -31378,7 +31392,7 @@ index 818d4b20cecb54cf165ca8b71c9a5cc2cede5514..24c602d53921d8d552eddd1200b64c55
  
      @Nullable ChunkAccess getChunkIfLoadedImmediately(int x, int z); // Paper - ifLoaded api (we need this since current impl blocks if the chunk is loading)
 diff --git a/net/minecraft/world/level/ServerExplosion.java b/net/minecraft/world/level/ServerExplosion.java
-index fc593b1c83316832ad56fce7f50aa5baa25ead31..498b75e061fc16b6186ff2fd5ec1008622e82be4 100644
+index 7e85bccbc07417fa7a041cb329802dde0538509f..eacddf79a9499e0330af6edde45a069d37697cf0 100644
 --- a/net/minecraft/world/level/ServerExplosion.java
 +++ b/net/minecraft/world/level/ServerExplosion.java
 @@ -53,6 +53,249 @@ public class ServerExplosion implements Explosion {
@@ -31781,7 +31795,7 @@ index fc593b1c83316832ad56fce7f50aa5baa25ead31..498b75e061fc16b6186ff2fd5ec10086
      }
  
      private void hurtEntities() {
-@@ -348,6 +630,14 @@ public class ServerExplosion implements Explosion {
+@@ -351,6 +633,14 @@ public class ServerExplosion implements Explosion {
      }
  
      public int explode() {
@@ -31796,7 +31810,7 @@ index fc593b1c83316832ad56fce7f50aa5baa25ead31..498b75e061fc16b6186ff2fd5ec10086
          this.level.gameEvent(this.source, GameEvent.EXPLODE, this.center);
          List<BlockPos> toBlow = this.calculateExplodedPositions();
          this.hurtEntities();
-@@ -362,6 +652,13 @@ public class ServerExplosion implements Explosion {
+@@ -365,6 +655,13 @@ public class ServerExplosion implements Explosion {
              this.createFire(toBlow);
          }
  
@@ -31810,7 +31824,7 @@ index fc593b1c83316832ad56fce7f50aa5baa25ead31..498b75e061fc16b6186ff2fd5ec10086
          return toBlow.size();
      }
  
-@@ -440,12 +737,12 @@ public class ServerExplosion implements Explosion {
+@@ -443,12 +740,12 @@ public class ServerExplosion implements Explosion {
      // Paper start - Optimize explosions
      private float getBlockDensity(Vec3 vec3d, Entity entity) {
          if (!this.level.paperConfig().environment.optimizeExplosions) {
@@ -32269,10 +32283,10 @@ index 1e541e0f20c6b1dc83d601ffd80f10d805a90881..111be5e777617274f031618ad5db43ac
  
      public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
 diff --git a/net/minecraft/world/level/block/state/BlockBehaviour.java b/net/minecraft/world/level/block/state/BlockBehaviour.java
-index c70c8523fde7178e8019fed122f39e1eca191251..ae0e84dd37a8926b6e22ba858c183d7fea5a0ca6 100644
+index 44cb388aa963884570bb17c05b5fdb546ed6f1f7..d43bf6433614869d0c05d4b33c30bf6e3f21b235 100644
 --- a/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/net/minecraft/world/level/block/state/BlockBehaviour.java
-@@ -439,7 +439,7 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -444,7 +444,7 @@ public abstract class BlockBehaviour implements FeatureElement {
          return this.properties.destroyTime;
      }
  
@@ -32281,7 +32295,7 @@ index c70c8523fde7178e8019fed122f39e1eca191251..ae0e84dd37a8926b6e22ba858c183d7f
          private static final Direction[] DIRECTIONS = Direction.values();
          private static final VoxelShape[] EMPTY_OCCLUSION_SHAPES = Util.make(new VoxelShape[DIRECTIONS.length], s -> Arrays.fill(s, Shapes.empty()));
          private static final VoxelShape[] FULL_BLOCK_OCCLUSION_SHAPES = Util.make(new VoxelShape[DIRECTIONS.length], s -> Arrays.fill(s, Shapes.block()));
-@@ -474,6 +474,76 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -479,6 +479,76 @@ public abstract class BlockBehaviour implements FeatureElement {
          private boolean propagatesSkylightDown;
          private int lightDampening;
  
@@ -32358,7 +32372,7 @@ index c70c8523fde7178e8019fed122f39e1eca191251..ae0e84dd37a8926b6e22ba858c183d7f
          protected BlockStateBase(final Block owner, final Property<?>[] propertyKeys, final Comparable<?>[] propertyValues) {
              super(owner, propertyKeys, propertyValues);
              BlockBehaviour.Properties properties = owner.properties;
-@@ -557,6 +627,41 @@ public abstract class BlockBehaviour implements FeatureElement {
+@@ -562,6 +632,41 @@ public abstract class BlockBehaviour implements FeatureElement {
  
              this.propagatesSkylightDown = this.owner.propagatesSkylightDown(this.asState());
              this.lightDampening = this.owner.getLightDampening(this.asState());
@@ -32444,7 +32458,7 @@ index 06b0422598aff301cba47fb3cb493bbc2765c263..de7cebfce0615cbb9b5ba87e5b72cecf
  
      private static <S extends StateHolder<?, ?>> S[][] emptyNeighbors() {
 diff --git a/net/minecraft/world/level/block/state/StateHolder.java b/net/minecraft/world/level/block/state/StateHolder.java
-index c72032077183e960f0cf745871c4147be8bc8005..de18fb5a350c56f8def98ff02677d831750ad039 100644
+index 955d81e174e0fefc9c88179060fa60107d974efc..e0179e546c7ab11564d5f488ce6df1fe3f04b85f 100644
 --- a/net/minecraft/world/level/block/state/StateHolder.java
 +++ b/net/minecraft/world/level/block/state/StateHolder.java
 @@ -13,20 +13,48 @@ import net.minecraft.world.level.block.state.properties.Property;
@@ -32541,7 +32555,7 @@ index c72032077183e960f0cf745871c4147be8bc8005..de18fb5a350c56f8def98ff02677d831
 @@ -104,17 +132,26 @@ public abstract class StateHolder<O, S> {
      }
  
-     public <T extends Comparable<T>, V extends T> S setValue(final Property<T> property, final V value) {
+     public <T extends Comparable<T>> S setValue(final Property<T> property, final T value) {
 -        int index = this.valueIndex(property);
 -        if (index == -1) {
 -            throw new IllegalArgumentException("Cannot set property " + property + " as it does not exist in " + this.owner);
@@ -32556,7 +32570,7 @@ index c72032077183e960f0cf745871c4147be8bc8005..de18fb5a350c56f8def98ff02677d831
 +        // Paper end - optimise blockstate property access
      }
  
-     public <T extends Comparable<T>, V extends T> S trySetValue(final Property<T> property, final V value) {
+     public <T extends Comparable<T>> S trySetValue(final Property<T> property, final T value) {
 -        int index = this.valueIndex(property);
 -        return (S)(index == -1 ? this : this.setValueInternal(property, index, value));
 +        // Paper start - optimise blockstate property access
@@ -32571,7 +32585,7 @@ index c72032077183e960f0cf745871c4147be8bc8005..de18fb5a350c56f8def98ff02677d831
 +        // Paper end - optimise blockstate property access
      }
  
-     private <T extends Comparable<T>, V extends T> S setValueInternal(final Property<T> property, final int propertyIndex, final V value) {
+     private <T extends Comparable<T>> S setValueInternal(final Property<T> property, final int propertyIndex, final T value) {
 @@ -135,12 +172,15 @@ public abstract class StateHolder<O, S> {
      }
  
@@ -32721,7 +32735,7 @@ index 1338213c0c918301a8fbc232b25d55804bda9cf9..954e61059e07bf4bc36270d64c6aa513
  
      @Override
 diff --git a/net/minecraft/world/level/block/state/properties/Property.java b/net/minecraft/world/level/block/state/properties/Property.java
-index b95665559d646ab8de313a19dadc197a1e8be02c..b82b935272efbc7a7518e148f665f4f24fa96814 100644
+index fe444bc8d8838c7bfc2eab10c63473571c51734d..50e8f916b844f84bc04d52bb41492fee68bfe7cf 100644
 --- a/net/minecraft/world/level/block/state/properties/Property.java
 +++ b/net/minecraft/world/level/block/state/properties/Property.java
 @@ -10,7 +10,7 @@ import java.util.stream.Stream;
@@ -33983,7 +33997,7 @@ index 37b8472ba64fea6800839cf9e032d55a8405c719..4f849dc70db4479c1531b1bddd0e62d6
      private final Long2ObjectLinkedOpenHashMap<CompletableFuture<BitSet>> regionCacheForBlender = new Long2ObjectLinkedOpenHashMap<>();
      private static final int REGION_CACHE_SIZE = 1024;
 diff --git a/net/minecraft/world/level/chunk/storage/RegionFile.java b/net/minecraft/world/level/chunk/storage/RegionFile.java
-index e6f83b493edd89fa104ab2e7ef13e0a2a4d3399f..7767e5420e3d2e569008747523d70147ea8d97fb 100644
+index 041079c0f2411db8750517500b8d3cdb41292bf0..258858dd73641e6b343620964f7a11a5163f0a00 100644
 --- a/net/minecraft/world/level/chunk/storage/RegionFile.java
 +++ b/net/minecraft/world/level/chunk/storage/RegionFile.java
 @@ -22,7 +22,7 @@ import net.minecraft.world.level.ChunkPos;
@@ -35391,7 +35405,7 @@ index 64194984fa30038b5bd53140511faf2b5784ead5..c6825283ad1787fcf4bfb93b32ca8396
  
      public int getLightSectionCount() {
 diff --git a/net/minecraft/world/level/material/FlowingFluid.java b/net/minecraft/world/level/material/FlowingFluid.java
-index 2425470e9732aac80ac348dbd112505db9095b2d..82b058b886a26e9f54e8a78bac375ce68bd94e9c 100644
+index 5970d5d0865cd8f9111b5ea40964ba072413bce2..a80a71e24721a4cf36dca29a3065a1e74c3ed592 100644
 --- a/net/minecraft/world/level/material/FlowingFluid.java
 +++ b/net/minecraft/world/level/material/FlowingFluid.java
 @@ -50,6 +50,38 @@ public abstract class FlowingFluid extends Fluid {

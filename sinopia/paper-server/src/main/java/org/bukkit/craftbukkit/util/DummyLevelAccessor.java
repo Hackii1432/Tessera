@@ -47,6 +47,17 @@ public class DummyLevelAccessor implements WorldGenLevel {
     protected DummyLevelAccessor() {
     }
 
+    /** A mutation-free probe which can resolve data driven item keys in the caller's registry. */
+    public static WorldGenLevel withRegistryAccess(RegistryAccess registries) {
+        java.util.Objects.requireNonNull(registries, "registries");
+        return new DummyLevelAccessor() {
+            @Override
+            public RegistryAccess registryAccess() {
+                return registries;
+            }
+        };
+    }
+
     @Override
     public long getSeed() {
         throw new UnsupportedOperationException("Not supported yet.");

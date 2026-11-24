@@ -1,0 +1,269 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 18 Nov 2026 21:44:11 +0100
+Subject: [PATCH] Preserve Snapshot 9 blocking and dispenser callback contracts
+
+
+diff --git a/net/minecraft/core/dispenser/BrushArmadilloDispenseBehavior.java b/net/minecraft/core/dispenser/BrushArmadilloDispenseBehavior.java
+index 2a48ea3d4c5094eaba8af80e7a22f71a3a5289e1..1be27ff7fa2fbd005a02376c98ebf224a4ab4610 100644
+--- a/net/minecraft/core/dispenser/BrushArmadilloDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/BrushArmadilloDispenseBehavior.java
+@@ -25,6 +25,7 @@ public class BrushArmadilloDispenseBehavior implements DispenseBehavior {
+             PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(0, 0, 0), armadillo);
+             if (event.stop() != null) return event.stop();
+             if (armadillo.brushOffScute(null, dispensed)) {
++                if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+                 dispensed.hurtAndBreak(16, level, null, item -> {});
+                 return DispenseBehavior.DispenseResult.success(dispensed);
+             }
+diff --git a/net/minecraft/core/dispenser/DispenseBehavior.java b/net/minecraft/core/dispenser/DispenseBehavior.java
+index c7d82fa808a787a4a5099a930437553abc2b82a2..927870780a94b225b9758381878f19f037d2a348 100644
+--- a/net/minecraft/core/dispenser/DispenseBehavior.java
++++ b/net/minecraft/core/dispenser/DispenseBehavior.java
+@@ -70,6 +70,7 @@ public interface DispenseBehavior {
+     }
+ 
+     static DispenseBehavior.DispenseResult consumeWithRemainder(final BlockSource source, final ItemStack dispensed, final ItemStack remainder) {
++        if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+         dispensed.shrink(1);
+         if (dispensed.isEmpty()) {
+             return DispenseBehavior.DispenseResult.success(remainder);
+@@ -80,9 +81,11 @@ public interface DispenseBehavior {
+     }
+ 
+     private static void addToInventoryOrDispense(final BlockSource source, final ItemStack itemStack) {
++        if (!PaperDispenseSupport.canContinue(source)) return;
+         ItemStack remainder = source.blockEntity().insertItem(itemStack);
+         if (!remainder.isEmpty()) {
+             Direction direction = DropItemDispenseBehavior.spawnItem(source, remainder);
++            if (!PaperDispenseSupport.canContinue(source)) return;
+             playDefaultSuccessSound(source);
+             playDefaultAnimation(source, direction);
+         }
+diff --git a/net/minecraft/core/dispenser/EmptyBucketDispenseBehavior.java b/net/minecraft/core/dispenser/EmptyBucketDispenseBehavior.java
+index 0e6b99e69cb47d30390dae5c4ef308db77137caf..ae715ced6c7774146accc8fd456ae73528af6336 100644
+--- a/net/minecraft/core/dispenser/EmptyBucketDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/EmptyBucketDispenseBehavior.java
+@@ -23,6 +23,7 @@ public class EmptyBucketDispenseBehavior implements DispenseBehavior {
+             PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(var6.getX(), var6.getY(), var6.getZ()), null);
+             if (event.stop() != null) return event.stop();
+             if (bucket.emptyContents(null, level, var6, null)) {
++                if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+                 bucket.checkExtraContent(null, level, dispensed, var6);
+                 return DispenseBehavior.consumeWithRemainder(source, dispensed, new ItemStack(Items.BUCKET));
+             } else {
+diff --git a/net/minecraft/core/dispenser/EquipSulfurCubeDispenseBehavior.java b/net/minecraft/core/dispenser/EquipSulfurCubeDispenseBehavior.java
+index 970654a337d6c400c2a7cb39edcd7c5feca02595..9381b2f000ad10346e1baa736c33449f499b5b84 100644
+--- a/net/minecraft/core/dispenser/EquipSulfurCubeDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/EquipSulfurCubeDispenseBehavior.java
+@@ -29,6 +29,7 @@ public class EquipSulfurCubeDispenseBehavior implements DispenseBehavior {
+             PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(0, 0, 0), entity);
+             if (event.stop() != null) return event.stop();
+             if (entity.equipItem(dispensed)) {
++                if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+                 dispensed.shrink(1);
+                 return DispenseBehavior.DispenseResult.success(dispensed);
+             }
+diff --git a/net/minecraft/core/dispenser/FillBottleDispenseBehavior.java b/net/minecraft/core/dispenser/FillBottleDispenseBehavior.java
+index 5b6b3a1cae385980313f7e6114a4f463d7028706..45cd72becc4cb158386c52348aaefb2c6f7f8386 100644
+--- a/net/minecraft/core/dispenser/FillBottleDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/FillBottleDispenseBehavior.java
+@@ -27,6 +27,7 @@ public class FillBottleDispenseBehavior implements DispenseBehavior {
+ 
+     private DispenseBehavior.DispenseResult takeLiquid(final BlockSource source, final ItemStack dispensed, final ItemStack filledItemStack) {
+         ServerLevel level = source.level();
++        if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+         level.gameEvent(null, GameEvent.FLUID_PICKUP, source.pos());
+         return DispenseBehavior.consumeWithRemainder(source, dispensed, filledItemStack);
+     }
+diff --git a/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java b/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java
+index ca610122332117c8bfc5f0d8ad787b67eb8ed714..a7e5f9d5f7fcb5e827476f6a818b3983b8e6f3c5 100644
+--- a/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/FillBucketDispenseBehavior.java
+@@ -32,6 +32,7 @@ public class FillBucketDispenseBehavior implements DispenseBehavior {
+             if (event.stop() != null) return event.stop();
+             pickup = pickupSource.pickupBlock(null, level, target, blockState);
+             if (pickup.isEmpty()) return DispenseBehavior.DispenseResult.failure();
++            if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+             pickupSource.getPickupSound().ifPresent(soundEvent -> level.playSound(null, target, soundEvent, SoundSource.BLOCKS));
+             level.gameEvent(null, GameEvent.FLUID_PICKUP, target);
+             return DispenseBehavior.consumeWithRemainder(source, dispensed, new ItemStack(pickup.getItem()));
+diff --git a/net/minecraft/core/dispenser/GrowPlantDispenseBehavior.java b/net/minecraft/core/dispenser/GrowPlantDispenseBehavior.java
+index 56180f811aa7312aa66722f1a405318197fc3211..76c5e68545a1ec720f816981992428a7dab1f04a 100644
+--- a/net/minecraft/core/dispenser/GrowPlantDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/GrowPlantDispenseBehavior.java
+@@ -47,6 +47,7 @@ public class GrowPlantDispenseBehavior implements DispenseBehavior {
+             if (!fertilize.isCancelled()) for (org.bukkit.craftbukkit.block.CraftBlockState snapshot : capturedBlockStates) {
+                 if (!PaperDispenseSupport.canAccess(source, snapshot.getPosition())) return DispenseBehavior.DispenseResult.stoppingFailure();
+                 snapshot.place(snapshot.getFlags());
++                if (!PaperDispenseSupport.canAccess(source, snapshot.getPosition())) return DispenseBehavior.DispenseResult.stoppingFailure();
+                 level.checkCapturedTreeStateForObserverNotify(target, snapshot);
+             }
+         }
+diff --git a/net/minecraft/core/dispenser/PaperDispenseSupport.java b/net/minecraft/core/dispenser/PaperDispenseSupport.java
+index 24c00aa953ba88b8b9f051b5f682dc0bad8eb683..1148389ececc5975ef36575af8bcb976327a8a90 100644
+--- a/net/minecraft/core/dispenser/PaperDispenseSupport.java
++++ b/net/minecraft/core/dispenser/PaperDispenseSupport.java
+@@ -83,7 +83,7 @@ public final class PaperDispenseSupport {
+ 
+     private record Replacement(ItemStack item, Class<?> behavior, Vector vector, int depth) {}
+ 
+-    public record Decision(Vector vector, @Nullable DispenseBehavior.DispenseResult stop, @Nullable ItemStack dropItem) {
+-        Decision(Vector vector, @Nullable DispenseBehavior.DispenseResult stop) { this(vector, stop, null); }
++    public record Decision(Vector vector, DispenseBehavior.@Nullable DispenseResult stop, @Nullable ItemStack dropItem) {
++        Decision(Vector vector, DispenseBehavior.@Nullable DispenseResult stop) { this(vector, stop, null); }
+     }
+ }
+\ No newline at end of file
+diff --git a/net/minecraft/core/dispenser/PlaceArmorStandDispenseBehavior.java b/net/minecraft/core/dispenser/PlaceArmorStandDispenseBehavior.java
+index b146ae4e643d31949fad2ecf4c92788391779f86..f421320b79265e2bbcbfe67864caef8d307ac468 100644
+--- a/net/minecraft/core/dispenser/PlaceArmorStandDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceArmorStandDispenseBehavior.java
+@@ -32,6 +32,7 @@ public class PlaceArmorStandDispenseBehavior implements DispenseBehavior {
+         );
+         ArmorStand armorStand = EntityTypes.ARMOR_STAND.spawn(serverLevel, postSpawnConfig, pos, EntitySpawnReason.DISPENSER, false, false);
+         if (armorStand != null) {
++            if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+             ArmorStandItem.playSound(serverLevel, armorStand);
+             dispensed.shrink(1);
+         }
+diff --git a/net/minecraft/core/dispenser/PlaceBoatDispenseBehavior.java b/net/minecraft/core/dispenser/PlaceBoatDispenseBehavior.java
+index a0df5734c37b6f7048fd3f2ff5414b6f378aa393..694ef4727d1b03c54833200f0a99189a947c1f73 100644
+--- a/net/minecraft/core/dispenser/PlaceBoatDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceBoatDispenseBehavior.java
+@@ -53,7 +53,8 @@ public class PlaceBoatDispenseBehavior implements DispenseBehavior {
+             boat.setInitialPos(event.vector().getX(), event.vector().getY(), event.vector().getZ());
+             EntityType.<AbstractBoat>createDefaultStackConfig(level, dispensed, null).apply(boat);
+             boat.setYRot(direction.toYRot());
+-            level.addFreshEntity(boat);
++            if (!level.addFreshEntity(boat)) return DispenseBehavior.DispenseResult.stoppingFailure();
++            if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+             dispensed.shrink(1);
+             return DispenseBehavior.DispenseResult.success(dispensed);
+         } else {
+diff --git a/net/minecraft/core/dispenser/PlaceMinecartDispenseBehavior.java b/net/minecraft/core/dispenser/PlaceMinecartDispenseBehavior.java
+index 78508f6211dd52acb8e1d8721916cebe4f974025..03bc18fd4924001205a963ee035085eea215daef 100644
+--- a/net/minecraft/core/dispenser/PlaceMinecartDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceMinecartDispenseBehavior.java
+@@ -61,7 +61,8 @@ public class PlaceMinecartDispenseBehavior implements DispenseBehavior {
+         if (!PaperDispenseSupport.canAccess(source, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()))) return DispenseBehavior.DispenseResult.stoppingFailure();
+         AbstractMinecart minecart = AbstractMinecart.createMinecart(level, event.vector().getX(), event.vector().getY(), event.vector().getZ(), EntitySpawnReason.DISPENSER, dispensed, null);
+         if (minecart != null) {
+-            level.addFreshEntity(minecart);
++            if (!level.addFreshEntity(minecart)) return DispenseBehavior.DispenseResult.stoppingFailure();
++            if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+             dispensed.shrink(1);
+             return DispenseBehavior.DispenseResult.success(dispensed);
+         } else {
+diff --git a/net/minecraft/core/dispenser/ShearDispenseBehavior.java b/net/minecraft/core/dispenser/ShearDispenseBehavior.java
+index 1d314b26dc407d95d32c1f3fbc4fa97bff30c9d7..76bf50bab68eb0459c58a6298019c7da3a790417 100644
+--- a/net/minecraft/core/dispenser/ShearDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/ShearDispenseBehavior.java
+@@ -33,6 +33,7 @@ public class ShearDispenseBehavior implements DispenseBehavior {
+         if (!tryShearBeehive(level, dispensed, pos) && !tryShearEntity(level, pos, dispensed, source)) {
+             return DispenseBehavior.DispenseResult.failure();
+         }
++        if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+ 
+         dispensed.hurtAndBreak(1, level, null, var0 -> {});
+         return DispenseBehavior.DispenseResult.success(dispensed);
+@@ -65,6 +66,7 @@ public class ShearDispenseBehavior implements DispenseBehavior {
+                 if (event.isCancelled()) continue;
+                 if (!PaperDispenseSupport.canAccess(source, pos) || !ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(entity) || entity.isRemoved()) return false;
+                 shearable.shear(level, SoundSource.BLOCKS, tool, org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(event.getDrops()));
++                if (!PaperDispenseSupport.canAccess(source, pos)) return false;
+                 level.gameEvent(null, GameEvent.SHEAR, pos);
+                 return true;
+             }
+diff --git a/net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.java b/net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.java
+index 60412ec0f6468e47221bcf94485f78786e8af818..cd21aa45d98df6d73a710401f527701e90811418 100644
+--- a/net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.java
+@@ -47,8 +47,8 @@ public record ShootProjectileDispenseBehavior(
+         ServerLevel level = source.level();
+         Direction direction = source.state().getValue(DispenserBlock.FACING);
+         Position position = DispenserBlock.getDispensePosition(source, this.scale, this.offset);
+-        if (!PaperDispenseSupport.canAccess(source, net.minecraft.core.BlockPos.containing(position.x(), position.y(), position.z()))) return DispenseBehavior.DispenseResult.stoppingFailure();
+         if (dispensed.getItem() instanceof ProjectileItem projectileItem) {
++            if (!PaperDispenseSupport.canAccess(source, net.minecraft.core.BlockPos.containing(position.x(), position.y(), position.z()))) return DispenseBehavior.DispenseResult.stoppingFailure();
+             PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(direction.getStepX(), direction.getStepY(), direction.getStepZ()));
+             if (event.stop() != null) return event.stop();
+             Projectile projectile = projectileItem.asProjectile(level, position, dispensed, direction);
+@@ -63,6 +63,7 @@ public record ShootProjectileDispenseBehavior(
+                 this.power,
+                 this.uncertainty
+             );
++            if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+             dispensed.shrink(1);
+             return DispenseBehavior.DispenseResult.success(dispensed);
+         } else {
+diff --git a/net/minecraft/core/dispenser/SpawnMobDispenseBehavior.java b/net/minecraft/core/dispenser/SpawnMobDispenseBehavior.java
+index 8b1134611643b4bb6dc814ad15b46a9353a2142c..817357b9860cbc724fbefd3b7a7f62bd20f2d51c 100644
+--- a/net/minecraft/core/dispenser/SpawnMobDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/SpawnMobDispenseBehavior.java
+@@ -42,6 +42,7 @@ public class SpawnMobDispenseBehavior implements DispenseBehavior {
+             return DispenseBehavior.DispenseResult.failure();
+         }
+ 
++        if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+         dispensed.shrink(1);
+         source.level().gameEvent(null, GameEvent.ENTITY_PLACE, source.pos());
+         return DispenseBehavior.DispenseResult.success(dispensed);
+diff --git a/net/minecraft/core/dispenser/SpawnTNTDispenseBehavior.java b/net/minecraft/core/dispenser/SpawnTNTDispenseBehavior.java
+index bbd633f9372790e812ed1044437f4d3ff5ed5070..19835f01300501b7bf267ebebfa285fdbaac083f 100644
+--- a/net/minecraft/core/dispenser/SpawnTNTDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/SpawnTNTDispenseBehavior.java
+@@ -31,6 +31,7 @@ public class SpawnTNTDispenseBehavior implements DispenseBehavior {
+         if (!PaperDispenseSupport.canAccess(source, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()))) return DispenseBehavior.DispenseResult.stoppingFailure();
+         PrimedTnt tnt = new PrimedTnt(level, event.vector().getX(), event.vector().getY(), event.vector().getZ(), null);
+         level.addFreshEntity(tnt);
++        if (!PaperDispenseSupport.canContinue(source)) return DispenseBehavior.DispenseResult.stoppingFailure();
+         level.playSound(null, tnt.getX(), tnt.getY(), tnt.getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS);
+         level.gameEvent(null, GameEvent.ENTITY_PLACE, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()));
+         dispensed.shrink(1);
+diff --git a/net/minecraft/core/dispenser/TransformBlockDispenseBehavior.java b/net/minecraft/core/dispenser/TransformBlockDispenseBehavior.java
+index a90b1cceeaed2eaabbf6f6336e0ea37400830a62..25017612f3fe00548fdf636b5e2450464833273f 100644
+--- a/net/minecraft/core/dispenser/TransformBlockDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/TransformBlockDispenseBehavior.java
+@@ -30,6 +30,7 @@ public record TransformBlockDispenseBehavior(Holder<BlockTransformer> transforme
+         if (event.stop() != null) return event.stop();
+         UseOnContext context = UseOnContext.nonPlayer(source.level(), dispensed, hitResult);
+         InteractionResult result = ScopedValue.where(PaperDispenseSupport.TRANSFORM_SOURCE, source).call(() -> this.transformer.value().transformBlock(context));
++        if (result == InteractionResult.FAIL) return DispenseBehavior.DispenseResult.stoppingFailure();
+         return result instanceof InteractionResult.Success success
+             ? DispenseBehavior.DispenseResult.success(Objects.requireNonNullElse(success.heldItemTransformedTo(), dispensed))
+             : DispenseBehavior.DispenseResult.failure();
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index f8b10f36694d35b2b23f15e40fbde036363d86bc..bfac93c0ed50d2a1e1bf0f2ae7dc31d1ff554fa1 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -1509,7 +1509,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
+                 return false;
+             }
+-            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
++            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0 && !paper$allowsZeroDamageKnockback(source)) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
+             // CraftBukkit end
+             this.lastHurt = damage;
+             tookFullDamage = false;
+@@ -1522,7 +1522,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) {
+                 return false;
+             }
+-            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
++            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0 && !paper$allowsZeroDamageKnockback(source)) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
+             this.lastHurt = damage;
+             this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
+             // this.actuallyHurt(level, source, damage);
+@@ -1613,6 +1613,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         }
+     }
+ 
++    private static boolean paper$allowsZeroDamageKnockback(final DamageSource source) {
++        ItemStack weapon = source.getWeaponItem();
++        return weapon != null && weapon.is(ItemTags.KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE);
++    }
++
+     public Optional<Float> applyItemBlocking(final ServerLevel level, final DamageSource source, final float damage) {
+         return this.paper$applyItemBlocking(level, source, damage, false);
+     }

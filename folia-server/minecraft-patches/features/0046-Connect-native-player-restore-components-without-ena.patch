@@ -395,7 +395,7 @@ index 58da1516e415889651483b522b2eb29a3d7b4d18..499ce10f42a70beb07d04fe8abcb7d48
              if (this.valid && (!this.isSpectator() || !this.touchingUnloadedChunk())) { // Paper - don't tick dead players that are not in the world currently (pending respawn)
                  super.tick();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 4c79dbcfb94a13893028f96d70aea776309aa145..9ea032f66a4f399433287a34945d67887ccae7b9 100644
+index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212aa0d1366 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -296,6 +296,27 @@ public class ServerGamePacketListenerImpl
@@ -484,7 +484,7 @@ index 4c79dbcfb94a13893028f96d70aea776309aa145..9ea032f66a4f399433287a34945d6788
      }
  
      @Override
-@@ -2377,6 +2419,7 @@ public class ServerGamePacketListenerImpl
+@@ -2376,6 +2418,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void onDisconnect(final DisconnectionDetails details) {
@@ -598,7 +598,7 @@ index 9fad06eda81b4c2c1889a9cfa7a6948e7ee01862..62b4c7c73c789f362e0f7d53daac82b1
                  });
                  return player;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index dc3ecc236c38add65a4617aa283927222bcae19b..4ec6e4ac9769910fd14c68f2d254f80ef213ecd9 100644
+index 98d2589a5ae7db2bd0950ebd16437ce69d443f63..1190557740bb666480716f1020573652d8dae7fe 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -487,6 +487,15 @@ public abstract class PlayerList {
@@ -633,7 +633,7 @@ index dc3ecc236c38add65a4617aa283927222bcae19b..4ec6e4ac9769910fd14c68f2d254f80e
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(player, "Cannot snapshot player data off the owning region");
          if (!player.getBukkitEntity().isPersistent()) return;
          player.lastSave = System.nanoTime();
-@@ -1296,8 +1314,11 @@ public abstract class PlayerList {
+@@ -1278,8 +1296,11 @@ public abstract class PlayerList {
          }
      }
      public ServerStatsCounter getPlayerStats(final GameProfile gameProfile) {

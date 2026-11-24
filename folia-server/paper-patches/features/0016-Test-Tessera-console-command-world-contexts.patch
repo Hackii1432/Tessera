@@ -6,68 +6,89 @@ Subject: [PATCH] Test Tessera console command world contexts
 
 diff --git a/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java b/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..3747e846b82e865fcc2157092beff7c46b4d0310
+index 0000000000000000000000000000000000000000..facd511f63949015bdc35e89ea33847be44d8a43
 --- /dev/null
 +++ b/src/test/java/net/minecraft/server/dedicated/DedicatedServerConsoleSourceTestSuite.java
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,136 @@
 +package net.minecraft.server.dedicated;
 +
++import java.lang.reflect.Field;
++import java.util.List;
++import java.util.Queue;
++import java.util.concurrent.ConcurrentLinkedQueue;
++import net.minecraft.commands.CommandSource;
 +import net.minecraft.commands.CommandSourceStack;
 +import net.minecraft.commands.Commands;
 +import net.minecraft.network.chat.Component;
 +import net.minecraft.server.level.ServerLevel;
 +import net.minecraft.server.permissions.LevelBasedPermissionSet;
++import net.minecraft.world.level.gamerules.GameRules;
 +import net.minecraft.world.phys.Vec2;
 +import net.minecraft.world.phys.Vec3;
 +import org.bukkit.support.environment.Normal;
 +import org.junit.jupiter.api.Test;
 +
-+import static org.junit.jupiter.api.Assertions.assertSame;
++import static org.junit.jupiter.api.Assertions.assertEquals;
 +import static org.junit.jupiter.api.Assertions.assertThrows;
 +import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.doCallRealMethod;
 +import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.never;
++import static org.mockito.Mockito.verify;
 +import static org.mockito.Mockito.when;
 +
 +@Normal
 +class DedicatedServerConsoleSourceTestSuite {
 +
 +    @Test
-+    void refreshesServerConsoleSourceCapturedBeforeWorldInitialization() {
++    void rejectsInputBeforeStartup() throws ReflectiveOperationException {
 +        final DedicatedServer server = mock(DedicatedServer.class);
-+        final CommandSourceStack queued = stack(server, null);
-+        final CommandSourceStack resolved = mock(CommandSourceStack.class);
-+        when(resolved.getLevel()).thenReturn(mock(ServerLevel.class));
-+        when(server.createCommandSourceStack()).thenReturn(resolved);
++        final Queue<String> input = installConsoleQueue(server);
++        final String command = "say before-startup";
++        doCallRealMethod().when(server).handleConsoleInput(command);
 +
-+        assertSame(resolved, DedicatedServer.tessera$resolveConsoleCommandSource(server, queued));
++        server.handleConsoleInput(command);
++
++        assertTrue(input.isEmpty());
++        verify(server, never()).createCommandSourceStack();
 +    }
 +
 +    @Test
-+    void preservesExplicitDimensionContext() {
++    void queuesInputAfterStartupWithoutCapturingTheWorld() throws ReflectiveOperationException {
 +        final DedicatedServer server = mock(DedicatedServer.class);
-+        final CommandSourceStack queued = stack(server, mock(ServerLevel.class));
++        final Queue<String> input = installConsoleQueue(server);
++        final String command = "say after-startup";
++        doCallRealMethod().when(server).handleConsoleInput(command);
++        server.hasStarted = true;
 +
-+        assertSame(queued, DedicatedServer.tessera$resolveConsoleCommandSource(server, queued));
++        server.handleConsoleInput(command);
++
++        assertEquals(List.of(command), List.copyOf(input));
++        verify(server, never()).createCommandSourceStack();
 +    }
 +
 +    @Test
-+    void rejectsConsoleExecutionWhenStartupStillHasNoDefaultWorld() {
++    void drainsInputWithoutDispatchWhenTheConsoleWorldIsUnavailable() throws ReflectiveOperationException {
 +        final DedicatedServer server = mock(DedicatedServer.class);
-+        final CommandSourceStack queued = stack(server, null);
-+        final CommandSourceStack unresolved = stack(server, null);
-+        when(server.createCommandSourceStack()).thenReturn(unresolved);
++        final Queue<String> input = installConsoleQueue(server);
++        input.add("say no-world");
++        doCallRealMethod().when(server).handleConsoleInputs();
 +
-+        final IllegalStateException failure = assertThrows(
-+            IllegalStateException.class,
-+            () -> DedicatedServer.tessera$resolveConsoleCommandSource(server, queued)
-+        );
-+        assertTrue(failure.getMessage().contains("default server world"));
++        server.handleConsoleInputs();
++
++        assertTrue(input.isEmpty());
++        verify(server).createCommandSourceStack();
++        verify(server, never()).getCommands();
 +    }
 +
 +    @Test
 +    void commandExecutionReportsWorldlessSourceInsteadOfGameruleNpe() {
 +        final DedicatedServer server = mock(DedicatedServer.class);
-+        final CommandSourceStack worldless = stack(server, null);
++        final CommandSourceStack worldless = new CommandSourceStack(
++            server, Vec3.ZERO, Vec2.ZERO, null, LevelBasedPermissionSet.OWNER,
++            Component.literal("Server"), server
++        );
 +
 +        final IllegalStateException failure = assertThrows(
 +            IllegalStateException.class,
@@ -78,20 +99,50 @@ index 0000000000000000000000000000000000000000..3747e846b82e865fcc2157092beff7c4
 +        assertTrue(failure.getMessage().contains("has no world context"));
 +    }
 +
-+    private static CommandSourceStack stack(
-+        final DedicatedServer server,
-+        final ServerLevel level
-+    ) {
-+        return new CommandSourceStack(
-+            server,
-+            Vec3.ZERO,
-+            Vec2.ZERO,
-+            level,
-+            LevelBasedPermissionSet.OWNER,
-+            "Server",
-+            Component.literal("Server"),
-+            server,
-+            null
++    @Test
++    void commandFeedbackUsesTheSourceWorldRules() {
++        final DedicatedServer server = mock(DedicatedServer.class);
++        final ServerLevel world = mock(ServerLevel.class);
++        final GameRules rules = mock(GameRules.class);
++        final CommandSource source = mock(CommandSource.class);
++        when(world.getGameRules()).thenReturn(rules);
++        when(rules.get(GameRules.SEND_COMMAND_FEEDBACK)).thenReturn(false);
++        when(rules.get(GameRules.LOG_ADMIN_COMMANDS)).thenReturn(true);
++        when(source.shouldInformAdmins()).thenReturn(true);
++        final CommandSourceStack stack = new CommandSourceStack(
++            source, Vec3.ZERO, Vec2.ZERO, world, LevelBasedPermissionSet.OWNER,
++            Component.literal("Source"), server
 +        );
++
++        stack.sendSuccess(() -> Component.literal("Command complete"), true);
++
++        verify(server).sendSystemMessage(any(Component.class));
++        verify(server, never()).overworld();
++    }
++
++    @Test
++    void serverFeedbackUsesTheOverworldRules() {
++        final DedicatedServer server = mock(DedicatedServer.class);
++        final ServerLevel overworld = mock(ServerLevel.class);
++        final GameRules rules = mock(GameRules.class);
++        when(server.acceptsSuccess()).thenReturn(true);
++        when(server.shouldInformAdmins()).thenReturn(true);
++        when(server.overworld()).thenReturn(overworld);
++        when(overworld.getGameRules()).thenReturn(rules);
++        when(rules.get(GameRules.SEND_COMMAND_FEEDBACK)).thenReturn(false);
++        final Component message = Component.literal("Sprint complete");
++
++        CommandSourceStack.sendSuccessAsServer(server, () -> message, true);
++
++        verify(server).sendSystemMessage(message);
++        verify(rules).get(GameRules.SEND_COMMAND_FEEDBACK);
++    }
++
++    private static Queue<String> installConsoleQueue(final DedicatedServer server) throws ReflectiveOperationException {
++        final Queue<String> queue = new ConcurrentLinkedQueue<>();
++        final Field field = DedicatedServer.class.getDeclaredField("consoleInput");
++        field.setAccessible(true);
++        field.set(server, queue);
++        return queue;
 +    }
 +}

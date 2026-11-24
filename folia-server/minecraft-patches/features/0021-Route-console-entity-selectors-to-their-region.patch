@@ -267,7 +267,7 @@ index e27b26bd5013e574477aeebba8c2ff6a03da49b0..35b7aa89acd95c8251f7dedfb17b598f
              // Paper start - Add UnknownCommandEvent
              final net.kyori.adventure.text.TextComponent.Builder builder = net.kyori.adventure.text.Component.text();
 diff --git a/net/minecraft/commands/ParseBox.java b/net/minecraft/commands/ParseBox.java
-index 9b5594a5b546c3e1e09741756e1cde447f10c84f..bc08151241595084729bccc28018113e8f2afa19 100644
+index 6ad1e61d97416853b19994e2584c28dd5da65a06..78cac8012c81955f31bb84662a790731b947c087 100644
 --- a/net/minecraft/commands/ParseBox.java
 +++ b/net/minecraft/commands/ParseBox.java
 @@ -106,6 +106,8 @@ public class ParseBox extends CommandBox<ParseContext> {
@@ -359,10 +359,10 @@ index 4fecf66a3f72b3d7a18282f81257bc4c4acaab9a..e376e3b5eb9241ebe1643a8ed1332e2b
      }
  
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index a07eaf730f7535ef14cc5c39f58ae7469951b2ff..e9c92f8f8318c366eb267308dabe18dc77a6abe8 100644
+index 55ac9fc804bf9f98be78d3f376f498a096faf074..bdc6c30e389e4eb9b10c20f88da401f84ba9a2f4 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -933,23 +933,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -911,23 +911,37 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          if (command.isBlank()) return ""; // Paper - Do not process empty rcon commands
  
          rconConsoleSource.prepareForCommand();

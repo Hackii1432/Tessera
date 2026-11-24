@@ -19,7 +19,7 @@ index 2253e1e2b51c9f166f0bd5ac8212537b8e4f687f..e36639f38a33f5f6f713994265fef8db
              }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index ac8bf519d90d83a193c66542c2a54d72e9cc3119..ad371f2e64d994142fee2a8c6c43543f8bff1dc4 100644
+index 2133bfa472360251e5fb11ae7e0d1add9afa49f6..e807615af8c158cc549e7f9cf4fb4660cc2e4b8a 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -904,7 +904,11 @@ public class ServerGamePacketListenerImpl
@@ -35,10 +35,10 @@ index ac8bf519d90d83a193c66542c2a54d72e9cc3119..ad371f2e64d994142fee2a8c6c43543f
      }
  
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index c3bc9d88852cb620e08ac58b85d6498de6af97d1..1ffed301c39a4a84c5cc52810350d049f44eb52a 100644
+index 2855eb4f721bcacb37c9b0965f78c38dfa3ffc3f..94f5d6bfd7268c99d82b51cef7ae13413ac00f44 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -3917,11 +3917,12 @@ public abstract class Entity
+@@ -3920,11 +3920,12 @@ public abstract class Entity
          int newAmount = supply;
          // Suppress during worldgen
          if (this.valid && org.bukkit.event.entity.EntityAirChangeEvent.getHandlerList().hasListeners() && this.getAirSupply() != supply) {

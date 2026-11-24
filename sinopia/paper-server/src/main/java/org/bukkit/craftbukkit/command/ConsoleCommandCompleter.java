@@ -26,6 +26,9 @@ public class ConsoleCommandCompleter implements Completer {
     // Paper start - Change method signature for JLine update
     @Override
     public void complete(LineReader reader, ParsedLine line, List<Candidate> candidates) {
+        if (!this.server.hasStarted) {
+            return;
+        }
         final CraftServer server = this.server.server;
         final String buffer = "/" + line.line();
         // Async Tab Complete

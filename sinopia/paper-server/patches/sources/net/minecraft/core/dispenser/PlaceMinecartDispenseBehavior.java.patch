@@ -1,0 +1,14 @@
+--- a/net/minecraft/core/dispenser/PlaceMinecartDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/PlaceMinecartDispenseBehavior.java
+@@ -56,7 +_,10 @@
+         }
+ 
+         Vec3 spawnPos = new Vec3(spawnX, spawnY + yOffset, spawnZ);
+-        AbstractMinecart minecart = AbstractMinecart.createMinecart(level, spawnPos.x, spawnPos.y, spawnPos.z, EntitySpawnReason.DISPENSER, dispensed, null);
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(spawnPos.x, spawnPos.y, spawnPos.z), null);
++        if (event.stop() != null) return event.stop();
++        if (!PaperDispenseSupport.canAccess(source, org.bukkit.craftbukkit.util.CraftVector.toBlockPos(event.vector()))) return DispenseBehavior.DispenseResult.stoppingFailure();
++        AbstractMinecart minecart = AbstractMinecart.createMinecart(level, event.vector().getX(), event.vector().getY(), event.vector().getZ(), EntitySpawnReason.DISPENSER, dispensed, null);
+         if (minecart != null) {
+             level.addFreshEntity(minecart);
+             dispensed.shrink(1);

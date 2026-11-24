@@ -60,6 +60,7 @@ public class RegistryConstantsTest {
             DataComponents.ADDITIONAL_TRADE_COST,
             // TODO - snapshot - just wanna pass this we need add this components with proper api
             DataComponents.BLOCK_TRANSFORMER,
+            DataComponents.DISPENSE_BEHAVIOR, // Native datapack behavior; no typed Paper API adapter yet.
             DataComponents.COOKING_FUEL,
             DataComponents.COMPOSTABLE,
             DataComponents.BREWING_FUEL

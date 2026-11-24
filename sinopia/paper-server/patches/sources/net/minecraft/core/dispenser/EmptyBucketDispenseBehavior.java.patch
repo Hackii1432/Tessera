@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/EmptyBucketDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/EmptyBucketDispenseBehavior.java
+@@ -20,6 +_,8 @@
+         if (dispensed.getItem() instanceof DispensibleContainerItem bucket) {
+             BlockPos var6 = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+             ServerLevel level = source.level();
++            PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(var6.getX(), var6.getY(), var6.getZ()), null);
++            if (event.stop() != null) return event.stop();
+             if (bucket.emptyContents(null, level, var6, null)) {
+                 bucket.checkExtraContent(null, level, dispensed, var6);
+                 return DispenseBehavior.consumeWithRemainder(source, dispensed, new ItemStack(Items.BUCKET));

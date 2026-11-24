@@ -117,10 +117,10 @@ index 74141eba498c7406bf1d245cf521c95074b2d0ed..bc2054835017ea8183102ee4ccfa7bdf
      }
  }
 diff --git a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-index 2c10dbfe845328b5d7b9f82622a7a237351a5acd..286fa8dbab756adbbe217fbf5cbb6ad081825896 100644
+index 6462ad7e229746786260e3ccb0f8edeb57b29394..808fcbeaa4dfee7599a033ac31ed8c9bc0d7485d 100644
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-@@ -44,12 +44,13 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -47,12 +47,13 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
      protected final MinecraftServer server;
      public final Connection connection; // Paper
      private final boolean transferred;
@@ -138,7 +138,7 @@ index 2c10dbfe845328b5d7b9f82622a7a237351a5acd..286fa8dbab756adbbe217fbf5cbb6ad0
      private volatile boolean suspendFlushingOnServerThread = false;
      private final ClientDebugInfo debugInfo;
      // CraftBukkit start
-@@ -66,7 +67,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -69,7 +70,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
      public ServerCommonPacketListenerImpl(final MinecraftServer server, final Connection connection, final CommonListenerCookie cookie) {
          this.server = server;
          this.connection = connection;
@@ -147,7 +147,7 @@ index 2c10dbfe845328b5d7b9f82622a7a237351a5acd..286fa8dbab756adbbe217fbf5cbb6ad0
          this.latency = cookie.latency();
          this.transferred = cookie.transferred();
          this.debugInfo = cookie.debugInfo();
-@@ -74,6 +75,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -77,6 +78,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
          this.clientBrand = cookie.clientBrand();
          this.cserver = server.server;
          this.pluginMessagerChannels = cookie.channels();
@@ -155,7 +155,7 @@ index 2c10dbfe845328b5d7b9f82622a7a237351a5acd..286fa8dbab756adbbe217fbf5cbb6ad0
          // Paper end
      }
  
-@@ -107,13 +109,35 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -110,13 +112,35 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
  
      @Override
      public void handleKeepAlive(final ServerboundKeepAlivePacket packet) {
@@ -197,7 +197,7 @@ index 2c10dbfe845328b5d7b9f82622a7a237351a5acd..286fa8dbab756adbbe217fbf5cbb6ad0
      }
  
      @Override
-@@ -240,20 +264,23 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -243,20 +267,23 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
      protected void keepConnectionAlive() {
          Profiler.get().push("keepAlive");
          long now = Util.getMillis();
@@ -235,7 +235,7 @@ index 2c10dbfe845328b5d7b9f82622a7a237351a5acd..286fa8dbab756adbbe217fbf5cbb6ad0
              }
          }
  
-@@ -432,6 +459,17 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -445,6 +472,17 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
      }
  
      protected CommonListenerCookie createCookie(final ClientInformation clientInformation) {

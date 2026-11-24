@@ -22,7 +22,7 @@
      }
  
      public <S extends PermissionSetSupplier> PermissionProviderCheck<S> cast() {
-         return (PermissionProviderCheck<S>)(PermissionProviderCheck<?>)this;
+         return (PermissionProviderCheck<S>)this;
      }
 +
 +    // Paper start - Vanilla Command permission checking

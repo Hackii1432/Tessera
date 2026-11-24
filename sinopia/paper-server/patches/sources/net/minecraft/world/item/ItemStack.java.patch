@@ -28,7 +28,7 @@
                      ItemStack.CODEC.encodeStart(ops, itemStack).getOrThrow(DecoderException::new);
                  }
  
-@@ -372,12 +_,145 @@
+@@ -372,10 +_,143 @@
          } else {
              ItemStack stackBeforeUse = this.copy();
              Item usedItem = this.getItem();
@@ -99,9 +99,7 @@
 +
              if (player != null && result instanceof InteractionResult.Success success && success.wasItemInteraction()) {
 -                player.awardStat(Stats.ITEM_USED.get(usedItem));
--                ItemStack transformTo = success.heldItemTransformedTo() == null ? this : success.heldItemTransformedTo();
--                ItemStack resultItemStack = transformTo.applyAfterUseComponentSideEffects(player, stackBeforeUse);
--                return success.heldItemTransformedTo(resultItemStack);
+-                return this.transformAfterSuccessfulInteraction(success, player, stackBeforeUse);
 +                InteractionHand hand = context.getHand();
 +                org.bukkit.event.block.BlockPlaceEvent placeEvent = null;
 +                if (capturedBlockStates.size() > 1) {
@@ -170,16 +168,14 @@
 +                    }
 +
 +                    player.awardStat(Stats.ITEM_USED.get(usedItem));
-+                    ItemStack transformTo = success.heldItemTransformedTo() == null ? this : success.heldItemTransformedTo();
-+                    ItemStack resultItemStack = transformTo.applyAfterUseComponentSideEffects(player, stackBeforeUse);
-+                    return success.heldItemTransformedTo(resultItemStack);
++                    return this.transformAfterSuccessfulInteraction(success, player, stackBeforeUse);
 +                }
 +                return result;
 +                // CraftBukkit end
              } else {
                  return result;
              }
-@@ -455,31 +_,67 @@
+@@ -457,31 +_,67 @@
          return this.isDamageableItem() && this.getDamageValue() >= this.getMaxDamage() - 1;
      }
  
@@ -255,7 +251,7 @@
              this.shrink(1);
              onBreak.accept(broken);
          }
-@@ -492,7 +_,26 @@
+@@ -494,7 +_,26 @@
                  return;
              }
  
@@ -283,7 +279,7 @@
              this.applyDamage(newDamage, serverPlayer, i -> {});
          }
      }
-@@ -502,9 +_,14 @@
+@@ -504,9 +_,14 @@
      }
  
      public void hurtAndBreak(final int amount, final LivingEntity owner, final EquipmentSlot slot) {
@@ -299,7 +295,7 @@
              );
          }
      }
-@@ -763,6 +_,12 @@
+@@ -765,6 +_,12 @@
          return this.getItem().useOnRelease(this);
      }
  
@@ -312,7 +308,7 @@
      public <T> @Nullable T set(final DataComponentType<T> type, final @Nullable T value) {
          return this.components.set(type, value);
      }
-@@ -806,6 +_,28 @@
+@@ -808,6 +_,28 @@
          this.components.setAll(components);
      }
  
@@ -341,7 +337,7 @@
      public Component getHoverName() {
          Component customName = this.getCustomName();
          return customName != null ? customName : this.getItemName();
-@@ -1035,6 +_,19 @@
+@@ -1037,6 +_,19 @@
          EnchantmentHelper.forEachModifier(this, slot, consumer);
      }
  
@@ -361,7 +357,7 @@
      public Component getDisplayName() {
          MutableComponent hoverName = Component.empty().append(this.getHoverName());
          if (this.has(DataComponents.CUSTOM_NAME)) {
-@@ -1103,7 +_,7 @@
+@@ -1105,7 +_,7 @@
      }
  
      public void consume(final int amount, final @Nullable LivingEntity owner) {

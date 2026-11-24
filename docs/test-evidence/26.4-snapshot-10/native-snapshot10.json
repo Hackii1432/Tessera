@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "jar": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\libs\\tessera-server-26.4-snapshot-10.build.004-alpha.jar",
+  "sha256": "6d344bbd63bf24f7bf57045e16bc98e5f7a8fcb4dd2f9790bfa574d9c10731c9",
+  "bootstrap": {
+    "version": "26.4-snapshot-10",
+    "sha256": "54648ab1ee76981c3aa27b2456f325f9e77be35098ebcd9493fd45fbce7b415d"
+  },
+  "work": "C:\\Users\\hunte\\IdeaProjects\\Tessera\\build\\snapshot-ten-1795037932620",
+  "port": 56876,
+  "code": 0,
+  "timedOut": false,
+  "clientFailure": null,
+  "checks": "metadata: actual Snapshot 10 runtime\nmigration: existing Ocelot Trusting survived both vanilla and DataConverter upgrade paths\ndatapack: loaded new registry behavior list in declared order\nfallback: failed fill_bucket continued to drop_item, one event and one consumed item\ncancel: cancelled fallback preserved inventory and created no item\nreplacement-amount: changed drop count consumed exactly one original item\nreplacement-chain: changed item followed its new projectile behavior without consuming the original\ndropper: replacement arrow remained an item drop and consumed one original\ndropper-inventory: InventoryMoveItemEvent cancellation preserved both inventories\nbucket: cancelled pickup left the source fluid untouched\nlava-bucket: cancelled pickup left the source lava untouched\nboat-data: invalid entity_data type rejected without consuming the boat\nboat-entity-data: an oak item created the spruce boat specified by entity_data; remaining=0, boats=[entity.minecraft.spruce_boat@(9.75, 81.5, -7.5)], events=1\nminecart-entity-data: a minecart item created the TNT cart specified by entity_data\nownership: custom projectile offset rejected without loading or consuming across regions\nequipment-retirement: removing the target in BlockDispenseArmorEvent stopped equipment continuation\nretirement: removing the dispenser in its event stopped world and inventory continuation\ndragon-fireball: collision discarded the fireball even with no nearby living entities\nparticles: legacy calls use the Snapshot 9 native defaults\nsnowball-unblocked: tagged zero-damage snowball retained vanilla knockback without health loss\nsnowball-block-result: zero blocked damage remained a present blocking result\nsnowball-shield: active shield prevented zero-damage knockback without health loss",
+  "observations": [
+    {
+      "type": "status",
+      "username": "SnapshotTen",
+      "version": {
+        "name": "Tessera 26.4 Snapshot 10",
+        "protocol": 1073742172
+      }
+    },
+    {
+      "type": "login",
+      "username": "SnapshotTen"
+    },
+    {
+      "type": "teleport",
+      "username": "SnapshotTen",
+      "id": 1,
+      "position": [
+        3.5,
+        -60,
+        -4.5
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "acknowledged": true
+    },
+    {
+      "type": "advancements",
+      "username": "SnapshotTen",
+      "reset": true
+    }
+  ]
+}

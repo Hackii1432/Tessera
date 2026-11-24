@@ -6,10 +6,10 @@ Subject: [PATCH] Publish runtime recipe catalogs atomically and refresh on
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 7fae1d8af90fd2dd3d0e8902bc9ea33700ca2438..c7b40e244f5135f0a2b13e4bb10978d129663a79 100644
+index 54a570d394c7ecbeb7031ab05c01fa3590bd123a..b8890b505e488046d59721bed523fea84b995f2a 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -251,6 +251,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -252,6 +252,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      private @Nullable GameProfile singleplayerProfile;
      private boolean isDemo;
      private volatile boolean isReady;
@@ -17,7 +17,7 @@ index 7fae1d8af90fd2dd3d0e8902bc9ea33700ca2438..c7b40e244f5135f0a2b13e4bb10978d1
      private long lastOverloadWarningNanos;
      protected final Services services;
      private final NotificationManager notificationManager;
-@@ -2446,6 +2447,18 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2440,6 +2441,18 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          return this.serverThread;
      }
  
@@ -50,7 +50,7 @@ index 206407af7ee3dc425a6d6f9089bfebffde4006c1..ffbf6043916495171ceaed5d94f663ce
          this.server.getPlayerList().sendActivePlayerEffects(this);
          this.onUpdateAbilities();
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 80beed6a417d807e9dcdf5285aefa97b2146683a..b18338833f9122ed4a3dbeca3d6dda5f46703413 100644
+index 691bdada36d76cb64f3d648cb2af304c2a0fdde1..bbd03b85d82ea6e2643298f1d080aad9fa5fbc18 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -267,12 +267,9 @@ public abstract class PlayerList {
@@ -67,7 +67,7 @@ index 80beed6a417d807e9dcdf5285aefa97b2146683a..b18338833f9122ed4a3dbeca3d6dda5f
          // Tessera start - region-safe scoreboards
          // Subscription and the initial immutable snapshot are applied by the
          // player's entity scheduler once the player has a valid owner.
-@@ -1424,8 +1421,10 @@ public abstract class PlayerList {
+@@ -1406,8 +1403,10 @@ public abstract class PlayerList {
          //     playerAdvancements.reload(this.server.getAdvancements());
          // }
          for (ServerPlayer player : this.players) {
@@ -80,7 +80,7 @@ index 80beed6a417d807e9dcdf5285aefa97b2146683a..b18338833f9122ed4a3dbeca3d6dda5f
          }
          // CraftBukkit end
  
-@@ -1440,14 +1439,20 @@ public abstract class PlayerList {
+@@ -1422,14 +1421,20 @@ public abstract class PlayerList {
  
      public void reloadRecipes() {
          // CraftBukkit end

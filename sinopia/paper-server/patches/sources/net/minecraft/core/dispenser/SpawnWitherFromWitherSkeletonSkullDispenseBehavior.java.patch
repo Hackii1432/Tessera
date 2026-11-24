@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/SpawnWitherFromWitherSkeletonSkullDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/SpawnWitherFromWitherSkeletonSkullDispenseBehavior.java
+@@ -26,6 +_,8 @@
+         Direction direction = source.state().getValue(DispenserBlock.FACING);
+         BlockPos target = source.pos().relative(direction);
+         if (level.isEmptyBlock(target) && WitherSkullBlock.canSpawnMob(level, target, dispensed)) {
++            PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(target.getX(), target.getY(), target.getZ()), null);
++            if (event.stop() != null) return event.stop();
+             level.setBlockAndUpdate(
+                 target, Blocks.WITHER_SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, RotationSegment.convertToSegment(direction))
+             );

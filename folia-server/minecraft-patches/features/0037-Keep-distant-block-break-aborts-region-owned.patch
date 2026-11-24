@@ -45,10 +45,10 @@ index a7715a4eb9f8b29d23a1f549f23a0d73741e0dc6..9bb317f7580610dfdebdf303081ae92f
              this.level.destroyBlockProgress(this.player.getId(), this.destroyPos, -1);
              this.debugLogging(pos, true, sequence, "aborted mismatched destroying");
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index a7d8a9b255781e73f89c434d193c8b6a6c49b81a..6f508ebd9d4eee591189e767b1d5eef8daac9008 100644
+index 458c2a3ef3c5ff5cbea8e0c8d712b834f8c3f5b0..09289ad0de56d12105081abb7b095caf470448ae 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2115,7 +2115,7 @@ public class ServerGamePacketListenerImpl
+@@ -2114,7 +2114,7 @@ public class ServerGamePacketListenerImpl
                  case ABORT_DESTROY_BLOCK:
                  case STOP_DESTROY_BLOCK:
                      // Paper start - Don't allow digging into unloaded chunks

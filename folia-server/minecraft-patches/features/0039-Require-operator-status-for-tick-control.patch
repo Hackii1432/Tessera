@@ -7,7 +7,7 @@ A granted minecraft.command.tick permission must not allow a non-operator
 to control the server tick loop. Preserve console and function permission checks.
 
 diff --git a/net/minecraft/server/commands/TickCommand.java b/net/minecraft/server/commands/TickCommand.java
-index 29560147e383fca74eb088061239ea41ae3a354a..9e6b3ddc781fba176390d720aeb313563236a038 100644
+index 26999f909765499ea59cde6436f4e3552b72f4ec..bbfb4cdcedd6481974b1cf641a384c8dbd3ef9fb 100644
 --- a/net/minecraft/server/commands/TickCommand.java
 +++ b/net/minecraft/server/commands/TickCommand.java
 @@ -9,6 +9,7 @@ import io.papermc.paper.threadedregions.RegionizedServer;

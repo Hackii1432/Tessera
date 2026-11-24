@@ -297,10 +297,10 @@ index d11bdc54c3f2cd4237f383d86c198abbac82b784..d8d9a620f5fa640093f419bdcb7fb9b9
          TitleCommand.register(dispatcher);
          //TriggerCommand.register(dispatcher); // Folia - region threading
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index ac3c9f7e87bacdf2d8e308919b807ea99a430cb8..5eba8de04c9fb49a29c274f20fc50b95e049a97d 100644
+index e4fa4c75bd79a06509eeb93366e04d585a990e94..fc3a755a7d1d4995fb6d0f53b1acdf9631bed42c 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1799,7 +1799,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1803,7 +1803,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      // Folia - region threading - use absolute time instead of this
  
      public void onTickRateChanged() {
@@ -311,11 +311,11 @@ index ac3c9f7e87bacdf2d8e308919b807ea99a430cb8..5eba8de04c9fb49a29c274f20fc50b95
  
      protected abstract SampleLogger getTickTimeLogger();
 diff --git a/net/minecraft/server/ServerTickRateManager.java b/net/minecraft/server/ServerTickRateManager.java
-index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85a1a357c4 100644
+index de7a8f7f3c6c45e22fcae2b841130b5e40420357..7d820d404c590511e3e9d810308c91ae72ef60ab 100644
 --- a/net/minecraft/server/ServerTickRateManager.java
 +++ b/net/minecraft/server/ServerTickRateManager.java
-@@ -9,13 +9,13 @@ import net.minecraft.util.TimeUtil;
- import net.minecraft.world.TickRateManager;
+@@ -12,13 +12,13 @@ import net.minecraft.world.TickRateManager;
+ import org.jspecify.annotations.Nullable;
  
  public class ServerTickRateManager extends TickRateManager {
 -    private long remainingSprintTicks = 0L;
@@ -331,7 +331,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
  
      public ServerTickRateManager(final MinecraftServer server) {
          this.server = server;
-@@ -26,7 +26,7 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -29,7 +29,7 @@ public class ServerTickRateManager extends TickRateManager {
      }
  
      @Override
@@ -340,7 +340,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
          super.setFrozen(frozen);
          this.updateStateToClients();
      }
-@@ -39,7 +39,7 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -42,7 +42,7 @@ public class ServerTickRateManager extends TickRateManager {
          this.server.getPlayerList().broadcastAll(ClientboundTickingStepPacket.from(this));
      }
  
@@ -349,7 +349,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
          if (!this.isFrozen()) {
              return false;
          }
-@@ -49,7 +49,7 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -52,7 +52,7 @@ public class ServerTickRateManager extends TickRateManager {
          return true;
      }
  
@@ -358,18 +358,18 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
          if (this.frozenTicksToRun > 0) {
              this.frozenTicksToRun = 0;
              this.updateStepTicks();
-@@ -59,8 +59,8 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -62,8 +62,8 @@ public class ServerTickRateManager extends TickRateManager {
          }
      }
  
--    public boolean stopSprinting() {
+-    public boolean stopSprinting(final CommandSourceStack source) {
 -        if (this.remainingSprintTicks > 0L) {
-+    public synchronized boolean stopSprinting() {
++    public synchronized boolean stopSprinting(final @Nullable CommandSourceStack source) {
 +        if (this.isSprinting()) {
-             this.finishTickSprint();
+             this.finishTickSprint(source);
              return true;
          } else {
-@@ -68,12 +68,12 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -71,12 +71,12 @@ public class ServerTickRateManager extends TickRateManager {
          }
      }
  
@@ -384,7 +384,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
          if (!isSprinting()) this.silent = silent;
          // Paper end - silence feedback when API requests sprint
          boolean interrupted = this.remainingSprintTicks > 0L;
-@@ -105,7 +105,7 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -113,7 +113,7 @@ public class ServerTickRateManager extends TickRateManager {
          this.server.onTickRateChanged();
      }
  
@@ -393,7 +393,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
          if (!this.runGameElements) {
              return false;
          } else if (this.remainingSprintTicks > 0L) {
-@@ -118,12 +118,15 @@ public class ServerTickRateManager extends TickRateManager {
+@@ -126,12 +126,15 @@ public class ServerTickRateManager extends TickRateManager {
          }
      }
  
@@ -401,7 +401,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
 +    public synchronized void endTickWork() {
          this.sprintTimeSpend = this.sprintTimeSpend + (System.nanoTime() - this.sprintTickStartTime);
 +        if (this.remainingSprintTicks == 0L && this.isSprinting()) {
-+            this.finishTickSprint();
++            this.finishTickSprint(null);
 +        }
      }
  
@@ -412,7 +412,7 @@ index eeb2f88723b37bb3cada04bf3098dd46f0ed7316..19d24563e31c89c01976cccddf11cf85
          this.server.onTickRateChanged();
          this.updateStateToClients();
 diff --git a/net/minecraft/server/commands/TickCommand.java b/net/minecraft/server/commands/TickCommand.java
-index 705e722192962d1537f2a1cdb27b7c5ccfab6574..29560147e383fca74eb088061239ea41ae3a354a 100644
+index f56f904aff0f5d380c0e1ad353213a9aacec5d38..26999f909765499ea59cde6436f4e3552b72f4ec 100644
 --- a/net/minecraft/server/commands/TickCommand.java
 +++ b/net/minecraft/server/commands/TickCommand.java
 @@ -1,10 +1,12 @@

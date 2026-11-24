@@ -1592,10 +1592,10 @@ index efc744e8b0bd10aec4172d8d903e1695556b41f1..ed127c89667c27c125e33c84b63c6e12
      int ARRAY_HEADER = 12;
      int OBJECT_REFERENCE = 4;
 diff --git a/net/minecraft/network/FriendlyByteBuf.java b/net/minecraft/network/FriendlyByteBuf.java
-index b63d24683f7b3b1f11e927cf4261ff2d05cdbd38..4f2bd2e89f683bbc148e49cc8262c9b1f4544031 100644
+index dcdb14a8edb5d06b3c4995479d941f85fc5ffdc6..754009501b9d92ab25a6d3beec2a8d7a16821f80 100644
 --- a/net/minecraft/network/FriendlyByteBuf.java
 +++ b/net/minecraft/network/FriendlyByteBuf.java
-@@ -466,14 +466,81 @@ public class FriendlyByteBuf extends ByteBuf {
+@@ -470,14 +470,81 @@ public class FriendlyByteBuf extends ByteBuf {
          }
      }
  
@@ -1781,10 +1781,10 @@ index 0d3c1ec5cb15447444fc91e79f1f457aa91ca71f..a6878a5ad120d1fe322fd8c8f0a7bf1c
              .xmap(
                  specialOrComponent -> specialOrComponent.map(
 diff --git a/net/minecraft/network/codec/ByteBufCodecs.java b/net/minecraft/network/codec/ByteBufCodecs.java
-index d669560f7519d4d338796ec337c0a77992aa6745..ce24a8e6fa6679c444307aa03ac0972daafbf145 100644
+index 64e543d6c317dee047ed9d7d0b7e2591d565e9df..61ba0cab8f7228905f4c6d195b33287dbfb2c2d0 100644
 --- a/net/minecraft/network/codec/ByteBufCodecs.java
 +++ b/net/minecraft/network/codec/ByteBufCodecs.java
-@@ -441,7 +441,7 @@ public interface ByteBufCodecs {
+@@ -430,7 +430,7 @@ public interface ByteBufCodecs {
  
              @Override
              public void encode(final B output, final V value) {
@@ -1793,7 +1793,7 @@ index d669560f7519d4d338796ec337c0a77992aa6745..ce24a8e6fa6679c444307aa03ac0972d
                  original.encode(output, payload);
              }
          };
-@@ -471,7 +471,7 @@ public interface ByteBufCodecs {
+@@ -460,7 +460,7 @@ public interface ByteBufCodecs {
  
              @Override
              public void encode(final RegistryFriendlyByteBuf output, final T value) {
@@ -1870,10 +1870,10 @@ index 61d9ef8c8a803b1b5ec7cb9e4316a8c41f46acc0..6f93dc15fa0f97f5c9448c873a7a912e
                                      return new WorldLoader.DataLoadOutput<>(
                                          worldData.worldDataAndGenSettings(), worldData.dimensions().dimensionsRegistryAccess()
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 827a26265fba2d02fd5537dd5447328f2e3e51bf..6ea2f520338fc2c334be9ffa46e179dfa1e4c08c 100644
+index 27d9be35f70b98398c083287c4246e01894354c4..78c67f1048ce197e9c4da2d67de4e0e97f51b7f0 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -237,6 +237,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -238,6 +238,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      private Map<ResourceKey<Level>, ServerLevel> levels = new LinkedHashMap<>();
      private PlayerList playerList;
      private volatile boolean running = true;
@@ -1881,7 +1881,7 @@ index 827a26265fba2d02fd5537dd5447328f2e3e51bf..6ea2f520338fc2c334be9ffa46e179df
      private volatile boolean isRestarting = false; // Paper - flag to signify we're attempting to restart
      private boolean stopped;
      // Folia - region threading
-@@ -1431,6 +1432,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1435,6 +1436,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // tasks are default scheduled at -1 + delay, and first tick will tick at 1
              final long actualDoneTimeMs = System.currentTimeMillis() - org.bukkit.craftbukkit.Main.BOOT_TIME.toEpochMilli(); // Paper - Improve startup message
              LOGGER.info("Done ({})! For help, type \"help\"", String.format(java.util.Locale.ROOT, "%.3fs", actualDoneTimeMs / 1000.00D)); // Paper - Improve startup message
@@ -2040,7 +2040,7 @@ index af4b8be541819ee550da7cb8f39f2860a1557bc8..edf57cead5dbf3c0429319f412a00f9c
              ctx.close();
              return null;
 diff --git a/net/minecraft/server/network/ServerConnectionListener.java b/net/minecraft/server/network/ServerConnectionListener.java
-index ea1b89e3a2bbd30d01f24ac8e988e285734a7adb..107d824e34ef920fe9e2608987625f9a74f17ac7 100644
+index 74c0a26d6d2cbbcbcb359b1946f2af40e5ab12f2..f328cb52ec01094ba2d079a94894e1713a74b563 100644
 --- a/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/net/minecraft/server/network/ServerConnectionListener.java
 @@ -79,6 +79,7 @@ public class ServerConnectionListener {
@@ -2052,7 +2052,7 @@ index ea1b89e3a2bbd30d01f24ac8e988e285734a7adb..107d824e34ef920fe9e2608987625f9a
                              new ChannelInitializer<Channel>() {
                                  @Override
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 16efb81e649a4b1dd95ccf9671caccc240079e49..ac8bf519d90d83a193c66542c2a54d72e9cc3119 100644
+index 09820aa53988e756e89daa5aea4c2665566b006d..2133bfa472360251e5fb11ae7e0d1add9afa49f6 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -904,6 +904,7 @@ public class ServerGamePacketListenerImpl
@@ -2064,7 +2064,7 @@ index 16efb81e649a4b1dd95ccf9671caccc240079e49..ac8bf519d90d83a193c66542c2a54d72
      }
  
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index b18338833f9122ed4a3dbeca3d6dda5f46703413..1d9c42f3e46889032966943c0b41671cd1dc1603 100644
+index bbd03b85d82ea6e2643298f1d080aad9fa5fbc18..985197a9968975a180d83cbb40944326414a6c99 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -746,6 +746,7 @@ public abstract class PlayerList {
@@ -2089,7 +2089,7 @@ index d3a4b5f3f981a4e5f06a4975fe30e33da2c7c862..7166d7064e7f323d0c7cd52cfa5af4ef
      public DelegateDataOutput(final DataOutput parent) {
          this.parent = parent;
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index a5ce6b3040460270f8eafca43d07464f66b91dfc..c3bc9d88852cb620e08ac58b85d6498de6af97d1 100644
+index b50644b52793f23ed92afced7a2abf76a0028a8a..2855eb4f721bcacb37c9b0965f78c38dfa3ffc3f 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -707,6 +707,7 @@ public abstract class Entity
@@ -2100,7 +2100,7 @@ index a5ce6b3040460270f8eafca43d07464f66b91dfc..c3bc9d88852cb620e08ac58b85d6498d
          List<SynchedEntityData.DataValue<?>> values = this.entityData.packAll(); // Paper - Update EVERYTHING not just not default
  
          if (to.getBukkitEntity().canSee(this.getBukkitEntity())) { // Paper
-@@ -3875,7 +3876,7 @@ public abstract class Entity
+@@ -3878,7 +3879,7 @@ public abstract class Entity
      }
  
      protected boolean considersEntityAsAlly(final Entity other) {
@@ -2109,7 +2109,7 @@ index a5ce6b3040460270f8eafca43d07464f66b91dfc..c3bc9d88852cb620e08ac58b85d6498d
      }
  
      public boolean isAlliedTo(final @Nullable Team other) {
-@@ -3912,20 +3913,20 @@ public abstract class Entity
+@@ -3915,20 +3916,20 @@ public abstract class Entity
      }
  
      public void setAirSupply(final int supply) {
@@ -2141,7 +2141,7 @@ index a5ce6b3040460270f8eafca43d07464f66b91dfc..c3bc9d88852cb620e08ac58b85d6498d
      }
  
      public void clearFreeze() {
-@@ -3990,10 +3991,6 @@ public abstract class Entity
+@@ -3993,10 +3994,6 @@ public abstract class Entity
              }
          }
  
@@ -2153,10 +2153,10 @@ index a5ce6b3040460270f8eafca43d07464f66b91dfc..c3bc9d88852cb620e08ac58b85d6498d
              return;
          }
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index f5708bacf5e995ff961265fb76b8c3f013d25f82..0230b973d7434dc426528dc9ba8b9f798df1f3c5 100644
+index ffb654fd2d312db0d34465b96784e4817bc7532f..d0b1a6cce480da8cad9b8274c60f7e40035fafb7 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -219,11 +219,14 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -220,11 +220,14 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
      }
  
      // Paper start
@@ -2206,7 +2206,7 @@ index 3241c0ec97b159977098ca8691b7680572c8f420..5c9cf23f8a689d17fb4a00ebcce9c687
              this.postDeathEventTasks.add(() -> this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY)); // Paper
          }
 diff --git a/net/minecraft/world/entity/decoration/ArmorStand.java b/net/minecraft/world/entity/decoration/ArmorStand.java
-index c7299c5339c0161c393ac252d15fbb8ebbe5f9aa..cd4e752e92d12508273324782791d58a6d5b81b4 100644
+index 545a6bbdfefd72b686eb74f711d0071ce5f9e838..811a3d5d4e624d3bc79397b9fcee8c4e0ddff87f 100644
 --- a/net/minecraft/world/entity/decoration/ArmorStand.java
 +++ b/net/minecraft/world/entity/decoration/ArmorStand.java
 @@ -566,6 +566,12 @@ public class ArmorStand extends LivingEntity {
@@ -2223,10 +2223,10 @@ index c7299c5339c0161c393ac252d15fbb8ebbe5f9aa..cd4e752e92d12508273324782791d58a
          }
          super.tick();
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 1fc1a4cf5e0c28a49f696226d7bde17efdf013de..75ff170dc805d4e558a5f9b5362ebb5437c0a703 100644
+index e5f2d672d33f9a6fa6bc1184dda92735c2a83b51..33e8e013061018507dabf048990d50159227c902 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1126,7 +1126,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1132,7 +1132,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          }
      }
  
@@ -2360,7 +2360,7 @@ index d2518c358ee6fd87db931645b526b1b7305e3585..0eb03116525f75d05da01e93b3bbe1a8
  
          return list;
 diff --git a/net/minecraft/world/item/BucketItem.java b/net/minecraft/world/item/BucketItem.java
-index 2b7c88c855d1bee84973b4e6c39a738c31f3e79e..960f49b5f00428da95ff16ff4452cd995651f43a 100644
+index 45d770f60e48297359bfb06b5fc30e0aa19a709b..086d77db4fd5ba7f36b844f32d2f9a339df3d311 100644
 --- a/net/minecraft/world/item/BucketItem.java
 +++ b/net/minecraft/world/item/BucketItem.java
 @@ -136,7 +136,7 @@ public class BucketItem extends Item implements DispensibleContainerItem {
@@ -2410,7 +2410,7 @@ index 73ebbb4e5403db903a9153a7852b3bfcea118fc0..5a7357c65f62c85003acc51743b02e49
              return super.emptyContents(user, level, pos, hitResult, direction, clicked, itemStack, hand); // Paper
          }
 diff --git a/net/minecraft/world/item/crafting/RecipeHolder.java b/net/minecraft/world/item/crafting/RecipeHolder.java
-index 4b662d01f80f39c450e2b049e05c03a3745fb70c..fc7ee044cd7936b60327411d90a39cb899c437ec 100644
+index c304afb6d1f0ad75643af43b1e2a4730fcea653b..626838dbfe2780e87fcbfafa41ad32b0ec3cf43b 100644
 --- a/net/minecraft/world/item/crafting/RecipeHolder.java
 +++ b/net/minecraft/world/item/crafting/RecipeHolder.java
 @@ -6,7 +6,20 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -2464,7 +2464,7 @@ index 3d19c4caf082672690637cf00c6d58133d5d220a..1b3e55130a7b0922ac3e2f885f91cb49
  
          if (this.byKey.containsKey(holder.id())) {
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index d6e44e5da5deecfa977e3fbd5117e0e8b46973f1..468603bb8d3fde76b8d9a34f6006ebb9567eccb6 100644
+index 9ea15019e068c2dad182d9638e3585f16797c87a..dcc6aa127efdfd041f61521679dee8213836db84 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -188,7 +188,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -2822,7 +2822,7 @@ index d44fd9eea0ccb09c894d6431ede8a4c2aae85c5b..a6f9435a8e2a6c8cc05bd3873cb6fc0e
          this.used.set(position, position + size);
      }
 diff --git a/net/minecraft/world/level/chunk/storage/RegionFile.java b/net/minecraft/world/level/chunk/storage/RegionFile.java
-index 3de7fd2b084c38e72d7a6bc416880a881f514ad3..bd4b488cdf7a386bc458fad2ae659b77e60962ad 100644
+index 68968ce80dd81220336a830acff7ea15ecd6746a..ff3539ecb40baff2b9fce8701738e486cdda6201 100644
 --- a/net/minecraft/world/level/chunk/storage/RegionFile.java
 +++ b/net/minecraft/world/level/chunk/storage/RegionFile.java
 @@ -46,353 +46,370 @@ public class RegionFile implements AutoCloseable, ca.spottedleaf.moonrise.patche

@@ -121,14 +121,23 @@ index 297c5f34b0e13f07769a35bf58e28f2ad499734f..dc76d597ad5c294378db702106399d44
              .addPacket(GamePacketTypes.SERVERBOUND_USE_ITEM, ServerboundUseItemPacket.STREAM_CODEC)
              .addPacket(CommonPacketTypes.SERVERBOUND_CUSTOM_CLICK_ACTION, ServerboundCustomClickActionPacket.STREAM_CODEC)
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 9ae2068763cf13a795a71f066c10a02bd75ac312..a0b068c516ac87fa959c5854cdfd840f245a5f96 100644
+index 3e70f486580506a89d14fe2277a54aeb47576178..a0b068c516ac87fa959c5854cdfd840f245a5f96 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
+@@ -243,7 +243,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+     public final ServerPlayerGameMode gameMode;
+     private final PlayerAdvancements advancements;
+     private final ServerStatsCounter stats;
+-    private float lastRecordedHealthAndAbsorption = Float.NaN;
++    private float lastRecordedHealthAndAbsorption = Float.MIN_VALUE;
+     private int lastRecordedFoodLevel = Integer.MIN_VALUE;
+     private int lastRecordedAirLevel = Integer.MIN_VALUE;
+     private int lastRecordedArmor = Integer.MIN_VALUE;
 @@ -1480,7 +1480,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      public void sendPostEffects() {
          this.postEffectsDirty = false;
--        this.connection.send(new ClientboundPostEffectsPacket(this.postEffects));
+-        this.connection.send(new ClientboundPostEffectsPacket(List.copyOf(this.postEffects)));
 +        this.connection.send(new ClientboundPostEffectsPacket(List.copyOf(this.postEffects))); // Paper - immutable packet for asynchronous encoding
      }
  
@@ -142,6 +151,19 @@ index 9ae2068763cf13a795a71f066c10a02bd75ac312..a0b068c516ac87fa959c5854cdfd840f
          } else {
              tpEvent = new org.bukkit.event.player.PlayerTeleportEvent(this.getBukkitEntity(), enter, exit.clone(), transition.cause());
          }
+@@ -2617,12 +2617,6 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+         return this.server.getProfilePermissions(this.nameAndId());
+     }
+ 
+-    @Override
+-    public void cancelUsingItem() {
+-        super.cancelUsingItem();
+-        this.resetLastActionTime();
+-    }
+-
+     public void resetLastActionTime() {
+         this.lastActionTime = Util.getMillis();
+     }
 diff --git a/net/minecraft/server/level/ServerPlayerGameMode.java b/net/minecraft/server/level/ServerPlayerGameMode.java
 index df63db6ec1716eeda3350c51eb01b471dc63b222..9fee4ea73a6b58959cefde409f85815043f6442c 100644
 --- a/net/minecraft/server/level/ServerPlayerGameMode.java
@@ -194,10 +216,10 @@ index 49ded8671febedb8a0ca977f7bf444e6f28ecfc2..140a803f60e36618997d56570a280a5c
      }
  }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 94d9f5ca03622127da753494d17fd16526e81057..03b78d0ebc14547e965c9d343bfb020955151d0f 100644
+index 474f5a690675742786187ac03a3cd6adbeab8013..1ce5b1ca62172c324c033a58c9939bddd76e530e 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4219,7 +4219,7 @@ public abstract class Entity
+@@ -4218,7 +4218,7 @@ public abstract class Entity
              // Paper start - gateway-specific teleport event
              final org.bukkit.event.entity.EntityTeleportEvent teleEvent;
              if (this.portalProcess != null && this.portalProcess.isSamePortal(((net.minecraft.world.level.block.EndGatewayBlock) Blocks.END_GATEWAY)) && this.level.getBlockEntity(this.portalProcess.getEntryPosition()) instanceof net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity theEndGatewayBlockEntity) {
@@ -207,7 +229,7 @@ index 94d9f5ca03622127da753494d17fd16526e81057..03b78d0ebc14547e965c9d343bfb0209
              } else {
                  teleEvent = org.bukkit.craftbukkit.event.CraftEventFactory.callEntityTeleportEvent(this, to);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index f2429b98d59dd53f792e07025990fd2350d1959c..3e91b61e04044cfe2cd9079b98d8b899de395648 100644
+index 6ad12518076f08b4c69bdf55f4f7ae5d1bfba89d..f8b10f36694d35b2b23f15e40fbde036363d86bc 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -276,7 +276,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -220,7 +242,7 @@ index f2429b98d59dd53f792e07025990fd2350d1959c..3e91b61e04044cfe2cd9079b98d8b899
      protected int autoSpinAttackTicks;
      protected float autoSpinAttackDmg;
 diff --git a/net/minecraft/world/entity/decoration/ItemFrame.java b/net/minecraft/world/entity/decoration/ItemFrame.java
-index 1e9db39f26aa41e30d57302a211de62187f2b5a8..50ed9409da10f8740f87da60e7319dd82df02504 100644
+index ae14b481c0103c4cd5f98357f7c8b8b46f2ee7b8..a9a37e05bd64672fb3ad7dc3f0841f10b152e280 100644
 --- a/net/minecraft/world/entity/decoration/ItemFrame.java
 +++ b/net/minecraft/world/entity/decoration/ItemFrame.java
 @@ -92,6 +92,11 @@ public class ItemFrame extends HangingEntity {
@@ -236,7 +258,7 @@ index 1e9db39f26aa41e30d57302a211de62187f2b5a8..50ed9409da10f8740f87da60e7319dd8
      protected AABB calculateBoundingBox(final BlockPos blockPos, final Direction direction) {
          return this.createBoundingBox(blockPos, direction, this.hasFramedMap());
 diff --git a/net/minecraft/world/item/BucketItem.java b/net/minecraft/world/item/BucketItem.java
-index 8467fac84dad8afb9be691f5eea0fa29a10a7f44..2b7c88c855d1bee84973b4e6c39a738c31f3e79e 100644
+index 135839a1dcb6a62a36941695cafdd0dc0004c0ef..44f458b7f5a2a26dad614d19c13c5f567b124a21 100644
 --- a/net/minecraft/world/item/BucketItem.java
 +++ b/net/minecraft/world/item/BucketItem.java
 @@ -33,7 +33,6 @@ import net.minecraft.world.phys.HitResult;
@@ -353,12 +375,12 @@ index fef616d7b92454a721f7a14941b62a8963080cc5..f51ebee5338b22c85ad785074659a492
              applyCooldown(hopper);
          }
 diff --git a/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java b/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
-index 357633632386a8f9372470a9e6f4bf21c2efde44..ee702069de8ae6c14bf14f70dde038b818983007 100644
+index d3a425780867320614e3c2d7bb45f25aed57336e..80acc8f3c5cc53cb2abf4b47051a5b5df3f180a6 100644
 --- a/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/SculkShriekerBlockEntity.java
-@@ -116,6 +116,7 @@ public class SculkShriekerBlockEntity extends BlockEntity implements GameEventLi
-                 ? player
-                 : null;
+@@ -118,6 +118,7 @@ public class SculkShriekerBlockEntity extends BlockEntity implements GameEventLi
+                 ? armorStand.getLastDamageSource().getEntity()
+                 : sourceEntity;
          }
 +        // Paper end - Backport MC-311924 fix
      }

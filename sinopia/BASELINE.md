@@ -9,30 +9,26 @@ Importiert aus PaperMC/Paper, Commit
 Ursprüngliche Lizenzen und Autorenhinweise bleiben erhalten. Dekompilierter
 Minecraft-Code ist nicht enthalten; Änderungen daran bleiben Patches.
 
-## Aktueller Portierungsstand: 26.4 Snapshot 8
+## Aktueller Portierungsstand für 26.4 Pre-Release 1
 
-Der Branch `ver/26.4.x` führt die lokale Snapshot-7-Basis einschließlich der
-danach lokal committeten Korrekturen auf Minecraft `26.4-snapshot-8` weiter.
-Tessera verwendet Build `003-alpha`, Plugin-API `26.4` und Java 25.
-Die Mojang-Basis hat Datenversion `5128/main`, Protokoll `1073742170`
-und Paketformate `103.0` / `127.0`.
+Der Branch `ver/26.4.x` führt den geprüften Snapshot-10-Arbeitsstand auf
+Minecraft `26.4-pre-1` weiter. Tessera verwendet Build `005-alpha`, Plugin-API
+`26.4` und Java 25. Die Mojang-Basis hat Datenversion `5131/main`, Protokoll
+`1073742173` und Paketformate `104.0` und `128.1`.
 
-Paper `dev/26.4` steht beim Quellenabgleich vom 11.11.2026 weiterhin auf
-`806b0db07c2c625f80cf47a1f6cab4d1735d1b8e` und Snapshot 5. Es wurde kein
-Paper-Snapshot-8-Commit importiert. Mache bei
-`d7a39d8078f26e001bdf7c20083842ddf8ef6ff5` scheitert upstream bereits an
-seiner Patchanwendung; ein veröffentlichtes Snapshot-8-Artefakt fehlt.
-Deshalb enthält [build-data/mache](build-data/mache/README.md) den nachvollziehbar
-gepinnten lokalen Compiler-Fork
-`dev.tessera.mache:mache:26.4-snapshot-8+build.tessera.1` samt Lizenz,
-Quellpatch und Reproduktionsanleitung. Er ist keine PaperMC-Veröffentlichung.
+Das offizielle Mache-Artefakt `io.papermc:mache:26.4-pre-1+build.1` stammt aus
+[`7ed6689`](https://github.com/PaperMC/mache/commit/7ed6689b1566821be390586903fb5c52264b379b).
+Paperweight wendet dessen 106 Compiler-Patches direkt an. Die
+[Build-Daten früherer Snapshots](build-data/mache/README.md) dokumentieren die
+damaligen Compiler-Anpassungen.
 
 Die bisherige Paper-main-/Moonrise-Integration bis
 `e415f5e030435d3108d7b623b41b9e47901e9d12`, Leafpile 1.3.2, DataConverter
 und alle bisherigen Feature-Schichten bleiben erhalten. `paperRef` dokumentiert
 weiterhin die ursprüngliche Herkunft; `oldPaperCommit` bleibt deaktiviert.
-Den Prüfstand dokumentiert der [Snapshot-8-Portierungsbericht](../docs/PORTIERUNG-26.4-snapshot-8.md).
-Die Berichte für [Snapshot 7](../docs/PORTIERUNG-26.4-snapshot-7.md) und
+Den Prüfstand dokumentiert der [Pre-Release-1-Portierungsbericht](../docs/PORTIERUNG-26.4-pre-1.md).
+Die Berichte für [Snapshot 10](../docs/PORTIERUNG-26.4-snapshot-10.md),
+[Snapshot 8](../docs/PORTIERUNG-26.4-snapshot-8.md), [Snapshot 7](../docs/PORTIERUNG-26.4-snapshot-7.md) und
 [Snapshot 5](../docs/PORTIERUNG-26.4-snapshot-5.md) bleiben historische Nachweise.
 Die folgenden Abschnitte beschreiben die frühere 26.3-Integration.
 

@@ -1,16 +1,7 @@
 --- a/paper-server/build.gradle.kts
 +++ b/paper-server/build.gradle.kts
-@@ -15,7 +15,7 @@ val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
- 
- // Tessera - pinned local Mache fork; provenance and rebuild instructions are included.
- repositories {
--    maven(rootProject.layout.projectDirectory.dir("build-data/mache/repository")) {
-+    maven(rootProject.layout.projectDirectory.dir("sinopia/build-data/mache/repository")) {
-         name = "TesseraMache"
-         content { includeModule("dev.tessera.mache", "mache") }
-     }
-@@ -25,11 +25,34 @@ dependencies {
-     mache("dev.tessera.mache:mache:26.4-snapshot-8+build.tessera.1")
+@@ -17,11 +17,34 @@ dependencies {
+     mache("io.papermc:mache:26.4-pre-1+build.1")
      paperclip("io.papermc:paperclip:3.0.4")
  }
 +// Tessera start - publish the runnable server artifact from the main build directory
@@ -44,7 +35,7 @@
      updatingMinecraft {
          // Tessera - Paper's update baseline is not a commit in this downstream repository.
      }
-@@ -94,7 +117,19 @@ if (project.providers.gradleProperty("publishDevBundle").isPresent) {
+@@ -86,7 +109,19 @@ if (project.providers.gradleProperty("publishDevBundle").isPresent) {
      }
  }
  
@@ -65,7 +56,7 @@
  configurations.named(log4jPlugins.compileClasspathConfigurationName) {
      extendsFrom(configurations.compileClasspath.get())
  }
-@@ -117,11 +152,12 @@ abstract class MockitoAgentProvider : CommandLineArgumentProvider {
+@@ -109,11 +144,12 @@ abstract class MockitoAgentProvider : CommandLineArgumentProvider {
  }
  
  dependencies {
@@ -79,7 +70,7 @@
      implementation("ca.spottedleaf.leafpile:ioutil")
      implementation("org.jline:jline-terminal-ffm:4.4.6")
      implementation("net.minecrell:terminalconsoleappender:1.3.0")
-@@ -174,27 +210,29 @@ tasks.jar {
+@@ -166,27 +202,29 @@ tasks.jar {
      manifest {
          val git = Git(rootProject.layout.projectDirectory.path)
          val mcVersion = rootProject.providers.gradleProperty("mcVersion").get()
@@ -115,7 +106,7 @@
          for (tld in setOf("net", "com", "org")) {
              attributes("$tld/bukkit", "Sealed" to true)
          }
-@@ -347,7 +385,10 @@ tasks.registerRunTask("runPaperclip") {
+@@ -339,7 +377,10 @@ tasks.registerRunTask("runPaperclip") {
  }
  
  fill {

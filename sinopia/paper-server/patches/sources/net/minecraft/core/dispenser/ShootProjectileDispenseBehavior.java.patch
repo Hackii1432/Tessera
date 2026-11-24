@@ -1,0 +1,26 @@
+--- a/net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/ShootProjectileDispenseBehavior.java
+@@ -47,14 +_,19 @@
+         ServerLevel level = source.level();
+         Direction direction = source.state().getValue(DispenserBlock.FACING);
+         Position position = DispenserBlock.getDispensePosition(source, this.scale, this.offset);
++        if (!PaperDispenseSupport.canAccess(source, net.minecraft.core.BlockPos.containing(position.x(), position.y(), position.z()))) return DispenseBehavior.DispenseResult.stoppingFailure();
+         if (dispensed.getItem() instanceof ProjectileItem projectileItem) {
++            PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(direction.getStepX(), direction.getStepY(), direction.getStepZ()));
++            if (event.stop() != null) return event.stop();
++            Projectile projectile = projectileItem.asProjectile(level, position, dispensed, direction);
++            projectile.projectileSource = new org.bukkit.craftbukkit.projectiles.CraftBlockProjectileSource(source.blockEntity());
+             Projectile.spawnProjectileUsingShoot(
+-                projectileItem.asProjectile(level, position, dispensed, direction),
++                projectile,
+                 level,
+                 dispensed,
+-                direction.getStepX(),
+-                direction.getStepY(),
+-                direction.getStepZ(),
++                event.vector().getX(),
++                event.vector().getY(),
++                event.vector().getZ(),
+                 this.power,
+                 this.uncertainty
+             );

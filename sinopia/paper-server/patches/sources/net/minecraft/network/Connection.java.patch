@@ -1,6 +1,6 @@
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -67,6 +_,11 @@
+@@ -68,6 +_,11 @@
      private final Queue<Consumer<Connection>> pendingActions = new ConcurrentLinkedQueue<>();
      public Channel channel;
      public SocketAddress address;
@@ -12,7 +12,7 @@
      private volatile @Nullable PacketListener disconnectListener;
      private volatile @Nullable PacketListener packetListener;
      private @Nullable DisconnectionDetails disconnectionDetails;
-@@ -79,6 +_,44 @@
+@@ -80,6 +_,44 @@
      private boolean handlingFault;
      private volatile @Nullable DisconnectionDetails delayedDisconnect;
      private @Nullable BandwidthDebugMonitor bandwidthDebugMonitor;
@@ -57,7 +57,7 @@
  
      public Connection(final PacketFlow receiving) {
          this.receiving = receiving;
-@@ -89,6 +_,7 @@
+@@ -94,6 +_,7 @@
          super.channelActive(ctx);
          this.channel = ctx.channel();
          this.address = this.channel.remoteAddress();
@@ -65,7 +65,7 @@
          if (this.delayedDisconnect != null) {
              this.disconnect(this.delayedDisconnect);
          }
-@@ -100,15 +_,32 @@
+@@ -105,15 +_,32 @@
      }
  
      @Override
@@ -99,7 +99,7 @@
                      this.disconnect(Component.translatable("disconnect.timeout"));
                  } else {
                      Component reason = Component.translatable("disconnect.genericReason", "Internal Exception: " + cause);
-@@ -120,6 +_,7 @@
+@@ -125,6 +_,7 @@
                          details = new DisconnectionDetails(reason);
                      }
  
@@ -107,7 +107,7 @@
                      if (isFirstFault) {
                          LOGGER.debug("Failed to sent packet", cause);
                          Packet<?> disconnectPacket = null;
-@@ -145,6 +_,7 @@
+@@ -150,6 +_,7 @@
                  }
              }
          }
@@ -115,7 +115,7 @@
      }
  
      @Override
-@@ -154,11 +_,60 @@
+@@ -159,11 +_,60 @@
              if (packetListener == null) {
                  throw new IllegalStateException("Received a packet before the packet listener was initialized");
              }
@@ -177,7 +177,7 @@
                  } catch (RejectedExecutionException ignored) {
                      this.disconnect(Component.translatable("multiplayer.disconnect.server_shutdown"));
                  } catch (ClassCastException exception) {
-@@ -298,6 +_,47 @@
+@@ -303,6 +_,47 @@
          }
      }
  
@@ -225,7 +225,7 @@
      private void sendPacket(final Packet<?> packet, final @Nullable ChannelFutureListener listener, final boolean flush) {
          this.sentPackets++;
          if (this.channel.eventLoop().inEventLoop()) {
-@@ -345,10 +_,30 @@
+@@ -350,10 +_,30 @@
          }
      }
  
@@ -256,7 +256,7 @@
          }
  
          if (!this.isConnected() && !this.disconnectionHandled) {
-@@ -356,7 +_,7 @@
+@@ -361,7 +_,7 @@
          }
  
          if (this.channel != null) {
@@ -265,7 +265,7 @@
          }
  
          if (this.tickCount++ % 20 == 0) {
-@@ -392,6 +_,7 @@
+@@ -397,6 +_,7 @@
      }
  
      public void disconnect(final DisconnectionDetails details) {
@@ -273,7 +273,7 @@
          if (this.channel == null) {
              this.delayedDisconnect = details;
          }
-@@ -552,10 +_,19 @@
+@@ -568,10 +_,19 @@
          }
      }
  
@@ -293,7 +293,7 @@
          } else {
              if (this.channel.pipeline().get(HandlerNames.DECOMPRESS) instanceof CompressionDecoder) {
                  this.channel.pipeline().remove(HandlerNames.DECOMPRESS);
-@@ -564,6 +_,7 @@
+@@ -580,6 +_,7 @@
              if (this.channel.pipeline().get(HandlerNames.COMPRESS) instanceof CompressionEncoder) {
                  this.channel.pipeline().remove(HandlerNames.COMPRESS);
              }
@@ -301,7 +301,7 @@
          }
      }
  
-@@ -597,6 +_,26 @@
+@@ -621,6 +_,26 @@
                      );
                      disconnectListener.onDisconnect(details);
                  }

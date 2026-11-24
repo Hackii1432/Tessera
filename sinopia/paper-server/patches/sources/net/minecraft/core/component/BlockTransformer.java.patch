@@ -1,0 +1,17 @@
+--- a/net/minecraft/core/component/BlockTransformer.java
++++ b/net/minecraft/core/component/BlockTransformer.java
+@@ -62,6 +_,14 @@
+                 BlockState newBlockState = transformData.blockStateProvider.value().getOptionalState(level, level.getRandom(), pos);
+                 if (newBlockState != null) {
+                     BlockState updatedShape = transformData.updateFromNeighbors ? Block.updateFromNeighbourShapes(newBlockState, level, pos) : newBlockState;
++                    net.minecraft.core.dispenser.BlockSource dispenser = net.minecraft.core.dispenser.PaperDispenseSupport.transformationSource();
++                    if (dispenser != null) {
++                        org.bukkit.craftbukkit.block.CraftBlockState snapshot = org.bukkit.craftbukkit.block.CraftBlockStates.getBlockState(level, pos);
++                        snapshot.setBlock(updatedShape);
++                        org.bukkit.event.block.BlockSpreadEvent event = new org.bukkit.event.block.BlockSpreadEvent(snapshot.getBlock(), org.bukkit.craftbukkit.block.CraftBlock.at(level, dispenser.pos()), snapshot);
++                        if (!event.callEvent() || !net.minecraft.core.dispenser.PaperDispenseSupport.canAccess(dispenser, pos)) return InteractionResult.FAIL;
++                        updatedShape = snapshot.getHandle();
++                    }
+                     Player player = context.getPlayer();
+                     ItemStack itemInHand = context.getItemInHand();
+                     if (player instanceof ServerPlayer serverPlayer) {

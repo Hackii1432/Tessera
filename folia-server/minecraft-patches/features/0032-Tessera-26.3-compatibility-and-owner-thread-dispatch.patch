@@ -79,10 +79,10 @@ index 92a60619fa94e8db16b6dbb5e09fb2a06c5296c8..d3f574d257eb090a7e0b7637f6130907
  
          AtomicReferenceArray<Result> results = new AtomicReferenceArray<>(entities.size());
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index f75334594546453fea544c89447d5a1d42827301..f76c12421bcc883dfb72ae2a45b363a769593c62 100644
+index 71ca6b75563319d0e40754bece42e852fbc66109..66defa2b360c656edf72312bc739c636b193bef2 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -2037,10 +2037,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2041,10 +2041,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          profiler.push("timeSync");
          // Folia start - region threading
          final io.papermc.paper.threadedregions.RegionizedWorldData worldData = io.papermc.paper.threadedregions.TickRegionScheduler.getCurrentRegionizedWorldData();

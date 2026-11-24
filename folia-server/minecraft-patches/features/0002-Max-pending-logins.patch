@@ -6,10 +6,10 @@ Subject: [PATCH] Max pending logins
 Should help the floodgates on launch
 
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 8c2cfd7790b67e810dade42421220c776c1be278..7bc31f31009f973719dff07593ed76cc1ce92015 100644
+index 0068f53cccbe401ed4351a27621cf6bfb2922291..c4c67309215ce70173d7e220f7793b659eaf9188 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -108,7 +108,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -110,7 +110,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
              if (this.server.getPlayerList().pushPendingJoin(name, uniqueId, this.connection)) {
              // Folia end - region threading - rewrite login process
              this.verifyLoginAndFinishConnectionSetup(Objects.requireNonNull(this.resolvedUserProfile));
@@ -19,7 +19,7 @@ index 8c2cfd7790b67e810dade42421220c776c1be278..7bc31f31009f973719dff07593ed76cc
  
          if (this.state == ServerLoginPacketListenerImpl.State.WAITING_FOR_DUPE_DISCONNECT
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index cb20e68a90a0ae20a7d1cb73ffad9cdd03b33357..71ea3db4b822efc39d5aff6196d7e2b9f96f7ffe 100644
+index 77fa342c6b6c7d47d46fb1ceae5fa414adcab9a2..d9f35ad6ceea1f6b25407d0b9324b767eb13ca34 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -150,6 +150,17 @@ public abstract class PlayerList {

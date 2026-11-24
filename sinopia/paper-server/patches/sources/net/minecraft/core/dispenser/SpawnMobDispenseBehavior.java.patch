@@ -1,0 +1,15 @@
+--- a/net/minecraft/core/dispenser/SpawnMobDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/SpawnMobDispenseBehavior.java
+@@ -28,9 +_,11 @@
+             return DispenseBehavior.DispenseResult.failure();
+         }
+ 
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(0, 0, 0), null);
++        if (event.stop() != null) return event.stop();
+         try {
+             Entity spawned = type.spawn(
+-                source.level(), dispensed, null, source.pos().relative(direction), EntitySpawnReason.DISPENSER, direction != Direction.UP, false
++                source.level(), dispensed, null, source.pos().relative(direction), EntitySpawnReason.DISPENSER, direction != Direction.UP, false, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.DISPENSE_EGG
+             );
+             if (spawned == null) {
+                 return DispenseBehavior.DispenseResult.failure();

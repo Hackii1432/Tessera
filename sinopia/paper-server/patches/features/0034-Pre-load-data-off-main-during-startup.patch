@@ -34,10 +34,10 @@ index fbc3e39f787a890a4250c807e204105b8acec907..2185334be3a30443c8f889f8c0a75d6c
              Path settingsFile = Paths.get("server.properties");
              DedicatedServerSettings settings = new DedicatedServerSettings(options); // CraftBukkit - CLI argument support
 diff --git a/net/minecraft/world/level/block/Blocks.java b/net/minecraft/world/level/block/Blocks.java
-index 2ed425451695fda5fcfe7ac5627e9ebd92bb90c9..266e748569c75acfb50229d22d219a402a0f4d5b 100644
+index add28fae838288bc0a25fc22c9ea779a6b55d8f1..6605aa6a4df360f962b65c1e67c2ba96240842f3 100644
 --- a/net/minecraft/world/level/block/Blocks.java
 +++ b/net/minecraft/world/level/block/Blocks.java
-@@ -5885,12 +5885,24 @@ public class Blocks {
+@@ -5887,12 +5887,24 @@ public class Blocks {
  
      static {
          SolidDebugger.runAndDump(() -> {

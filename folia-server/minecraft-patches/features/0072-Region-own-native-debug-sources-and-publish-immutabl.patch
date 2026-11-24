@@ -73,10 +73,10 @@ index 135d900879acb8d0a23dffef54a9e3a2afb7e760..d3430f541d40519ae1ab15a58f817c1e
              profiler.addTickTime(time);
              profiler.checkStop();
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 6ea2f520338fc2c334be9ffa46e179dfa1e4c08c..da31f1bcc671c41b671b48a92302de3c9c10ed95 100644
+index 78c67f1048ce197e9c4da2d67de4e0e97f51b7f0..ca56b7280f41a2bc9263c9b7693d6e2f3da3399a 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -2007,7 +2007,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2011,7 +2011,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          profiler.popPush("players");
          //this.playerList.tick(); // Folia - region threading
          profiler.popPush("debugSubscribers");

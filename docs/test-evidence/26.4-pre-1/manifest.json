@@ -1,0 +1,278 @@
+{
+  "branch": "ver/26.4.x",
+  "baseCommit": "b8e9a42cede9c406612c79db54ed31d567347080",
+  "minecraft": {
+    "id": "26.4-pre-1",
+    "name": "26.4 Pre-Release 1",
+    "world_version": 5131,
+    "series_id": "main",
+    "protocol_version": 1073742173,
+    "pack_version": {
+      "resource_major": 104,
+      "resource_minor": 0,
+      "data_major": 128,
+      "data_minor": 1
+    },
+    "build_time": "2026-11-24T13:46:26+01:00",
+    "java_component": "java-runtime-epsilon",
+    "java_version": 25,
+    "stable": false,
+    "use_editor": false
+  },
+  "artifact": {
+    "jar": "build/libs/tessera-server-26.4-pre-1.build.005-alpha.jar",
+    "sha256": "a40ec4c1ff556311efe1b00937b8ac900e1cfc34fb04c063ccf4d221bf34ce84",
+    "bytes": 56852370
+  },
+  "dependencies": {
+    "paperCommit": "806b0db07c2c625f80cf47a1f6cab4d1735d1b8e",
+    "mache": "io.papermc:mache:26.4-pre-1+build.1",
+    "macheCommit": "7ed6689b1566821be390586903fb5c52264b379b",
+    "macheSha256": "ef3e9e4d8daac419973feb8d082e0d18aab704ff12af9e933da685dd83caa9c5",
+    "mojangSha256": "e82d51679154e4e5ea5e26a0bde7a44156f3329d3f08cae2e2d595f955a4715f"
+  },
+  "preservedPatches": {
+    "sinopia/paper-server/patches/features": {
+      "before": 53,
+      "after": 53
+    },
+    "folia-api/paper-patches/features": {
+      "before": 15,
+      "after": 15
+    },
+    "folia-server/paper-patches/features": {
+      "before": 75,
+      "after": 75
+    },
+    "folia-server/minecraft-patches/features": {
+      "before": 80,
+      "after": 80
+    }
+  },
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 218,
+      "tests": 10691,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10604
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "skips": {
+    "folia-api": {
+      "before": 2,
+      "after": 2,
+      "added": [],
+      "removed": []
+    },
+    "folia-server": {
+      "before": 87,
+      "after": 87,
+      "added": [],
+      "removed": []
+    }
+  },
+  "localBuildLog": "build/port26pre1/buildTessera-final.log",
+  "runtime": [
+    {
+      "name": "portal",
+      "seconds": 183,
+      "log": "build/port26pre1/native-1795551561644/portal.log",
+      "results": [
+        "build/end-portal-dupe-false-1795551562042/result.json",
+        "build/end-portal-dupe-true-1795551654146/result.json"
+      ]
+    },
+    {
+      "name": "pregen",
+      "seconds": 136,
+      "log": "build/port26pre1/native-1795551331623/pregen.log",
+      "results": [
+        "build/native-pregeneration-1795551332018/result.json"
+      ]
+    },
+    {
+      "name": "restore",
+      "seconds": 50,
+      "log": "build/port26pre1/native-1795551331623/restore.log",
+      "results": [
+        "build/native-restore-smoke-1795551467537/native-restore-result.json"
+      ]
+    },
+    {
+      "name": "spark",
+      "seconds": 97,
+      "log": "build/port26pre1/native-1795551331623/spark.log",
+      "results": [
+        "build/native-spark-1795551452553/result.json"
+      ]
+    },
+    {
+      "name": "whitelist",
+      "seconds": 42,
+      "log": "build/port26pre1/native-1795551331623/whitelist.log",
+      "results": [
+        "build/whitelist-command-1795551517018/result.json"
+      ]
+    },
+    {
+      "name": "pre1",
+      "seconds": 28,
+      "log": "build/port26pre1/native-1795551331623/pre1.log",
+      "results": [
+        "build/snapshot-ten-1795551558945/result.json"
+      ],
+      "startupRejected": true,
+      "checks": [
+        "metadata: actual 26.4-pre-1 runtime",
+        "migration: existing Ocelot Trusting survived both vanilla and DataConverter upgrade paths",
+        "datapack: loaded new registry behavior list in declared order",
+        "fallback: failed fill_bucket continued to drop_item, one event and one consumed item",
+        "cancel: cancelled fallback preserved inventory and created no item",
+        "replacement-amount: changed drop count consumed exactly one original item",
+        "replacement-chain: changed item followed its new projectile behavior without consuming the original",
+        "dropper: replacement arrow remained an item drop and consumed one original",
+        "dropper-inventory: InventoryMoveItemEvent cancellation preserved both inventories",
+        "bucket: cancelled pickup left the source fluid untouched",
+        "lava-bucket: cancelled pickup left the source lava untouched",
+        "boat-data: invalid entity_data type rejected without consuming the boat",
+        "boat-entity-data: an oak item created the spruce boat specified by entity_data; remaining=0, boats=[entity.minecraft.spruce_boat@(-6.25, 81.5, 8.5)], events=1",
+        "minecart-entity-data: a minecart item created the TNT cart specified by entity_data",
+        "ownership: custom projectile offset rejected without loading or consuming across regions",
+        "equipment-retirement: removing the target in BlockDispenseArmorEvent stopped equipment continuation",
+        "retirement: removing the dispenser in its event stopped world and inventory continuation",
+        "dragon-fireball: collision discarded the fireball even with no nearby living entities",
+        "particles: legacy calls use the Snapshot 9 native defaults",
+        "invalid-projectile-fallback: incompatible item reached the drop step without premature consumption",
+        "stackable-placement: dispenser added a snow layer without placing in the adjacent block",
+        "interaction-cooldown: successful entity interaction started the item's cooldown",
+        "snowball-unblocked: tagged zero-damage snowball retained vanilla knockback without health loss",
+        "snowball-block-result: zero blocked damage remained a present blocking result",
+        "snowball-shield: active shield prevented zero-damage knockback without health loss",
+        "snowball-melee-shield: a held snowball did not interfere with blocking a melee hit"
+      ]
+    },
+    {
+      "name": "data",
+      "seconds": 44,
+      "log": "build/port26pre1/native-1795551331623/data.log",
+      "results": [
+        "build/data-command-1795551549146/result.json"
+      ]
+    },
+    {
+      "name": "october",
+      "seconds": 42,
+      "log": "build/port26pre1/native-1795551331623/october.log",
+      "results": [
+        "build/paper-october-update-1795551586795/result.json"
+      ]
+    },
+    {
+      "name": "debug",
+      "seconds": 38,
+      "log": "build/port26pre1/native-1795551331623/debug.log",
+      "results": [
+        "build/native-debug-1795551593713/result.json"
+      ]
+    },
+    {
+      "name": "snapshot",
+      "seconds": 27,
+      "log": "build/port26pre1/native-1795551331623/snapshot.log",
+      "results": []
+    },
+    {
+      "name": "alliance",
+      "seconds": 34,
+      "log": "build/port26pre1/native-1795551331623/alliance.log",
+      "results": [
+        "build/native-alliance-1795551628334/result.json"
+      ]
+    },
+    {
+      "name": "navigation",
+      "seconds": 33,
+      "log": "build/port26pre1/native-1795551331623/navigation.log",
+      "results": [
+        "build/native-navigation-1795551658779/result.json"
+      ]
+    },
+    {
+      "name": "flight",
+      "seconds": 42,
+      "log": "build/port26pre1/native-1795551331623/flight.log",
+      "results": [
+        "build/end-portal-flight-true-1795551662498/result.json"
+      ]
+    },
+    {
+      "name": "disconnect",
+      "seconds": 38,
+      "log": "build/port26pre1/native-1795551331623/disconnect.log",
+      "results": [
+        "build/disconnect-lifecycle-1795551691666/result.json"
+      ]
+    }
+  ],
+  "runtimeRetry": {
+    "name": "portal",
+    "initialLog": "build/port26pre1/native-1795551331623/portal.log",
+    "reason": "An End city intersected a destination pad, causing Purpur drops. The retry disabled generated structures in the fixture."
+  },
+  "validators": {
+    "apiArticles": 24,
+    "apiExamples": 18,
+    "nodeTests": 60,
+    "buildSupportChecks": 25
+  },
+  "worldUpgrade": {
+    "before": 5130,
+    "after": 5131,
+    "originalFixtureUnchanged": true,
+    "consoleCommandExecuted": true,
+    "sprintReported": true,
+    "result": "build/pre-release-1-upgrade-1795551331098/result.json"
+  },
+  "worldgen": {
+    "missingSettingsRegenerated": true,
+    "corruptSettingsRejectedAndPreserved": true,
+    "result": "build/worldgen-startup-1795551375831/result.json"
+  },
+  "changelog": {
+    "checkedAt": "2026-11-24T20:16:46.074Z",
+    "newChangelog": {
+      "file": "docs/builds/26.4/0.0.5.md",
+      "passed": true,
+      "links": 2
+    },
+    "fullTree": {
+      "passed": false,
+      "preExisting": true,
+      "file": "docs/builds/26.4/0.0.2.md",
+      "sha256": "6d1523c15da36e0fa6a2235aa6e2ca29219c419cce8fbb37aaaf59573a882bc2",
+      "error": "Expected exactly one section: Änderungen am Unterbau\n\n0 !== 1\n",
+      "resolution": "Historical input preserved byte-for-byte; no change to validation rules."
+    }
+  }
+}

@@ -20,10 +20,10 @@ index ba372f75dec3ee8b89c48df2cc646f071a47d25a..706f529a7d1064aad128b1ee8c82f631
  
      @Override
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index cc069b7e701c123e06748882efe8643922c0435d..dffeb37152595e2560992cbccc9b302eea9ff135 100644
+index b309d09be84c1b998e44c8262b44ab40e36d3d4c..5ab50a3df1ba8e5846493a071f7bb932ff602e05 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1746,32 +1746,22 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1749,32 +1749,22 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          return new ServerStatus.Players(maxPlayers, players.size(), sample);
      }
  
@@ -66,10 +66,10 @@ index cc069b7e701c123e06748882efe8643922c0435d..dffeb37152595e2560992cbccc9b302e
          io.papermc.paper.adventure.providers.ClickCallbackProviderImpl.ADVENTURE_CLICK_MANAGER.handleQueue(this.tickCount); // Paper
          io.papermc.paper.adventure.providers.ClickCallbackProviderImpl.DIALOG_CLICK_MANAGER.handleQueue(this.tickCount); // Paper
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index c02642f26d64cfb299c1c90c0692a913fed8d52c..94d9f5ca03622127da753494d17fd16526e81057 100644
+index 895b3e75d88bf2443327407cf3322225e50fa140..474f5a690675742786187ac03a3cd6adbeab8013 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5401,6 +5401,11 @@ public abstract class Entity
+@@ -5408,6 +5408,11 @@ public abstract class Entity
          this.getBukkitEntity().taskScheduler.retire();
      }
      // Paper end - Folia schedulers

@@ -131,6 +131,13 @@ public final class DamageTypeTagKeys {
     public static final TagKey<DamageType> BYPASSES_WOLF_ARMOR = create(key("bypasses_wolf_armor"));
 
     /**
+     * {@code #minecraft:cannot_hurt_perching_ender_dragon}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<DamageType> CANNOT_HURT_PERCHING_ENDER_DRAGON = create(key("cannot_hurt_perching_ender_dragon"));
+
+    /**
      * {@code #minecraft:can_break_armor_stand}
      *
      * @apiNote This field is version-dependant and may be removed in future Minecraft versions

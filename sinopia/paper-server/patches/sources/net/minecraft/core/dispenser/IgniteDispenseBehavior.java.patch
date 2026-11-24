@@ -1,0 +1,38 @@
+--- a/net/minecraft/core/dispenser/IgniteDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/IgniteDispenseBehavior.java
+@@ -32,8 +_,10 @@
+         ServerLevel level = source.level();
+         Direction facing = source.state().getValue(DispenserBlock.FACING);
+         BlockPos targetPos = source.pos().relative(facing);
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(targetPos.getX(), targetPos.getY(), targetPos.getZ()), null);
++        if (event.stop() != null) return event.stop();
+         BlockState target = level.getBlockState(targetPos);
+-        if (tryIgnite(dispensed, level, targetPos, facing, target)) {
++        if (tryIgnite(dispensed, level, targetPos, facing, target, source.pos())) {
+             dispensed.hurtAndBreak(1, level, null, var0 -> {});
+             return DispenseBehavior.DispenseResult.success(dispensed);
+         } else {
+@@ -47,11 +_,13 @@
+     }
+ 
+     private static boolean tryIgnite(
+-        final ItemStack dispensed, final ServerLevel level, final BlockPos targetPos, final Direction facing, final BlockState target
++        final ItemStack dispensed, final ServerLevel level, final BlockPos targetPos, final Direction facing, final BlockState target, final BlockPos sourcePos
+     ) {
+         if (tryIgniteExplosiveEntities(level, targetPos)) {
+             return true;
+         } else if (BaseFireBlock.canBePlacedAt(level, targetPos, facing)) {
++            if (org.bukkit.craftbukkit.event.CraftEventFactory.callBlockIgniteEvent(level, targetPos, sourcePos).isCancelled()) return true;
++            if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(level, targetPos)) return false;
+             level.setBlockAndUpdate(targetPos, BaseFireBlock.getState(level, targetPos));
+             level.gameEvent(null, GameEvent.BLOCK_PLACE, targetPos);
+             return true;
+@@ -59,7 +_,7 @@
+             level.setBlockAndUpdate(targetPos, target.setValue(BlockStateProperties.LIT, true));
+             level.gameEvent(null, GameEvent.BLOCK_CHANGE, targetPos);
+             return true;
+-        } else if (target.getBlock() instanceof TntBlock && TntBlock.prime(level, targetPos, null, dispensed)) {
++        } else if (target.getBlock() instanceof TntBlock && TntBlock.prime(level, targetPos, null, dispensed, () -> org.bukkit.craftbukkit.event.CraftEventFactory.callTNTPrimeEvent(level, targetPos, org.bukkit.event.block.TNTPrimeEvent.PrimeCause.DISPENSER, null, sourcePos))) {
+             level.removeBlock(targetPos, false);
+             return true;
+         } else {

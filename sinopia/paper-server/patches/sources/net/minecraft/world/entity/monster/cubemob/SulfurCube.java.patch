@@ -82,7 +82,7 @@
              this.setPermanentlyInvulnerable(true);
              this.setFuse(fuseTime);
              this.entityData.set(MAX_FUSE, fuseTime);
-@@ -526,7 +_,15 @@
+@@ -527,7 +_,15 @@
                  if (heldItem.is(Items.SHEARS) && this.readyForShearing()) {
                      if (this.level() instanceof ServerLevel level) {
                          ItemStack itemStackToShear = this.getItemBySlot(EquipmentSlot.BODY);
@@ -99,7 +99,7 @@
                          this.gameEvent(GameEvent.SHEAR, player);
                          heldItem.hurtAndBreak(1, player, hand.asEquipmentSlot());
                          CriteriaTriggers.PLAYER_SHEARED_EQUIPMENT.trigger((ServerPlayer)player, itemStackToShear, this);
-@@ -534,12 +_,26 @@
+@@ -535,12 +_,26 @@
  
                      return InteractionResult.SUCCESS;
                  } else if (isSwallowableItem(heldItem)) {
@@ -128,7 +128,7 @@
                      return itWorked ? InteractionResult.SUCCESS_SERVER : InteractionResult.PASS;
                  } else {
                      return Bucketable.bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
-@@ -598,7 +_,7 @@
+@@ -599,7 +_,7 @@
          if (this.level() instanceof ServerLevel serverLevel) {
              for (SulfurCubeArchetype.ContactDamage damage : this.contactDamages) {
                  Entity damageSource = !damage.attributeToSource() && !(entity instanceof Player) ? null : this;
@@ -137,7 +137,7 @@
              }
          }
      }
-@@ -677,10 +_,28 @@
+@@ -678,10 +_,28 @@
  
      @Override
      public void shear(final ServerLevel level, final SoundSource soundSource, final ItemStack tool) {
@@ -168,7 +168,7 @@
              this.playSound(this.getEjectSound());
              this.pickupTimer = 100;
          }
-@@ -901,7 +_,7 @@
+@@ -902,7 +_,7 @@
      }
  
      @Override
@@ -177,7 +177,7 @@
          if (source.getEntity() != null && this.hasBodyItem()) {
              float horizontalHitAngleScale = 1.6F;
              float verticalHitAngleScale = 0.5F;
-@@ -938,15 +_,26 @@
+@@ -939,15 +_,26 @@
              double knockBackResistance = this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
              horizontalPower *= (float)(1.0 - knockBackResistance);
              verticalPower *= (float)(1.0 - knockBackResistance);
@@ -200,14 +200,14 @@
 +                this.setDeltaMovement(deltaMovement.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ()));
 +            }
 +            // Paper end - knockback events
-             this.soundSettings.hitSound().ifPresent(s -> this.playSound(s.value()));
+             this.soundSettings.hitSound().ifPresent(this::playSound);
          } else {
 -            super.knockback(power, xd, zd, source, damage, comesFromEffect);
 +            super.knockback(power, xd, zd, source, damage, comesFromEffect, attacker, eventCause); // Paper - knockback events
          }
      }
  
-@@ -1083,7 +_,7 @@
+@@ -1084,7 +_,7 @@
          }
  
          @Override

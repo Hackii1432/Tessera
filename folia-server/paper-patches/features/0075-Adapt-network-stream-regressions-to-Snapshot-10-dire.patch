@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hackii1432 <hunter122@hotmail.de>
+Date: Wed, 18 Nov 2026 21:28:59 +0100
+Subject: [PATCH] Adapt network stream regressions to Snapshot 10 directional
+ keys
+
+
+diff --git a/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java b/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
+index 0e686de2915f16afec2e9615a5464e6cd24b5090..2854bb7d78f7fe693c95ca67b6bc76abdc64e2fa 100644
+--- a/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
++++ b/src/test/java/io/papermc/paper/porting/SnapshotNetworkNativeTest.java
+@@ -45,14 +45,23 @@ class SnapshotNetworkNativeTest {
+         byte[] keyBytes = new byte[16];
+         Arrays.fill(keyBytes, (byte) 37);
+         var key = new SecretKeySpec(keyBytes, "AES");
++        byte[] inboundBytes = new byte[16], incomingIv = new byte[16], outgoingIv = new byte[16];
++        Arrays.fill(inboundBytes, (byte) 41);
++        Arrays.fill(incomingIv, (byte) 61);
++        Arrays.fill(outgoingIv, (byte) 73);
++        var inKey = new SecretKeySpec(inboundBytes, "AES");
++        Cipher serverDecrypt = Cipher.getInstance("AES/CFB8/NoPadding");
++        Cipher serverEncrypt = Cipher.getInstance("AES/CFB8/NoPadding");
++        serverDecrypt.init(Cipher.DECRYPT_MODE, inKey, new IvParameterSpec(incomingIv));
++        serverEncrypt.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(outgoingIv));
+         Cipher referenceOut = Cipher.getInstance("AES/CFB8/NoPadding");
+         Cipher referenceIn = Cipher.getInstance("AES/CFB8/NoPadding");
+-        referenceOut.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(keyBytes));
+-        referenceIn.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(keyBytes));
++        referenceOut.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(outgoingIv));
++        referenceIn.init(Cipher.ENCRYPT_MODE, inKey, new IvParameterSpec(incomingIv));
+         Connection connection = new Connection(PacketFlow.SERVERBOUND);
+         EmbeddedChannel channel = channel(connection);
+         try {
+-            connection.setEncryptionKey(key);
++            connection.setEncryptionKey(serverDecrypt, serverEncrypt);
+             var encrypt = channel.pipeline().get(HandlerNames.ENCRYPT);
+             for (int length : new int[] {3, 41, 5}) {
+                 byte[] outgoing = new byte[length];
+@@ -64,7 +73,7 @@ class SnapshotNetworkNativeTest {
+                 assertArrayEquals(expected, take(channel.readOutbound()));
+                 assertTrue(channel.writeInbound(Unpooled.wrappedBuffer(referenceIn.update(incoming))));
+                 assertArrayEquals(incoming, take(channel.readInbound()));
+-                connection.setEncryptionKey(key);
++                connection.setEncryptionKey(serverDecrypt, serverEncrypt);
+                 assertSame(encrypt, channel.pipeline().get(HandlerNames.ENCRYPT), "A repeated enable must not restart either cipher stream");
+             }
+         } finally {

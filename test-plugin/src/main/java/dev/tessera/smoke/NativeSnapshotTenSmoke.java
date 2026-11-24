@@ -1,0 +1,397 @@
+package dev.tessera.smoke;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.component.UseCooldown;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.craftbukkit.CraftWorld;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockDispenseEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/** Real Snapshot 9/10 registry data, dispenser dispatch and callback cancellation on a region owner. */
+final class NativeSnapshotTenSmoke implements Listener {
+    private final JavaPlugin plugin;
+    private final String expectedVersion = System.getenv().getOrDefault("TESSERA_SMOKE_MC_VERSION", "26.4-snapshot-10");
+    private final List<String> checks = new ArrayList<>();
+    private ServerLevel level;
+    private BlockPos pos;
+    private String mode = "normal";
+    private int events;
+
+    NativeSnapshotTenSmoke(JavaPlugin plugin) { this.plugin = plugin; }
+
+    void start() {
+        Bukkit.getPluginManager().registerEvents(this, this.plugin);
+        if (this.expectedVersion.equals("26.4-pre-1")) {
+            var server = ((org.bukkit.craftbukkit.CraftServer) Bukkit.getServer()).getServer();
+            server.handleConsoleInput("say EARLY_CONSOLE_PROBE");
+        }
+        this.plugin.getLogger().info("SNAPSHOT_TEN_READY_CLIENTS");
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(this.plugin, task -> {
+            if (Bukkit.getOnlinePlayers().isEmpty()) return;
+            task.cancel();
+            Player player = Bukkit.getOnlinePlayers().iterator().next();
+            player.getScheduler().runAtFixedRate(this.plugin, scheduled -> {
+                if (!((org.bukkit.craftbukkit.entity.CraftPlayer) player).getHandle().connection.hasClientLoaded()) return;
+                scheduled.cancel();
+                try {
+                    this.level = ((CraftWorld) player.getWorld()).getHandle();
+                    this.pos = new BlockPos((player.getLocation().getBlockX() & ~15) + 8, 80, (player.getLocation().getBlockZ() & ~15) + 8);
+                    runChecks();
+                    if (this.expectedVersion.equals("26.4-pre-1")) {
+                        runPreReleaseChecks(player);
+                    }
+                    checkSnowballBlocking(player);
+                } catch (Throwable error) {
+                    finish(error);
+                }
+            }, () -> finish(new AssertionError("player retired before fixture")), 1, 1);
+        }, 1, 5);
+    }
+
+    private void checkSnowballBlocking(Player player) {
+        var handle = ((org.bukkit.craftbukkit.entity.CraftPlayer) player).getHandle();
+        player.setGameMode(org.bukkit.GameMode.SURVIVAL);
+        player.setInvulnerable(false);
+        player.setNoDamageTicks(0);
+        handle.stopUsingItem();
+        handle.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        var projectile = snowball(handle);
+        double health = player.getHealth();
+        require(handle.hurtServer(this.level, this.level.damageSources().thrown(projectile, null), 0.0F)
+            && handle.getDeltaMovement().horizontalDistanceSqr() > 0.0 && player.getHealth() == health,
+            "snowball-unblocked: tagged zero-damage snowball retained vanilla knockback without health loss");
+        projectile.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        player.getInventory().setItemInOffHand(new org.bukkit.inventory.ItemStack(Material.SHIELD));
+        handle.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+        var attempts = new java.util.concurrent.atomic.AtomicInteger();
+        player.getScheduler().runAtFixedRate(this.plugin, task -> {
+            try {
+                if (handle.getItemBlockingWith() == null) {
+                    if (attempts.incrementAndGet() > 40) throw new AssertionError("shield never became active");
+                    return;
+                }
+                task.cancel();
+                player.setNoDamageTicks(0);
+                handle.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                var blockedProjectile = snowball(handle);
+                var source = this.level.damageSources().thrown(blockedProjectile, null);
+                var blocked = handle.applyItemBlocking(this.level, source, 0.0F);
+                require(blocked.isPresent() && blocked.get() == 0.0F, "snowball-block-result: zero blocked damage remained a present blocking result");
+                require(!handle.hurtServer(this.level, source, 0.0F) && handle.getDeltaMovement().horizontalDistanceSqr() == 0.0
+                    && player.getHealth() == health, "snowball-shield: active shield prevented zero-damage knockback without health loss");
+                blockedProjectile.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+                if (this.expectedVersion.equals("26.4-pre-1")) {
+                    checkMeleeWhileHoldingSnowball(handle);
+                }
+                handle.stopUsingItem();
+                finish(null);
+            } catch (Throwable error) { task.cancel(); finish(error); }
+        }, () -> finish(new AssertionError("player retired during shield fixture")), 1, 1);
+    }
+
+    private void checkMeleeWhileHoldingSnowball(net.minecraft.server.level.ServerPlayer player) {
+        final var attacker = EntityTypes.ZOMBIE.create(this.level, EntitySpawnReason.COMMAND);
+        if (attacker == null) throw new AssertionError("Could not create the shield test attacker");
+        final Vec3 look = net.minecraft.world.entity.Entity.calculateViewVector(0.0F, player.getYHeadRot());
+        attacker.setPos(player.getX() + look.x * 2, player.getY(), player.getZ() + look.z * 2);
+        attacker.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SNOWBALL));
+        this.level.addFreshEntity(attacker, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM);
+        try {
+            final var blocked = player.applyItemBlocking(this.level, this.level.damageSources().mobAttack(attacker), 4.0F);
+            require(blocked.isPresent() && blocked.get() == 4.0F,
+                "snowball-melee-shield: a held snowball did not interfere with blocking a melee hit");
+        } finally {
+            attacker.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        }
+    }
+
+    private net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball snowball(net.minecraft.server.level.ServerPlayer player) {
+        var look = net.minecraft.world.entity.Entity.calculateViewVector(0.0F, player.getYHeadRot());
+        var projectile = new net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball(this.level,
+            player.getX() + look.x * 2, player.getY() + 1, player.getZ() + look.z * 2, new ItemStack(Items.SNOWBALL));
+        projectile.setNoGravity(true);
+        projectile.setDeltaMovement(look.scale(-1.0));
+        this.level.addFreshEntity(projectile);
+        return projectile;
+    }
+
+    private void finish(Throwable error) {
+        try { Files.writeString(Path.of("snapshot-ten-checks.txt"), String.join("\n", this.checks)); }
+        catch (Throwable failure) { if (error == null) error = failure; }
+        if (error == null) {
+            try {
+                this.plugin.getLogger().info("SNAPSHOT_TEN_PASS");
+            } catch (Throwable failure) { error = failure; }
+        }
+        if (error != null) this.plugin.getLogger().log(java.util.logging.Level.SEVERE, "SNAPSHOT_TEN_FAIL", error);
+        Bukkit.getGlobalRegionScheduler().execute(this.plugin, Bukkit::shutdown);
+    }
+
+    private void runChecks() {
+        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals(this.expectedVersion),
+            "metadata: actual " + this.expectedVersion + " runtime");
+        var legacyOcelot = new CompoundTag();
+        legacyOcelot.putString("id", "minecraft:ocelot");
+        legacyOcelot.putInt("CatType", 0);
+        legacyOcelot.putBoolean("Trusting", true);
+        var converted = ca.spottedleaf.dataconverter.minecraft.MCDataConverter.convertTag(
+            ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry.ENTITY, legacyOcelot.copy(), 1903, net.minecraft.SharedConstants.WORLD_VERSION);
+        var vanilla = net.minecraft.util.datafix.DataFixers.getDataFixer().update(net.minecraft.util.datafix.fixes.References.ENTITY,
+            new com.mojang.serialization.Dynamic<>(net.minecraft.nbt.NbtOps.INSTANCE, legacyOcelot.copy()), 1903, net.minecraft.SharedConstants.WORLD_VERSION).getValue();
+        require(converted.getBooleanOr("Trusting", false) && vanilla instanceof CompoundTag tag && tag.getBooleanOr("Trusting", false),
+            "migration: existing Ocelot Trusting survived both vanilla and DataConverter upgrade paths");
+        var key = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath("tessera_smoke", "fallback"));
+        var chain = this.level.registryAccess().getOrThrow(key);
+        require(chain.value().size() == 2 && chain.value().getFirst() instanceof FillBucketDispenseBehavior
+            && chain.value().getLast() instanceof DropItemDispenseBehavior, "datapack: loaded new registry behavior list in declared order");
+
+        reset(false);
+        var stone = new ItemStack(Items.STONE, 2);
+        stone.set(DataComponents.DISPENSE_BEHAVIOR, chain);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 1 && items().size() == 1 && this.events == 1, "fallback: failed fill_bucket continued to drop_item, one event and one consumed item");
+
+        reset(false);
+        this.mode = "cancel";
+        stone = new ItemStack(Items.STONE, 2);
+        stone.set(DataComponents.DISPENSE_BEHAVIOR, chain);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 2 && items().isEmpty(), "cancel: cancelled fallback preserved inventory and created no item");
+
+        reset(false);
+        this.mode = "amount";
+        stone = new ItemStack(Items.STONE, 2);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 1 && items().size() == 1 && items().getFirst().getItem().getCount() == 3,
+            "replacement-amount: changed drop count consumed exactly one original item");
+
+        reset(false);
+        this.mode = "replace";
+        stone = new ItemStack(Items.STONE, 2);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 2 && items().isEmpty()
+            && !this.level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.AbstractArrow.class, bounds()).isEmpty(),
+            "replacement-chain: changed item followed its new projectile behavior without consuming the original");
+
+        reset(true);
+        this.mode = "replace";
+        stone = new ItemStack(Items.STONE, 2);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 1 && items().size() == 1 && items().getFirst().getItem().is(Items.ARROW),
+            "dropper: replacement arrow remained an item drop and consumed one original");
+
+        reset(true);
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.CHEST.defaultBlockState());
+        this.mode = "cancel-move";
+        stone = new ItemStack(Items.STONE, 2);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 2 && ((net.minecraft.world.Container) this.level.getBlockEntity(this.pos.east())).isEmpty(),
+            "dropper-inventory: InventoryMoveItemEvent cancellation preserved both inventories");
+
+        reset(false);
+        this.mode = "cancel";
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.WATER.defaultBlockState());
+        var bucket = new ItemStack(Items.BUCKET, 2);
+        blockEntity().setItem(0, bucket);
+        dispense();
+        require(bucket.getCount() == 2 && this.level.getBlockState(this.pos.east()).is(Blocks.WATER),
+            "bucket: cancelled pickup left the source fluid untouched");
+
+        reset(false);
+        this.mode = "cancel";
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.LAVA.defaultBlockState());
+        var lavaBucket = new ItemStack(Items.BUCKET, 2);
+        blockEntity().setItem(0, lavaBucket);
+        dispense();
+        require(lavaBucket.getCount() == 2 && this.level.getBlockState(this.pos.east()).is(Blocks.LAVA),
+            "lava-bucket: cancelled pickup left the source lava untouched");
+
+        reset(false);
+        var boat = new ItemStack(Items.OAK_BOAT);
+        boat.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.PIG, new CompoundTag()));
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.WATER.defaultBlockState());
+        var source = source();
+        require(PlaceBoatDispenseBehavior.INSTANCE.execute(source, boat) instanceof DispenseBehavior.DispenseResult.Failure
+            && boat.getCount() == 1, "boat-data: invalid entity_data type rejected without consuming the boat");
+
+        reset(false);
+        boat = new ItemStack(Items.OAK_BOAT);
+        boat.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.SPRUCE_BOAT, new CompoundTag()));
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.WATER.defaultBlockState());
+        blockEntity().setItem(0, boat);
+        dispense();
+        var boats = this.level.getEntitiesOfClass(net.minecraft.world.entity.vehicle.boat.AbstractBoat.class, bounds());
+        require(boat.isEmpty() && boats.size() == 1 && boats.getFirst().getType() == EntityTypes.SPRUCE_BOAT,
+            "boat-entity-data: an oak item created the spruce boat specified by entity_data; remaining=" + boat.getCount()
+                + ", boats=" + boats.stream().map(e -> e.getType() + "@" + e.position()).toList() + ", events=" + this.events);
+
+        reset(false);
+        var cart = new ItemStack(Items.MINECART);
+        cart.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.TNT_MINECART, new CompoundTag()));
+        this.level.setBlockAndUpdate(this.pos.east().below(), Blocks.STONE.defaultBlockState());
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.RAIL.defaultBlockState());
+        blockEntity().setItem(0, cart);
+        dispense();
+        var carts = this.level.getEntitiesOfClass(net.minecraft.world.entity.vehicle.minecart.AbstractMinecart.class, bounds());
+        require(cart.isEmpty() && carts.size() == 1 && carts.getFirst().getType() == EntityTypes.TNT_MINECART,
+            "minecart-entity-data: a minecart item created the TNT cart specified by entity_data");
+
+        reset(false);
+        var far = this.pos.offset(2048, 0, 0);
+        var arrow = new ItemStack(Items.ARROW, 2);
+        var offsetShot = ShootProjectileDispenseBehavior.builder().position(new net.minecraft.world.phys.Vec3(2048, 0, 0), 0.7).build();
+        require(this.level.getChunkIfLoaded(far.getX() >> 4, far.getZ() >> 4) == null
+            && offsetShot.execute(source(), arrow) instanceof DispenseBehavior.DispenseResult.StoppingFailure
+            && arrow.getCount() == 2 && this.level.getChunkIfLoaded(far.getX() >> 4, far.getZ() >> 4) == null,
+            "ownership: custom projectile offset rejected without loading or consuming across regions");
+
+        reset(false);
+        this.mode = "remove-entity";
+        var target = new net.minecraft.world.entity.decoration.ArmorStand(this.level, this.pos.getX() + 1.5, this.pos.getY(), this.pos.getZ() + 0.5);
+        this.level.addFreshEntity(target, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM);
+        var helmet = new ItemStack(Items.IRON_HELMET);
+        blockEntity().setItem(0, helmet);
+        dispense();
+        require(target.isRemoved() && helmet.getCount() == 1,
+            "equipment-retirement: removing the target in BlockDispenseArmorEvent stopped equipment continuation");
+
+        reset(false);
+        this.mode = "remove";
+        stone = new ItemStack(Items.STONE, 2);
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(this.level.getBlockState(this.pos).isAir() && items().isEmpty() && stone.getCount() == 2,
+            "retirement: removing the dispenser in its event stopped world and inventory continuation");
+
+        reset(false);
+        var fireball = new ProbeDragonFireball(this.level);
+        fireball.setPos(this.pos.getX() + 3, this.pos.getY() + 10, this.pos.getZ());
+        fireball.collide();
+        require(fireball.isRemoved(), "dragon-fireball: collision discarded the fireball even with no nearby living entities");
+        require(((net.minecraft.core.particles.WaterCurrentDownParticleOptions) org.bukkit.craftbukkit.CraftParticle.createParticleParam(org.bukkit.Particle.CURRENT_DOWN, null)).radius() == 0.5F
+            && ((net.minecraft.core.particles.BubbleColumnUpParticleOptions) org.bukkit.craftbukkit.CraftParticle.createParticleParam(org.bukkit.Particle.BUBBLE_COLUMN_UP, null)).popChance() == 0.0F,
+            "particles: legacy calls use the Snapshot 9 native defaults");
+    }
+
+    private void runPreReleaseChecks(Player player) {
+        reset(false);
+        final ItemStack stone = new ItemStack(Items.STONE, 2);
+        stone.set(DataComponents.DISPENSE_BEHAVIOR,
+            Holder.direct(List.of(ShootProjectileDispenseBehavior.DEFAULT, DropItemDispenseBehavior.INSTANCE)));
+        blockEntity().setItem(0, stone);
+        dispense();
+        require(stone.getCount() == 1 && items().size() == 1 && this.events == 1,
+            "invalid-projectile-fallback: incompatible item reached the drop step without premature consumption");
+
+        reset(false);
+        this.level.setBlockAndUpdate(this.pos.east().below(), Blocks.STONE.defaultBlockState());
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.SNOW.defaultBlockState());
+        final ItemStack snow = new ItemStack(Items.SNOW, 2);
+        snow.set(DataComponents.DISPENSE_BEHAVIOR, Holder.direct(List.of(PlaceBlockDispenseBehavior.INSTANCE)));
+        blockEntity().setItem(0, snow);
+        dispense();
+        final var state = this.level.getBlockState(this.pos.east());
+        require(state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) == 2 && snow.getCount() == 1 && this.events == 1,
+            "stackable-placement: dispenser added a snow layer without placing in the adjacent block");
+
+        final var handle = ((org.bukkit.craftbukkit.entity.CraftPlayer) player).getHandle();
+        final var cow = EntityTypes.COW.create(this.level, EntitySpawnReason.COMMAND);
+        if (cow == null) throw new AssertionError("Could not create cooldown fixture entity");
+        cow.setPos(handle.getX(), handle.getY(), handle.getZ());
+        this.level.addFreshEntity(cow, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM);
+        final ItemStack namedTag = new ItemStack(Items.NAME_TAG, 2);
+        final var label = net.minecraft.network.chat.Component.literal("Pre-release cooldown");
+        namedTag.set(DataComponents.CUSTOM_NAME, label);
+        namedTag.set(DataComponents.USE_COOLDOWN, new UseCooldown(2.0F));
+        final ItemStack previous = handle.getItemInHand(InteractionHand.MAIN_HAND);
+        try {
+            handle.setItemInHand(InteractionHand.MAIN_HAND, namedTag);
+            final var interaction = handle.interactOn(cow, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            require(interaction.consumesAction() && label.equals(cow.getCustomName()) && handle.getCooldowns().isOnCooldown(namedTag),
+                "interaction-cooldown: successful entity interaction started the item's cooldown");
+        } finally {
+            handle.setItemInHand(InteractionHand.MAIN_HAND, previous);
+            cow.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        }
+    }
+
+    private void reset(boolean dropper) {
+        this.mode = "normal";
+        this.events = 0;
+        if (this.level.getBlockEntity(this.pos) instanceof DispenserBlockEntity previous) previous.clearContent();
+        for (var entity : this.level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, bounds(), e -> !(e instanceof net.minecraft.world.entity.player.Player))) entity.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        this.level.setBlockAndUpdate(this.pos.east(), Blocks.AIR.defaultBlockState());
+        this.level.setBlockAndUpdate(this.pos, Blocks.AIR.defaultBlockState());
+        this.level.setBlockAndUpdate(this.pos, (dropper ? Blocks.DROPPER : Blocks.DISPENSER).defaultBlockState().setValue(DispenserBlock.FACING, Direction.EAST));
+    }
+
+    private DispenserBlockEntity blockEntity() { return (DispenserBlockEntity) this.level.getBlockEntity(this.pos); }
+    private BlockSource source() { return new BlockSource(this.level, this.pos, this.level.getBlockState(this.pos), blockEntity()); }
+    private AABB bounds() { return new AABB(this.pos).inflate(5); }
+    private List<ItemEntity> items() { return this.level.getEntitiesOfClass(ItemEntity.class, bounds()); }
+    private void dispense() { ((DispenserBlock) this.level.getBlockState(this.pos).getBlock()).dispenseFrom(this.level, this.level.getBlockState(this.pos), this.pos); }
+
+    @EventHandler
+    public void dispenseEvent(BlockDispenseEvent event) {
+        if (this.pos == null || event.getBlock().getX() != this.pos.getX() || event.getBlock().getY() != this.pos.getY() || event.getBlock().getZ() != this.pos.getZ()) return;
+        ++this.events;
+        switch (this.mode) {
+            case "cancel" -> event.setCancelled(true);
+            case "amount" -> event.setItem(new org.bukkit.inventory.ItemStack(Material.STONE, 3));
+            case "replace" -> event.setItem(new org.bukkit.inventory.ItemStack(Material.ARROW));
+            case "remove" -> {
+                // Exclude the ordinary container drops from this continuation check.
+                blockEntity().clearContent();
+                event.getBlock().setType(Material.AIR, false);
+            }
+            case "remove-entity" -> { if (event instanceof org.bukkit.event.block.BlockDispenseArmorEvent armor) armor.getTargetEntity().remove(); }
+        }
+    }
+
+    @EventHandler
+    public void moveEvent(InventoryMoveItemEvent event) { if (this.mode.equals("cancel-move")) event.setCancelled(true); }
+
+    private void require(boolean ok, String check) { if (!ok) throw new AssertionError(check); this.checks.add(check); }
+
+    private static final class ProbeDragonFireball extends net.minecraft.world.entity.projectile.hurtingprojectile.DragonFireball {
+        ProbeDragonFireball(ServerLevel level) { super(EntityTypes.DRAGON_FIREBALL, level); }
+        void collide() { super.onHit(new net.minecraft.world.phys.BlockHitResult(this.position(), Direction.UP, this.blockPosition(), false)); }
+    }
+}

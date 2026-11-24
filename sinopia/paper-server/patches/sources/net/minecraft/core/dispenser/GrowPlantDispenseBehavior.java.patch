@@ -1,0 +1,45 @@
+--- a/net/minecraft/core/dispenser/GrowPlantDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/GrowPlantDispenseBehavior.java
+@@ -19,10 +_,38 @@
+     public DispenseBehavior.DispenseResult execute(final BlockSource source, final ItemStack dispensed) {
+         ServerLevel level = source.level();
+         BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+-        if (!BoneMealItem.growCrop(dispensed, level, target) && !BoneMealItem.growWaterPlant(dispensed, level, target, null)) {
+-            return DispenseBehavior.DispenseResult.failure();
+-        }
+-
++        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, target);
++        if (event.stop() != null) return event.stop();
++        java.util.List<org.bukkit.craftbukkit.block.CraftBlockState> capturedBlockStates;
++        org.bukkit.TreeType treeType;
++        boolean grown;
++        level.captureTreeGeneration = true;
++        try {
++            grown = BoneMealItem.growCrop(dispensed, level, target) || BoneMealItem.growWaterPlant(dispensed, level, target, null);
++        } finally {
++            level.captureTreeGeneration = false;
++            capturedBlockStates = new java.util.ArrayList<>(level.capturedBlockStates.values());
++            level.capturedBlockStates.clear();
++            treeType = net.minecraft.world.level.block.SaplingBlock.treeType;
++            net.minecraft.world.level.block.SaplingBlock.treeType = null;
++        }
++        if (!PaperDispenseSupport.canAccess(source, target)) return DispenseBehavior.DispenseResult.stoppingFailure();
++        if (!capturedBlockStates.isEmpty()) {
++            org.bukkit.Location location = org.bukkit.craftbukkit.util.CraftLocation.toBukkit(target, level);
++            org.bukkit.event.world.StructureGrowEvent structure = treeType == null ? null : new org.bukkit.event.world.StructureGrowEvent(location, treeType, false, null, (java.util.List) capturedBlockStates);
++            if (structure != null) structure.callEvent();
++            if (!PaperDispenseSupport.canAccess(source, target)) return DispenseBehavior.DispenseResult.stoppingFailure();
++            org.bukkit.event.block.BlockFertilizeEvent fertilize = new org.bukkit.event.block.BlockFertilizeEvent(location.getBlock(), null, (java.util.List) capturedBlockStates);
++            fertilize.setCancelled(structure != null && structure.isCancelled());
++            fertilize.callEvent();
++            if (!PaperDispenseSupport.canAccess(source, target)) return DispenseBehavior.DispenseResult.stoppingFailure();
++            if (!fertilize.isCancelled()) for (org.bukkit.craftbukkit.block.CraftBlockState snapshot : capturedBlockStates) {
++                if (!PaperDispenseSupport.canAccess(source, snapshot.getPosition())) return DispenseBehavior.DispenseResult.stoppingFailure();
++                snapshot.place(snapshot.getFlags());
++                level.checkCapturedTreeStateForObserverNotify(target, snapshot);
++            }
++        }
++        if (!grown) return DispenseBehavior.DispenseResult.failure();
+         level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, target, 15);
+         return DispenseBehavior.DispenseResult.success(dispensed);
+     }

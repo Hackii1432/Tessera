@@ -1,0 +1,14 @@
+--- a/net/minecraft/core/dispenser/EquipChestBehavior.java
++++ b/net/minecraft/core/dispenser/EquipChestBehavior.java
+@@ -27,7 +_,10 @@
+             .getEntitiesOfClass(AbstractChestedHorse.class, new AABB(pos), entity -> entity.isAlive() && !entity.hasChest())) {
+             if (abstractChestedHorse.isTamed()) {
+                 SlotAccess slot = abstractChestedHorse.getSlot(AbstractHorse.CHEST_SLOT_OFFSET);
+-                if (slot != null && slot.set(dispensed)) {
++                if (slot != null) {
++                    PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(), abstractChestedHorse);
++                    if (event.stop() != null) return event.stop();
++                    if (!slot.set(dispensed.copyWithCount(1))) return DispenseBehavior.DispenseResult.failure();
+                     SoundEvent sound = abstractChestedHorse.getChestEquipSound();
+                     RandomSource random = source.level().getRandom();
+                     source.level().playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F);
