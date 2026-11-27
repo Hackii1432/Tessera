@@ -3,7 +3,7 @@
 Nach `./gradlew.bat buildTessera` mit Java 25 aus dem Repository-Root starten:
 
 ```powershell
-node smoke-tests/snapshot-ten/run.mjs "$env:JAVA_HOME/bin/java.exe" build/libs/tessera-server-26.4-pre-1.build.005-alpha.jar 26.4-pre-1
+node smoke-tests/snapshot-ten/run.mjs "$env:JAVA_HOME/bin/java.exe" build/libs/tessera-server-26.4-pre-2.build.006-alpha.jar 26.4-pre-2
 ```
 
 Der Runner erstellt einen eigenen Ordner unter `build/snapshot-ten-*`, bindet
@@ -21,11 +21,14 @@ auf dem zuständigen Regionsthread beziehungsweise Spielerscheduler aus:
 - Drachenfeuerball-Entfernung und kompatible Partikel-Standardwerte;
 - Schneeball-Rückstoß ohne Schaden und die Blockierung durch ein aktives Schild.
 
-Für Pre-Release 1 prüft der Runner zusätzlich abgelehnte Konsolenbefehle beim
+Seit Pre-Release 1 prüft der Runner zusätzlich abgelehnte Konsolenbefehle beim
 Start, den Dispenser-Fallback für ungeeignete Projektil-Items, das Platzieren
 einer zusätzlichen Schneeschicht und die Abklingzeit nach einer
 Item-Interaktion mit einer Entity. Ein weiterer Test prüft das Schild bei einem
 Nahkampftreffer durch einen Gegner mit einem Schneeball in der Hand.
+
+Für Pre-Release 2 prüft er die Mauerform unter Honig, die Höhengrenze für
+Feuerbälle und die Scherregel für gezündete Schwefelwürfel.
 
 Erfolg erfordert alle Prüfmarker, einen erfolgreichen Clientbeitritt,
 geordnetes Herunterfahren und dieselbe JAR-SHA-256 vor und nach dem Lauf.

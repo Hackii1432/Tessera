@@ -135,10 +135,10 @@ index 6d7e17dbf51e1c10fb878277c5c3823eee9809eb..e90374a2fe67dd289938c32bbc10a364
  
      public static final record PendingTeleport(Entity.EntityTreeNode rootVehicle, Vec3 to) {}
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index aac9695a5182da5de3738d87ba4bda884eca8f92..87ff5e6fe5f31cc933cf3bb153685192ba9d35ec 100644
+index f066bfce51e72c049bea28d580a2b2f1272a6bf3..09ba885a6ed3f21d33d3ce3137667b853cccefa7 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4584,6 +4584,14 @@ public abstract class Entity
+@@ -4586,6 +4586,14 @@ public abstract class Entity
                                         org.bukkit.event.player.PlayerTeleportEvent.TeleportCause cause, long teleportFlags,
                                         java.util.function.Consumer<Entity> teleportComplete) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot teleport entity async");

@@ -1979,6 +1979,13 @@ public final class BlockTypeTagKeys {
     public static final TagKey<BlockType> WALL_SIGNS = create(key("wall_signs"));
 
     /**
+     * {@code #minecraft:wall_side_shape_override}
+     *
+     * @apiNote This field is version-dependant and may be removed in future Minecraft versions
+     */
+    public static final TagKey<BlockType> WALL_SIDE_SHAPE_OVERRIDE = create(key("wall_side_shape_override"));
+
+    /**
      * {@code #minecraft:walls}
      *
      * @apiNote This field is version-dependant and may be removed in future Minecraft versions

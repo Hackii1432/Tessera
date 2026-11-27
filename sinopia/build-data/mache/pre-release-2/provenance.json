@@ -1,0 +1,22 @@
+{
+  "minecraftVersion": "26.4-pre-2",
+  "upstream": "https://github.com/PaperMC/mache/commit/7ed6689b1566821be390586903fb5c52264b379b",
+  "officialCoordinate": "io.papermc:mache:26.4-pre-1+build.1",
+  "officialZipSha256": "ef3e9e4d8daac419973feb8d082e0d18aab704ff12af9e933da685dd83caa9c5",
+  "adjustedZip": {
+    "file": "mache-paperweight.zip",
+    "bytes": 68655,
+    "sha256": "cebad3add05f04e303fc9cb9ab0debf03650f05dd379eb9a8dd5df2cccaae3f9"
+  },
+  "changes": {
+    "patches/net/minecraft/server/network/ServerGamePacketListenerImpl.java.patch": {
+      "oldHeader": "@@ -1024,7 +_,7 @@",
+      "newHeader": "@@ -1026,7 +_,7 @@"
+    },
+    "patches/net/minecraft/world/entity/animal/camel/Camel.java.patch": {
+      "oldHeader": "@@ -152,7 +_,7 @@",
+      "newHeader": "@@ -151,7 +_,7 @@"
+    }
+  },
+  "scope": "Only SetupMinecraftSources uses the archive. Compiler patch bodies, Minecraft library metadata and tool dependencies are byte-identical to the official archive and coordinates."
+}

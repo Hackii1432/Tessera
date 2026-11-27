@@ -61,10 +61,10 @@ index f1c57bc4310784999784d77678ea88912d6e41db..d4226080e876294c83a5c8d6bb5ad526
      }
  }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 94f5d6bfd7268c99d82b51cef7ae13413ac00f44..df260ca6dd7f3f340d846690f57a7a8c7bc8e198 100644
+index 0e8f849440f08d0d068b749885f2eb9e324c130e..f3040bcc75c4e0020b54ba40e1de08517c344c25 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -2526,11 +2526,14 @@ public abstract class Entity
+@@ -2528,11 +2528,14 @@ public abstract class Entity
              // Paper start - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
              org.bukkit.util.Vector delta = new org.bukkit.util.Vector(xa, ya, za);
              if (pushingEntity != null) {
@@ -79,7 +79,7 @@ index 94f5d6bfd7268c99d82b51cef7ae13413ac00f44..df260ca6dd7f3f340d846690f57a7a8c
              }
              this.addDeltaMovement(delta.getX(), delta.getY(), delta.getZ());
              // Paper end - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
-@@ -3875,10 +3878,30 @@ public abstract class Entity
+@@ -3877,10 +3880,30 @@ public abstract class Entity
      }
  
      public final boolean isAlliedTo(final @Nullable Entity other) {

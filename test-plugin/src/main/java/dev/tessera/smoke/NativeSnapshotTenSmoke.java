@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -25,7 +26,9 @@ import net.minecraft.world.item.component.UseCooldown;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import net.minecraft.world.level.block.state.properties.WallSide;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.Bukkit;
@@ -52,7 +55,7 @@ final class NativeSnapshotTenSmoke implements Listener {
 
     void start() {
         Bukkit.getPluginManager().registerEvents(this, this.plugin);
-        if (this.expectedVersion.equals("26.4-pre-1")) {
+        if (this.expectedVersion.startsWith("26.4-pre-")) {
             var server = ((org.bukkit.craftbukkit.CraftServer) Bukkit.getServer()).getServer();
             server.handleConsoleInput("say EARLY_CONSOLE_PROBE");
         }
@@ -68,8 +71,11 @@ final class NativeSnapshotTenSmoke implements Listener {
                     this.level = ((CraftWorld) player.getWorld()).getHandle();
                     this.pos = new BlockPos((player.getLocation().getBlockX() & ~15) + 8, 80, (player.getLocation().getBlockZ() & ~15) + 8);
                     runChecks();
-                    if (this.expectedVersion.equals("26.4-pre-1")) {
+                    if (this.expectedVersion.startsWith("26.4-pre-")) {
                         runPreReleaseChecks(player);
+                    }
+                    if (this.expectedVersion.equals("26.4-pre-2")) {
+                        runPreReleaseTwoChecks();
                     }
                     checkSnowballBlocking(player);
                 } catch (Throwable error) {
@@ -111,7 +117,7 @@ final class NativeSnapshotTenSmoke implements Listener {
                 require(!handle.hurtServer(this.level, source, 0.0F) && handle.getDeltaMovement().horizontalDistanceSqr() == 0.0
                     && player.getHealth() == health, "snowball-shield: active shield prevented zero-damage knockback without health loss");
                 blockedProjectile.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
-                if (this.expectedVersion.equals("26.4-pre-1")) {
+                if (this.expectedVersion.startsWith("26.4-pre-")) {
                     checkMeleeWhileHoldingSnowball(handle);
                 }
                 handle.stopUsingItem();
@@ -350,6 +356,42 @@ final class NativeSnapshotTenSmoke implements Listener {
             handle.setItemInHand(InteractionHand.MAIN_HAND, previous);
             cow.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
         }
+    }
+
+    private void runPreReleaseTwoChecks() {
+        final BlockPos wall = this.pos.above(4);
+        this.level.setBlockAndUpdate(wall, Blocks.COBBLESTONE_WALL.defaultBlockState());
+        this.level.setBlockAndUpdate(wall.east(), Blocks.STONE.defaultBlockState());
+        final WallSide uncovered = this.level.getBlockState(wall).getValue(WallBlock.EAST);
+        this.level.setBlockAndUpdate(wall.above(), Blocks.HONEY_BLOCK.defaultBlockState());
+        require(uncovered == WallSide.LOW && this.level.getBlockState(wall).getValue(WallBlock.EAST) == WallSide.TALL,
+            "wall-side-shape: honey above a wall raises its connected side using the new tag");
+
+        final var fireball = EntityTypes.FIREBALL.create(this.level, EntitySpawnReason.COMMAND);
+        if (fireball == null) throw new AssertionError("Could not create the fireball height fixture");
+        final int cutoff = this.level.getMaxY() + 30;
+        fireball.setPos(this.pos.getX() + 0.5, cutoff, this.pos.getZ() + 0.5);
+        if (!this.level.addFreshEntity(fireball, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM)) {
+            throw new AssertionError("Could not register the fireball height fixture");
+        }
+        try {
+            fireball.tick();
+            if (fireball.isRemoved()) throw new AssertionError("Fireball despawned at the height limit");
+            fireball.setPos(this.pos.getX() + 0.5, cutoff + 1, this.pos.getZ() + 0.5);
+            fireball.tick();
+            require(fireball.isRemoved() && fireball.removeEventCause == org.bukkit.event.entity.EntityRemoveEvent.Cause.OUT_OF_WORLD,
+                "fireball-height: fireball survives at the limit and despawns above it with the out-of-world cause");
+        } finally {
+            if (!fireball.isRemoved()) fireball.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        }
+
+        final var cube = EntityTypes.SULFUR_CUBE.create(this.level, EntitySpawnReason.COMMAND);
+        if (cube == null) throw new AssertionError("Could not create the sulfur cube fixture");
+        cube.setItemSlot(EquipmentSlot.BODY, new ItemStack(Items.TNT));
+        final boolean readyBeforePriming = cube.readyForShearing();
+        cube.setFuse(80);
+        require(readyBeforePriming && cube.isPrimed() && !cube.readyForShearing(),
+            "sulfur-cube-shears: a primed sulfur cube cannot eject its item using shears");
     }
 
     private void reset(boolean dropper) {

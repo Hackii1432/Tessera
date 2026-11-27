@@ -190,7 +190,7 @@
          player.awardRecipes(recipesToAward);
  
          for (RecipeHolder<?> recipe : recipesToAward) {
-@@ -380,30 +_,60 @@
+@@ -380,32 +_,60 @@
      }
  
      public List<RecipeHolder<?>> getRecipesToAwardAndPopExperience(final ServerLevel level, final Vec3 position) {
@@ -203,10 +203,12 @@
  
          for (Entry<ResourceKey<Recipe<?>>> entry : this.recipesUsed.reference2IntEntrySet()) {
              level.recipeAccess().byKey(entry.getKey()).ifPresent(recipe -> {
-+                if (!(recipe.value() instanceof AbstractCookingRecipe)) return; // Paper - don't process non-cooking recipes
++                if (!(recipe.value() instanceof AbstractCookingRecipe cookingRecipe)) return; // Paper - don't process non-cooking recipes
                  recipesToAward.add((RecipeHolder<?>)recipe);
--                createExperience(level, position, entry.getIntValue(), ((AbstractCookingRecipe)recipe.value()).experience());
-+                createExperience(level, position, entry.getIntValue(), ((AbstractCookingRecipe)recipe.value()).experience(), blockPos, serverPlayer, itemStack, amount); // Paper - don't process non-cooking recipes
+-                if (recipe.value() instanceof AbstractCookingRecipe cookingRecipe) {
+-                    createExperience(level, position, entry.getIntValue(), cookingRecipe.experience());
+-                }
++                createExperience(level, position, entry.getIntValue(), cookingRecipe.experience(), blockPos, serverPlayer, itemStack, amount);
              });
          }
  

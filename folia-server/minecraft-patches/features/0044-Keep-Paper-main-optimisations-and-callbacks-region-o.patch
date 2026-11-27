@@ -19,10 +19,10 @@ index 11557c439e0d705a6cd8232dc3d2034a6e9ddd27..d5c13b1852e18a34aa05967c31fe097c
  
      private ChunkAccess syncLoad(final int chunkX, final int chunkZ, final ChunkStatus toStatus) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index f814950c75b65db7b40ee353246402728ddf0ad4..d5ce932557555b79e975c9415878aab96cc078ad 100644
+index 7e5560dc0d4d1abc01eef3b04a7200f7d1211ed2..ecf45cdfdb5225c3d97bbf39b4204e22aac34e22 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -958,19 +958,35 @@ public class ServerGamePacketListenerImpl
+@@ -960,19 +960,35 @@ public class ServerGamePacketListenerImpl
      }
      public void sendServerSuggestions(final ServerboundCommandSuggestionPacket packet) {
          // Paper end - Async TabComplete Event

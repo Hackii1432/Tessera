@@ -23,7 +23,7 @@ index 96e526fca6fad84226ddbf4a7e2fd89fb6d8f009..135d900879acb8d0a23dffef54a9e3a2
                  this.runSnapshotPlayerSaves();
                  // Intermediate execution is opportunistic in EDF. A frozen
 diff --git a/net/minecraft/server/PlayerAdvancements.java b/net/minecraft/server/PlayerAdvancements.java
-index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224aa04376e6 100644
+index f1521b7dc59a40cf82b34045f198f1b1efea26aa..c70239ef0ac84f773dcda146fb4254f599b54ee1 100644
 --- a/net/minecraft/server/PlayerAdvancements.java
 +++ b/net/minecraft/server/PlayerAdvancements.java
 @@ -51,6 +51,7 @@ public class PlayerAdvancements {
@@ -34,9 +34,9 @@ index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224a
      private AdvancementTree tree;
      private final Map<AdvancementHolder, AdvancementProgress> progress = new LinkedHashMap<>();
      private final Set<AdvancementHolder> visible = new HashSet<>();
-@@ -71,7 +72,10 @@ public class PlayerAdvancements {
+@@ -70,7 +71,10 @@ public class PlayerAdvancements {
+         this.player = player;
          this.tree = manager.tree();
-         int defaultVersion = 1343;
          this.codec = DataFixTypes.ADVANCEMENTS.wrapCodec(PlayerAdvancements.Data.CODEC, dataFixer, 1343);
 -        this.load(manager);
 +        try (var access = org.bukkit.craftbukkit.world.PlayerStoreFence.INSTANCE.requireRead()) {
@@ -46,7 +46,7 @@ index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224a
      }
  
      public void setPlayer(final ServerPlayer player) {
-@@ -83,6 +87,8 @@ public class PlayerAdvancements {
+@@ -82,6 +86,8 @@ public class PlayerAdvancements {
      }
  
      public void reload(final ServerAdvancementManager manager) {
@@ -55,7 +55,7 @@ index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224a
          this.clearTriggers();
          this.progress.clear();
          this.visible.clear();
-@@ -92,6 +98,7 @@ public class PlayerAdvancements {
+@@ -91,6 +97,7 @@ public class PlayerAdvancements {
          this.lastSelectedTab = null;
          this.tree = manager.tree();
          this.load(manager);
@@ -63,7 +63,7 @@ index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224a
      }
  
      private void registerListeners(final ServerAdvancementManager manager) {
-@@ -132,6 +139,16 @@ public class PlayerAdvancements {
+@@ -131,6 +138,16 @@ public class PlayerAdvancements {
      }
  
      public void tessera$save(final boolean snapshot) {
@@ -80,7 +80,7 @@ index 80208563fcf318869265924f31b77b9e5271bf99..0d62b2230436d39c7554edcf33b3224a
          if (org.spigotmc.SpigotConfig.disableAdvancementSaving) return; // Spigot
          JsonElement json = this.codec.encodeStart(JsonOps.INSTANCE, this.asData()).getOrThrow();
  
-@@ -173,6 +190,33 @@ public class PlayerAdvancements {
+@@ -172,6 +189,33 @@ public class PlayerAdvancements {
          return new PlayerAdvancements.Data(map);
      }
  
@@ -395,10 +395,10 @@ index 58da1516e415889651483b522b2eb29a3d7b4d18..499ce10f42a70beb07d04fe8abcb7d48
              if (this.valid && (!this.isSpectator() || !this.touchingUnloadedChunk())) { // Paper - don't tick dead players that are not in the world currently (pending respawn)
                  super.tick();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212aa0d1366 100644
+index ecf45cdfdb5225c3d97bbf39b4204e22aac34e22..bd40766fe6224f05394f8d8c746fc5439292d6c4 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -296,6 +296,27 @@ public class ServerGamePacketListenerImpl
+@@ -298,6 +298,27 @@ public class ServerGamePacketListenerImpl
      private @Nullable Vec3 awaitingPositionFromClient;
      private int awaitingTeleport;
      private int awaitingTeleportTime;
@@ -426,7 +426,7 @@ index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212
      private boolean clientIsFloating;
      private int aboveGroundTickCount;
      private boolean clientVehicleIsFloating;
-@@ -373,8 +394,16 @@ public class ServerGamePacketListenerImpl
+@@ -375,8 +396,16 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void tick() {
@@ -443,7 +443,7 @@ index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212
          if (this.player.wonGame) {
              return;
          }
-@@ -498,6 +527,15 @@ public class ServerGamePacketListenerImpl
+@@ -500,6 +529,15 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public boolean shouldHandleMessage(final Packet<?> packet) {
@@ -459,7 +459,7 @@ index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212
          return super.shouldHandleMessage(packet)
              || this.waitingForSwitchToConfig && this.connection.isConnected() && packet instanceof ServerboundConfigurationAcknowledgedPacket;
      }
-@@ -844,6 +882,7 @@ public class ServerGamePacketListenerImpl
+@@ -846,6 +884,7 @@ public class ServerGamePacketListenerImpl
              this.player.hasChangedDimension();
              this.awaitingPositionFromClient = null;
              this.handlePlayerPositionChange(packet.x(), packet.y(), packet.z(), packet.yRot(), packet.xRot(), false, false);
@@ -467,7 +467,7 @@ index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212
          }
      }
  
-@@ -2025,6 +2064,8 @@ public class ServerGamePacketListenerImpl
+@@ -2027,6 +2066,8 @@ public class ServerGamePacketListenerImpl
          this.justTeleported = true;
          // CraftBukkit end
          this.awaitingTeleportTime = this.tickCount;
@@ -476,7 +476,7 @@ index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212
          if (++this.awaitingTeleport == Integer.MAX_VALUE) {
              this.awaitingTeleport = 0;
          }
-@@ -2039,6 +2080,7 @@ public class ServerGamePacketListenerImpl
+@@ -2041,6 +2082,7 @@ public class ServerGamePacketListenerImpl
          this.lastXRot = this.player.getXRot();
          // CraftBukkit end
          this.send(ClientboundPlayerPositionPacket.of(this.awaitingTeleport, destination, relatives));
@@ -484,7 +484,7 @@ index d5ce932557555b79e975c9415878aab96cc078ad..594fa8f99a532fbc0fe1dc7910009212
      }
  
      @Override
-@@ -2376,6 +2418,7 @@ public class ServerGamePacketListenerImpl
+@@ -2383,6 +2425,7 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void onDisconnect(final DisconnectionDetails details) {

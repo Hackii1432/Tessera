@@ -1,0 +1,289 @@
+{
+  "branch": "ver/26.4.x",
+  "baseCommit": "6d2d3c0cc4a81ce8609cc6309da066fd89fe5947",
+  "minecraft": {
+    "id": "26.4-pre-2",
+    "name": "26.4 Pre-Release 2",
+    "world_version": 5132,
+    "series_id": "main",
+    "protocol_version": 1073742174,
+    "pack_version": {
+      "resource_major": 104,
+      "resource_minor": 0,
+      "data_major": 128,
+      "data_minor": 2
+    },
+    "build_time": "2026-11-27T10:58:34+01:00",
+    "java_component": "java-runtime-epsilon",
+    "java_version": 25,
+    "stable": false,
+    "use_editor": false
+  },
+  "artifact": {
+    "jar": "build/libs/tessera-server-26.4-pre-2.build.006-alpha.jar",
+    "sha256": "ec69d9c1ca87dc2c0f066b25e18413fc3f60938519a7f5419ed9a29438567ab8",
+    "bytes": 56852692
+  },
+  "dependencies": {
+    "mache": {
+      "minecraftVersion": "26.4-pre-2",
+      "upstream": "https://github.com/PaperMC/mache/commit/7ed6689b1566821be390586903fb5c52264b379b",
+      "officialCoordinate": "io.papermc:mache:26.4-pre-1+build.1",
+      "officialZipSha256": "ef3e9e4d8daac419973feb8d082e0d18aab704ff12af9e933da685dd83caa9c5",
+      "adjustedZip": {
+        "file": "mache-paperweight.zip",
+        "bytes": 68655,
+        "sha256": "cebad3add05f04e303fc9cb9ab0debf03650f05dd379eb9a8dd5df2cccaae3f9"
+      },
+      "changes": {
+        "patches/net/minecraft/server/network/ServerGamePacketListenerImpl.java.patch": {
+          "oldHeader": "@@ -1024,7 +_,7 @@",
+          "newHeader": "@@ -1026,7 +_,7 @@"
+        },
+        "patches/net/minecraft/world/entity/animal/camel/Camel.java.patch": {
+          "oldHeader": "@@ -152,7 +_,7 @@",
+          "newHeader": "@@ -151,7 +_,7 @@"
+        }
+      },
+      "scope": "Only SetupMinecraftSources uses the archive. Compiler patch bodies, Minecraft library metadata and tool dependencies are byte-identical to the official archive and coordinates."
+    },
+    "mojangSha256": "a399b130c868567012e853e8c6b0d46818a2b517794e86e7107dde702c1563cb"
+  },
+  "preservedPatches": {
+    "sinopia/paper-server/patches/features": 53,
+    "folia-api/paper-patches/features": 15,
+    "folia-server/paper-patches/features": 75,
+    "folia-server/minecraft-patches/features": 80
+  },
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 218,
+      "tests": 10693,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10606
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "skips": {
+    "folia-api": {
+      "before": 2,
+      "after": 2,
+      "added": [],
+      "removed": []
+    },
+    "folia-server": {
+      "before": 87,
+      "after": 87,
+      "added": [],
+      "removed": []
+    }
+  },
+  "localBuildLog": "build/port26pre2/buildTessera-final.log",
+  "runtime": [
+    {
+      "name": "pre2",
+      "seconds": 30,
+      "log": "build/port26pre2/native-1795785269689/pre2.log",
+      "results": [
+        "build/snapshot-ten-1795785270077/result.json"
+      ],
+      "startupRejected": true,
+      "checks": [
+        "metadata: actual 26.4-pre-2 runtime",
+        "migration: existing Ocelot Trusting survived both vanilla and DataConverter upgrade paths",
+        "datapack: loaded new registry behavior list in declared order",
+        "fallback: failed fill_bucket continued to drop_item, one event and one consumed item",
+        "cancel: cancelled fallback preserved inventory and created no item",
+        "replacement-amount: changed drop count consumed exactly one original item",
+        "replacement-chain: changed item followed its new projectile behavior without consuming the original",
+        "dropper: replacement arrow remained an item drop and consumed one original",
+        "dropper-inventory: InventoryMoveItemEvent cancellation preserved both inventories",
+        "bucket: cancelled pickup left the source fluid untouched",
+        "lava-bucket: cancelled pickup left the source lava untouched",
+        "boat-data: invalid entity_data type rejected without consuming the boat",
+        "boat-entity-data: an oak item created the spruce boat specified by entity_data; remaining=0, boats=[entity.minecraft.spruce_boat@(-6.25, 81.5, 8.5)], events=1",
+        "minecart-entity-data: a minecart item created the TNT cart specified by entity_data",
+        "ownership: custom projectile offset rejected without loading or consuming across regions",
+        "equipment-retirement: removing the target in BlockDispenseArmorEvent stopped equipment continuation",
+        "retirement: removing the dispenser in its event stopped world and inventory continuation",
+        "dragon-fireball: collision discarded the fireball even with no nearby living entities",
+        "particles: legacy calls use the Snapshot 9 native defaults",
+        "invalid-projectile-fallback: incompatible item reached the drop step without premature consumption",
+        "stackable-placement: dispenser added a snow layer without placing in the adjacent block",
+        "interaction-cooldown: successful entity interaction started the item's cooldown",
+        "wall-side-shape: honey above a wall raises its connected side using the new tag",
+        "fireball-height: fireball survives at the limit and despawns above it with the out-of-world cause",
+        "sulfur-cube-shears: a primed sulfur cube cannot eject its item using shears",
+        "snowball-unblocked: tagged zero-damage snowball retained vanilla knockback without health loss",
+        "snowball-block-result: zero blocked damage remained a present blocking result",
+        "snowball-shield: active shield prevented zero-damage knockback without health loss",
+        "snowball-melee-shield: a held snowball did not interfere with blocking a melee hit"
+      ]
+    },
+    {
+      "name": "october",
+      "seconds": 49,
+      "log": "build/port26pre2/native-1795785269689/october.log",
+      "results": [
+        "build/paper-october-update-1795785300483/result.json"
+      ]
+    },
+    {
+      "name": "restore",
+      "seconds": 75,
+      "log": "build/port26pre2/native-1795785269689/restore.log",
+      "results": [
+        "build/native-restore-smoke-1795785349389/native-restore-result.json"
+      ]
+    },
+    {
+      "name": "pregen",
+      "seconds": 166,
+      "log": "build/port26pre2/native-1795785269689/pregen.log",
+      "results": [
+        "build/native-pregeneration-1795785270080/result.json"
+      ]
+    },
+    {
+      "name": "portal",
+      "seconds": 198,
+      "log": "build/port26pre2/native-1795785269689/portal.log",
+      "results": [
+        "build/end-portal-dupe-false-1795785270057/result.json",
+        "build/end-portal-dupe-true-1795785362820/result.json"
+      ]
+    },
+    {
+      "name": "debug",
+      "seconds": 41,
+      "log": "build/port26pre2/native-1795785269689/debug.log",
+      "results": [
+        "build/native-debug-1795785436256/result.json"
+      ]
+    },
+    {
+      "name": "alliance",
+      "seconds": 38,
+      "log": "build/port26pre2/native-1795785269689/alliance.log",
+      "results": [
+        "build/native-alliance-1795785468483/result.json"
+      ]
+    },
+    {
+      "name": "snapshot",
+      "seconds": 31,
+      "log": "build/port26pre2/native-1795785269689/snapshot.log",
+      "results": []
+    },
+    {
+      "name": "spark",
+      "seconds": 117,
+      "log": "build/port26pre2/native-1795785269689/spark.log",
+      "results": [
+        "build/native-spark-1795785424465/result.json"
+      ]
+    },
+    {
+      "name": "navigation",
+      "seconds": 42,
+      "log": "build/port26pre2/native-1795785269689/navigation.log",
+      "results": [
+        "build/native-navigation-1795785506856/result.json"
+      ]
+    },
+    {
+      "name": "flight",
+      "seconds": 48,
+      "log": "build/port26pre2/native-1795785269689/flight.log",
+      "results": [
+        "build/end-portal-flight-true-1795785508329/result.json"
+      ]
+    },
+    {
+      "name": "data",
+      "seconds": 59,
+      "log": "build/port26pre2/native-1795785269689/data.log",
+      "results": [
+        "build/data-command-1795785541297/result.json"
+      ]
+    },
+    {
+      "name": "whitelist",
+      "seconds": 56,
+      "log": "build/port26pre2/native-1795785269689/whitelist.log",
+      "results": [
+        "build/whitelist-command-1795785548963/result.json"
+      ]
+    },
+    {
+      "name": "disconnect",
+      "seconds": 50,
+      "log": "build/port26pre2/native-1795785269689/disconnect.log",
+      "results": [
+        "build/disconnect-lifecycle-1795785555991/result.json"
+      ]
+    }
+  ],
+  "validators": {
+    "apiArticles": 24,
+    "apiExamples": 19,
+    "nodeTests": 60,
+    "buildSupportChecks": 25
+  },
+  "sinopiaWorkspace": {
+    "passed": true,
+    "minecraft": "26.4-pre-2",
+    "nativeFeaturePatches": 53,
+    "compilerPatches": 106,
+    "verifiedVanillaSha1": "63feac922579f0c3e0081bf1c41613de8feb5db9",
+    "workspaceClean": true,
+    "nativeTreeClean": true,
+    "log": "build/port26pre2/apply-sinopia-workspace.log"
+  },
+  "worldUpgrade": {
+    "before": 5131,
+    "after": 5132,
+    "originalFixtureUnchanged": true,
+    "consoleCommandExecuted": true,
+    "sprintReported": true,
+    "result": "build/pre-release-2-upgrade-1795785285942/result.json"
+  },
+  "worldgen": {
+    "missingSettingsRegenerated": true,
+    "corruptSettingsRejectedAndPreserved": true,
+    "result": "build/worldgen-startup-1795785310630/result.json"
+  },
+  "changelog": {
+    "newChangelog": {
+      "file": "docs/builds/26.4/0.0.6.md",
+      "passed": true,
+      "links": 2
+    },
+    "fullTree": {
+      "passed": false,
+      "preExisting": true,
+      "file": "docs/builds/26.4/0.0.2.md",
+      "error": "Expected exactly one section: Änderungen am Unterbau\n\n0 !== 1\n"
+    }
+  }
+}

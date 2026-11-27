@@ -18,6 +18,11 @@ dependencies {
     paperclip("io.papermc:paperclip:3.0.4")
 }
 
+// Tessera - exact Pre-Release 2 compiler-patch offsets; official Mache dependency variants stay in use.
+tasks.named<io.papermc.paperweight.core.tasks.SetupMinecraftSources>("setupMacheSources") {
+    this.mache.setFrom(rootProject.layout.projectDirectory.file("build-data/mache/pre-release-2/mache-paperweight.zip"))
+}
+
 paperweight {
     minecraftVersion = providers.gradleProperty("mcVersion")
     gitFilePatches = false

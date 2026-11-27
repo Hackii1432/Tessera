@@ -85,9 +85,9 @@
 +                }
 +                // CraftBukkit end
                  if (level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && this.content == Fluids.WATER) {
-                     int x = pos.getX();
-                     int y = pos.getY();
-@@ -149,7 +_,7 @@
+                     if (level.isInValidBounds(pos)) {
+                         int x = pos.getX();
+@@ -155,7 +_,7 @@
                      return true;
                  }
              } else {

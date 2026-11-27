@@ -5,10 +5,10 @@ Subject: [PATCH] Silence player support block resync logging
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 97ae5371c6970729edd7369cad96c7fd7684b22c..458c2a3ef3c5ff5cbea8e0c8d712b834f8c3f5b0 100644
+index ebc78ceeb3647e9bef938aaa750e118de4b184bc..c93c23185d288cf17e6ac76e5a3ea15de5064933 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1841,7 +1841,7 @@ public class ServerGamePacketListenerImpl
+@@ -1843,7 +1843,7 @@ public class ServerGamePacketListenerImpl
      private void forceSendPlayerSupportBlocks() {
          if (this.tickCount >= this.lastSupportedBlocksSend + 200) {
              this.lastSupportedBlocksSend = this.tickCount;

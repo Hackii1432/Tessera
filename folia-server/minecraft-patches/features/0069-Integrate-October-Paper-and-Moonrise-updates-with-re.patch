@@ -2052,10 +2052,10 @@ index 74c0a26d6d2cbbcbcb359b1946f2af40e5ab12f2..f328cb52ec01094ba2d079a94894e171
                              new ChannelInitializer<Channel>() {
                                  @Override
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 09820aa53988e756e89daa5aea4c2665566b006d..2133bfa472360251e5fb11ae7e0d1add9afa49f6 100644
+index 87f6d6d7e6d62fb8be8a5e32338b923df3047a07..ca755367c6252046340507e4db8626c41ef625d7 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -904,6 +904,7 @@ public class ServerGamePacketListenerImpl
+@@ -906,6 +906,7 @@ public class ServerGamePacketListenerImpl
      @Override
      public void handleBundleItemSelectedPacket(final ServerboundSelectBundleItemPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
@@ -2089,7 +2089,7 @@ index d3a4b5f3f981a4e5f06a4975fe30e33da2c7c862..7166d7064e7f323d0c7cd52cfa5af4ef
      public DelegateDataOutput(final DataOutput parent) {
          this.parent = parent;
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index b50644b52793f23ed92afced7a2abf76a0028a8a..2855eb4f721bcacb37c9b0965f78c38dfa3ffc3f 100644
+index 8d3e137ea75a98dcd21cf963b0ddd91ab694fe69..f3f7615e665e7bd1411d75838d013ef499884e73 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -707,6 +707,7 @@ public abstract class Entity
@@ -2100,7 +2100,7 @@ index b50644b52793f23ed92afced7a2abf76a0028a8a..2855eb4f721bcacb37c9b0965f78c38d
          List<SynchedEntityData.DataValue<?>> values = this.entityData.packAll(); // Paper - Update EVERYTHING not just not default
  
          if (to.getBukkitEntity().canSee(this.getBukkitEntity())) { // Paper
-@@ -3878,7 +3879,7 @@ public abstract class Entity
+@@ -3880,7 +3881,7 @@ public abstract class Entity
      }
  
      protected boolean considersEntityAsAlly(final Entity other) {
@@ -2109,7 +2109,7 @@ index b50644b52793f23ed92afced7a2abf76a0028a8a..2855eb4f721bcacb37c9b0965f78c38d
      }
  
      public boolean isAlliedTo(final @Nullable Team other) {
-@@ -3915,20 +3916,20 @@ public abstract class Entity
+@@ -3917,20 +3918,20 @@ public abstract class Entity
      }
  
      public void setAirSupply(final int supply) {
@@ -2141,7 +2141,7 @@ index b50644b52793f23ed92afced7a2abf76a0028a8a..2855eb4f721bcacb37c9b0965f78c38d
      }
  
      public void clearFreeze() {
-@@ -3993,10 +3994,6 @@ public abstract class Entity
+@@ -3995,10 +3996,6 @@ public abstract class Entity
              }
          }
  
@@ -2360,7 +2360,7 @@ index d2518c358ee6fd87db931645b526b1b7305e3585..0eb03116525f75d05da01e93b3bbe1a8
  
          return list;
 diff --git a/net/minecraft/world/item/BucketItem.java b/net/minecraft/world/item/BucketItem.java
-index 45d770f60e48297359bfb06b5fc30e0aa19a709b..086d77db4fd5ba7f36b844f32d2f9a339df3d311 100644
+index 4e0d64109363ae08d6e3ae2812cbeb316f362b12..5b54d758a171716c7b138f1090ab78b4b93499bf 100644
 --- a/net/minecraft/world/item/BucketItem.java
 +++ b/net/minecraft/world/item/BucketItem.java
 @@ -136,7 +136,7 @@ public class BucketItem extends Item implements DispensibleContainerItem {
@@ -2477,7 +2477,7 @@ index 9ea15019e068c2dad182d9638e3585f16797c87a..dcc6aa127efdfd041f61521679dee821
      @Override
      public final ca.spottedleaf.moonrise.patches.chunk_system.level.entity.EntityLookup moonrise$getEntityLookup() {
 diff --git a/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java b/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java
-index 32bf1f020041e5ce66437c88ea1a3fd87fba2d98..fef9dbada32b191976c865a9ad44a5b5c64be1f5 100644
+index ac0eba04d13007df6abd3fe7497dad7d691d1ce7..29dc14b89a7db6d5918541a135f6f6eb722391fc 100644
 --- a/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java
 @@ -365,10 +365,15 @@ public abstract class AbstractFurnaceBlockEntity extends BaseContainerBlockEntit
@@ -4266,7 +4266,7 @@ index 9481cd8194d6fe53868c6351d75b6cd0b9c7756e..370673d455386b7db5da8f71713fee30
  
          StrongholdPieces.StartPiece startRoom;
 diff --git a/net/minecraft/world/level/storage/LevelStorageSource.java b/net/minecraft/world/level/storage/LevelStorageSource.java
-index 4125d730f801c325b281dfee42e2ad7ed0f7ecd5..e8e142d8320605e23ef8b982ca5f07ff4a51f65a 100644
+index 39845a8a1973923b95dbb67a2f1b18015f033082..e452a7b0c44e7cee9b09c6ae6255ade9cda8f855 100644
 --- a/net/minecraft/world/level/storage/LevelStorageSource.java
 +++ b/net/minecraft/world/level/storage/LevelStorageSource.java
 @@ -146,6 +146,26 @@ public class LevelStorageSource {
@@ -4319,10 +4319,10 @@ index 4125d730f801c325b281dfee42e2ad7ed0f7ecd5..e8e142d8320605e23ef8b982ca5f07ff
              );
          LevelSettings settings = LevelSettings.parse(dataTag, dataConfiguration);
 diff --git a/net/minecraft/world/level/storage/SavedDataStorage.java b/net/minecraft/world/level/storage/SavedDataStorage.java
-index f19dc200b484118ce97f69182f688179850d59c0..e19d763cc3ae5633f390416c1835a01e82eaf321 100644
+index 7f71688a9fffc114e360762950d32a06ffbb4d11..ea03c69b85eb22d999219bf13b68e5895cda711a 100644
 --- a/net/minecraft/world/level/storage/SavedDataStorage.java
 +++ b/net/minecraft/world/level/storage/SavedDataStorage.java
-@@ -156,7 +156,7 @@ public class SavedDataStorage implements AutoCloseable {
+@@ -157,7 +157,7 @@ public class SavedDataStorage implements AutoCloseable {
                  tag = NbtIo.readCompressed(inputStream, NbtAccounter.unlimitedHeap());
              } else {
                  try (DataInputStream dis = new DataInputStream(inputStream)) {

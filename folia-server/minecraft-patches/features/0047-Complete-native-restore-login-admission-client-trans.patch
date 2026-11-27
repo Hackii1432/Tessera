@@ -71,10 +71,10 @@ index 66defa2b360c656edf72312bc739c636b193bef2..89898155aa9c779ab85decfe1af9f75b
          }
          // Tessera end - runtime world lifecycle
 diff --git a/net/minecraft/server/PlayerAdvancements.java b/net/minecraft/server/PlayerAdvancements.java
-index 0d62b2230436d39c7554edcf33b3224aa04376e6..b6e4c0bdce695fab69889eec3a8ce3685a7c50c1 100644
+index c70239ef0ac84f773dcda146fb4254f599b54ee1..af8090a35b45f01d1ba205f5ce53e17c0a346050 100644
 --- a/net/minecraft/server/PlayerAdvancements.java
 +++ b/net/minecraft/server/PlayerAdvancements.java
-@@ -190,6 +190,10 @@ public class PlayerAdvancements {
+@@ -189,6 +189,10 @@ public class PlayerAdvancements {
          return new PlayerAdvancements.Data(map);
      }
  
@@ -321,10 +321,10 @@ index d8afc5f00a3db29bd21ec7c4a1018a5525af45d4..33c6e6e77d0ecf0b115c639c947397d6
              this.disconnect(DISCONNECT_REASON_INVALID_DATA);
          }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 594fa8f99a532fbc0fe1dc7910009212aa0d1366..09820aa53988e756e89daa5aea4c2665566b006d 100644
+index bd40766fe6224f05394f8d8c746fc5439292d6c4..87f6d6d7e6d62fb8be8a5e32338b923df3047a07 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2418,11 +2418,13 @@ public class ServerGamePacketListenerImpl
+@@ -2425,11 +2425,13 @@ public class ServerGamePacketListenerImpl
  
      @Override
      public void onDisconnect(final DisconnectionDetails details) {
@@ -505,10 +505,10 @@ index f7dced934ad1c98855b8390eae80675835090e0a..ed1a6768090f98b5d8d6c4609cf1ad0e
          this.dirty.addAll(this.stats.keySet());
      }
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 49d9a733ed0fb945ec9827a39f5a1aaf1a63e2e4..a26cb2a388e5042ec4f2e8ee6b74129277f5fa4d 100644
+index 52a66bcfe3f1fa7323cc809ef79ba553fb37db47..95fea17a4c2e462ff0e39c2afdcc80a8cb643002 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4626,7 +4626,7 @@ public abstract class Entity
+@@ -4628,7 +4628,7 @@ public abstract class Entity
          // TODO any events that can modify go HERE
  
          // check for same region

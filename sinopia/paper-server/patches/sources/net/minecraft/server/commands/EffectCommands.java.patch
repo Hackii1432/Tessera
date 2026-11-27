@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/commands/EffectCommands.java
 +++ b/net/minecraft/server/commands/EffectCommands.java
-@@ -211,7 +_,7 @@
+@@ -214,7 +_,7 @@
          for (Holder<MobEffect> effect : effects) {
              int duration = computeDurationInTicks(seconds, effect.value());
              MobEffectInstance instance = new MobEffectInstance(effect, duration, amplifier, false, particles);
@@ -9,16 +9,16 @@
                  applied++;
              }
          }
-@@ -236,7 +_,7 @@
- 
+@@ -240,7 +_,7 @@
          for (Entity entity : entities) {
+             boolean allRemoved = false;
              if (entity instanceof LivingEntity livingEntity) {
--                tracker.track(livingEntity, livingEntity.removeAllEffects());
-+                tracker.track(livingEntity, livingEntity.removeAllEffects(org.bukkit.event.entity.EntityPotionEffectEvent.Cause.COMMAND)); // CraftBukkit
+-                allRemoved = livingEntity.removeAllEffects();
++                allRemoved = livingEntity.removeAllEffects(org.bukkit.event.entity.EntityPotionEffectEvent.Cause.COMMAND); // CraftBukkit
              }
-         }
  
-@@ -271,7 +_,7 @@
+             tracker.track(entity, allRemoved);
+@@ -280,7 +_,7 @@
          int removed = 0;
  
          for (Holder<MobEffect> effect : effects) {

@@ -5,10 +5,10 @@ Subject: [PATCH] Restore Vanilla falling-block End arrival clearance
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 249d4c16e8ac09a09408082151afd1a76c22658f..b50644b52793f23ed92afced7a2abf76a0028a8a 100644
+index 0c1129d9e98694652e89f514ef5808e4290bcd3d..8d3e137ea75a98dcd21cf963b0ddd91ab694fe69 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4707,6 +4707,16 @@ public abstract class Entity
+@@ -4709,6 +4709,16 @@ public abstract class Entity
  
      private boolean tessera$portalTransferPending;
  
@@ -25,7 +25,7 @@ index 249d4c16e8ac09a09408082151afd1a76c22658f..b50644b52793f23ed92afced7a2abf76
      public boolean endPortalLogicAsync(BlockPos portalPos) {
          ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this, "Cannot portal entity async");
  
-@@ -4719,7 +4729,7 @@ public abstract class Entity
+@@ -4721,7 +4731,7 @@ public abstract class Entity
  
          final Vec3 defaultPosition = fromEnd
              ? Vec3.atBottomCenterOf(respawnData.pos())
@@ -34,7 +34,7 @@ index 249d4c16e8ac09a09408082151afd1a76c22658f..b50644b52793f23ed92afced7a2abf76
          final float defaultYaw = fromEnd ? this.getYRot() + respawnData.yaw() : Direction.WEST.toYRot();
          final float defaultPitch = fromEnd ? this.getXRot() + respawnData.pitch() : 0.0F;
          final org.bukkit.craftbukkit.event.PortalEventResult eventResult =
-@@ -4854,14 +4864,17 @@ public abstract class Entity
+@@ -4856,14 +4866,17 @@ public abstract class Entity
              case END: {
                  if (destination.getTypeKey() == net.minecraft.world.level.dimension.LevelStem.END) {
                      BlockPos targetPos = BlockPos.containing(target.position());

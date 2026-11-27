@@ -94,10 +94,10 @@ index da71885364db404ab21ae7f7cb36e1af7d735161..74d629f5b847f2ecc44ca464d578f58c
          return this.request(command, true);
      }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 09289ad0de56d12105081abb7b095caf470448ae..f814950c75b65db7b40ee353246402728ddf0ad4 100644
+index 850e0933b03190a97f3acad30d356cecc1f77bbc..7e5560dc0d4d1abc01eef3b04a7200f7d1211ed2 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -389,7 +389,7 @@ public class ServerGamePacketListenerImpl
+@@ -391,7 +391,7 @@ public class ServerGamePacketListenerImpl
              this.chatSpamThrottler.tick();
              this.commandSpamThrottler.tick();
              this.dropSpamThrottler.tick();

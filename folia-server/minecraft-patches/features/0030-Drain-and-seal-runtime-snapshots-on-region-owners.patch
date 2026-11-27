@@ -140,10 +140,10 @@ index c059d196368b238c2e66a4056af41ccf7dcc501f..96e526fca6fad84226ddbf4a7e2fd89f
      }
  }
 diff --git a/net/minecraft/server/PlayerAdvancements.java b/net/minecraft/server/PlayerAdvancements.java
-index e4e45fcea06f18fb6fac93cc96634efba86c1d6e..80208563fcf318869265924f31b77b9e5271bf99 100644
+index 31515421200d05e322210f6ea41924c647ae59bf..f1521b7dc59a40cf82b34045f198f1b1efea26aa 100644
 --- a/net/minecraft/server/PlayerAdvancements.java
 +++ b/net/minecraft/server/PlayerAdvancements.java
-@@ -128,6 +128,10 @@ public class PlayerAdvancements {
+@@ -127,6 +127,10 @@ public class PlayerAdvancements {
      }
  
      public void save() {
@@ -154,7 +154,7 @@ index e4e45fcea06f18fb6fac93cc96634efba86c1d6e..80208563fcf318869265924f31b77b9e
          if (org.spigotmc.SpigotConfig.disableAdvancementSaving) return; // Spigot
          JsonElement json = this.codec.encodeStart(JsonOps.INSTANCE, this.asData()).getOrThrow();
  
-@@ -138,6 +142,9 @@ public class PlayerAdvancements {
+@@ -137,6 +141,9 @@ public class PlayerAdvancements {
                  GSON.toJson(json, GSON.newJsonWriter(outputWriter));
              }
          } catch (IOException | JsonIOException e) {

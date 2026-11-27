@@ -5,10 +5,10 @@ Subject: [PATCH] Guard snapshot location and fall callbacks on current owners
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index e807615af8c158cc549e7f9cf4fb4660cc2e4b8a..d613b3188e5c9b75fae800e211341ea57497626c 100644
+index 0c90f62eb8787f8925e0aead538893e9b2a4d563..4c8a4474d943c0c016440a60bc97d4f274348463 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -807,7 +807,9 @@ public class ServerGamePacketListenerImpl
+@@ -809,7 +809,9 @@ public class ServerGamePacketListenerImpl
                  Vec3 clientDeltaMovement = new Vec3(vehicle.getX() - oldX, vehicle.getY() - oldY, vehicle.getZ() - oldZ);
                  this.handlePlayerKnownMovement(clientDeltaMovement);
                  vehicle.setOnGroundWithMovement(packet.onGround(), clientDeltaMovement);
@@ -18,7 +18,7 @@ index e807615af8c158cc549e7f9cf4fb4660cc2e4b8a..d613b3188e5c9b75fae800e211341ea5
                  this.player.checkMovementStatistics(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z);
                  this.clientVehicleIsFloating = oyDist >= -0.03125
                      && !vehicleRestsOnSomething
-@@ -1857,7 +1859,9 @@ public class ServerGamePacketListenerImpl
+@@ -1859,7 +1861,9 @@ public class ServerGamePacketListenerImpl
                      this.player.level().getChunkSource().move(this.player);
                      Vec3 clientDeltaMovement = this.player.position().subtract(start);
                      this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
@@ -28,7 +28,7 @@ index e807615af8c158cc549e7f9cf4fb4660cc2e4b8a..d613b3188e5c9b75fae800e211341ea5
                      this.handlePlayerKnownMovement(clientDeltaMovement);
                      if (movedUpwards) {
                          this.player.resetFallDistance();
-@@ -1878,7 +1882,9 @@ public class ServerGamePacketListenerImpl
+@@ -1880,7 +1884,9 @@ public class ServerGamePacketListenerImpl
                      this.lastGoodZ = this.player.getZ();
                  } else {
                      this.internalTeleport(start.x, start.y, start.z, targetYRot, targetXRot);
@@ -53,7 +53,7 @@ index 1499a090a870a2638ee46e523ab85867565d4f34..3fcec982ac5d536036eb51a23f417e95
          if (level instanceof ServerLevel serverLevel) {
              if (this.forcedAgeTimer > 0) {
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index df260ca6dd7f3f340d846690f57a7a8c7bc8e198..ed0fd5d8a916950d3e8c38dbf9078b6eef7fb466 100644
+index f3040bcc75c4e0020b54ba40e1de08517c344c25..df40278ddb57a80d713963ce23e510b73ab75de1 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -1455,18 +1455,22 @@ public abstract class Entity
@@ -309,7 +309,7 @@ index ba79a54be785090b3dca9fd33b9c795e5a026c69..80ac434b412d78d3ccd02a5a7d764a2b
              float size = this.getDimensions(this.getPose()).width() * 2.0F;
              float radius = size / 2.0F;
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index d689d8438a3a8ae5d9186051becdd74c88e6b596..71f485580ded6bba044e88ec1b0bf20d46a0ca0d 100644
+index 35979a0998377e205af4564d4e4c2e7f7cc8e214..9c43fd6fd302725dd14340be62a17cdda1d9a06e 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 @@ -411,7 +411,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable

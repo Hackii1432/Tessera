@@ -1,19 +1,42 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Pre-Release 1"
-description: "Änderungen an Item-Tooltips, Dispensern, Partikeln, Sounds und Weltgenerierung für Minecraft 26.4."
+title: "Plugin-Anpassungen für 26.4 Pre-Release 2"
+description: "Block-Tags, Item-Tooltips, Dispenser, Partikel und Weltgenerierung für Minecraft 26.4."
 navTitle: "26.4 Snapshot"
 order: 145
-updated: 2026-11-24
-minecraftVersion: "26.4-pre-1"
+updated: 2026-11-27
+minecraftVersion: "26.4-pre-2"
 badge: "Alpha"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-pre-1` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `005-alpha` und Java 25. Den tatsächlichen
+Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-pre-2` und die Plugin-
+Metadatenversion `26.4`, Tessera-Build `006-alpha` und Java 25. Den tatsächlichen
 Build- und Teststand dokumentiert der Portierungsbericht im Repository.
 Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
 Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen; Tesseras
 [Ownership-Regeln](ownership.md) gelten weiterhin.
+
+## Änderungen in Pre-Release 2
+
+Das Datapack-Format ist `128.2`, das Ressourcenpaket-Format `104.0` und das
+Netzwerkprotokoll `1073742174`. Der Block-Tag `#minecraft:wall_side_shape_override`
+bestimmt, bei welchen Blöcken oberhalb einer Mauer die Grundform für die Höhe
+der Mauerarme zählt. In Vanilla enthält er den Honigblock. Plugins erreichen
+ihn über `Tag.WALL_SIDE_SHAPE_OVERRIDE` oder `BlockTypeTagKeys.WALL_SIDE_SHAPE_OVERRIDE`.
+Die Abfrage liest nach der Registry-Initialisierung die geladenen Datapack-Daten.
+
+<!-- compile: WallSideShapeTagExample -->
+```java
+import io.papermc.paper.registry.keys.BlockTypeKeys;
+import io.papermc.paper.registry.keys.tags.BlockTypeTagKeys;
+import org.bukkit.Registry;
+
+public final class WallSideShapeTagExample {
+    public static boolean includesHoneyBlock() {
+        return Registry.BLOCK.getTag(BlockTypeTagKeys.WALL_SIDE_SHAPE_OVERRIDE)
+                .contains(BlockTypeKeys.HONEY_BLOCK);
+    }
+}
+```
 
 ## Änderungen in Pre-Release 1
 
@@ -45,7 +68,7 @@ public final class TooltipLineSplittingExample {
 }
 ```
 
-Das Datapack-Format ist `128.1`, das Ressourcenpaket-Format `104.0`. Die
+Pre-Release 1 führte das Datapack-Format `128.1` ein. Die
 `upscale`-Dichtefunktion wertet ihre Achsen in der Reihenfolge X, Z, Y aus.
 Serverkonsole und die Plugin-Schnittstellen für Dispenser verwenden die
 nativen Änderungen dieses Pre-Releases. Die Anwendung von Konsolenbefehlen
@@ -88,7 +111,7 @@ zum nächsten Schritt führen; ein Erfolg oder ein stoppender Fehlschlag beendet
 die Liste. Boots- und Loren-Items verwenden zusätzlich `minecraft:entity_data`
 für ihren Entity-Typ. Plugins dürfen das Verhalten daher nicht allein aus dem
 Materialnamen ableiten. Das Dispenser-Register bleibt Bestandteil des
-Datapack-Formats `128.1`.
+Datapack-Formats `128.2`.
 
 `BlockPreDispenseEvent`, `BlockDispenseEvent`, `BlockDispenseArmorEvent` und
 `InventoryMoveItemEvent` bleiben die geerbten Plugin-Ereignisse. Ihre Callbacks
@@ -101,8 +124,8 @@ Paper-Registry- oder DataComponent-Builder-API dar.
 
 Der Login verwendet den neuen nativen X25519-Schlüsselaustausch mit getrennten
 Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Protokoll von
-Pre-Release 1 unterstützen; die Plugin-Metadatenversion `26.4` beschreibt diese
-Netzwerkkompatibilität nicht. Die Servereigenschaft
+Pre-Release 2 unterstützen. Für `api-version` in Plugin-Metadaten gilt
+weiterhin `26.4`. Die Servereigenschaft
 `key-rotation-period-seconds` hat den Vanilla-Standard `60`; `0` erzeugt für
 jeden Verbindungsaufbau ein neues Schlüsselpaar. Snapshot 10 übernimmt die
 Server-Spiellogik aus Snapshot 9 und korrigiert zusätzlich einen clientseitigen

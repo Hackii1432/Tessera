@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @org.bukkit.support.environment.Normal
 class SnapshotLoginCryptoTest {
-    private static final int PROTOCOL = 1073742173;
+    private static final int PROTOCOL = 1073742174;
 
     @Test
     void clientAndServerDeriveMatchingDirectionalKeysAndAuthenticateTheTranscript() throws Exception {

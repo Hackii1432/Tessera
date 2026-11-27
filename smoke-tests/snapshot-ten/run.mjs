@@ -9,10 +9,11 @@ import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const [java,inputJar,version='26.4-snapshot-10']=process.argv.slice(2);
-if(!java||!inputJar||!['26.4-snapshot-10','26.4-pre-1'].includes(version)){
- throw Error('Usage: node run.mjs <java25> <server.jar> [26.4-snapshot-10|26.4-pre-1]');
+const formats=new Map([['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]]]);
+if(!java||!inputJar||!formats.has(version)){
+ throw Error('Usage: node run.mjs <java25> <server.jar> [26.4-snapshot-10|26.4-pre-1|26.4-pre-2]');
 }
-const preRelease=version==='26.4-pre-1';
+const preRelease=version.startsWith('26.4-pre-');
 if(/-(?:javaagent|agentlib|agentpath)\b/i.test([process.env.JAVA_TOOL_OPTIONS,process.env.JDK_JAVA_OPTIONS,process.env._JAVA_OPTIONS].join(' ')))throw Error('Native acceptance must not load diagnostic agents');
 const jar=path.resolve(inputJar),sha256=createHash('sha256').update(readFileSync(jar)).digest('hex');
 const work=path.join(repo,'build','snapshot-ten-'+Date.now());
@@ -25,7 +26,7 @@ const flat=JSON.stringify({biome:'minecraft:plains',lakes:false,features:false,s
 writeFileSync(path.join(work,'server.properties'),`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nwhite-list=false\nenforce-whitelist=false\nenforce-secure-profile=false\ngamemode=creative\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\nallow-flight=true\n`);
 writeFileSync(path.join(work,'config/paper-global.yml'),'_version: 31\nthreaded-regions:\n  threads: 4\n');
 const pack=path.join(work,'world/datapacks/tessera_snapshot_10');mkdirSync(path.join(pack,'data/tessera_smoke/dispense_behavior'),{recursive:true});
-const packFormat=preRelease?[128,1]:128;
+const packFormat=formats.get(version);
 writeFileSync(path.join(pack,'pack.mcmeta'),JSON.stringify({pack:{description:'26.4 native dispenser regression',min_format:packFormat,max_format:packFormat}}));
 writeFileSync(path.join(pack,'data/tessera_smoke/dispense_behavior/fallback.json'),JSON.stringify([{type:'minecraft:fill_bucket'},{type:'minecraft:drop_item'}]));
 copyFileSync(path.join(repo,'test-plugin/build/libs/tessera-runtime-world-smoke.jar'),path.join(work,'plugins/smoke.jar'));
@@ -46,6 +47,7 @@ writeFileSync(path.join(work,'server-run.log'),log);
 const checkPath=path.join(work,'snapshot-ten-checks.txt'),checks=existsSync(checkPath)?readFileSync(checkPath,'utf8'):'';
 const expected=['metadata:','migration:','datapack:','fallback:','cancel:','replacement-amount:','replacement-chain:','dropper:','dropper-inventory:','bucket:','lava-bucket:','boat-data:','boat-entity-data:','minecart-entity-data:','ownership:','equipment-retirement:','retirement:','dragon-fireball:','particles:','snowball-unblocked:','snowball-block-result:','snowball-shield:'];
 if(preRelease)expected.push('invalid-projectile-fallback:','stackable-placement:','interaction-cooldown:','snowball-melee-shield:');
+if(version==='26.4-pre-2')expected.push('wall-side-shape:','fireball-height:','sulfur-cube-shears:');
 const startupRejected=preRelease?log.includes("Rejecting command 'say EARLY_CONSOLE_PROBE', server has not started")
  && !log.includes('[Server] EARLY_CONSOLE_PROBE'):null;
 const passed=code===0&&!timedOut&&!clientFailure&&log.includes('SNAPSHOT_TEN_PASS')&&expected.every(prefix=>checks.includes(prefix))

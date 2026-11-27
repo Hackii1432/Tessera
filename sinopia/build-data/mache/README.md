@@ -1,8 +1,17 @@
-# Mache-Basis für Pre-Release 1
+# Mache-Toolchain für Pre-Release 2
 
-Der aktive Build verwendet `io.papermc:mache:26.4-pre-1+build.1` direkt mit
-Paperweight. Quelle und Prüfsummen stehen im
-[Portierungsbericht](../../../docs/PORTIERUNG-26.4-pre-1.md).
+Der aktive Build verwendet `io.papermc:mache:26.4-pre-1+build.1` als Toolchain
+für Mojangs Server `26.4-pre-2`. Die Vanilla-Bibliotheken einschließlich der
+Prüfsummen sind bei beiden Versionen identisch. Quelle und Prüfsummen stehen
+im [Portierungsbericht](../../../docs/PORTIERUNG-26.4-pre-2.md).
+Paperweight wendet die Compiler-Patches aus
+[`pre-release-2/mache-paperweight.zip`](pre-release-2/mache-paperweight.zip) an.
+Die Archivänderung betrifft die Zeilenangaben für `ServerGamePacketListenerImpl`
+und `Camel`. Der Patchinhalt und die Modulabhängigkeiten entsprechen dem
+offiziellen Artefakt. Die
+[Herkunftsdaten](pre-release-2/provenance.json) verzeichnen die Prüfsummen.
+`pre-release-2/repack-mache.ps1` erzeugt das Archiv aus dem offiziellen ZIP
+und den dokumentierten Zeilenangaben in `pre-release-2/offsets.json`.
 Die frühere Mache-Anpassung steht in
 [snapshot-10/README.md](snapshot-10/README.md).
 
