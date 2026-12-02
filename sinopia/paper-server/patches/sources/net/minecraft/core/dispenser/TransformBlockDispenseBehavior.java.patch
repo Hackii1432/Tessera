@@ -3,7 +3,7 @@
 @@ -26,8 +_,11 @@
          BlockPos pos = source.pos().relative(direction);
          Vec3 positionAtEdgeOfBlock = Vec3.atCenterOf(source.pos()).relative(direction, 0.5000099999997474);
-         BlockHitResult hitResult = new BlockHitResult(positionAtEdgeOfBlock, direction, pos, false);
+         BlockHitResult hitResult = new BlockHitResult(positionAtEdgeOfBlock, direction.getOpposite(), pos, false);
 +        PaperDispenseSupport.Decision event = PaperDispenseSupport.prepare(source, dispensed, this, new org.bukkit.util.Vector(pos.getX(), pos.getY(), pos.getZ()), null);
 +        if (event.stop() != null) return event.stop();
          UseOnContext context = UseOnContext.nonPlayer(source.level(), dispensed, hitResult);

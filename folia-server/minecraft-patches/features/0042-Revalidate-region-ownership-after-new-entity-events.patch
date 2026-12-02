@@ -5,7 +5,7 @@ Subject: [PATCH] Revalidate region ownership after new entity events
 
 
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index bad96316b2bf1db0db90474838f33478b351eae9..a9edc770bf6167c92bc1d65367dd8c7bf5ebb95a 100644
+index 2289e3c318a54f116fe6b8b9049df2aa3f886854..2075bb6896f0535b393e05736a05092236ceb8b8 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 @@ -892,8 +892,15 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable

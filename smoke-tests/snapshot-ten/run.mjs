@@ -9,9 +9,9 @@ import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const [java,inputJar,version='26.4-snapshot-10']=process.argv.slice(2);
-const formats=new Map([['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]]]);
+const formats=new Map([['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]],['26.4-pre-3',[128,2]]]);
 if(!java||!inputJar||!formats.has(version)){
- throw Error('Usage: node run.mjs <java25> <server.jar> [26.4-snapshot-10|26.4-pre-1|26.4-pre-2]');
+ throw Error('Usage: node run.mjs <java25> <server.jar> [26.4-snapshot-10|26.4-pre-1|26.4-pre-2|26.4-pre-3]');
 }
 const preRelease=version.startsWith('26.4-pre-');
 if(/-(?:javaagent|agentlib|agentpath)\b/i.test([process.env.JAVA_TOOL_OPTIONS,process.env.JDK_JAVA_OPTIONS,process.env._JAVA_OPTIONS].join(' ')))throw Error('Native acceptance must not load diagnostic agents');
@@ -47,7 +47,8 @@ writeFileSync(path.join(work,'server-run.log'),log);
 const checkPath=path.join(work,'snapshot-ten-checks.txt'),checks=existsSync(checkPath)?readFileSync(checkPath,'utf8'):'';
 const expected=['metadata:','migration:','datapack:','fallback:','cancel:','replacement-amount:','replacement-chain:','dropper:','dropper-inventory:','bucket:','lava-bucket:','boat-data:','boat-entity-data:','minecart-entity-data:','ownership:','equipment-retirement:','retirement:','dragon-fireball:','particles:','snowball-unblocked:','snowball-block-result:','snowball-shield:'];
 if(preRelease)expected.push('invalid-projectile-fallback:','stackable-placement:','interaction-cooldown:','snowball-melee-shield:');
-if(version==='26.4-pre-2')expected.push('wall-side-shape:','fireball-height:','sulfur-cube-shears:');
+if(version==='26.4-pre-2'||version==='26.4-pre-3')expected.push('wall-side-shape:','fireball-height:','sulfur-cube-shears:');
+if(version==='26.4-pre-3')expected.push('dispenser-hoe-face:','vehicle-container-drops:','wither-ice-ball:','ice-ball-thorns:','cushion-cooldown:');
 const startupRejected=preRelease?log.includes("Rejecting command 'say EARLY_CONSOLE_PROBE', server has not started")
  && !log.includes('[Server] EARLY_CONSOLE_PROBE'):null;
 const passed=code===0&&!timedOut&&!clientFailure&&log.includes('SNAPSHOT_TEN_PASS')&&expected.every(prefix=>checks.includes(prefix))

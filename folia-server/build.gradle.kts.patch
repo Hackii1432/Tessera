@@ -1,12 +1,9 @@
 --- a/paper-server/build.gradle.kts
 +++ b/paper-server/build.gradle.kts
-@@ -20,13 +20,36 @@ dependencies {
- 
- // Tessera - exact Pre-Release 2 compiler-patch offsets; official Mache dependency variants stay in use.
- tasks.named<io.papermc.paperweight.core.tasks.SetupMinecraftSources>("setupMacheSources") {
--    this.mache.setFrom(rootProject.layout.projectDirectory.file("build-data/mache/pre-release-2/mache-paperweight.zip"))
-+    this.mache.setFrom(rootProject.layout.projectDirectory.file("sinopia/build-data/mache/pre-release-2/mache-paperweight.zip"))
+@@ -29,10 +29,34 @@ repositories {
+     }
  }
+ 
 +// Tessera start - publish the runnable server artifact from the main build directory
 +val tesseraPaperclipFileName = "${rootProject.name}-server-${project.version}.jar"
 +
@@ -17,7 +14,7 @@
 +    dependsOn(tasks.createPaperclipJar)
 +}
 +// Tessera end - publish the runnable server artifact from the main build directory
- 
++
  paperweight {
      minecraftVersion = providers.gradleProperty("mcVersion")
 +    filterPatches = false
@@ -38,7 +35,7 @@
      updatingMinecraft {
          // Tessera - Paper's update baseline is not a commit in this downstream repository.
      }
-@@ -91,7 +114,19 @@ if (project.providers.gradleProperty("publishDevBundle").isPresent) {
+@@ -97,7 +121,19 @@ if (project.providers.gradleProperty("publishDevBundle").isPresent) {
      }
  }
  
@@ -59,7 +56,7 @@
  configurations.named(log4jPlugins.compileClasspathConfigurationName) {
      extendsFrom(configurations.compileClasspath.get())
  }
-@@ -114,11 +149,12 @@ abstract class MockitoAgentProvider : CommandLineArgumentProvider {
+@@ -120,11 +156,12 @@ abstract class MockitoAgentProvider : CommandLineArgumentProvider {
  }
  
  dependencies {
@@ -73,7 +70,7 @@
      implementation("ca.spottedleaf.leafpile:ioutil")
      implementation("org.jline:jline-terminal-ffm:4.4.6")
      implementation("net.minecrell:terminalconsoleappender:1.3.0")
-@@ -171,27 +207,29 @@ tasks.jar {
+@@ -177,27 +214,29 @@ tasks.jar {
      manifest {
          val git = Git(rootProject.layout.projectDirectory.path)
          val mcVersion = rootProject.providers.gradleProperty("mcVersion").get()
@@ -109,7 +106,7 @@
          for (tld in setOf("net", "com", "org")) {
              attributes("$tld/bukkit", "Sealed" to true)
          }
-@@ -344,7 +382,10 @@ tasks.registerRunTask("runPaperclip") {
+@@ -350,7 +389,10 @@ tasks.registerRunTask("runPaperclip") {
  }
  
  fill {

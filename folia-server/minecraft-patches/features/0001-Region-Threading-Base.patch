@@ -13978,7 +13978,7 @@ index 390713a6ccdbb47b30666e404f97464341705ff8..ebc78ceeb3647e9bef938aaa750e118d
  
      public final boolean isDisconnected() {
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 520aa0f1ce87d6a868cfacf4302d823e39c44236..0068f53cccbe401ed4351a27621cf6bfb2922291 100644
+index f24ad58dcc8de11ff87a28d895c1e722b72c425c..4af933c0e791128ee435825a9f0ce3a4d52f6771 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 @@ -104,7 +104,13 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
@@ -17052,10 +17052,10 @@ index 85e7215cd8b245c82d7135934b53e87056c5db0c..0168e1725883519341cac32685e0300b
              return true;
          }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 8d659a0dfcb6768c0de0af6d0d1cce2d75534195..e5f2d672d33f9a6fa6bc1184dda92735c2a83b51 100644
+index 6b1c43859a21a8769795444ba2838cac50587c4c..52fec175726220ec3d62e8a457ada2443020bad8 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1408,6 +1408,14 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1406,6 +1406,14 @@ public abstract class Player extends Avatar implements ContainerUser {
          return this.isLocalPlayer();
      }
  
@@ -17205,7 +17205,7 @@ index 29caba2ab067f8dc04c4b1c72ae6e42b76c14028..da93fce473e1b50bb092ca8c343758af
          Vec3 movement = this.getDeltaMovement();
          BlockPos blockPos = this.blockPosition();
 diff --git a/net/minecraft/world/entity/projectile/hurtingprojectile/AbstractHurtingProjectile.java b/net/minecraft/world/entity/projectile/hurtingprojectile/AbstractHurtingProjectile.java
-index 8ea57279d65ecc216a8ec83fdfcece5d1e348400..ab70ab55e84cb16ae022f8b8b845987fabf5a5c1 100644
+index 4c018e1a54f05fed9d9885df525279d46852bf35..9740044bcaae22c205ea5dbadd23660796edd5ef 100644
 --- a/net/minecraft/world/entity/projectile/hurtingprojectile/AbstractHurtingProjectile.java
 +++ b/net/minecraft/world/entity/projectile/hurtingprojectile/AbstractHurtingProjectile.java
 @@ -99,6 +99,11 @@ public abstract class AbstractHurtingProjectile extends Projectile {

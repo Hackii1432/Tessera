@@ -1,19 +1,33 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Pre-Release 2"
+title: "Plugin-Anpassungen für 26.4 Pre-Release 3"
 description: "Block-Tags, Item-Tooltips, Dispenser, Partikel und Weltgenerierung für Minecraft 26.4."
 navTitle: "26.4 Snapshot"
 order: 145
-updated: 2026-11-27
-minecraftVersion: "26.4-pre-2"
+updated: 2026-12-02
+minecraftVersion: "26.4-pre-3"
 badge: "Alpha"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-pre-2` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `006-alpha` und Java 25. Den tatsächlichen
+Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-pre-3` und die Plugin-
+Metadatenversion `26.4`, Tessera-Build `007-alpha` und Java 25. Den tatsächlichen
 Build- und Teststand dokumentiert der Portierungsbericht im Repository.
 Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
 Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen; Tesseras
 [Ownership-Regeln](ownership.md) gelten weiterhin.
+
+## Änderungen in Pre-Release 3
+
+Das Protokoll ist `1073742175`. Dispenser verwenden bei `transform_block`
+die angeklickte Blockseite. Eine Hacke im Dispenser kann Erde deshalb nur von
+einer zulässigen Seite bearbeiten. `BlockDispenseEvent` bleibt abbrechbar.
+Bei einer Blockumwandlung im Dispenser ist auch `BlockSpreadEvent` abbrechbar.
+Blockumwandlungen durch Spieler lösen `EntityChangeBlockEvent` aus.
+Truhenboote, Truhenflöße, Truhenloren und Trichterloren lassen beim Zerstören
+ihren Inhalt fallen, wenn `entity_drops` aktiviert ist.
+Bei einer durch die Entity abgeschlossenen Interaktion endet die Verarbeitung
+vor den Nachwirkungen des gehaltenen Gegenstands. Das gilt für das Aufsitzen
+auf ein Sitzkissen mit einer Enderperle und für die Namensvergabe über die
+Mob-Interaktion bei einem Namensschild mit eigener `USE_COOLDOWN`-Komponente.
 
 ## Änderungen in Pre-Release 2
 
@@ -124,7 +138,7 @@ Paper-Registry- oder DataComponent-Builder-API dar.
 
 Der Login verwendet den neuen nativen X25519-Schlüsselaustausch mit getrennten
 Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Protokoll von
-Pre-Release 2 unterstützen. Für `api-version` in Plugin-Metadaten gilt
+Pre-Release 3 unterstützen. Für `api-version` in Plugin-Metadaten gilt
 weiterhin `26.4`. Die Servereigenschaft
 `key-rotation-period-seconds` hat den Vanilla-Standard `60`; `0` erzeugt für
 jeden Verbindungsaufbau ein neues Schlüsselpaar. Snapshot 10 übernimmt die

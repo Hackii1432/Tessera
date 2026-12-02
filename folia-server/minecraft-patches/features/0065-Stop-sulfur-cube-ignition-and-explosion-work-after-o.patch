@@ -6,7 +6,7 @@ Subject: [PATCH] Stop sulfur cube ignition and explosion work after
 
 
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index 8f96140724117827309a586dafcd95901ec8f1df..35979a0998377e205af4564d4e4c2e7f7cc8e214 100644
+index f76d2c6cd3ac8e8a12bfb8b905aa9751dbbed00e..f66e4a5167b0283f86d32db38c8d93120e1cecb4 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 @@ -294,12 +294,16 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable

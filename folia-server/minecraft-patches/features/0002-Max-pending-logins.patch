@@ -6,7 +6,7 @@ Subject: [PATCH] Max pending logins
 Should help the floodgates on launch
 
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index 0068f53cccbe401ed4351a27621cf6bfb2922291..c4c67309215ce70173d7e220f7793b659eaf9188 100644
+index 4af933c0e791128ee435825a9f0ce3a4d52f6771..59ed589ec0e38d93d7e22123ef3e97c0ef63d996 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 @@ -110,7 +110,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,

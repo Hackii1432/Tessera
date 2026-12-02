@@ -96,6 +96,17 @@ class BlockTransformerBackportTest {
         }
     }
 
+    @Test
+    void transformationWithoutAPlayerChangesTheBlockWithoutAnEntityEvent() {
+        try (Attempt attempt = new Attempt(false, false)) {
+            when(attempt.context.getPlayer()).thenReturn(null);
+            assertEquals(InteractionResult.SUCCESS, attempt.transformer.transformBlock(attempt.context));
+            assertTrue(attempt.events.isEmpty());
+            assertEquals(1, attempt.item.getCount());
+            verify(attempt.level).setBlock(POS, attempt.result, Block.UPDATE_ALL_IMMEDIATE);
+        }
+    }
+
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
     void cancelledTransformationDoesNotChangeBlockOrConsumeItem(boolean creative) {

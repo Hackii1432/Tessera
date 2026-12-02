@@ -15,12 +15,12 @@
      );
      private @Nullable BlockPos openedChestPos;
      private @Nullable UUID lastLightningBoltUUID;
--    private long nextWeatheringTick = -1L;
-+    public long nextWeatheringTick = -1L; // Paper - public
-     private int idleAnimationStartTick = 0;
-     private final AnimationState idleAnimationState = new AnimationState();
-     private final AnimationState interactionGetItemAnimationState = new AnimationState();
-@@ -227,7 +_,13 @@
+-    private long nextWeatheringTick;
++    public long nextWeatheringTick; // Paper - public
+     private int idleAnimationStartTick;
+     private final AnimationState idleAnimationState;
+     private final AnimationState interactionGetItemAnimationState;
+@@ -234,7 +_,13 @@
          Level level = this.level();
          if (itemStack.is(Items.SHEARS) && this.readyForShearing()) {
              if (level instanceof ServerLevel serverLevel) {
@@ -35,7 +35,7 @@
                  this.gameEvent(GameEvent.SHEAR, player);
                  itemStack.hurtAndBreak(1, player, hand);
              }
-@@ -298,8 +_,10 @@
+@@ -305,8 +_,10 @@
  
      private void turnToStatue(final ServerLevel level) {
          BlockPos pos = this.blockPosition();
@@ -48,7 +48,7 @@
              Blocks.COPPER_GOLEM_STATUE
                  .weathering()
                  .oxidized()
-@@ -307,12 +_,17 @@
+@@ -314,12 +_,17 @@
                  .setValue(
                      CopperGolemStatueBlock.POSE, CopperGolemStatueBlock.Pose.values()[this.random.nextInt(0, CopperGolemStatueBlock.Pose.values().length)]
                  )
@@ -69,7 +69,7 @@
              this.playSound(SoundEvents.COPPER_GOLEM_BECOME_STATUE);
              if (this.isLeashed()) {
                  if (level.getGameRules().get(GameRules.ENTITY_DROPS)) {
-@@ -442,12 +_,30 @@
+@@ -449,12 +_,30 @@
      }
  
      @Override
@@ -80,7 +80,6 @@
 -        ItemStack itemStack = this.getItemBySlot(EQUIPMENT_SLOT_ANTENNA);
          this.setItemSlot(EQUIPMENT_SLOT_ANTENNA, ItemStack.EMPTY);
 -        this.spawnAtLocation(level, itemStack, 1.5F);
--    }
 +        for (ItemStack drop : drops) {
 +            this.spawnAtLocation(level, drop, 1.5F);
 +        }
@@ -99,12 +98,12 @@
 +        final java.util.List<ItemStack> drops = new it.unimi.dsi.fastutil.objects.ObjectArrayList<>(1);
 +        drops.add(this.getItemBySlot(EQUIPMENT_SLOT_ANTENNA).copy());
 +        return drops;
-+    }
+     }
 +    // Paper end
  
      @Override
      public boolean readyForShearing() {
-@@ -461,9 +_,13 @@
+@@ -468,9 +_,13 @@
      }
  
      @Override

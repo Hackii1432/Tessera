@@ -20,15 +20,15 @@ class MinecraftReleaseVersionTest {
     void runtimeUsesTheActualPreReleaseVersionAndProtocol() {
         // Verify Minecraft's runtime metadata, not the Gradle artifact name.
         WorldVersion version = SharedConstants.getCurrentVersion();
-        assertEquals("26.4-pre-2", version.id());
-        assertEquals("26.4 Pre-Release 2", version.name());
-        assertEquals(5132, version.dataVersion().version());
+        assertEquals("26.4-pre-3", version.id());
+        assertEquals("26.4 Pre-Release 3", version.name());
+        assertEquals(5133, version.dataVersion().version());
         assertEquals("main", version.dataVersion().series());
-        assertEquals(1073742174, version.protocolVersion());
-        assertEquals(1073742174, SharedConstants.getProtocolVersion());
-        assertEquals(5132, SharedConstants.WORLD_VERSION);
+        assertEquals(1073742175, version.protocolVersion());
+        assertEquals(1073742175, SharedConstants.getProtocolVersion());
+        assertEquals(5133, SharedConstants.WORLD_VERSION);
         assertEquals(778, SharedConstants.RELEASE_NETWORK_PROTOCOL_VERSION);
-        assertEquals(350, SharedConstants.SNAPSHOT_NETWORK_PROTOCOL_VERSION);
+        assertEquals(351, SharedConstants.SNAPSHOT_NETWORK_PROTOCOL_VERSION);
         assertEquals(PackFormat.of(104, 0), version.packVersion(PackType.CLIENT_RESOURCES));
         assertEquals(PackFormat.of(128, 2), version.packVersion(PackType.SERVER_DATA));
         assertTrue(SharedConstants.SNAPSHOT);

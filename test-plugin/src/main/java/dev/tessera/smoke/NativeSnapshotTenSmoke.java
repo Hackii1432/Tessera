@@ -14,22 +14,30 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.IceBall;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.component.UseCooldown;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.properties.WallSide;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -38,6 +46,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockDispenseEvent;
+import org.bukkit.event.block.BlockSpreadEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -74,8 +83,14 @@ final class NativeSnapshotTenSmoke implements Listener {
                     if (this.expectedVersion.startsWith("26.4-pre-")) {
                         runPreReleaseChecks(player);
                     }
-                    if (this.expectedVersion.equals("26.4-pre-2")) {
+                    if (this.expectedVersion.equals("26.4-pre-2") || this.expectedVersion.equals("26.4-pre-3")) {
                         runPreReleaseTwoChecks();
+                    }
+                    if (this.expectedVersion.equals("26.4-pre-3")) {
+                        checkDispenserHoeFaces();
+                        checkContainerVehicleDrops();
+                        checkPoweredWitherIceBall();
+                        checkCushionCooldown(player);
                     }
                     checkSnowballBlocking(player);
                 } catch (Throwable error) {
@@ -120,13 +135,16 @@ final class NativeSnapshotTenSmoke implements Listener {
                 if (this.expectedVersion.startsWith("26.4-pre-")) {
                     checkMeleeWhileHoldingSnowball(handle);
                 }
+                if (this.expectedVersion.equals("26.4-pre-3")) {
+                    checkShieldStopsIceBallThorns(handle);
+                }
                 handle.stopUsingItem();
                 finish(null);
             } catch (Throwable error) { task.cancel(); finish(error); }
         }, () -> finish(new AssertionError("player retired during shield fixture")), 1, 1);
     }
 
-    private void checkMeleeWhileHoldingSnowball(net.minecraft.server.level.ServerPlayer player) {
+    private void checkMeleeWhileHoldingSnowball(ServerPlayer player) {
         final var attacker = EntityTypes.ZOMBIE.create(this.level, EntitySpawnReason.COMMAND);
         if (attacker == null) throw new AssertionError("Could not create the shield test attacker");
         final Vec3 look = net.minecraft.world.entity.Entity.calculateViewVector(0.0F, player.getYHeadRot());
@@ -138,6 +156,44 @@ final class NativeSnapshotTenSmoke implements Listener {
             require(blocked.isPresent() && blocked.get() == 4.0F,
                 "snowball-melee-shield: a held snowball did not interfere with blocking a melee hit");
         } finally {
+            attacker.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        }
+    }
+
+    private void checkShieldStopsIceBallThorns(ServerPlayer defender) {
+        final var attacker = EntityTypes.COW.create(this.level, EntitySpawnReason.COMMAND);
+        if (attacker == null) throw new AssertionError("Could not create the ice ball shooter");
+        final Vec3 look = net.minecraft.world.entity.Entity.calculateViewVector(0.0F, defender.getYHeadRot());
+        attacker.setPos(defender.getX() + look.x * 2, defender.getY(), defender.getZ() + look.z * 2);
+        if (!this.level.addFreshEntity(attacker, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM)) {
+            throw new AssertionError("Could not register the ice ball shooter");
+        }
+
+        final ItemStack previousArmor = defender.getItemBySlot(EquipmentSlot.CHEST);
+        final var iceBall = new ProbeIceBall(this.level, attacker);
+        iceBall.setDeltaMovement(look.scale(-2.0));
+        try {
+            final ItemStack armor = new ItemStack(Items.LEATHER_CHESTPLATE);
+            // A high test level makes the native Thorns effect deterministic.
+            armor.enchant(this.level.registryAccess().getOrThrow(Enchantments.THORNS), 10);
+            defender.setItemSlot(EquipmentSlot.CHEST, armor);
+            if (!this.level.addFreshEntity(iceBall)) throw new AssertionError("Could not register the ice ball");
+            final float defenderHealth = defender.getHealth();
+            final float attackerHealth = attacker.getHealth();
+            defender.setInvulnerableTime(0);
+            iceBall.hit(defender);
+            if (defender.getHealth() != defenderHealth || attacker.getHealth() != attackerHealth) {
+                throw new AssertionError("A shield-blocked ice ball caused damage to the defender or shooter");
+            }
+
+            defender.stopUsingItem();
+            defender.setInvulnerableTime(0);
+            iceBall.hit(defender);
+            require(defender.getHealth() < defenderHealth && attacker.getHealth() < attackerHealth,
+                "ice-ball-thorns: a fully blocked ice ball leaves the shooter unharmed and an unblocked hit triggers Thorns");
+        } finally {
+            if (!iceBall.isRemoved()) iceBall.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+            defender.setItemSlot(EquipmentSlot.CHEST, previousArmor);
             attacker.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
         }
     }
@@ -350,8 +406,10 @@ final class NativeSnapshotTenSmoke implements Listener {
         try {
             handle.setItemInHand(InteractionHand.MAIN_HAND, namedTag);
             final var interaction = handle.interactOn(cow, InteractionHand.MAIN_HAND, Vec3.ZERO);
-            require(interaction.consumesAction() && label.equals(cow.getCustomName()) && handle.getCooldowns().isOnCooldown(namedTag),
-                "interaction-cooldown: successful entity interaction started the item's cooldown");
+            final boolean startsCooldown = !this.expectedVersion.equals("26.4-pre-3");
+            require(interaction.consumesAction() && label.equals(cow.getCustomName())
+                && handle.getCooldowns().isOnCooldown(namedTag) == startsCooldown,
+                "interaction-cooldown: naming a cow follows this version's native entity interaction and cooldown rules");
         } finally {
             handle.setItemInHand(InteractionHand.MAIN_HAND, previous);
             cow.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
@@ -394,6 +452,120 @@ final class NativeSnapshotTenSmoke implements Listener {
             "sulfur-cube-shears: a primed sulfur cube cannot eject its item using shears");
     }
 
+    private void checkDispenserHoeFaces() {
+        reset(false);
+        final var hoe = this.level.registryAccess().lookupOrThrow(Registries.BLOCK_TRANSFORMER).getOrThrow(BlockTransformers.HOE);
+        final var transform = Holder.direct(List.<DispenseBehavior>of(new TransformBlockDispenseBehavior(hoe)));
+        final BlockPos dirtAbove = this.pos.above();
+        final BlockPos dirtBeside = this.pos.east();
+        final ItemStack tool = new ItemStack(Items.STONE_HOE);
+        tool.set(DataComponents.DISPENSE_BEHAVIOR, transform);
+
+        this.level.setBlockAndUpdate(dirtAbove, Blocks.DIRT.defaultBlockState());
+        this.level.setBlockAndUpdate(this.pos, this.level.getBlockState(this.pos).setValue(DispenserBlock.FACING, Direction.UP));
+        blockEntity().setItem(0, tool);
+        dispense();
+        if (!this.level.getBlockState(dirtAbove).is(Blocks.DIRT)) {
+            throw new AssertionError("An upward dispenser tilled dirt from its underside");
+        }
+
+        reset(false);
+        this.mode = "cancel-transform";
+        this.level.setBlockAndUpdate(dirtBeside, Blocks.DIRT.defaultBlockState());
+        blockEntity().setItem(0, tool.copy());
+        dispense();
+        if (!this.level.getBlockState(dirtBeside).is(Blocks.DIRT) || this.events != 1) {
+            throw new AssertionError("Cancelling BlockSpreadEvent did not stop the dispenser transformation");
+        }
+
+        reset(false);
+        this.level.setBlockAndUpdate(dirtBeside, Blocks.DIRT.defaultBlockState());
+        blockEntity().setItem(0, tool.copy());
+        dispense();
+        require(this.level.getBlockState(dirtBeside).is(Blocks.FARMLAND) && this.events == 1,
+            "dispenser-hoe-face: side tilling succeeds, underside tilling is rejected and both Bukkit events are preserved");
+    }
+
+    private void checkContainerVehicleDrops() {
+        final var rules = this.level.getGameRules();
+        final boolean previous = rules.get(GameRules.ENTITY_DROPS);
+        try {
+            for (final boolean drops : new boolean[] {false, true}) {
+                rules.set(GameRules.ENTITY_DROPS, drops, this.level);
+                for (final var type : List.of(EntityTypes.CHEST_MINECART, EntityTypes.HOPPER_MINECART,
+                    EntityTypes.OAK_CHEST_BOAT, EntityTypes.BAMBOO_CHEST_RAFT)) {
+                    reset(false);
+                    final VehicleEntity vehicle = type.create(this.level, EntitySpawnReason.COMMAND);
+                    if (vehicle == null) throw new AssertionError("Could not create vehicle " + type);
+                    final BlockPos vehiclePos = this.pos.above(2);
+                    vehicle.setPos(vehiclePos.getX() + 0.5, vehiclePos.getY(), vehiclePos.getZ() + 0.5);
+                    ((ContainerEntity) vehicle).setItem(0, new ItemStack(Items.DIAMOND, 3));
+                    if (!this.level.addFreshEntity(vehicle, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM)) {
+                        throw new AssertionError("Could not register vehicle " + type);
+                    }
+                    if (!vehicle.hurtServer(this.level, vehicle.damageSources().generic(), 20.0F)) {
+                        throw new AssertionError("Could not damage vehicle " + type);
+                    }
+                    final int diamonds = items().stream().map(ItemEntity::getItem)
+                        .filter(stack -> stack.is(Items.DIAMOND)).mapToInt(ItemStack::getCount).sum();
+                    if (!vehicle.isRemoved() || diamonds != (drops ? 3 : 0)) {
+                        throw new AssertionError("Wrong inventory drops for " + type + " with entity_drops=" + drops + ": " + diamonds);
+                    }
+                }
+            }
+        } finally {
+            rules.set(GameRules.ENTITY_DROPS, previous, this.level);
+        }
+        this.checks.add("vehicle-container-drops: all four container vehicles respect entity_drops and emit their inventory once");
+    }
+
+    private void checkPoweredWitherIceBall() {
+        reset(false);
+        final var wither = EntityTypes.WITHER.create(this.level, EntitySpawnReason.COMMAND);
+        final var iceBall = EntityTypes.ICE_BALL.create(this.level, EntitySpawnReason.COMMAND);
+        if (wither == null || iceBall == null) throw new AssertionError("Could not create Wither and ice ball test entities");
+        final BlockPos witherPos = this.pos.above(2);
+        wither.setPos(witherPos.getX() + 0.5, witherPos.getY(), witherPos.getZ() + 0.5);
+        if (!this.level.addFreshEntity(wither, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM)) {
+            throw new AssertionError("Could not register Wither");
+        }
+        try {
+            final var hit = this.level.damageSources().thrown(iceBall, null);
+            final float belowHalfHealth = wither.getMaxHealth() * 0.4F;
+            wither.setHealth(belowHalfHealth);
+            if (!wither.isPowered() || wither.hurtServer(this.level, hit, 3.0F) || wither.getHealth() != belowHalfHealth) {
+                throw new AssertionError("Ice ball damaged a powered Wither");
+            }
+            wither.setHealth(wither.getMaxHealth());
+            require(wither.hurtServer(this.level, hit, 3.0F) && wither.getHealth() < wither.getMaxHealth(),
+                "wither-ice-ball: the Wither rejects ice ball damage below half health and accepts it above half health");
+        } finally {
+            wither.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        }
+    }
+
+    private void checkCushionCooldown(Player player) {
+        final var handle = ((org.bukkit.craftbukkit.entity.CraftPlayer) player).getHandle();
+        final var cushion = EntityTypes.CUSHION.create(this.level, EntitySpawnReason.COMMAND);
+        if (cushion == null) throw new AssertionError("Could not create the cushion fixture");
+        cushion.setPos(handle.getX(), handle.getY(), handle.getZ());
+        if (!this.level.addFreshEntity(cushion, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM)) {
+            throw new AssertionError("Could not register the cushion");
+        }
+        final ItemStack pearl = new ItemStack(Items.ENDER_PEARL);
+        final ItemStack previous = handle.getItemInHand(InteractionHand.MAIN_HAND);
+        try {
+            handle.setItemInHand(InteractionHand.MAIN_HAND, pearl);
+            final var mounted = handle.interactOn(cushion, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            require(mounted.consumesAction() && handle.getVehicle() == cushion && !handle.getCooldowns().isOnCooldown(pearl),
+                "cushion-cooldown: mounting a cushion does not start the held Ender pearl cooldown");
+        } finally {
+            handle.stopRiding();
+            handle.setItemInHand(InteractionHand.MAIN_HAND, previous);
+            cushion.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
+        }
+    }
+
     private void reset(boolean dropper) {
         this.mode = "normal";
         this.events = 0;
@@ -428,6 +600,13 @@ final class NativeSnapshotTenSmoke implements Listener {
     }
 
     @EventHandler
+    public void spreadEvent(BlockSpreadEvent event) {
+        if (this.mode.equals("cancel-transform") && event.getSource().equals(org.bukkit.craftbukkit.block.CraftBlock.at(this.level, this.pos))) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
     public void moveEvent(InventoryMoveItemEvent event) { if (this.mode.equals("cancel-move")) event.setCancelled(true); }
 
     private void require(boolean ok, String check) { if (!ok) throw new AssertionError(check); this.checks.add(check); }
@@ -435,5 +614,15 @@ final class NativeSnapshotTenSmoke implements Listener {
     private static final class ProbeDragonFireball extends net.minecraft.world.entity.projectile.hurtingprojectile.DragonFireball {
         ProbeDragonFireball(ServerLevel level) { super(EntityTypes.DRAGON_FIREBALL, level); }
         void collide() { super.onHit(new net.minecraft.world.phys.BlockHitResult(this.position(), Direction.UP, this.blockPosition(), false)); }
+    }
+
+    private static final class ProbeIceBall extends IceBall {
+        ProbeIceBall(ServerLevel level, net.minecraft.world.entity.LivingEntity shooter) {
+            super(level, shooter, new ItemStack(Items.ICE_BALL));
+        }
+
+        void hit(ServerPlayer defender) {
+            super.onHitEntity(new EntityHitResult(defender));
+        }
     }
 }

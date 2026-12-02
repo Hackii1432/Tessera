@@ -6,13 +6,13 @@ Subject: [PATCH] Revalidate snapshot ball enchantment participants after
 
 
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java
-index 79639398e945d22968c2af266c9a2f8ccc3a537d..86639d5013dc24de7a91678ce35b8edd58270e58 100644
+index 86d44debaf868b9f188c239854c0efa5523a5b7c..be08c2a4b8442e0119e02b5e3a0d320377343a35 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableBallProjectile.java
 @@ -63,6 +63,17 @@ public abstract class ThrowableBallProjectile extends ThrowableItemProjectile {
              DamageSource source = this.damageSources().thrown(this, this.getOwner());
-             entity.hurtServer(serverLevel, source, damage);
-             if (damage > 0 && entity instanceof LivingEntity mob) {
+             boolean wasHurt = entity.hurtServer(serverLevel, source, damage);
+             if (wasHurt && damage > 0 && entity instanceof LivingEntity mob) {
 +                // Tessera - damage callbacks may transfer any participant to another owner.
 +                Entity attacker = source.getEntity();
 +                if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this)

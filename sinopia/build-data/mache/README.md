@@ -1,11 +1,13 @@
-# Mache-Toolchain für Pre-Release 2
+# Mache-Toolchain für Pre-Release 3
 
-Der aktive Build verwendet `io.papermc:mache:26.4-pre-1+build.1` als Toolchain
-für Mojangs Server `26.4-pre-2`. Die Vanilla-Bibliotheken einschließlich der
-Prüfsummen sind bei beiden Versionen identisch. Quelle und Prüfsummen stehen
-im [Portierungsbericht](../../../docs/PORTIERUNG-26.4-pre-2.md).
-Paperweight wendet die Compiler-Patches aus
-[`pre-release-2/mache-paperweight.zip`](pre-release-2/mache-paperweight.zip) an.
+Der aktive Build verwendet das offizielle Modul
+`io.papermc:mache:26.4-pre-3+build.1` mit den zugehörigen Gradle-Varianten.
+Quelle und Prüfsummen stehen im [Portierungsbericht](../../../docs/PORTIERUNG-26.4-pre-3.md).
+
+## Historische Anpassung für Pre-Release 2
+
+Für Pre-Release 2 bezog Paperweight die Compiler-Patches aus
+[`pre-release-2/mache-paperweight.zip`](pre-release-2/mache-paperweight.zip).
 Die Archivänderung betrifft die Zeilenangaben für `ServerGamePacketListenerImpl`
 und `Camel`. Der Patchinhalt und die Modulabhängigkeiten entsprechen dem
 offiziellen Artefakt. Die
@@ -55,6 +57,3 @@ verwenden. Die Projektbezeichnung lautet `:versions:v26_4-snapshot-8`.
 5. ZIP, Modulvarianten, POM und Hashes prüfen, bevor das lokale Repository
    übernommen wird. Den Tessera-Root-Build und die Abnahme erneut ausführen.
 
-Der normale Tessera-Build verwendet die bereits hier enthaltene Abhängigkeit.
-Eine Vorbereitung des persönlichen Maven-Caches oder eine externe Veröffentlichung
-ist dafür nicht nötig. Die übrigen Buildbibliotheken werden regulär aufgelöst.

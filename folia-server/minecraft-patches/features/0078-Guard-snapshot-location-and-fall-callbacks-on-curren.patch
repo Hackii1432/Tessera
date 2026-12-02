@@ -309,7 +309,7 @@ index ba79a54be785090b3dca9fd33b9c795e5a026c69..80ac434b412d78d3ccd02a5a7d764a2b
              float size = this.getDimensions(this.getPose()).width() * 2.0F;
              float radius = size / 2.0F;
 diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
-index 35979a0998377e205af4564d4e4c2e7f7cc8e214..9c43fd6fd302725dd14340be62a17cdda1d9a06e 100644
+index f66e4a5167b0283f86d32db38c8d93120e1cecb4..4be2a3bb2d4d8b94adfc9e3a1676bfb4fb50af4a 100644
 --- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 +++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
 @@ -411,7 +411,9 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
@@ -325,7 +325,7 @@ index 35979a0998377e205af4564d4e4c2e7f7cc8e214..9c43fd6fd302725dd14340be62a17cdd
 @@ -422,6 +424,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
                  LootContext context = this.getContext(level, active);
                  if (effect.matches(context)) {
-                     effect.effect().onChangedBlock(level, 1, itemInUse, this, this.position(), false);
+                     effect.effect().onChangedBlock(level, 1, itemInUse, this, this.position(), !active);
 +                    if (!this.tessera$ownsSwallow(level) || this.getItemBySlot(EquipmentSlot.BODY) != item) return;
                      if (!active) {
                          this.activeLocationDependentEffects.add(effect.effect());

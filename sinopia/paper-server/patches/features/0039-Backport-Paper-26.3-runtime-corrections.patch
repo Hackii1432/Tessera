@@ -6,7 +6,7 @@ Subject: [PATCH] Backport Paper 26.3 runtime corrections
 Selective backports from PaperMC/Paper: a8210fd786a1e329fe6bff82620c9afaa547fe16, 4c90083394b217ada5ce9c2f41527d0f3a480f09, 74737daa9b99aa65b06b635b827cd9f024cafe7a, e285a336a6bc7ccdec8803d528c67c80d431760a. Preserve local sign placement and Folia ownership in downstream patches. Additionally honor clock event cancellation before writes and reject negative NBT lengths.
 
 diff --git a/net/minecraft/core/component/BlockTransformer.java b/net/minecraft/core/component/BlockTransformer.java
-index 6b92363409d2aca57d5f94e5d84138a32ad0b86d..3f3ee08411fdf5d1b8cfbe242fa50c1c3884cb48 100644
+index 6b92363409d2aca57d5f94e5d84138a32ad0b86d..5400291904de93235c0feef89dea7b426d57587b 100644
 --- a/net/minecraft/core/component/BlockTransformer.java
 +++ b/net/minecraft/core/component/BlockTransformer.java
 @@ -72,6 +72,14 @@ public record BlockTransformer(List<BlockTransformer.BlockTransformData> transfo
@@ -14,7 +14,7 @@ index 6b92363409d2aca57d5f94e5d84138a32ad0b86d..3f3ee08411fdf5d1b8cfbe242fa50c1c
                      Player player = context.getPlayer();
                      ItemStack itemInHand = context.getItemInHand();
 +                    // Paper start - EntityChangeBlockEvent for block transformations
-+                    if (!org.bukkit.craftbukkit.event.CraftEventFactory.callEntityChangeBlockEvent(player, pos, updatedShape)) {
++                    if (player != null && !org.bukkit.craftbukkit.event.CraftEventFactory.callEntityChangeBlockEvent(player, pos, updatedShape)) {
 +                        if (itemInHand.isStackable() && !player.hasInfiniteMaterials() && player instanceof ServerPlayer serverPlayer) {
 +                            serverPlayer.containerMenu.forceHeldSlot(context.getHand());
 +                        }

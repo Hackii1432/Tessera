@@ -14,13 +14,19 @@ plugins {
 val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
 
 dependencies {
-    mache("io.papermc:mache:26.4-pre-1+build.1")
+    mache("io.papermc:mache:26.4-pre-3+build.1")
     paperclip("io.papermc:paperclip:3.0.4")
 }
 
-// Tessera - exact Pre-Release 2 compiler-patch offsets; official Mache dependency variants stay in use.
-tasks.named<io.papermc.paperweight.core.tasks.SetupMinecraftSources>("setupMacheSources") {
-    this.mache.setFrom(rootProject.layout.projectDirectory.file("build-data/mache/pre-release-2/mache-paperweight.zip"))
+repositories {
+    maven("https://libraries.minecraft.net/") {
+        name = "mojangServerLibraries"
+        content {
+            includeVersion("at.yawk.lz4", "lz4-java", "1.12.1-mojang")
+            includeVersion("net.java.dev.jna", "jna", "5.19.1-mojang")
+            includeVersion("net.java.dev.jna", "jna-platform", "5.19.1-mojang")
+        }
+    }
 }
 
 paperweight {
