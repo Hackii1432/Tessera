@@ -9,11 +9,15 @@ import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const [java,inputJar,version='26.4-snapshot-10']=process.argv.slice(2);
-const formats=new Map([['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]],['26.4-pre-3',[128,2]]]);
+const formats=new Map([
+ ['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]],['26.4-pre-3',[128,2]],['26.4-rc-1',[129,0]]
+]);
 if(!java||!inputJar||!formats.has(version)){
- throw Error('Usage: node run.mjs <java25> <server.jar> [26.4-snapshot-10|26.4-pre-1|26.4-pre-2|26.4-pre-3]');
+ throw Error(`Usage: node run.mjs <java25> <server.jar> [${[...formats.keys()].join('|')}]`);
 }
-const preRelease=version.startsWith('26.4-pre-');
+const releaseCandidate=version==='26.4-rc-1';
+const hasPreReleaseThreeChanges=version==='26.4-pre-3'||releaseCandidate;
+const preRelease=version.startsWith('26.4-pre-')||releaseCandidate;
 if(/-(?:javaagent|agentlib|agentpath)\b/i.test([process.env.JAVA_TOOL_OPTIONS,process.env.JDK_JAVA_OPTIONS,process.env._JAVA_OPTIONS].join(' ')))throw Error('Native acceptance must not load diagnostic agents');
 const jar=path.resolve(inputJar),sha256=createHash('sha256').update(readFileSync(jar)).digest('hex');
 const work=path.join(repo,'build','snapshot-ten-'+Date.now());
@@ -29,6 +33,11 @@ const pack=path.join(work,'world/datapacks/tessera_snapshot_10');mkdirSync(path.
 const packFormat=formats.get(version);
 writeFileSync(path.join(pack,'pack.mcmeta'),JSON.stringify({pack:{description:'26.4 native dispenser regression',min_format:packFormat,max_format:packFormat}}));
 writeFileSync(path.join(pack,'data/tessera_smoke/dispense_behavior/fallback.json'),JSON.stringify([{type:'minecraft:fill_bucket'},{type:'minecraft:drop_item'}]));
+if(releaseCandidate) {
+ writeFileSync(path.join(pack,'data/tessera_smoke/dispense_behavior/arrow.json'),JSON.stringify([
+  {type:'minecraft:shoot_projectile',offset:[0,0,0],scale:0.7,uncertainty:0,power:1.25}
+ ]));
+}
 copyFileSync(path.join(repo,'test-plugin/build/libs/tessera-runtime-world-smoke.jar'),path.join(work,'plugins/smoke.jar'));
 const bootstrap=copyBootstrapCache(repo,work);
 const child=spawn(java,['-XX:ActiveProcessorCount=4','-Xms512M','-Xmx3G','-jar',jar,'--nogui'],{cwd:work,windowsHide:true,env:{...process.env,TESSERA_SMOKE_MODE:'snapshot-ten',TESSERA_SMOKE_MC_VERSION:version},stdio:['pipe','pipe','pipe']});
@@ -47,8 +56,9 @@ writeFileSync(path.join(work,'server-run.log'),log);
 const checkPath=path.join(work,'snapshot-ten-checks.txt'),checks=existsSync(checkPath)?readFileSync(checkPath,'utf8'):'';
 const expected=['metadata:','migration:','datapack:','fallback:','cancel:','replacement-amount:','replacement-chain:','dropper:','dropper-inventory:','bucket:','lava-bucket:','boat-data:','boat-entity-data:','minecart-entity-data:','ownership:','equipment-retirement:','retirement:','dragon-fireball:','particles:','snowball-unblocked:','snowball-block-result:','snowball-shield:'];
 if(preRelease)expected.push('invalid-projectile-fallback:','stackable-placement:','interaction-cooldown:','snowball-melee-shield:');
-if(version==='26.4-pre-2'||version==='26.4-pre-3')expected.push('wall-side-shape:','fireball-height:','sulfur-cube-shears:');
-if(version==='26.4-pre-3')expected.push('dispenser-hoe-face:','vehicle-container-drops:','wither-ice-ball:','ice-ball-thorns:','cushion-cooldown:');
+if(version==='26.4-pre-2'||hasPreReleaseThreeChanges)expected.push('wall-side-shape:','fireball-height:','sulfur-cube-shears:');
+if(hasPreReleaseThreeChanges)expected.push('dispenser-hoe-face:','vehicle-container-drops:','wither-ice-ball:','ice-ball-thorns:','cushion-cooldown:');
+if(releaseCandidate)expected.push('datapack-projectile:');
 const startupRejected=preRelease?log.includes("Rejecting command 'say EARLY_CONSOLE_PROBE', server has not started")
  && !log.includes('[Server] EARLY_CONSOLE_PROBE'):null;
 const passed=code===0&&!timedOut&&!clientFailure&&log.includes('SNAPSHOT_TEN_PASS')&&expected.every(prefix=>checks.includes(prefix))

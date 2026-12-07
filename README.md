@@ -8,12 +8,12 @@ A Minecraft server with parallel region ticking, runtime worlds, and region-awar
 plugin APIs. Tessera is intended for SMP servers, independent arenas and
 multi-world game modes whose plugins support Folia's threading model.
 
-**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4-pre-3` · **API:** `26.4` ·
-**Tessera:** `007-alpha` · **Java:** `25`
+**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4-rc-1` · **API:** `26.4` ·
+**Tessera:** `008-alpha` · **Java:** `25`
 
 This branch ports the maintained Sinopia/Paper base to Mojang's 26.4
-Pre-Release 3 using PaperMC's matching Mache toolchain on the **alpha** channel.
-The [port report](docs/PORTIERUNG-26.4-pre-3.md) records the sources, build and
+Release Candidate 1 using PaperMC's matching Mache toolchain on the **alpha** channel.
+The [port report](docs/PORTIERUNG-26.4-rc-1.md) records the sources, build and
 test results. The [Build 024 report](docs/BUILD-26.3-024.md) records
 the previous 26.3 baseline. Entries in the [release history](docs/builds/) describe
 their own versions and test results.
@@ -79,15 +79,15 @@ See [the region architecture](REGION_LOGIC.md) and
 ## Install and update
 
 1. Obtain a Tessera JAR built from the intended source revision, or build it below.
-   This branch's target artifact is `tessera-server-26.4-pre-3.build.007-alpha.jar`
-   for Minecraft **26.4 Pre-Release 3** clients. Use Java **25** to run it.
+   This branch's target artifact is `tessera-server-26.4-rc-1.build.008-alpha.jar`
+   for Minecraft **26.4 Release Candidate 1** clients. Use Java **25** to run it.
 2. Use a dedicated server directory. Before migrating an existing server, stop it
    cleanly and make a separate backup of **all** worlds, player stores, level-root
    data, plugin data and configuration. First try the update on a copy.
 3. Copy the runnable JAR into that directory. Start it from that directory, for example:
 
    ```text
-   java -Xms2G -Xmx4G -jar tessera-server-26.4-pre-3.build.007-alpha.jar --nogui
+   java -Xms2G -Xmx4G -jar tessera-server-26.4-rc-1.build.008-alpha.jar --nogui
    ```
 
    The heap values are examples, not sizing guarantees. Leave memory and CPU
@@ -129,7 +129,7 @@ Run from the **Tessera repository root**, not from `sinopia/`:
 
 This prepares Sinopia, reapplies all patch layers, runs the tests/checks and
 creates the runnable JAR in `build/libs/`. The pinned source base and actual
-validation status are in [the port report](docs/PORTIERUNG-26.4-pre-3.md).
+validation status are in [the port report](docs/PORTIERUNG-26.4-rc-1.md).
 For offline identity metadata affected by the old restore preview, follow the
 [backup and field-level repair guide](docs/restore-player-metadata-repair.md).
 

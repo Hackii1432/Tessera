@@ -1,23 +1,31 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Pre-Release 3"
+title: "Plugin-Anpassungen für 26.4 Release Candidate 1"
 description: "Block-Tags, Item-Tooltips, Dispenser, Partikel und Weltgenerierung für Minecraft 26.4."
 navTitle: "26.4 Snapshot"
 order: 145
-updated: 2026-12-02
-minecraftVersion: "26.4-pre-3"
+updated: 2026-12-07
+minecraftVersion: "26.4-rc-1"
 badge: "Alpha"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-pre-3` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `007-alpha` und Java 25. Den tatsächlichen
+Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-rc-1` und die Plugin-
+Metadatenversion `26.4`, Tessera-Build `008-alpha` und Java 25. Den tatsächlichen
 Build- und Teststand dokumentiert der Portierungsbericht im Repository.
 Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
-Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen; Tesseras
+Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen. Tesseras
 [Ownership-Regeln](ownership.md) gelten weiterhin.
+
+## Änderungen in Release Candidate 1
+
+Das Protokoll ist `1073742176`, das Datapack-Format `129.0` und das
+Ressourcenpaket-Format `104.0`. In `minecraft:shoot_projectile` akzeptiert der
+Datapack-Codec für `power` und `uncertainty` Werte von `0` bis `128`
+einschließlich. Der normale Projektilabschuss liefert weiterhin das
+abbrechbare `BlockDispenseEvent` im zuständigen Thread.
 
 ## Änderungen in Pre-Release 3
 
-Das Protokoll ist `1073742175`. Dispenser verwenden bei `transform_block`
+Pre-Release 3 verwendete das Protokoll `1073742175`. Dispenser verwenden bei `transform_block`
 die angeklickte Blockseite. Eine Hacke im Dispenser kann Erde deshalb nur von
 einer zulässigen Seite bearbeiten. `BlockDispenseEvent` bleibt abbrechbar.
 Bei einer Blockumwandlung im Dispenser ist auch `BlockSpreadEvent` abbrechbar.
@@ -124,8 +132,8 @@ von Verhaltensschritten wird der Reihe nach ausgewertet. Ein Fehlschlag kann
 zum nächsten Schritt führen; ein Erfolg oder ein stoppender Fehlschlag beendet
 die Liste. Boots- und Loren-Items verwenden zusätzlich `minecraft:entity_data`
 für ihren Entity-Typ. Plugins dürfen das Verhalten daher nicht allein aus dem
-Materialnamen ableiten. Das Dispenser-Register bleibt Bestandteil des
-Datapack-Formats `128.2`.
+Materialnamen ableiten. Das Dispenser-Register gehört auch zum
+Datapack-Format `129.0`.
 
 `BlockPreDispenseEvent`, `BlockDispenseEvent`, `BlockDispenseArmorEvent` und
 `InventoryMoveItemEvent` bleiben die geerbten Plugin-Ereignisse. Ihre Callbacks
@@ -138,7 +146,7 @@ Paper-Registry- oder DataComponent-Builder-API dar.
 
 Der Login verwendet den neuen nativen X25519-Schlüsselaustausch mit getrennten
 Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Protokoll von
-Pre-Release 3 unterstützen. Für `api-version` in Plugin-Metadaten gilt
+Release Candidate 1 unterstützen. Für `api-version` in Plugin-Metadaten gilt
 weiterhin `26.4`. Die Servereigenschaft
 `key-rotation-period-seconds` hat den Vanilla-Standard `60`; `0` erzeugt für
 jeden Verbindungsaufbau ein neues Schlüsselpaar. Snapshot 10 übernimmt die

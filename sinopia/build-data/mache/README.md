@@ -1,8 +1,8 @@
-# Mache-Toolchain für Pre-Release 3
+# Mache-Toolchain für Release Candidate 1
 
 Der aktive Build verwendet das offizielle Modul
-`io.papermc:mache:26.4-pre-3+build.1` mit den zugehörigen Gradle-Varianten.
-Quelle und Prüfsummen stehen im [Portierungsbericht](../../../docs/PORTIERUNG-26.4-pre-3.md).
+`io.papermc:mache:26.4-rc-1+build.1` mit den zugehörigen Gradle-Varianten.
+Quelle und Prüfsummen stehen im [Portierungsbericht](../../../docs/PORTIERUNG-26.4-rc-1.md).
 
 ## Historische Anpassung für Pre-Release 2
 

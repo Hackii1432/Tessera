@@ -20,6 +20,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.IceBall;
 import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
@@ -54,6 +55,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 final class NativeSnapshotTenSmoke implements Listener {
     private final JavaPlugin plugin;
     private final String expectedVersion = System.getenv().getOrDefault("TESSERA_SMOKE_MC_VERSION", "26.4-snapshot-10");
+    private final boolean releaseCandidate = this.expectedVersion.equals("26.4-rc-1");
+    private final boolean hasPreReleaseThreeChanges = this.expectedVersion.equals("26.4-pre-3") || this.releaseCandidate;
+    private final boolean preRelease = this.expectedVersion.startsWith("26.4-pre-") || this.releaseCandidate;
     private final List<String> checks = new ArrayList<>();
     private ServerLevel level;
     private BlockPos pos;
@@ -64,7 +68,7 @@ final class NativeSnapshotTenSmoke implements Listener {
 
     void start() {
         Bukkit.getPluginManager().registerEvents(this, this.plugin);
-        if (this.expectedVersion.startsWith("26.4-pre-")) {
+        if (this.preRelease) {
             var server = ((org.bukkit.craftbukkit.CraftServer) Bukkit.getServer()).getServer();
             server.handleConsoleInput("say EARLY_CONSOLE_PROBE");
         }
@@ -80,17 +84,20 @@ final class NativeSnapshotTenSmoke implements Listener {
                     this.level = ((CraftWorld) player.getWorld()).getHandle();
                     this.pos = new BlockPos((player.getLocation().getBlockX() & ~15) + 8, 80, (player.getLocation().getBlockZ() & ~15) + 8);
                     runChecks();
-                    if (this.expectedVersion.startsWith("26.4-pre-")) {
+                    if (this.preRelease) {
                         runPreReleaseChecks(player);
                     }
-                    if (this.expectedVersion.equals("26.4-pre-2") || this.expectedVersion.equals("26.4-pre-3")) {
+                    if (this.expectedVersion.equals("26.4-pre-2") || this.hasPreReleaseThreeChanges) {
                         runPreReleaseTwoChecks();
                     }
-                    if (this.expectedVersion.equals("26.4-pre-3")) {
+                    if (this.hasPreReleaseThreeChanges) {
                         checkDispenserHoeFaces();
                         checkContainerVehicleDrops();
                         checkPoweredWitherIceBall();
                         checkCushionCooldown(player);
+                    }
+                    if (this.releaseCandidate) {
+                        checkDatapackProjectile();
                     }
                     checkSnowballBlocking(player);
                 } catch (Throwable error) {
@@ -132,10 +139,10 @@ final class NativeSnapshotTenSmoke implements Listener {
                 require(!handle.hurtServer(this.level, source, 0.0F) && handle.getDeltaMovement().horizontalDistanceSqr() == 0.0
                     && player.getHealth() == health, "snowball-shield: active shield prevented zero-damage knockback without health loss");
                 blockedProjectile.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
-                if (this.expectedVersion.startsWith("26.4-pre-")) {
+                if (this.preRelease) {
                     checkMeleeWhileHoldingSnowball(handle);
                 }
-                if (this.expectedVersion.equals("26.4-pre-3")) {
+                if (this.hasPreReleaseThreeChanges) {
                     checkShieldStopsIceBallThorns(handle);
                 }
                 handle.stopUsingItem();
@@ -267,7 +274,7 @@ final class NativeSnapshotTenSmoke implements Listener {
         blockEntity().setItem(0, stone);
         dispense();
         require(stone.getCount() == 2 && items().isEmpty()
-            && !this.level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.AbstractArrow.class, bounds()).isEmpty(),
+            && !this.level.getEntitiesOfClass(AbstractArrow.class, bounds()).isEmpty(),
             "replacement-chain: changed item followed its new projectile behavior without consuming the original");
 
         reset(true);
@@ -406,7 +413,7 @@ final class NativeSnapshotTenSmoke implements Listener {
         try {
             handle.setItemInHand(InteractionHand.MAIN_HAND, namedTag);
             final var interaction = handle.interactOn(cow, InteractionHand.MAIN_HAND, Vec3.ZERO);
-            final boolean startsCooldown = !this.expectedVersion.equals("26.4-pre-3");
+            final boolean startsCooldown = !this.hasPreReleaseThreeChanges;
             require(interaction.consumesAction() && label.equals(cow.getCustomName())
                 && handle.getCooldowns().isOnCooldown(namedTag) == startsCooldown,
                 "interaction-cooldown: naming a cow follows this version's native entity interaction and cooldown rules");
@@ -564,6 +571,21 @@ final class NativeSnapshotTenSmoke implements Listener {
             handle.setItemInHand(InteractionHand.MAIN_HAND, previous);
             cushion.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
         }
+    }
+
+    private void checkDatapackProjectile() {
+        reset(false);
+        final var key = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath("tessera_smoke", "arrow"));
+        final var behavior = this.level.registryAccess().getOrThrow(key);
+        final ItemStack arrows = new ItemStack(Items.ARROW, 2);
+        arrows.set(DataComponents.DISPENSE_BEHAVIOR, behavior);
+        blockEntity().setItem(0, arrows);
+        dispense();
+        require(behavior.value().getFirst() instanceof ShootProjectileDispenseBehavior projectileBehavior
+                && projectileBehavior.power() == 1.25F && projectileBehavior.uncertainty() == 0.0F
+                && this.level.getEntitiesOfClass(AbstractArrow.class, bounds()).size() == 1
+                && arrows.getCount() == 1 && this.events == 1,
+            "datapack-projectile: a format 129.0 behavior fired one arrow and delivered one BlockDispenseEvent");
     }
 
     private void reset(boolean dropper) {
