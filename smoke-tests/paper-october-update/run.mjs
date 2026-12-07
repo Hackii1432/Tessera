@@ -58,7 +58,7 @@ const packetCounts = Object.fromEntries(['UpdateAlpha', 'UpdateBeta'].map(name =
 }]));
 const passed = code === 0 && !timedOut && clientFailure === null && log.includes('UPDATE_PASS')
   && joins === 2 && kicks === 0 && disconnects === 0
-  && ['snapshot runtime metadata 26.4-rc-1 protocol=1073742176 data=5134 resource=104.0 datapack=129.0 stable=false',
+  && ['snapshot runtime metadata 26.4-rc-2 protocol=1073742177 data=5135 resource=104.0 datapack=129.0 stable=false',
     'snapshot Frostbite native wrapper on owner', 'snapshot IceBall launch and owner item mapping',
     'snapshot native ice block properties', 'snapshot adjacent block biomes retain distinct values',
     'snapshot jukebox menu native slots', 'cold cube native location effect freezes water',

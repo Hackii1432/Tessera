@@ -1,24 +1,29 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Release Candidate 1"
+title: "Plugin-Anpassungen für 26.4 Release Candidate 2"
 description: "Block-Tags, Item-Tooltips, Dispenser, Partikel und Weltgenerierung für Minecraft 26.4."
 navTitle: "26.4 Snapshot"
 order: 145
 updated: 2026-12-07
-minecraftVersion: "26.4-rc-1"
+minecraftVersion: "26.4-rc-2"
 badge: "Alpha"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-rc-1` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `008-alpha` und Java 25. Den tatsächlichen
+Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-rc-2` und die Plugin-
+Metadatenversion `26.4`, Tessera-Build `009-alpha` und Java 25. Den tatsächlichen
 Build- und Teststand dokumentiert der Portierungsbericht im Repository.
 Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
 Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen. Tesseras
 [Ownership-Regeln](ownership.md) gelten weiterhin.
 
+## Änderungen in Release Candidate 2
+
+Release Candidate 2 verwendet das Protokoll `1073742177`, Datenversion
+`5135`, Datapack-Format `129.0` und Ressourcenpaket-Format `104.0`.
+
 ## Änderungen in Release Candidate 1
 
-Das Protokoll ist `1073742176`, das Datapack-Format `129.0` und das
-Ressourcenpaket-Format `104.0`. In `minecraft:shoot_projectile` akzeptiert der
+Release Candidate 1 verwendete das Protokoll `1073742176`. In
+`minecraft:shoot_projectile` akzeptiert der
 Datapack-Codec für `power` und `uncertainty` Werte von `0` bis `128`
 einschließlich. Der normale Projektilabschuss liefert weiterhin das
 abbrechbare `BlockDispenseEvent` im zuständigen Thread.
@@ -146,7 +151,7 @@ Paper-Registry- oder DataComponent-Builder-API dar.
 
 Der Login verwendet den neuen nativen X25519-Schlüsselaustausch mit getrennten
 Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Protokoll von
-Release Candidate 1 unterstützen. Für `api-version` in Plugin-Metadaten gilt
+Release Candidate 2 unterstützen. Für `api-version` in Plugin-Metadaten gilt
 weiterhin `26.4`. Die Servereigenschaft
 `key-rotation-period-seconds` hat den Vanilla-Standard `60`; `0` erzeugt für
 jeden Verbindungsaufbau ein neues Schlüsselpaar. Snapshot 10 übernimmt die

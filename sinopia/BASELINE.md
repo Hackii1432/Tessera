@@ -9,22 +9,23 @@ Importiert aus PaperMC/Paper, Commit
 Ursprüngliche Lizenzen und Autorenhinweise bleiben erhalten. Dekompilierter
 Minecraft-Code ist nicht enthalten; Änderungen daran bleiben Patches.
 
-## Aktueller Portierungsstand für 26.4 Release Candidate 1
+## Aktueller Portierungsstand für 26.4 Release Candidate 2
 
-Der Branch `ver/26.4.x` führt den geprüften Pre-Release-3-Stand auf
-Minecraft `26.4-rc-1` weiter. Tessera verwendet Build `008-alpha`, Plugin-API
-`26.4` und Java 25. Die Mojang-Basis hat Datenversion `5134/main`, Protokoll
-`1073742176` und Paketformate `104.0` und `129.0`.
+Der Branch `ver/26.4.x` führt den geprüften RC-1-Stand auf Minecraft
+`26.4-rc-2` weiter. Tessera verwendet Build `009-alpha`, Plugin-API `26.4`
+und Java 25. Die Mojang-Basis hat Datenversion `5135/main`, Protokoll
+`1073742177` und Paketformate `104.0` und `129.0`.
 
-Der Build verwendet `io.papermc:mache:26.4-rc-1+build.1` aus PaperMCs
+Der Build verwendet `io.papermc:mache:26.4-rc-2+build.1` aus PaperMCs
 Maven-Repository. [Mache-Toolchain und Historie](build-data/mache/README.md)
 
 Die bisherige Paper-main-/Moonrise-Integration bis
 `e415f5e030435d3108d7b623b41b9e47901e9d12`, Leafpile 1.3.2, DataConverter
 und alle bisherigen Feature-Schichten bleiben erhalten. `paperRef` dokumentiert
 weiterhin die ursprüngliche Herkunft; `oldPaperCommit` bleibt deaktiviert.
-Den Prüfstand dokumentiert der [Portierungsbericht für Release Candidate 1](../docs/PORTIERUNG-26.4-rc-1.md).
-Die Berichte für [Pre-Release 3](../docs/PORTIERUNG-26.4-pre-3.md),
+Den Prüfstand dokumentiert der [Portierungsbericht für Release Candidate 2](../docs/PORTIERUNG-26.4-rc-2.md).
+Die Berichte für [Release Candidate 1](../docs/PORTIERUNG-26.4-rc-1.md),
+[Pre-Release 3](../docs/PORTIERUNG-26.4-pre-3.md),
 [Pre-Release 2](../docs/PORTIERUNG-26.4-pre-2.md),
 [Pre-Release 1](../docs/PORTIERUNG-26.4-pre-1.md),
 [Snapshot 10](../docs/PORTIERUNG-26.4-snapshot-10.md),

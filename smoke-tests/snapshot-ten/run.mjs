@@ -10,12 +10,13 @@ import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const [java,inputJar,version='26.4-snapshot-10']=process.argv.slice(2);
 const formats=new Map([
- ['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]],['26.4-pre-3',[128,2]],['26.4-rc-1',[129,0]]
+ ['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]],['26.4-pre-3',[128,2]],
+ ['26.4-rc-1',[129,0]],['26.4-rc-2',[129,0]]
 ]);
 if(!java||!inputJar||!formats.has(version)){
  throw Error(`Usage: node run.mjs <java25> <server.jar> [${[...formats.keys()].join('|')}]`);
 }
-const releaseCandidate=version==='26.4-rc-1';
+const releaseCandidate=version.startsWith('26.4-rc-');
 const hasPreReleaseThreeChanges=version==='26.4-pre-3'||releaseCandidate;
 const preRelease=version.startsWith('26.4-pre-')||releaseCandidate;
 if(/-(?:javaagent|agentlib|agentpath)\b/i.test([process.env.JAVA_TOOL_OPTIONS,process.env.JDK_JAVA_OPTIONS,process.env._JAVA_OPTIONS].join(' ')))throw Error('Native acceptance must not load diagnostic agents');

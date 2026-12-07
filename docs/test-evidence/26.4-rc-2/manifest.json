@@ -1,0 +1,185 @@
+{
+  "branch": "ver/26.4.x",
+  "baseCommit": "09dac3eee23c3362354425f9f6f32ba0768ab321",
+  "minecraft": {
+    "id": "26.4-rc-2",
+    "name": "26.4 Release Candidate 2",
+    "world_version": 5135,
+    "series_id": "main",
+    "protocol_version": 1073742177,
+    "pack_version": {
+      "resource_major": 104,
+      "resource_minor": 0,
+      "data_major": 129,
+      "data_minor": 0
+    },
+    "build_time": "2026-12-07T16:19:12+01:00",
+    "java_component": "java-runtime-epsilon",
+    "java_version": 25,
+    "stable": false,
+    "use_editor": false
+  },
+  "artifact": {
+    "jar": "build/libs/tessera-server-26.4-rc-2.build.009-alpha.jar",
+    "sha256": "78e0b868a7c9c69a520019128dc3bb0f6ac3d349109bd80a0d45f9e032c1c6b7",
+    "bytes": 56853725
+  },
+  "dependencies": {
+    "mache": {
+      "coordinate": "io.papermc:mache:26.4-rc-2+build.1",
+      "sha256": "5260741b6fe109066e87af78ec3e524fc6d236c360a7054db7da62ba6013de81"
+    },
+    "mojangManifest": "https://piston-meta.mojang.com/v1/packages/e0008fc873d2f1e18376c0a0f9afe84c04507275/26.4-rc-2.json",
+    "mojangSha256": "66938343a3d5ec3db3a4baf0c7926e2c1ab028a00e261275cb929adf62618080",
+    "packagedLibraries": 106
+  },
+  "patches": {
+    "macheCompilerPatches": 137,
+    "sinopiaFeatures": 53,
+    "foliaNativeFeatures": 80,
+    "sinopiaWorkspaceLog": "build/port26rc2/apply-sinopia-workspace.log",
+    "applyLog": "build/port26rc2/apply.log"
+  },
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 218,
+      "tests": 10694,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10607
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "skips": {
+    "folia-api": {
+      "before": 2,
+      "after": 2,
+      "added": [],
+      "removed": []
+    },
+    "folia-server": {
+      "before": 87,
+      "after": 87,
+      "added": [],
+      "removed": []
+    }
+  },
+  "buildLog": "build/port26rc2/build.log",
+  "runtime": [
+    {
+      "name": "navigation",
+      "log": "build/port26rc2/native-1796665530947/navigation.log",
+      "results": [
+        "build/native-navigation-1796665531617/result.json"
+      ]
+    },
+    {
+      "name": "rc2",
+      "log": "build/port26rc2/native-1796665530947/rc2.log",
+      "results": [
+        "build/snapshot-ten-1796665531630/result.json"
+      ],
+      "checks": [
+        "metadata: actual 26.4-rc-2 runtime",
+        "migration: existing Ocelot Trusting survived both vanilla and DataConverter upgrade paths",
+        "datapack: loaded new registry behavior list in declared order",
+        "fallback: failed fill_bucket continued to drop_item, one event and one consumed item",
+        "cancel: cancelled fallback preserved inventory and created no item",
+        "replacement-amount: changed drop count consumed exactly one original item",
+        "replacement-chain: changed item followed its new projectile behavior without consuming the original",
+        "dropper: replacement arrow remained an item drop and consumed one original",
+        "dropper-inventory: InventoryMoveItemEvent cancellation preserved both inventories",
+        "bucket: cancelled pickup left the source fluid untouched",
+        "lava-bucket: cancelled pickup left the source lava untouched",
+        "boat-data: invalid entity_data type rejected without consuming the boat",
+        "boat-entity-data: an oak item created the spruce boat specified by entity_data; remaining=0, boats=[entity.minecraft.spruce_boat@(-6.25, 81.5, -7.5)], events=1",
+        "minecart-entity-data: a minecart item created the TNT cart specified by entity_data",
+        "ownership: custom projectile offset rejected without loading or consuming across regions",
+        "equipment-retirement: removing the target in BlockDispenseArmorEvent stopped equipment continuation",
+        "retirement: removing the dispenser in its event stopped world and inventory continuation",
+        "dragon-fireball: collision discarded the fireball even with no nearby living entities",
+        "particles: legacy calls use the Snapshot 9 native defaults",
+        "invalid-projectile-fallback: incompatible item reached the drop step without premature consumption",
+        "stackable-placement: dispenser added a snow layer without placing in the adjacent block",
+        "interaction-cooldown: naming a cow follows this version's native entity interaction and cooldown rules",
+        "wall-side-shape: honey above a wall raises its connected side using the new tag",
+        "fireball-height: fireball survives at the limit and despawns above it with the out-of-world cause",
+        "sulfur-cube-shears: a primed sulfur cube cannot eject its item using shears",
+        "dispenser-hoe-face: side tilling succeeds, underside tilling is rejected and both Bukkit events are preserved",
+        "vehicle-container-drops: all four container vehicles respect entity_drops and emit their inventory once",
+        "wither-ice-ball: the Wither rejects ice ball damage below half health and accepts it above half health",
+        "cushion-cooldown: mounting a cushion does not start the held Ender pearl cooldown",
+        "datapack-projectile: a format 129.0 behavior fired one arrow and delivered one BlockDispenseEvent",
+        "snowball-unblocked: tagged zero-damage snowball retained vanilla knockback without health loss",
+        "snowball-block-result: zero blocked damage remained a present blocking result",
+        "snowball-shield: active shield prevented zero-damage knockback without health loss",
+        "snowball-melee-shield: a held snowball did not interfere with blocking a melee hit",
+        "ice-ball-thorns: a fully blocked ice ball leaves the shooter unharmed and an unblocked hit triggers Thorns"
+      ]
+    },
+    {
+      "name": "october",
+      "log": "build/port26rc2/native-1796665530947/october.log",
+      "results": [
+        "build/paper-october-update-1796665531622/result.json"
+      ]
+    },
+    {
+      "name": "snapshot",
+      "log": "build/port26rc2/native-1796665820710/snapshot.log",
+      "results": [
+        "build/snapshot-smoke-1796665821031/snapshot-smoke/result.txt"
+      ]
+    },
+    {
+      "name": "pregen",
+      "log": "build/port26rc2/native-1796665530947/pregen.log",
+      "results": [
+        "build/native-pregeneration-1796665579843/result.json"
+      ]
+    }
+  ],
+  "runtimeRetries": [
+    {
+      "suite": "snapshot",
+      "initialLog": "build/port26rc2/native-1796665530947/snapshot.log",
+      "log": "build/port26rc2/native-1796665820710/snapshot.log",
+      "reason": "Snapshot directory could not be published during the first run"
+    }
+  ],
+  "validators": {
+    "apiArticles": 24,
+    "apiExamples": 19,
+    "nodeTests": 60
+  },
+  "worldUpgrade": {
+    "before": 5134,
+    "after": 5135,
+    "originalFixtureUnchanged": true,
+    "result": "build/release-candidate-2-upgrade-1796665531974/result.json"
+  },
+  "worldgen": {
+    "missingSettingsRegenerated": true,
+    "corruptSettingsRejectedAndPreserved": true,
+    "result": "build/worldgen-startup-1796665564921/result.json"
+  }
+}

@@ -55,7 +55,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 final class NativeSnapshotTenSmoke implements Listener {
     private final JavaPlugin plugin;
     private final String expectedVersion = System.getenv().getOrDefault("TESSERA_SMOKE_MC_VERSION", "26.4-snapshot-10");
-    private final boolean releaseCandidate = this.expectedVersion.equals("26.4-rc-1");
+    private final boolean releaseCandidate = this.expectedVersion.startsWith("26.4-rc-");
     private final boolean hasPreReleaseThreeChanges = this.expectedVersion.equals("26.4-pre-3") || this.releaseCandidate;
     private final boolean preRelease = this.expectedVersion.startsWith("26.4-pre-") || this.releaseCandidate;
     private final List<String> checks = new ArrayList<>();
