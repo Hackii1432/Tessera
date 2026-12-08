@@ -1,23 +1,27 @@
 ---
-title: "Plugin-Anpassungen für 26.4 Release Candidate 2"
+title: "Plugin-Anpassungen für Minecraft 26.4"
 description: "Block-Tags, Item-Tooltips, Dispenser, Partikel und Weltgenerierung für Minecraft 26.4."
-navTitle: "26.4 Snapshot"
+navTitle: "Minecraft 26.4"
 order: 145
-updated: 2026-12-07
-minecraftVersion: "26.4-rc-2"
-badge: "Alpha"
+updated: 2026-12-08
+minecraftVersion: "26.4"
+badge: "Beta"
 ---
 
-Der Branch `ver/26.4.x` zielt auf Minecraft `26.4-rc-2` und die Plugin-
-Metadatenversion `26.4`, Tessera-Build `009-alpha` und Java 25. Den tatsächlichen
-Build- und Teststand dokumentiert der Portierungsbericht im Repository.
-Das ersetzt keine Prüfung des eigenen Plugin-Stacks.
+Der Branch `ver/26.4.x` verwendet das finale Minecraft `26.4`, die Plugin-
+Metadatenversion `26.4`, Tessera-Build `011-beta` und Java 25. Den Build- und
+Teststand dokumentiert der Portierungsbericht im Repository.
 Diese Änderungen betreffen geerbte Paper-/Bukkit-Schnittstellen. Tesseras
 [Ownership-Regeln](ownership.md) gelten weiterhin.
 
+## Änderungen im finalen Release
+
+Minecraft `26.4` verwendet das Release-Protokoll `778`, Datenversion `5136`,
+Datapack-Format `129.0` und Ressourcenpaket-Format `104.0`.
+
 ## Änderungen in Release Candidate 2
 
-Release Candidate 2 verwendet das Protokoll `1073742177`, Datenversion
+Release Candidate 2 verwendete das Protokoll `1073742177`, Datenversion
 `5135`, Datapack-Format `129.0` und Ressourcenpaket-Format `104.0`.
 
 ## Änderungen in Release Candidate 1
@@ -149,9 +153,9 @@ Blockentity beendet. Bereits abgeschlossene Änderungen werden nicht pauschal
 zurückgerollt. Das neue native Register stellt hier keine neue typisierte
 Paper-Registry- oder DataComponent-Builder-API dar.
 
-Der Login verwendet den neuen nativen X25519-Schlüsselaustausch mit getrennten
-Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Protokoll von
-Release Candidate 2 unterstützen. Für `api-version` in Plugin-Metadaten gilt
+Der Login verwendet den nativen X25519-Schlüsselaustausch mit getrennten
+Richtungsschlüsseln. Proxies und Protokoll-Plugins müssen das Release-Protokoll
+`778` unterstützen. Für `api-version` in Plugin-Metadaten gilt
 weiterhin `26.4`. Die Servereigenschaft
 `key-rotation-period-seconds` hat den Vanilla-Standard `60`; `0` erzeugt für
 jeden Verbindungsaufbau ein neues Schlüsselpaar. Snapshot 10 übernimmt die

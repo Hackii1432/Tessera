@@ -7,7 +7,7 @@ MCC/MVE product code are used. Two protocol clients remain connected throughout.
 ```powershell
 $env:JAVA_HOME = 'C:/Program Files/Java/jdk-25.0.3'
 .\gradlew.bat :test-plugin:jar --console=plain
-node smoke-tests/paper-october-update/run.mjs "$env:JAVA_HOME/bin/java.exe" build/libs/tessera-server-26.3.build.019-beta.jar
+node smoke-tests/paper-october-update/run.mjs "$env:JAVA_HOME/bin/java.exe" build/libs/tessera-server-26.4.build.010-alpha.jar
 ```
 
 The plugin creates two equal-seed NORMAL noise worlds and a Nether noise world,
@@ -38,8 +38,9 @@ Runtime recipes are registered globally, discovered on player owners and
 removed during tick freeze. A rejected region writer and duplicate batch must
 leave no partial mutation. Real resource/advancement/recipe resets run on owners
 during freeze. A player transfers to the Nether during freeze and receives the
-current catalog there. The clients count actual recipe reset and post-effect
-packets, logins, kicks and disconnects before the server's assertions finish.
+current catalog there. The clients check the 26.4 release protocol in the status
+response and count actual recipe reset and post-effect packets, logins, kicks
+and disconnects before the server's assertions finish.
 
 The runner fails on missing assertions/packets, unexpected disconnects, tick
 failures, ownership violations, concurrent map mutation, timeout or nonzero

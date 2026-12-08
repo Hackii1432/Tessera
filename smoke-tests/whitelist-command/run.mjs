@@ -1,10 +1,11 @@
 import {spawn} from 'node:child_process';
 import {createHash, randomBytes} from 'node:crypto';
-import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {connectPlayer} from '../runtime-snapshot/client.mjs';
+import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const [java, inputJar] = process.argv.slice(2);
@@ -28,16 +29,7 @@ const flat = JSON.stringify({biome: 'minecraft:plains', lakes: false, features: 
 writeFileSync(path.join(work, 'server.properties'), `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nenforce-secure-profile=false\nwhite-list=false\nenforce-whitelist=false\ngamemode=creative\nnetwork-compression-threshold=-1\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nlevel-type=minecraft:flat\ngenerator-settings=${flat}\nallow-flight=true\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nbroadcast-rcon-to-ops=false\n`);
 writeFileSync(path.join(work, 'config/paper-global.yml'), '_version: 31\nthreaded-regions:\n  threads: 4\n');
 copyFileSync(path.join(repo, 'test-plugin/build/libs/tessera-runtime-world-smoke.jar'), path.join(work, 'plugins/smoke.jar'));
-for (const entry of readdirSync(path.join(repo, 'build'), {withFileTypes: true})) {
-  if (!entry.isDirectory() || entry.name === path.basename(work)) continue;
-  const cache = path.join(repo, 'build', entry.name, 'cache');
-  if (!existsSync(cache)) continue;
-  const files = readdirSync(cache).filter(file => file.endsWith('.jar'));
-  if (!files.length) continue;
-  mkdirSync(path.join(work, 'cache'));
-  for (const file of files) copyFileSync(path.join(cache, file), path.join(work, 'cache', file));
-  break;
-}
+copyBootstrapCache(repo, work);
 async function rcon(command) {
   return new Promise((resolve, reject) => {
     const socket = net.connect({host: '127.0.0.1', port: rconPort});

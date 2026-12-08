@@ -1,7 +1,7 @@
 import {copyBootstrapCache} from '../runtime-snapshot/bootstrap-cache.mjs';
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -51,6 +51,7 @@ const checks = existsSync(checksPath) ? readFileSync(checksPath, 'utf8') : null;
 const joins = observations.filter(event => event.type === 'login').length;
 const kicks = observations.filter(event => event.type === 'kicked').length;
 const disconnects = observations.filter(event => event.type === 'end').length;
+const statuses = observations.filter(event => event.type === 'status');
 const packetCounts = Object.fromEntries(['UpdateAlpha', 'UpdateBeta'].map(name => [name, {
   recipes: observations.filter(event => event.username === name && event.type === 'recipes').length,
   recipeResets: observations.filter(event => event.username === name && event.type === 'recipe_book' && event.reset).length,
@@ -58,7 +59,8 @@ const packetCounts = Object.fromEntries(['UpdateAlpha', 'UpdateBeta'].map(name =
 }]));
 const passed = code === 0 && !timedOut && clientFailure === null && log.includes('UPDATE_PASS')
   && joins === 2 && kicks === 0 && disconnects === 0
-  && ['snapshot runtime metadata 26.4-rc-2 protocol=1073742177 data=5135 resource=104.0 datapack=129.0 stable=false',
+  && statuses.length === 2 && statuses.every(event => event.version.protocol === 778)
+  && ['runtime metadata 26.4 protocol=778 data=5136 resource=104.0 datapack=129.0 stable=true',
     'snapshot Frostbite native wrapper on owner', 'snapshot IceBall launch and owner item mapping',
     'snapshot native ice block properties', 'snapshot adjacent block biomes retain distinct values',
     'snapshot jukebox menu native slots', 'cold cube native location effect freezes water',

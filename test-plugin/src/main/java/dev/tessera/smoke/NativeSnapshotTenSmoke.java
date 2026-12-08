@@ -55,9 +55,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 final class NativeSnapshotTenSmoke implements Listener {
     private final JavaPlugin plugin;
     private final String expectedVersion = System.getenv().getOrDefault("TESSERA_SMOKE_MC_VERSION", "26.4-snapshot-10");
-    private final boolean releaseCandidate = this.expectedVersion.startsWith("26.4-rc-");
-    private final boolean hasPreReleaseThreeChanges = this.expectedVersion.equals("26.4-pre-3") || this.releaseCandidate;
-    private final boolean preRelease = this.expectedVersion.startsWith("26.4-pre-") || this.releaseCandidate;
+    private final boolean hasReleaseCandidateChanges = this.expectedVersion.startsWith("26.4-rc-") || this.expectedVersion.equals("26.4");
+    private final boolean hasPreReleaseThreeChanges = this.expectedVersion.equals("26.4-pre-3") || this.hasReleaseCandidateChanges;
+    private final boolean hasPreReleaseChanges = this.expectedVersion.startsWith("26.4-pre-") || this.hasReleaseCandidateChanges;
     private final List<String> checks = new ArrayList<>();
     private ServerLevel level;
     private BlockPos pos;
@@ -68,7 +68,7 @@ final class NativeSnapshotTenSmoke implements Listener {
 
     void start() {
         Bukkit.getPluginManager().registerEvents(this, this.plugin);
-        if (this.preRelease) {
+        if (this.hasPreReleaseChanges) {
             var server = ((org.bukkit.craftbukkit.CraftServer) Bukkit.getServer()).getServer();
             server.handleConsoleInput("say EARLY_CONSOLE_PROBE");
         }
@@ -84,7 +84,7 @@ final class NativeSnapshotTenSmoke implements Listener {
                     this.level = ((CraftWorld) player.getWorld()).getHandle();
                     this.pos = new BlockPos((player.getLocation().getBlockX() & ~15) + 8, 80, (player.getLocation().getBlockZ() & ~15) + 8);
                     runChecks();
-                    if (this.preRelease) {
+                    if (this.hasPreReleaseChanges) {
                         runPreReleaseChecks(player);
                     }
                     if (this.expectedVersion.equals("26.4-pre-2") || this.hasPreReleaseThreeChanges) {
@@ -96,7 +96,7 @@ final class NativeSnapshotTenSmoke implements Listener {
                         checkPoweredWitherIceBall();
                         checkCushionCooldown(player);
                     }
-                    if (this.releaseCandidate) {
+                    if (this.hasReleaseCandidateChanges) {
                         checkDatapackProjectile();
                     }
                     checkSnowballBlocking(player);
@@ -139,7 +139,7 @@ final class NativeSnapshotTenSmoke implements Listener {
                 require(!handle.hurtServer(this.level, source, 0.0F) && handle.getDeltaMovement().horizontalDistanceSqr() == 0.0
                     && player.getHealth() == health, "snowball-shield: active shield prevented zero-damage knockback without health loss");
                 blockedProjectile.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.PLUGIN);
-                if (this.preRelease) {
+                if (this.hasPreReleaseChanges) {
                     checkMeleeWhileHoldingSnowball(handle);
                 }
                 if (this.hasPreReleaseThreeChanges) {

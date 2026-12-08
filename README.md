@@ -8,12 +8,13 @@ A Minecraft server with parallel region ticking, runtime worlds, and region-awar
 plugin APIs. Tessera is intended for SMP servers, independent arenas and
 multi-world game modes whose plugins support Folia's threading model.
 
-**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4-rc-2` · **API:** `26.4` ·
-**Tessera:** `009-alpha` · **Java:** `25`
+**Current branch:** `ver/26.4.x` · **Minecraft:** `26.4` · **API:** `26.4` ·
+**Tessera:** `011-beta` · **Java:** `25`
 
-This branch ports the maintained Sinopia/Paper base to Mojang's 26.4
-Release Candidate 2 using PaperMC's matching Mache toolchain on the **alpha** channel.
-The [port report](docs/PORTIERUNG-26.4-rc-2.md) records the sources, build and
+This branch uses Mojang's final Minecraft 26.4 release and PaperMC's matching
+Mache toolchain. Tessera build `011-beta` fixes terrain regeneration when
+loading existing chunks from 26.3. See the [migration fix](docs/FIX-26.4-011-TERRAIN-MIGRATION.md).
+The [port report](docs/PORTIERUNG-26.4.md) records the sources, build and
 test results. The [Build 024 report](docs/BUILD-26.3-024.md) records
 the previous 26.3 baseline. Entries in the [release history](docs/builds/) describe
 their own versions and test results.
@@ -55,7 +56,7 @@ import; changing that hash alone does not update the local base. See the
 
 Native restore acceptance includes connected protocol clients, repeat load/save,
 rollback, dimensions and error recovery. The port report records which checks
-passed on the final Snapshot 10 JAR. The complete
+passed on the 26.4 JAR. The complete
 **MCC/MVE/TAB/LuckPerms integration remains a separate acceptance test**; native
 tests are not a claim that this plugin stack or every Vanilla interaction passed.
 See [restore contracts and test boundaries](docs/mcc-player-restore-status.md).
@@ -79,15 +80,15 @@ See [the region architecture](REGION_LOGIC.md) and
 ## Install and update
 
 1. Obtain a Tessera JAR built from the intended source revision, or build it below.
-   This branch's target artifact is `tessera-server-26.4-rc-2.build.009-alpha.jar`
-   for Minecraft **26.4 Release Candidate 2** clients. Use Java **25** to run it.
+   This branch's target artifact is `tessera-server-26.4.build.011-beta.jar`
+   for Minecraft **26.4** clients using protocol `778`. Use Java **25** to run it.
 2. Use a dedicated server directory. Before migrating an existing server, stop it
    cleanly and make a separate backup of **all** worlds, player stores, level-root
    data, plugin data and configuration. First try the update on a copy.
 3. Copy the runnable JAR into that directory. Start it from that directory, for example:
 
    ```text
-   java -Xms2G -Xmx4G -jar tessera-server-26.4-rc-2.build.009-alpha.jar --nogui
+   java -Xms2G -Xmx4G -jar tessera-server-26.4.build.011-beta.jar --nogui
    ```
 
    The heap values are examples, not sizing guarantees. Leave memory and CPU
@@ -95,8 +96,8 @@ See [the region architecture](REGION_LOGIC.md) and
 4. Read the generated `eula.txt`; set `eula=true` only if you accept its terms.
    Review the generated configuration and restart. Install only plugins verified
    for this Minecraft/API version **and** region-based execution.
-   New snapshot configurations enable the whitelist by default; add your players
-   before testing their connections.
+   New configurations enable the whitelist by default. Add your players before
+   testing their connections.
 5. Before opening the server to players, test joins, world changes, saves, shutdown
    and restart with the actual plugin set. For an update, replace the JAR while
    stopped and perform a full restart; do not rely on plugin reloads.
@@ -129,7 +130,7 @@ Run from the **Tessera repository root**, not from `sinopia/`:
 
 This prepares Sinopia, reapplies all patch layers, runs the tests/checks and
 creates the runnable JAR in `build/libs/`. The pinned source base and actual
-validation status are in [the port report](docs/PORTIERUNG-26.4-rc-2.md).
+validation status are in [the port report](docs/PORTIERUNG-26.4.md).
 For offline identity metadata affected by the old restore preview, follow the
 [backup and field-level repair guide](docs/restore-player-metadata-repair.md).
 

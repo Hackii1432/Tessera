@@ -3,8 +3,8 @@ title: "Paper, Folia, Sinopia und Tessera unterscheiden"
 description: "Öffentliche Verträge, Plattformadapter und Grenzen von Binär- sowie Threadkompatibilität."
 navTitle: "Kompatibilität"
 order: 150
-updated: 2026-11-04
-minecraftVersion: "26.4-snapshot-7"
+updated: 2026-12-08
+minecraftVersion: "26.4"
 badge: "Hinweise"
 ---
 
@@ -28,13 +28,14 @@ ihren eigenen zulässigen Threadkontext. Die reine Existenz von Scheduler- oder
 
 ## Versionen und interne Zugriffe
 
-Für den Entwicklungszweig `ver/26.4.x` gelten die zusätzlichen
-[Snapshot-Anpassungen für 26.4](snapshot-26-4.md), insbesondere optionale
-Geräusche, die entfernte alte `BlockSoundGroup`-API und Blockbiome.
+Für `ver/26.4.x` gelten die [Plugin-Anpassungen für Minecraft 26.4](snapshot-26-4.md),
+insbesondere optionale Geräusche, die entfernte alte `BlockSoundGroup`-API und
+Blockbiome.
 
-`api-version: '26.4'` ist die Metadatenversion, `26.4-snapshot-7.build.002-alpha` die aktuelle
-Tessera-Maven-Version. Beides ersetzt keine Laufzeit-Capability. Sinopia ist in
-demselben Server enthalten; es gibt keinen separaten Sinopia-Plugin-Lader.
+Setze `api-version: '26.4'` in den Plugin-Metadaten. Die Maven-Version der
+Tessera-API ist `26.4.build.011-beta`. Tessera-spezifische Erweiterungen
+erkennt das Plugin über die zugehörigen Laufzeit-Capabilities. Sinopia ist in
+demselben Server enthalten.
 
 NMS, Reflection in CraftBukkit, konkrete Netzwerkpakete und private Scheduler-
 Implementierungen sind keine stabile öffentliche Schnittstelle. Beispielsweise

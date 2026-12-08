@@ -17,22 +17,22 @@ import static org.junit.jupiter.api.Assertions.*;
 @AllFeatures
 class MinecraftReleaseVersionTest {
     @Test
-    void runtimeUsesTheActualReleaseCandidateVersionAndProtocol() {
+    void runtimeUsesTheFinalMinecraftVersionAndProtocol() {
         // Verify Minecraft's runtime metadata, not the Gradle artifact name.
         WorldVersion version = SharedConstants.getCurrentVersion();
-        assertEquals("26.4-rc-2", version.id());
-        assertEquals("26.4 Release Candidate 2", version.name());
-        assertEquals(5135, version.dataVersion().version());
+        assertEquals("26.4", version.id());
+        assertEquals("26.4", version.name());
+        assertEquals(5136, version.dataVersion().version());
         assertEquals("main", version.dataVersion().series());
-        assertEquals(1073742177, version.protocolVersion());
-        assertEquals(1073742177, SharedConstants.getProtocolVersion());
-        assertEquals(5135, SharedConstants.WORLD_VERSION);
+        assertEquals(778, version.protocolVersion());
+        assertEquals(778, SharedConstants.getProtocolVersion());
+        assertEquals(5136, SharedConstants.WORLD_VERSION);
         assertEquals(778, SharedConstants.RELEASE_NETWORK_PROTOCOL_VERSION);
         assertEquals(353, SharedConstants.SNAPSHOT_NETWORK_PROTOCOL_VERSION);
         assertEquals(PackFormat.of(104, 0), version.packVersion(PackType.CLIENT_RESOURCES));
         assertEquals(PackFormat.of(129, 0), version.packVersion(PackType.SERVER_DATA));
-        assertTrue(SharedConstants.SNAPSHOT);
-        assertFalse(version.stable());
+        assertFalse(SharedConstants.SNAPSHOT);
+        assertTrue(version.stable());
     }
 
     @Test

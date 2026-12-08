@@ -11,14 +11,14 @@ const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const [java,inputJar,version='26.4-snapshot-10']=process.argv.slice(2);
 const formats=new Map([
  ['26.4-snapshot-10',128],['26.4-pre-1',[128,1]],['26.4-pre-2',[128,2]],['26.4-pre-3',[128,2]],
- ['26.4-rc-1',[129,0]],['26.4-rc-2',[129,0]]
+ ['26.4-rc-1',[129,0]],['26.4-rc-2',[129,0]],['26.4',[129,0]]
 ]);
 if(!java||!inputJar||!formats.has(version)){
  throw Error(`Usage: node run.mjs <java25> <server.jar> [${[...formats.keys()].join('|')}]`);
 }
-const releaseCandidate=version.startsWith('26.4-rc-');
-const hasPreReleaseThreeChanges=version==='26.4-pre-3'||releaseCandidate;
-const preRelease=version.startsWith('26.4-pre-')||releaseCandidate;
+const hasReleaseCandidateChanges=version.startsWith('26.4-rc-')||version==='26.4';
+const hasPreReleaseThreeChanges=version==='26.4-pre-3'||hasReleaseCandidateChanges;
+const hasPreReleaseChanges=version.startsWith('26.4-pre-')||hasReleaseCandidateChanges;
 if(/-(?:javaagent|agentlib|agentpath)\b/i.test([process.env.JAVA_TOOL_OPTIONS,process.env.JDK_JAVA_OPTIONS,process.env._JAVA_OPTIONS].join(' ')))throw Error('Native acceptance must not load diagnostic agents');
 const jar=path.resolve(inputJar),sha256=createHash('sha256').update(readFileSync(jar)).digest('hex');
 const work=path.join(repo,'build','snapshot-ten-'+Date.now());
@@ -34,7 +34,7 @@ const pack=path.join(work,'world/datapacks/tessera_snapshot_10');mkdirSync(path.
 const packFormat=formats.get(version);
 writeFileSync(path.join(pack,'pack.mcmeta'),JSON.stringify({pack:{description:'26.4 native dispenser regression',min_format:packFormat,max_format:packFormat}}));
 writeFileSync(path.join(pack,'data/tessera_smoke/dispense_behavior/fallback.json'),JSON.stringify([{type:'minecraft:fill_bucket'},{type:'minecraft:drop_item'}]));
-if(releaseCandidate) {
+if(hasReleaseCandidateChanges) {
  writeFileSync(path.join(pack,'data/tessera_smoke/dispense_behavior/arrow.json'),JSON.stringify([
   {type:'minecraft:shoot_projectile',offset:[0,0,0],scale:0.7,uncertainty:0,power:1.25}
  ]));
@@ -56,14 +56,14 @@ const code=await new Promise((resolve,reject)=>{child.once('exit',resolve);child
 writeFileSync(path.join(work,'server-run.log'),log);
 const checkPath=path.join(work,'snapshot-ten-checks.txt'),checks=existsSync(checkPath)?readFileSync(checkPath,'utf8'):'';
 const expected=['metadata:','migration:','datapack:','fallback:','cancel:','replacement-amount:','replacement-chain:','dropper:','dropper-inventory:','bucket:','lava-bucket:','boat-data:','boat-entity-data:','minecart-entity-data:','ownership:','equipment-retirement:','retirement:','dragon-fireball:','particles:','snowball-unblocked:','snowball-block-result:','snowball-shield:'];
-if(preRelease)expected.push('invalid-projectile-fallback:','stackable-placement:','interaction-cooldown:','snowball-melee-shield:');
+if(hasPreReleaseChanges)expected.push('invalid-projectile-fallback:','stackable-placement:','interaction-cooldown:','snowball-melee-shield:');
 if(version==='26.4-pre-2'||hasPreReleaseThreeChanges)expected.push('wall-side-shape:','fireball-height:','sulfur-cube-shears:');
 if(hasPreReleaseThreeChanges)expected.push('dispenser-hoe-face:','vehicle-container-drops:','wither-ice-ball:','ice-ball-thorns:','cushion-cooldown:');
-if(releaseCandidate)expected.push('datapack-projectile:');
-const startupRejected=preRelease?log.includes("Rejecting command 'say EARLY_CONSOLE_PROBE', server has not started")
+if(hasReleaseCandidateChanges)expected.push('datapack-projectile:');
+const startupRejected=hasPreReleaseChanges?log.includes("Rejecting command 'say EARLY_CONSOLE_PROBE', server has not started")
  && !log.includes('[Server] EARLY_CONSOLE_PROBE'):null;
 const passed=code===0&&!timedOut&&!clientFailure&&log.includes('SNAPSHOT_TEN_PASS')&&expected.every(prefix=>checks.includes(prefix))
- && (!preRelease||startupRejected)
+ && (!hasPreReleaseChanges||startupRejected)
  &&observations.filter(e=>e.type==='login').length===1&&!observations.some(e=>e.type==='kicked')
  &&!/SNAPSHOT_TEN_FAIL|has not responded in|failed to tick:|Thread failed main thread check/.test(log)
  &&createHash('sha256').update(readFileSync(jar)).digest('hex')===sha256;

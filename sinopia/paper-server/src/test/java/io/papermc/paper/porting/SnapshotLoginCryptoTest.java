@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.Arrays;
 import javax.crypto.Cipher;
+import net.minecraft.SharedConstants;
 import net.minecraft.util.crypto.PublicPeerInfo;
 import net.minecraft.util.crypto.SessionKeyExchange;
 import net.minecraft.util.crypto.SessionKeys;
@@ -15,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @org.bukkit.support.environment.Normal
 class SnapshotLoginCryptoTest {
-    private static final int PROTOCOL = 1073742177;
+    private static final int PROTOCOL = SharedConstants.getProtocolVersion();
 
     @Test
     void clientAndServerDeriveMatchingDirectionalKeysAndAuthenticateTheTranscript() throws Exception {
