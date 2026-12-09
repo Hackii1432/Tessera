@@ -1,0 +1,230 @@
+{
+  "branch": "ver/26.4.x",
+  "baseCommit": "78ed49d2b7a1cbd23490416862cf5898baab0d16",
+  "minecraft": {
+    "id": "26.4",
+    "name": "26.4",
+    "world_version": 5136,
+    "series_id": "main",
+    "protocol_version": 778,
+    "pack_version": {
+      "resource_major": 104,
+      "resource_minor": 0,
+      "data_major": 129,
+      "data_minor": 0
+    },
+    "build_time": "2026-12-08T10:53:28+01:00",
+    "java_component": "java-runtime-epsilon",
+    "java_version": 25,
+    "stable": true,
+    "use_editor": false
+  },
+  "artifact": {
+    "jar": "build/libs/tessera-server-26.4.build.010-alpha.jar",
+    "sha256": "bff0ea2ca2e84bd1fb3fb3c6d8df720041bd3741b5d2761806059815ce3ca1fe",
+    "bytes": 56853210
+  },
+  "testPlugin": {
+    "jar": "test-plugin/build/libs/tessera-runtime-world-smoke.jar",
+    "sha256": "f64fe913f740266d3378c3bcf85305bc53a1b0f0594943ae1d0b8cc41d18f9ce"
+  },
+  "dependencies": {
+    "mache": {
+      "coordinate": "io.papermc:mache:26.4+build.1",
+      "sha256": "b3745298afe01577924bdb3232e442a46127599fbd71fadad11b24e455959f15"
+    },
+    "mojangManifest": "https://piston-meta.mojang.com/v1/packages/f28593f100192e4ff35c66734d29aad86fc7afd8/26.4.json",
+    "mojangServer": {
+      "sha1": "61082a6d523bb729ae1e775a0c3c74bdee576c27",
+      "size": 64185881,
+      "url": "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar",
+      "sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+    },
+    "packagedLibraries": 106
+  },
+  "patches": {
+    "macheCompilerPatches": 137,
+    "paperSourcePatches": 952,
+    "foliaNativeFeatures": 80,
+    "sinopiaFeatures": 53,
+    "applyLog": "build/port26final/apply.log",
+    "sinopiaApplyLog": "build/port26final/apply-sinopia-workspace.log",
+    "sourceAudit": "build/port26final/native-sources.log"
+  },
+  "structures": {
+    "releaseStructureCount": 1511,
+    "dataVersions": {
+      "5135 -> 5136": 1511
+    },
+    "structureContentsChangedBeyondDataVersion": 0,
+    "changedFiles": [],
+    "verifiedRuntimeStructureCount": 1511,
+    "runtimeMismatches": []
+  },
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 218,
+      "tests": 10694,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10607
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "skipComparison": {
+    "folia-api": {
+      "before": 2,
+      "after": 2,
+      "added": [],
+      "removed": []
+    },
+    "folia-server": {
+      "before": 87,
+      "after": 87,
+      "added": [],
+      "removed": []
+    }
+  },
+  "docs": {
+    "nodeTests": 60,
+    "apiArticlesValidated": 24,
+    "changelog": "0.0.10",
+    "examplesLog": "build/port26final/api-examples.log"
+  },
+  "runtime": [
+    {
+      "name": "release",
+      "log": "build/port26final/native-1796747272249/release.log",
+      "results": [
+        "build/snapshot-ten-1796747272966/result.json"
+      ],
+      "checks": [
+        "metadata: actual 26.4 runtime",
+        "migration: existing Ocelot Trusting survived both vanilla and DataConverter upgrade paths",
+        "datapack: loaded new registry behavior list in declared order",
+        "fallback: failed fill_bucket continued to drop_item, one event and one consumed item",
+        "cancel: cancelled fallback preserved inventory and created no item",
+        "replacement-amount: changed drop count consumed exactly one original item",
+        "replacement-chain: changed item followed its new projectile behavior without consuming the original",
+        "dropper: replacement arrow remained an item drop and consumed one original",
+        "dropper-inventory: InventoryMoveItemEvent cancellation preserved both inventories",
+        "bucket: cancelled pickup left the source fluid untouched",
+        "lava-bucket: cancelled pickup left the source lava untouched",
+        "boat-data: invalid entity_data type rejected without consuming the boat",
+        "boat-entity-data: an oak item created the spruce boat specified by entity_data; remaining=0, boats=[entity.minecraft.spruce_boat@(9.75, 81.5, -7.5)], events=1",
+        "minecart-entity-data: a minecart item created the TNT cart specified by entity_data",
+        "ownership: custom projectile offset rejected without loading or consuming across regions",
+        "equipment-retirement: removing the target in BlockDispenseArmorEvent stopped equipment continuation",
+        "retirement: removing the dispenser in its event stopped world and inventory continuation",
+        "dragon-fireball: collision discarded the fireball even with no nearby living entities",
+        "particles: legacy calls use the Snapshot 9 native defaults",
+        "invalid-projectile-fallback: incompatible item reached the drop step without premature consumption",
+        "stackable-placement: dispenser added a snow layer without placing in the adjacent block",
+        "interaction-cooldown: naming a cow follows this version's native entity interaction and cooldown rules",
+        "wall-side-shape: honey above a wall raises its connected side using the new tag",
+        "fireball-height: fireball survives at the limit and despawns above it with the out-of-world cause",
+        "sulfur-cube-shears: a primed sulfur cube cannot eject its item using shears",
+        "dispenser-hoe-face: side tilling succeeds, underside tilling is rejected and both Bukkit events are preserved",
+        "vehicle-container-drops: all four container vehicles respect entity_drops and emit their inventory once",
+        "wither-ice-ball: the Wither rejects ice ball damage below half health and accepts it above half health",
+        "cushion-cooldown: mounting a cushion does not start the held Ender pearl cooldown",
+        "datapack-projectile: a format 129.0 behavior fired one arrow and delivered one BlockDispenseEvent",
+        "snowball-unblocked: tagged zero-damage snowball retained vanilla knockback without health loss",
+        "snowball-block-result: zero blocked damage remained a present blocking result",
+        "snowball-shield: active shield prevented zero-damage knockback without health loss",
+        "snowball-melee-shield: a held snowball did not interfere with blocking a melee hit",
+        "ice-ball-thorns: a fully blocked ice ball leaves the shooter unharmed and an unblocked hit triggers Thorns"
+      ]
+    },
+    {
+      "name": "navigation",
+      "log": "build/port26final/native-1796747272249/navigation.log",
+      "results": [
+        "build/native-navigation-1796747272964/result.json"
+      ]
+    },
+    {
+      "name": "october",
+      "log": "build/port26final/native-1796747272249/october.log",
+      "results": [
+        "build/paper-october-update-1796747312992/result.json"
+      ]
+    },
+    {
+      "name": "whitelist",
+      "log": "build/port26final/native-1796747272249/whitelist.log",
+      "results": [
+        "build/whitelist-command-1796747316213/result.json"
+      ]
+    },
+    {
+      "name": "disconnect",
+      "log": "build/port26final/native-1796747272249/disconnect.log",
+      "results": [
+        "build/disconnect-lifecycle-1796747366741/result.json"
+      ]
+    },
+    {
+      "name": "snapshot",
+      "log": "build/port26final/native-1796747712691/snapshot.log",
+      "results": [
+        "build/snapshot-smoke-1796747712928/snapshot-smoke/result.txt"
+      ]
+    },
+    {
+      "name": "pregen",
+      "log": "build/port26final/native-1796747411299/pregen.log",
+      "results": [
+        "build/native-pregeneration-1796747438326/result.json"
+      ]
+    }
+  ],
+  "runtimeRetries": [
+    {
+      "suite": "snapshot",
+      "initialLog": "build/port26final/native-1796747411299/snapshot.log",
+      "log": "build/port26final/native-1796747712691/snapshot.log",
+      "attempts": [
+        {
+          "log": "build/port26final/native-1796747646497/snapshot.log",
+          "passed": false
+        },
+        {
+          "log": "build/port26final/native-1796747712691/snapshot.log",
+          "passed": true
+        }
+      ],
+      "reason": "Windows denied the snapshot directory move on the failed runs"
+    }
+  ],
+  "worldUpgrade": {
+    "before": 5135,
+    "after": 5136,
+    "originalFixtureUnchanged": true,
+    "result": "build/release-26.4-upgrade-1796747273541/result.json"
+  },
+  "worldgen": {
+    "missingSettingsRegenerated": true,
+    "corruptSettingsRejectedAndPreserved": true,
+    "result": "build/worldgen-startup-1796747303145/result.json"
+  }
+}

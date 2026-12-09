@@ -1,0 +1,123 @@
+{
+  "artifact": {
+    "jar": "build/libs/tessera-server-26.4.build.011-beta.jar",
+    "sha256": "f1054ae15904b7ea3aef8648bbac3fab494e3b80549873d398d32e6953f5b49d",
+    "bytes": 56854398
+  },
+  "input": {
+    "dataVersion": 5023,
+    "sourceWorldUnchanged": true,
+    "chunks": 4,
+    "blockStatesCompared": 393216
+  },
+  "outputDataVersion": 5136,
+  "comparisons": {
+    "old": {
+      "artifactSha256": "17d05c68cfcddcb0849d8e9f4bd7071402b3e079f9532213dc4ed1db915a9e66",
+      "checks": {
+        "deep_air": false,
+        "catalyst": false,
+        "chest": false,
+        "cross_chunk_air": false,
+        "cross_chunk_new_block": false,
+        "high_block": true,
+        "multi_palette": false,
+        "cow": true,
+        "chest_item": false
+      },
+      "invalidBlockEntities": 2,
+      "changedBlockStates": 11598,
+      "matchedBlockEntities": false,
+      "result": "build/port263-terrain/repro-beta-26.4/result.json",
+      "blockDiff": "build/port263-terrain/chunk-delta-repro-beta-26.4.json"
+    },
+    "vanilla": {
+      "artifactSha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+      "checks": {
+        "deep_air": true,
+        "catalyst": true,
+        "chest": true,
+        "cross_chunk_air": true,
+        "cross_chunk_new_block": true,
+        "high_block": true,
+        "multi_palette": true,
+        "cow": true,
+        "chest_item": true
+      },
+      "invalidBlockEntities": 0,
+      "changedBlockStates": 0,
+      "matchedBlockEntities": true,
+      "result": "build/port263-terrain/control-vanilla-26.4/result.json",
+      "blockDiff": "build/port263-terrain/chunk-delta-control-vanilla-26.4.json"
+    },
+    "hotfix-26.4": {
+      "artifactSha256": "f1054ae15904b7ea3aef8648bbac3fab494e3b80549873d398d32e6953f5b49d",
+      "checks": {
+        "deep_air": true,
+        "catalyst": true,
+        "chest": true,
+        "cross_chunk_air": true,
+        "cross_chunk_new_block": true,
+        "high_block": true,
+        "multi_palette": true,
+        "cow": true,
+        "chest_item": true
+      },
+      "invalidBlockEntities": 0,
+      "changedBlockStates": 0,
+      "matchedBlockEntities": true,
+      "result": "build/port263-terrain/hotfix-26.4/result.json",
+      "blockDiff": "build/port263-terrain/chunk-delta-hotfix-26.4.json"
+    },
+    "hotfix-26.4-restart": {
+      "artifactSha256": "f1054ae15904b7ea3aef8648bbac3fab494e3b80549873d398d32e6953f5b49d",
+      "checks": {
+        "deep_air": true,
+        "catalyst": true,
+        "chest": true,
+        "cross_chunk_air": true,
+        "cross_chunk_new_block": true,
+        "high_block": true,
+        "multi_palette": true,
+        "cow": true,
+        "chest_item": true
+      },
+      "invalidBlockEntities": 0,
+      "changedBlockStates": 0,
+      "matchedBlockEntities": true,
+      "result": "build/port263-terrain/hotfix-26.4-restart/result.json",
+      "blockDiff": "build/port263-terrain/chunk-delta-hotfix-26.4-restart.json"
+    }
+  },
+  "tests": [
+    {
+      "module": "folia-api",
+      "suites": 42,
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 527
+    },
+    {
+      "module": "folia-server",
+      "suites": 218,
+      "tests": 10694,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 87,
+      "passed": 10607
+    },
+    {
+      "module": "paper-checkstyle",
+      "suites": 3,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    }
+  ],
+  "applyLog": "build/port263-terrain/apply-hotfix.log",
+  "buildLog": "build/port263-terrain/build-hotfix.log"
+}
